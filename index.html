@@ -14,6 +14,19 @@
     <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
 
+    <script>
+        // EMBEDDED FIREBASE CONFIGURATION (savitritestbook - Automatic Multi-PC Cloud Sync)
+        const EMBEDDED_FIREBASE_CONFIG = {
+            apiKey: "AIzaSyCmCilh3a0LGmQnQslBbdbsxi4kM4xA5HI",
+            authDomain: "savitritestbook.firebaseapp.com",
+            projectId: "savitritestbook",
+            storageBucket: "savitritestbook.firebasestorage.app",
+            messagingSenderId: "707665393909",
+            appId: "1:707665393909:web:40759fe7dd0e8812fd6dbc",
+            measurementId: "G-N0ZVEYW7K4"
+        };
+    </script>
+
     <style>
         body {
             font-family: 'Inter', 'Noto Sans Devanagari', sans-serif;
@@ -1301,69 +1314,59 @@ Question_HI | Question_EN | OptA_HI | OptA_EN | OptB_HI | OptB_EN | OptC_HI | Op
         let examStartTime = null;
         let lastResultObj = null;
 
-        window.addEventListener('DOMContentLoaded', () => {
+        function bootstrapPortal() {
+            // 1. Load local fallback immediately so the UI is NEVER blank even if offline
+            loadLocalDataImmediate();
+            // 2. Initialize embedded Firebase Firestore and start real-time multi-PC sync
             initFirebaseIfConfigured();
-            loadAllData();
-        });
+            setupRealtimeCloudListeners();
+        }
+
+        if (document.readyState === 'loading') {
+            window.addEventListener('DOMContentLoaded', bootstrapPortal);
+        } else {
+            bootstrapPortal();
+        }
 
         function initFirebaseIfConfigured() {
+            let config = EMBEDDED_FIREBASE_CONFIG;
             const savedCfg = localStorage.getItem('sdl_firebase_config');
             if (savedCfg) {
                 try {
-                    const config = JSON.parse(savedCfg);
-                    document.getElementById('firebase-config-input').value = savedCfg;
-                    if (config && config.apiKey && config.projectId) {
-                        if (!firebase.apps.length) firebase.initializeApp(config);
-                        db = firebase.firestore();
-                        isCloudMode = true;
-                        document.getElementById('sync-status-text').textContent = 'Cloud Sync Active';
+                    const parsed = JSON.parse(savedCfg);
+                    if (parsed && parsed.apiKey && parsed.projectId) {
+                        config = parsed;
                     }
-                } catch (e) {
-                    console.error('Firebase init error:', e);
+                } catch (e) {}
+            }
+
+            const cfgInput = document.getElementById('firebase-config-input');
+            if (cfgInput) cfgInput.value = JSON.stringify(config, null, 2);
+
+            try {
+                if (typeof firebase !== 'undefined' && config && config.apiKey && config.projectId) {
+                    if (!firebase.apps.length) firebase.initializeApp(config);
+                    db = firebase.firestore();
+                    isCloudMode = true;
+                    document.getElementById('sync-status-text').textContent = 'Cloud Sync Live (savitritestbook)';
+                } else {
+                    document.getElementById('sync-status-text').textContent = 'Local PC Mode';
                 }
+            } catch (e) {
+                console.error('Firebase init error:', e);
+                document.getElementById('sync-status-text').textContent = 'Local PC Mode';
             }
         }
 
-        async function loadAllData() {
+        function loadLocalDataImmediate() {
             const demoPref = localStorage.getItem('sdl_allow_free_demo');
             allowFreeDemo = demoPref === null ? true : demoPref === 'true';
-            document.getElementById('toggle-free-demo').checked = allowFreeDemo;
+            const demoToggle = document.getElementById('toggle-free-demo');
+            if (demoToggle) demoToggle.checked = allowFreeDemo;
 
-            if (isCloudMode && db) {
-                try {
-                    const setsSnap = await db.collection('testSets').get();
-                    testSets = setsSnap.docs.map(d => ({ id: d.id, ...d.data() }));
-                    if (testSets.length === 0) {
-                        for (const s of DEFAULT_TEST_SETS) {
-                            await db.collection('testSets').doc(s.id).set(s);
-                        }
-                        testSets = [...DEFAULT_TEST_SETS];
-                    }
-
-                    const stuSnap = await db.collection('students').get();
-                    registeredStudents = stuSnap.docs.map(d => d.data());
-                    if (registeredStudents.length === 0) {
-                        for (const st of DEFAULT_STUDENTS) {
-                            await db.collection('students').doc(st.mobile).set(st);
-                        }
-                        registeredStudents = [...DEFAULT_STUDENTS];
-                    }
-
-                    const resSnap = await db.collection('studentResults').orderBy('timestamp', 'desc').limit(150).get();
-                    studentResults = resSnap.docs.map(d => d.data());
-
-                    restoreSavedStudentSession();
-                    renderTestCards();
-                    return;
-                } catch (err) {
-                    showToast('Cloud sync error, using Local PC Storage.', 'warning');
-                }
-            }
-
-            // LocalStorage Mode
             const localSets = localStorage.getItem('sdl_test_sets_v2');
             if (localSets) {
-                testSets = JSON.parse(localSets);
+                try { testSets = JSON.parse(localSets); } catch (e) { testSets = [...DEFAULT_TEST_SETS]; }
             } else {
                 testSets = [...DEFAULT_TEST_SETS];
                 localStorage.setItem('sdl_test_sets_v2', JSON.stringify(testSets));
@@ -1371,17 +1374,62 @@ Question_HI | Question_EN | OptA_HI | OptA_EN | OptB_HI | OptB_EN | OptC_HI | Op
 
             const localStudents = localStorage.getItem('sdl_students_v2');
             if (localStudents) {
-                registeredStudents = JSON.parse(localStudents);
+                try { registeredStudents = JSON.parse(localStudents); } catch (e) { registeredStudents = [...DEFAULT_STUDENTS]; }
             } else {
                 registeredStudents = [...DEFAULT_STUDENTS];
                 localStorage.setItem('sdl_students_v2', JSON.stringify(registeredStudents));
             }
 
             const localResults = localStorage.getItem('sdl_student_results_v2');
-            studentResults = localResults ? JSON.parse(localResults) : [];
+            try { studentResults = localResults ? JSON.parse(localResults) : []; } catch (e) { studentResults = []; }
 
             restoreSavedStudentSession();
             renderTestCards();
+        }
+
+        function setupRealtimeCloudListeners() {
+            if (!isCloudMode || !db) return;
+
+            // Real-time Test Sets Sync across all Library PCs
+            db.collection('testSets').onSnapshot(snap => {
+                if (snap.empty) {
+                    DEFAULT_TEST_SETS.forEach(s => db.collection('testSets').doc(s.id).set(s).catch(() => {}));
+                } else {
+                    testSets = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+                    localStorage.setItem('sdl_test_sets_v2', JSON.stringify(testSets));
+                    renderTestCards();
+                    if (!document.getElementById('view-admin').classList.contains('hidden')) {
+                        renderAdminSetsList();
+                    }
+                }
+            }, err => {
+                console.warn('Firestore testSets sync warning:', err);
+                document.getElementById('sync-status-text').textContent = 'Check Firestore Rules';
+            });
+
+            // Real-time Student Fee Passes Sync across all Library PCs
+            db.collection('students').onSnapshot(snap => {
+                if (snap.empty) {
+                    DEFAULT_STUDENTS.forEach(st => db.collection('students').doc(st.mobile).set(st).catch(() => {}));
+                } else {
+                    registeredStudents = snap.docs.map(d => d.data());
+                    localStorage.setItem('sdl_students_v2', JSON.stringify(registeredStudents));
+                    restoreSavedStudentSession();
+                    renderTestCards();
+                    if (!document.getElementById('view-admin').classList.contains('hidden')) {
+                        renderAdminStudentsTable();
+                    }
+                }
+            });
+
+            // Real-time Student Attempt Results & Rank Sync
+            db.collection('studentResults').orderBy('timestamp', 'desc').limit(200).onSnapshot(snap => {
+                studentResults = snap.docs.map(d => d.data());
+                localStorage.setItem('sdl_student_results_v2', JSON.stringify(studentResults));
+                if (!document.getElementById('view-admin').classList.contains('hidden')) {
+                    renderAdminResultsTable();
+                }
+            });
         }
 
         async function persistTestSets() {
