@@ -99,4 +99,40 @@
   <main id="homeView" class="flex-1 max-w-6xl w-full mx-auto p-4 md:p-6">
     <!-- Student Login / Pass Status Bar -->
     <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-5 mb-6">
-      <div
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <h2 class="text-lg font-bold text-slate-800">छात्र लॉगिन / CBT Exam Entry</h2>
+          <p class="text-xs text-slate-500">अपना नाम और 10 अंकों का मोबाइल नंबर दर्ज करें। टेस्ट के बाद पूरा पेपर आपके WhatsApp पर भेजा जा सकेगा।</p>
+        </div>
+        <div id="studentLoggedOutForm" class="flex flex-wrap items-center gap-2">
+          <input id="stuNameInput" type="text" placeholder="आपका पूरा नाम (Student Name)" class="border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-blue-600 w-48" />
+          <input id="stuMobileInput" type="tel" maxlength="10" placeholder="10-Digit Mobile No." class="border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-blue-600 w-44" />
+          <button onclick="loginStudent()" class="bg-blue-700 hover:bg-blue-800 text-white font-semibold text-sm px-4 py-2 rounded-lg shadow transition">
+            Login / Verify Pass
+          </button>
+        </div>
+        <div id="studentLoggedInCard" class="hidden flex flex-wrap items-center gap-3 bg-slate-50 border border-slate-200 px-4 py-2.5 rounded-lg">
+          <div>
+            <div class="font-bold text-slate-800 text-sm" id="dispStuName">-</div>
+            <div class="text-xs text-slate-500" id="dispStuMobile">-</div>
+          </div>
+          <span id="dispPassStatus" class="text-xs font-bold px-2.5 py-1 rounded-full"></span>
+          <button onclick="logoutStudent()" class="text-xs text-red-600 hover:underline font-semibold ml-2">Switch Student</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Available Test Sets Grid -->
+    <div class="flex items-center justify-between mb-4">
+      <h3 class="text-lg font-bold text-slate-800">उपलब्ध प्रैक्टिस सेट (Available Railway CBT Sets)</h3>
+      <span class="text-xs text-slate-500" id="totalSetsCount">0 Sets</span>
+    </div>
+    <div id="testSetsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+      <!-- Cards injected dynamically -->
+    </div>
+  </main>
+
+  <!-- ==================== VIEW 2: TCS iON CBT EXAM INTERFACE ==================== -->
+  <section id="examView" class="hidden flex-1 flex flex-col bg-white">
+    <!-- Exam Sub-Header -->
+    <div class="bg-slate-800 text-white px-4 py-2 flex flex-wrap items-center justify-between gap-2 text-sm
