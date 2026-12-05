@@ -1420,21 +1420,27 @@
 
         function mergeSetsById(primaryArr, secondaryArr) {
             const map = new Map();
-            (secondaryArr || []).forEach(item => {
-                if (item && item.id) {
-                    const norm = normalizeTestSet(item);
+            const addItem = (item) => {
+                if (!item) return;
+                const norm = normalizeTestSet({
+                    ...item,
+                    id: item.id || ('set-' + (item.title || '').replace(/\s+/g, '-').toLowerCase())
+                });
+                const existing = map.get(norm.id);
+                if (!existing) {
                     map.set(norm.id, norm);
+                } else {
+                    const existingQ = Array.isArray(existing.questions) ? existing.questions.length : 0;
+                    const newQ = Array.isArray(norm.questions) ? norm.questions.length : 0;
+                    map.set(norm.id, {
+                        ...existing,
+                        ...norm,
+                        questions: newQ >= existingQ ? norm.questions : existing.questions
+                    });
                 }
-            });
-            (primaryArr || []).forEach(item => {
-                if (item && item.id) {
-                    const norm = normalizeTestSet(item);
-                    const prev = map.get(norm.id);
-                    const prevQ = (prev?.questions || []).length;
-                    const currQ = (norm.questions || []).length;
-                    map.set(norm.id, currQ >= prevQ ? norm : { ...norm, questions: prev.questions });
-                }
-            });
+            };
+            (secondaryArr || []).forEach(addItem);
+            (primaryArr || []).forEach(addItem);
             return Array.from(map.values()).sort(compareSetsNaturally);
         }
 
@@ -1482,16 +1488,12 @@
                     }
                     if (!db) {
                         db = firebase.firestore();
-                        try {
-                            db.settings({
-                                merge: true
-                            });
-                        } catch (_) {}
                     }
                     if (!listenersAttached) {
                         listenersAttached = true;
                         attachFirestoreListeners();
                     }
+                    fetchCloudSetsOnce();
                     probeCloudConnection();
                 } else {
                     isCloudMode = false;
@@ -1501,6 +1503,22 @@
                 isCloudMode = false;
                 updateSyncBadge(false);
             }
+        }
+
+        async function fetchCloudSetsOnce() {
+            if (!db) return;
+            try {
+                const snap = await db.collection('testSets').get();
+                if (!snap.empty) {
+                    const fetched = snap.docs.map(d => normalizeTestSet({ id: d.id, ...d.data() }));
+                    testSets = mergeSetsById(fetched, testSets);
+                    localStorage.setItem('sdl_test_sets_v2', JSON.stringify(testSets));
+                    isCloudMode = true;
+                    updateSyncBadge(true);
+                    renderHierarchySelectors();
+                    renderTestCards();
+                }
+            } catch (_) {}
         }
 
         function probeCloudConnection() {
@@ -1528,6 +1546,7 @@
                 return;
             }
             try {
+                await fetchCloudSetsOnce();
                 for (const s of testSets) {
                     await db.collection('testSets').doc(s.id).set(normalizeTestSet(s), { merge: true });
                 }
@@ -1564,8 +1583,8 @@
                     isCloudMode = true;
                     updateSyncBadge(true);
                 }
-                if (!snap.empty) {
-                    const cloudSets = snap.docs.map(d => normalizeTestSet({ id: d.id, ...d.data() }));
+                const cloudSets = snap.docs.map(d => normalizeTestSet({ id: d.id, ...d.data() }));
+                if (cloudSets.length > 0) {
                     testSets = mergeSetsById(cloudSets, testSets);
                     localStorage.setItem('sdl_test_sets_v2', JSON.stringify(testSets));
                     renderHierarchySelectors();
@@ -1573,9 +1592,9 @@
                     if (!document.getElementById('view-admin').classList.contains('hidden')) {
                         renderAdminManageSets();
                     }
-                } else if (!snap.metadata.fromCache) {
+                } else if (!snap.metadata.fromCache && testSets.length > 0) {
                     testSets.forEach(s => {
-                        db.collection('testSets').doc(s.id).set(s, { merge: true }).catch(() => {});
+                        db.collection('testSets').doc(s.id).set(normalizeTestSet(s), { merge: true }).catch(() => {});
                     });
                 }
             }, () => {
@@ -2065,7 +2084,7 @@
         function renderTestCards() {
             const grid = document.getElementById('test-sets-grid');
             const toolbar = document.getElementById('sets-section-toolbar');
-            const accessFilter = document.getElementById('filter-access').value;
+            const accessFilter = document.getElementById('filter-access')?.value || 'ALL';
             const catFilter = selectedSubExam !== 'ALL' ? selectedSubExam : (document.getElementById('filter-category')?.value || 'ALL');
             const fmtFilter = selectedFormat !== 'ALL' ? selectedFormat : (document.getElementById('filter-format')?.value || 'ALL');
             const headingEl = document.getElementById('sets-section-heading');
@@ -2108,6 +2127,7 @@
                     : 'उपलब्ध प्रैक्टिस सेट (Available CBT Sets)';
             }
 
+            // Show all matching sets (including all 12 sets) without hiding any
             const filtered = testSets.filter(s => {
                 const normalized = normalizeTestSet(s);
                 const isFree = normalized.accessType === 'FREE';
