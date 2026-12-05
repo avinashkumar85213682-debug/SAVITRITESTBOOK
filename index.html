@@ -1396,6 +1396,23 @@
             };
         }
 
+        function extractSetOrderNumber(title = '') {
+            const str = String(title);
+            // Match explicit "SET 01", "TEST01", "TEST 10", etc. at end or anywhere
+            const setMatch = str.match(/(?:SET|TEST|MOCK)\s*[-_#:]?\s*0*(\d+)/i);
+            if (setMatch) return parseInt(setMatch[1], 10);
+            const trailingNum = str.match(/0*(\d+)\s*$/);
+            if (trailingNum) return parseInt(trailingNum[1], 10);
+            return Number.MAX_SAFE_INTEGER;
+        }
+
+        function compareSetsNaturally(a, b) {
+            const numA = extractSetOrderNumber(a.title);
+            const numB = extractSetOrderNumber(b.title);
+            if (numA !== numB) return numA - numB;
+            return String(a.title || '').localeCompare(String(b.title || ''), undefined, { numeric: true, sensitivity: 'base' });
+        }
+
         function loadLocalData() {
             const savedSets = localStorage.getItem('sdl_test_sets_v2');
             const rawSets = savedSets ? JSON.parse(savedSets) : [...DEFAULT_TEST_SETS];
@@ -1498,7 +1515,7 @@
                     updateSyncBadge(true);
                 }
                 if (!snap.empty) {
-                    testSets = snap.docs.map(d => normalizeTestSet({ id: d.id, ...d.data() }));
+                    testSets = snap.docs.map(d => normalizeTestSet({ id: d.id, ...d.data() })).sort(compareSetsNaturally);
                     localStorage.setItem('sdl_test_sets_v2', JSON.stringify(testSets));
                     renderHierarchySelectors();
                     renderTestCards();
@@ -2042,7 +2059,7 @@
                 if (catFilter !== 'ALL' && normalized.category !== catFilter) return false;
                 if (fmtFilter !== 'ALL' && normalized.setFormat !== fmtFilter) return false;
                 return true;
-            });
+            }).sort(compareSetsNaturally);
 
             if (filtered.length === 0) {
                 grid.innerHTML = `
@@ -3151,12 +3168,13 @@
                 };
 
                 testSets.unshift(newSet);
+                testSets.sort(compareSetsNaturally);
                 await persistSingleTestSet(newSet);
 
                 draftQuestions = [];
                 document.getElementById('new-test-title').value = '';
                 renderStagedQuestions();
-                showToast(`"${title}" (${newSet.questions.length} सवाल) सफलतापूर्वक लाइव हो गया!`, 'success');
+                showToast(`"${title}" (${newSet.questions.length} सवाल) सफलतापूर्वक क्रम में जुड़ गया!`, 'success');
             }
 
             renderHierarchySelectors();
@@ -3166,7 +3184,8 @@
 
         function renderAdminManageSets() {
             const container = document.getElementById('admin-sets-list');
-            container.innerHTML = testSets.map(rawSet => {
+            const sortedSets = [...testSets].sort(compareSetsNaturally);
+            container.innerHTML = sortedSets.map(rawSet => {
                 const set = normalizeTestSet(rawSet);
                 return `
                 <div class="p-4 rounded-xl border border-slate-200 bg-slate-50 flex flex-col justify-between gap-3">
