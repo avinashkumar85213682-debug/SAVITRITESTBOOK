@@ -235,9 +235,14 @@
                         अपना Exam Board चुनें — बोर्ड के अंदर Sub-Exam और Test Type (Full / Half / Chapterwise / Subject) खुलेंगे
                     </h3>
                 </div>
-                <button onclick="resetHierarchyFilters()" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition">
-                    <i class="fa-solid fa-rotate-left mr-1"></i> Reset Selection
-                </button>
+                <div class="flex items-center gap-2">
+                    <button type="button" onclick="syncLocalSetsToCloud()" class="px-3 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-800 text-xs font-bold transition" title="इस ब्राउज़र के सभी सेट को Cloud से जोड़ें">
+                        <i class="fa-solid fa-cloud-arrow-up mr-1"></i> Sync Sets
+                    </button>
+                    <button type="button" onclick="resetHierarchyFilters()" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition">
+                        <i class="fa-solid fa-rotate-left mr-1"></i> Reset Selection
+                    </button>
+                </div>
             </div>
 
             <!-- Level 1: Primary Exam Boards -->
@@ -1376,29 +1381,29 @@
         });
 
         function inferExamBoardFromCategory(cat) {
-            if (!cat) return 'Other Exams';
+            if (!cat) return 'Railway';
             for (const [board, cfg] of Object.entries(EXAM_HIERARCHY)) {
                 if (cfg.subExams.includes(cat)) return board;
             }
             const lower = String(cat).toLowerCase();
-            if (lower.includes('rrb') || lower.includes('rpf') || lower.includes('railway')) return 'Railway';
             if (lower.includes('ssc')) return 'SSC';
             if (lower.includes('ibps') || lower.includes('sbi') || lower.includes('bank')) return 'Banking';
             if (lower.includes('up') || lower.includes('bihar') || lower.includes('bpsc') || lower.includes('state')) return 'State Exam';
-            return 'Other Exams';
+            if (lower.includes('nda') || lower.includes('cds') || lower.includes('upsc') || lower.includes('cuet')) return 'Other Exams';
+            return 'Railway';
         }
 
         function normalizeTestSet(s) {
+            const inferredBoard = s.examBoard || inferExamBoardFromCategory(s.category);
             return {
                 ...s,
-                examBoard: s.examBoard || inferExamBoardFromCategory(s.category),
+                examBoard: inferredBoard === 'Other Exams' && !s.category ? 'Railway' : inferredBoard,
                 setFormat: s.setFormat || 'Full Set'
             };
         }
 
         function extractSetOrderNumber(title = '') {
             const str = String(title);
-            // Match explicit "SET 01", "TEST01", "TEST 10", etc. at end or anywhere
             const setMatch = str.match(/(?:SET|TEST|MOCK)\s*[-_#:]?\s*0*(\d+)/i);
             if (setMatch) return parseInt(setMatch[1], 10);
             const trailingNum = str.match(/0*(\d+)\s*$/);
@@ -1413,11 +1418,35 @@
             return String(a.title || '').localeCompare(String(b.title || ''), undefined, { numeric: true, sensitivity: 'base' });
         }
 
+        function mergeSetsById(primaryArr, secondaryArr) {
+            const map = new Map();
+            (secondaryArr || []).forEach(item => {
+                if (item && item.id) {
+                    const norm = normalizeTestSet(item);
+                    map.set(norm.id, norm);
+                }
+            });
+            (primaryArr || []).forEach(item => {
+                if (item && item.id) {
+                    const norm = normalizeTestSet(item);
+                    const prev = map.get(norm.id);
+                    const prevQ = (prev?.questions || []).length;
+                    const currQ = (norm.questions || []).length;
+                    map.set(norm.id, currQ >= prevQ ? norm : { ...norm, questions: prev.questions });
+                }
+            });
+            return Array.from(map.values()).sort(compareSetsNaturally);
+        }
+
         function loadLocalData() {
-            const savedSets = localStorage.getItem('sdl_test_sets_v2');
-            const rawSets = savedSets ? JSON.parse(savedSets) : [...DEFAULT_TEST_SETS];
-            testSets = rawSets.map(normalizeTestSet);
-            if (!savedSets) localStorage.setItem('sdl_test_sets_v2', JSON.stringify(testSets));
+            const savedSetsV2 = localStorage.getItem('sdl_test_sets_v2');
+            const savedSetsV1 = localStorage.getItem('sdl_test_sets');
+            const parsedV2 = savedSetsV2 ? JSON.parse(savedSetsV2) : [];
+            const parsedV1 = savedSetsV1 ? JSON.parse(savedSetsV1) : [];
+
+            const mergedLocal = mergeSetsById(parsedV2, parsedV1);
+            testSets = mergedLocal.length > 0 ? mergedLocal : [...DEFAULT_TEST_SETS].map(normalizeTestSet);
+            localStorage.setItem('sdl_test_sets_v2', JSON.stringify(testSets));
 
             const savedCustomSub = localStorage.getItem('sdl_custom_subexams_v1');
             customSubExamsMap = savedCustomSub ? JSON.parse(savedCustomSub) : {};
@@ -1483,7 +1512,6 @@
                 isCloudMode = true;
                 updateSyncBadge(true);
             }).catch(() => {
-                // Keep listeners active; if Firestore rules block ping, still listen for live updates
                 updateSyncBadge(isCloudMode);
             });
         }
@@ -1491,6 +1519,28 @@
         function forceReconnectCloud() {
             showToast('Cloud Sync (savitritestbook) से कनेक्ट किया जा रहा है...', 'info');
             initEmbeddedFirebase();
+        }
+
+        async function syncLocalSetsToCloud() {
+            localStorage.setItem('sdl_test_sets_v2', JSON.stringify(testSets));
+            if (!db) {
+                showToast(`कुल ${testSets.length} सेट लोकल में सुरक्षित हैं।`, 'info');
+                return;
+            }
+            try {
+                for (const s of testSets) {
+                    await db.collection('testSets').doc(s.id).set(normalizeTestSet(s), { merge: true });
+                }
+                isCloudMode = true;
+                updateSyncBadge(true);
+                renderHierarchySelectors();
+                renderTestCards();
+                showToast(`सभी ${testSets.length} सेट Cloud पर सिंक हो गए हैं!`, 'success');
+            } catch (_) {
+                renderHierarchySelectors();
+                renderTestCards();
+                showToast(`कुल ${testSets.length} सेट अपडेट किए गए हैं।`, 'info');
+            }
         }
 
         function updateSyncBadge(connected) {
@@ -1515,7 +1565,8 @@
                     updateSyncBadge(true);
                 }
                 if (!snap.empty) {
-                    testSets = snap.docs.map(d => normalizeTestSet({ id: d.id, ...d.data() })).sort(compareSetsNaturally);
+                    const cloudSets = snap.docs.map(d => normalizeTestSet({ id: d.id, ...d.data() }));
+                    testSets = mergeSetsById(cloudSets, testSets);
                     localStorage.setItem('sdl_test_sets_v2', JSON.stringify(testSets));
                     renderHierarchySelectors();
                     renderTestCards();
@@ -1524,7 +1575,7 @@
                     }
                 } else if (!snap.metadata.fromCache) {
                     testSets.forEach(s => {
-                        db.collection('testSets').doc(s.id).set(s).catch(() => {});
+                        db.collection('testSets').doc(s.id).set(s, { merge: true }).catch(() => {});
                     });
                 }
             }, () => {
@@ -1699,7 +1750,10 @@
 
             boardContainer.innerHTML = boards.map(b => {
                 const active = selectedBoard === b.key;
-                const setCount = testSets.filter(s => (s.examBoard || inferExamBoardFromCategory(s.category)) === b.key).length;
+                const setCount = testSets.filter(s => {
+                    const norm = normalizeTestSet(s);
+                    return norm.examBoard === b.key;
+                }).length;
                 const th = b.theme;
                 const iconContent = b.customSvg
                     ? b.customSvg
@@ -1809,9 +1863,10 @@
         }
 
         async function persistSingleTestSet(setObj) {
+            const norm = normalizeTestSet(setObj);
             localStorage.setItem('sdl_test_sets_v2', JSON.stringify(testSets));
             if (db) {
-                await db.collection('testSets').doc(setObj.id).set(setObj).catch(() => {});
+                await db.collection('testSets').doc(norm.id).set(norm, { merge: true }).catch(() => {});
             }
         }
 
@@ -1874,7 +1929,10 @@
                 header.classList.remove('hidden');
                 footer.classList.remove('hidden');
                 document.getElementById(`view-${viewName}`).classList.remove('hidden');
-                if (viewName === 'home') renderTestCards();
+                if (viewName === 'home') {
+                    renderHierarchySelectors();
+                    renderTestCards();
+                }
                 if (viewName === 'admin') {
                     renderAdminStudentsTable();
                     renderAdminManageSets();
