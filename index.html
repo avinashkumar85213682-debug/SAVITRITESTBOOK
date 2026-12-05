@@ -2550,3 +2550,34 @@
     </script>
 </body>
 </html>
+<button onclick="editExistingSet('${setId}')" class="btn-edit" style="background:#f59e0b; color:#fff; border:none; padding:6px 12px; border-radius:6px; cursor:pointer; margin-right:6px;">
+  ✏️ Edit / प्रश्न जोड़ें
+</button>let editingSetId = null;
+
+// पुराने सेट को लोड करके एडिट बॉक्स में भरना
+function editExistingSet(setId) {
+  const setObj = allSets.find(s => s.id === setId); // अपने वेरिएबल नाम (जैसे testSets या setsData) के अनुसार मिलान करें
+  if (!setObj) return alert("सेट नहीं मिला!");
+
+  editingSetId = setId;
+  document.getElementById('testTitle').value = setObj.title || "";
+  document.getElementById('testDuration').value = setObj.duration || 90;
+
+  // मौजूदा प्रश्नों को वापस CSV फॉर्मेट में बदलकर Bulk Upload बॉक्स में भरना
+  const header = "Question_HI,Question_EN,OptA_HI,OptA_EN,OptB_HI,OptB_EN,OptC_HI,OptC_EN,OptD_HI,OptD_EN,Answer,Explanation";
+  const rows = (setObj.questions || []).map(q => {
+    const esc = (str) => `"${String(str || "").replace(/"/g, '""')}"`;
+    return [
+      esc(q.q_hi || q.question_hi), esc(q.q_en || q.question_en),
+      esc(q.optA_hi), esc(q.optA_en),
+      esc(q.optB_hi), esc(q.optB_en),
+      esc(q.optC_hi), esc(q.optC_en),
+      esc(q.optD_hi), esc(q.optD_en),
+      esc(q.answer), esc(q.explanation)
+    ].join(",");
+  });
+
+  document.getElementById('csvInputBox').value = [header, ...rows].join("\n");
+  alert(`"${setObj.title}" एडिट के लिए खुल गया है! अब आप नीचे नए प्रश्न जोड़कर Save & Update कर सकते हैं।`);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
