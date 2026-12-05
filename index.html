@@ -1421,10 +1421,14 @@
         function mergeSetsById(primaryArr, secondaryArr) {
             const map = new Map();
             const addItem = (item) => {
-                if (!item) return;
+                if (!item || typeof item !== 'object') return;
+                const cleanTitle = String(item.title || item.name || '').trim();
+                if (!cleanTitle && !Array.isArray(item.questions)) return;
+                const key = item.id || ('set-' + cleanTitle.replace(/\s+/g, '-').toLowerCase());
                 const norm = normalizeTestSet({
                     ...item,
-                    id: item.id || ('set-' + (item.title || '').replace(/\s+/g, '-').toLowerCase())
+                    id: key,
+                    title: cleanTitle || 'Untitled Test Set'
                 });
                 const existing = map.get(norm.id);
                 if (!existing) {
@@ -1444,13 +1448,38 @@
             return Array.from(map.values()).sort(compareSetsNaturally);
         }
 
-        function loadLocalData() {
-            const savedSetsV2 = localStorage.getItem('sdl_test_sets_v2');
-            const savedSetsV1 = localStorage.getItem('sdl_test_sets');
-            const parsedV2 = savedSetsV2 ? JSON.parse(savedSetsV2) : [];
-            const parsedV1 = savedSetsV1 ? JSON.parse(savedSetsV1) : [];
+        function collectAllBrowserStoredSets() {
+            const collected = [];
+            const knownKeys = ['sdl_test_sets_v2', 'sdl_test_sets', 'testSets', 'sdl_sets'];
+            for (const k of knownKeys) {
+                try {
+                    const raw = localStorage.getItem(k);
+                    if (!raw) continue;
+                    const parsed = JSON.parse(raw);
+                    if (Array.isArray(parsed)) collected.push(...parsed);
+                    else if (parsed && Array.isArray(parsed.sets)) collected.push(...parsed.sets);
+                } catch (_) {}
+            }
+            try {
+                for (let i = 0; i < localStorage.length; i++) {
+                    const key = localStorage.key(i);
+                    if (!key || knownKeys.includes(key)) continue;
+                    if (key.toLowerCase().includes('set') || key.toLowerCase().includes('test') || key.toLowerCase().includes('sdl')) {
+                        const raw = localStorage.getItem(key);
+                        if (!raw || raw.length > 5000000) continue;
+                        const parsed = JSON.parse(raw);
+                        if (Array.isArray(parsed) && parsed.length > 0 && parsed[0] && (parsed[0].questions || parsed[0].title)) {
+                            collected.push(...parsed);
+                        }
+                    }
+                }
+            } catch (_) {}
+            return collected;
+        }
 
-            const mergedLocal = mergeSetsById(parsedV2, parsedV1);
+        function loadLocalData() {
+            const allStoredSets = collectAllBrowserStoredSets();
+            const mergedLocal = mergeSetsById(allStoredSets, []);
             testSets = mergedLocal.length > 0 ? mergedLocal : [...DEFAULT_TEST_SETS].map(normalizeTestSet);
             localStorage.setItem('sdl_test_sets_v2', JSON.stringify(testSets));
 
@@ -1540,8 +1569,12 @@
         }
 
         async function syncLocalSetsToCloud() {
+            const browserCollected = collectAllBrowserStoredSets();
+            testSets = mergeSetsById(testSets, browserCollected);
             localStorage.setItem('sdl_test_sets_v2', JSON.stringify(testSets));
             if (!db) {
+                renderHierarchySelectors();
+                renderTestCards();
                 showToast(`कुल ${testSets.length} सेट लोकल में सुरक्षित हैं।`, 'info');
                 return;
             }
