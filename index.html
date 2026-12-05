@@ -224,6 +224,17 @@
             </div>
         </div>
 
+        <!-- Admin Active Notice Strip on Home Page -->
+        <div id="home-admin-strip" class="hidden bg-amber-50 border border-amber-300 rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs sm:text-sm font-bold text-amber-950">
+                <i class="fa-solid fa-user-shield text-amber-600 mr-1.5"></i>
+                Admin Mode Active: आप नीचे किसी भी सेट के ऊपर बने <strong>"✏️ Edit Name / + प्रश्न जोड़ें"</strong> बटन से उसका नाम बदल सकते हैं या नए सवाल जोड़ सकते हैं।
+            </span>
+            <button onclick="adminLogout()" class="px-3 py-1 rounded-lg bg-amber-200 hover:bg-amber-300 text-amber-950 text-xs font-bold">
+                Exit Admin Mode
+            </button>
+        </div>
+
         <!-- Filter & Header Row -->
         <div class="flex flex-wrap items-center justify-between gap-3">
             <h3 class="text-lg font-extrabold text-slate-900 flex items-center gap-2">
@@ -351,7 +362,6 @@
     <!-- VIEW 2: AUTHENTIC TCS iON / RRB CBT EXAM INTERFACE                    -->
     <!-- ===================================================================== -->
     <section id="view-exam" class="hidden flex-1 flex flex-col h-screen overflow-hidden bg-white">
-        <!-- Top Exam Strip -->
         <div class="bg-blue-950 text-white px-4 py-2 flex flex-wrap items-center justify-between gap-2 border-b-2 border-amber-400">
             <div class="flex items-center gap-3">
                 <span class="bg-amber-400 text-blue-950 font-extrabold px-2.5 py-0.5 rounded text-xs">SAVITRI DIGITAL LIBRARY</span>
@@ -359,7 +369,6 @@
             </div>
 
             <div class="flex items-center gap-3 sm:gap-5">
-                <!-- Language Switcher inside Exam -->
                 <div class="flex items-center gap-1.5 text-xs">
                     <span class="hidden sm:inline text-blue-200">View In:</span>
                     <select id="exam-lang-select" onchange="changeExamLanguage(this.value)" class="bg-blue-900 text-white border border-blue-700 rounded px-2 py-1 font-semibold focus:outline-none">
@@ -369,7 +378,6 @@
                     </select>
                 </div>
 
-                <!-- Countdown Timer -->
                 <div class="flex items-center gap-2 bg-slate-900 px-3 py-1 rounded-lg border border-slate-700">
                     <span class="text-xs text-slate-300 hidden sm:inline">Time Left:</span>
                     <i class="fa-regular fa-clock text-amber-400"></i>
@@ -378,11 +386,8 @@
             </div>
         </div>
 
-        <!-- Main CBT Split Area -->
         <div class="flex-1 flex flex-col lg:flex-row overflow-hidden">
-            <!-- LEFT PANEL (72%): Question Display & Options -->
             <div class="flex-1 lg:w-[72%] flex flex-col border-r border-slate-300 overflow-hidden">
-                <!-- Question Sub-header -->
                 <div class="bg-slate-100 px-4 py-2.5 border-b border-slate-300 flex flex-wrap items-center justify-between gap-2">
                     <div class="flex items-center gap-2">
                         <span class="font-bold text-blue-900 text-base">Question No. <span id="q-current-num">1</span></span>
@@ -398,19 +403,15 @@
                     </div>
                 </div>
 
-                <!-- Scrollable Question & Options Body -->
                 <div class="flex-1 overflow-y-auto p-4 sm:p-6 space-y-5 bg-white">
                     <div id="q-text-container" class="space-y-2 pb-4 border-b border-slate-200">
                         <p id="q-text-hi" class="text-base sm:text-lg font-semibold text-slate-900 leading-relaxed"></p>
                         <p id="q-text-en" class="text-base sm:text-lg font-medium text-slate-700 leading-relaxed"></p>
                     </div>
 
-                    <div id="q-options-container" class="space-y-3">
-                        <!-- Radio options dynamically rendered -->
-                    </div>
+                    <div id="q-options-container" class="space-y-3"></div>
                 </div>
 
-                <!-- Bottom Action Bar -->
                 <div class="bg-slate-100 px-4 py-3 border-t border-slate-300 flex flex-wrap items-center justify-between gap-2">
                     <div class="flex flex-wrap items-center gap-2">
                         <button onclick="markForReviewAndNext()" class="px-3.5 py-2 rounded-lg bg-purple-600 hover:bg-purple-700 text-white font-semibold text-xs sm:text-sm shadow-xs transition">
@@ -432,7 +433,6 @@
                 </div>
             </div>
 
-            <!-- RIGHT PANEL (28%): Candidate Profile, Legend & Question Palette -->
             <div class="w-full lg:w-[28%] bg-slate-50 flex flex-col max-h-[42vh] lg:max-h-full border-t lg:border-t-0 border-slate-300">
                 <div class="p-3 bg-blue-50 border-b border-blue-200 flex items-center gap-3">
                     <div class="w-10 h-10 rounded-full bg-blue-900 text-white flex items-center justify-center font-bold text-lg shrink-0">
@@ -470,9 +470,7 @@
                 <div class="bg-blue-900 text-white px-3 py-1.5 text-xs font-bold uppercase tracking-wider">
                     Choose a Question (Palette)
                 </div>
-                <div id="question-palette-grid" class="flex-1 overflow-y-auto p-3 grid grid-cols-6 sm:grid-cols-8 lg:grid-cols-5 gap-2 content-start">
-                    <!-- Palette buttons -->
-                </div>
+                <div id="question-palette-grid" class="flex-1 overflow-y-auto p-3 grid grid-cols-6 sm:grid-cols-8 lg:grid-cols-5 gap-2 content-start"></div>
 
                 <div class="p-3 bg-white border-t border-slate-300">
                     <button onclick="confirmSubmitTest()" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm shadow-md transition flex items-center justify-center gap-2">
@@ -509,7 +507,6 @@
                 </div>
             </div>
 
-            <!-- Score Metrics Grid -->
             <div class="p-6 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
                 <div class="bg-blue-50 border border-blue-200 rounded-xl p-4 text-center">
                     <span class="text-xs font-bold text-blue-700 uppercase">Net Score</span>
@@ -543,7 +540,6 @@
                 </div>
             </div>
 
-            <!-- WhatsApp Question Paper & Report Sender Box -->
             <div class="mx-6 mb-6 p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-emerald-50 to-teal-50 border-2 border-emerald-300 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4 no-print">
                 <div class="space-y-1">
                     <h3 class="text-base sm:text-lg font-extrabold text-emerald-950 flex items-center gap-2">
@@ -574,7 +570,6 @@
             </div>
         </div>
 
-        <!-- Detailed Question-by-Question Review -->
         <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 print-clean">
             <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-5 border-b border-slate-200">
                 <h3 class="text-lg font-bold text-slate-900">
@@ -587,9 +582,7 @@
                     <button onclick="filterSolutions('CORRECT')" class="px-3 py-1.5 rounded-lg bg-emerald-100 text-emerald-700 hover:bg-emerald-200">Correct Only</button>
                 </div>
             </div>
-            <div id="solution-review-list" class="space-y-4">
-                <!-- Solutions rendered dynamically -->
-            </div>
+            <div id="solution-review-list" class="space-y-4"></div>
         </div>
     </section>
 
@@ -602,7 +595,7 @@
                 <h3 class="text-lg font-bold text-slate-900"><i class="fa-solid fa-lock text-amber-500 mr-2"></i>Library Admin Login</h3>
                 <button onclick="closeAdminLogin()" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark text-lg"></i></button>
             </div>
-            <p class="text-xs text-slate-500 mb-4">छात्रों की फीस वैलिडिटी मैनेज करने, नए प्रैक्टिस सेट अपलोड करने और रिजल्ट देखने के लिए पासवर्ड दर्ज करें। (Default: <code class="bg-slate-100 px-1.5 py-0.5 rounded font-bold text-slate-800">admin123</code>)</p>
+            <p class="text-xs text-slate-500 mb-4">छात्रों की फीस वैलिडिटी मैनेज करने, प्रैक्टिस सेट एडिट/अपलोड करने और रिजल्ट देखने के लिए पासवर्ड दर्ज करें। (Default: <code class="bg-slate-100 px-1.5 py-0.5 rounded font-bold text-slate-800">admin123</code>)</p>
             <input type="password" id="admin-password-input" onkeydown="if(event.key==='Enter') verifyAdminLogin()" placeholder="Enter Admin Password" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-600 focus:outline-none mb-4 text-sm">
             <button onclick="verifyAdminLogin()" class="w-full py-2.5 rounded-xl bg-blue-950 hover:bg-blue-900 text-white font-bold text-sm transition">
                 Login to Dashboard
@@ -611,27 +604,26 @@
     </div>
 
     <!-- ===================================================================== -->
-    <!-- VIEW 4: ADMIN PANEL (Students & Fee Pass, Bulk Upload, Results, Pass) -->
+    <!-- VIEW 4: ADMIN PANEL (Students & Fee Pass, Bulk Upload/Edit, Results)  -->
     <!-- ===================================================================== -->
     <section id="view-admin" class="hidden flex-1 max-w-7xl w-full mx-auto px-4 py-6 space-y-6">
-        <!-- Admin Top Navigation Bar -->
         <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5 flex flex-wrap items-center justify-between gap-4">
             <div>
                 <h2 class="text-xl font-extrabold text-slate-900 flex items-center gap-2">
                     <i class="fa-solid fa-screwdriver-wrench text-blue-600"></i>
                     <span>SAVITRI DIGITAL LIBRARY — Admin Control Panel</span>
                 </h2>
-                <p class="text-xs text-slate-500 mt-0.5">छात्रों की मासिक फीस/वैलिडिटी, नए प्रैक्टिस सेट और रिजल्ट यहाँ से नियंत्रित करें।</p>
+                <p class="text-xs text-slate-500 mt-0.5">छात्रों की मासिक फीस/वैलिडिटी, नए प्रैक्टिस सेट और पुराने सेट में प्रश्न जोड़ना यहाँ से करें।</p>
             </div>
             <div class="flex flex-wrap gap-2">
                 <button onclick="switchAdminTab('students')" id="tab-btn-students" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-blue-600 text-white shadow-xs transition">
                     <i class="fa-solid fa-users-gear mr-1"></i> Students & Fee Pass
                 </button>
-                <button onclick="switchAdminTab('create')" id="tab-btn-create" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
-                    <i class="fa-solid fa-plus-circle mr-1"></i> नया सेट बनाएं (Bulk Upload)
+                <button onclick="startFreshSetCreate()" id="tab-btn-create" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+                    <i class="fa-solid fa-plus-circle mr-1"></i> नया सेट / Edit सेट
                 </button>
                 <button onclick="switchAdminTab('manage')" id="tab-btn-manage" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
-                    <i class="fa-solid fa-folder-open mr-1"></i> सभी सेट व रिजल्ट
+                    <i class="fa-solid fa-folder-open mr-1"></i> सभी सेट (Edit) व रिजल्ट
                 </button>
                 <button onclick="switchAdminTab('settings')" id="tab-btn-settings" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
                     <i class="fa-solid fa-key mr-1"></i> पासवर्ड बदलें (Settings)
@@ -639,11 +631,8 @@
             </div>
         </div>
 
-        <!-- ================================================================= -->
-        <!-- ADMIN TAB 1: STUDENTS & FEE PASS VALIDITY MANAGEMENT              -->
-        <!-- ================================================================= -->
+        <!-- ADMIN TAB 1: STUDENTS & FEE PASS VALIDITY MANAGEMENT -->
         <div id="admin-tab-students" class="space-y-6">
-            <!-- Revenue & Pass Summary Cards -->
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-4 flex items-center justify-between">
                     <div>
@@ -668,7 +657,6 @@
                 </div>
             </div>
 
-            <!-- Add / Activate Student Fee Pass Form -->
             <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 space-y-4">
                 <h3 class="text-base font-extrabold text-slate-900 flex items-center gap-2 border-b border-slate-100 pb-3">
                     <i class="fa-solid fa-user-plus text-emerald-600"></i>
@@ -714,7 +702,6 @@
                 </div>
             </div>
 
-            <!-- Registered Students Table -->
             <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
                 <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
                     <h3 class="text-base font-extrabold text-slate-900">रजिस्टर्ड छात्रों की सूची (Registered CBT Students)</h3>
@@ -733,171 +720,186 @@
                                 <th class="p-3 font-bold text-right">Quick Actions</th>
                             </tr>
                         </thead>
-                        <tbody id="admin-students-tbody" class="divide-y divide-slate-200">
-                            <!-- Student rows populated dynamically -->
-                        </tbody>
+                        <tbody id="admin-students-tbody" class="divide-y divide-slate-200"></tbody>
                     </table>
                 </div>
             </div>
         </div>
 
-        <!-- ================================================================= -->
-        <!-- ADMIN TAB 2: CREATE NEW TEST SET (BULK CSV / PASTE UPLOAD)        -->
-        <!-- ================================================================= -->
-        <div id="admin-tab-create" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-6">
-            <!-- Left 5 Cols: Set Settings & Bulk Upload -->
-            <div class="lg:col-span-5 space-y-5">
-                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 space-y-4">
-                    <h3 class="font-bold text-base text-slate-900 border-b border-slate-100 pb-2">1. टेस्ट सेट की जानकारी (Set Details)</h3>
+        <!-- ADMIN TAB 2: CREATE / EDIT TEST SET (BULK CSV / PASTE APPEND) -->
+        <div id="admin-tab-create" class="hidden space-y-4">
+            <!-- Edit Mode Banner (Shown when editing an existing set) -->
+            <div id="edit-mode-banner" class="hidden bg-amber-100 border-2 border-amber-400 rounded-2xl px-5 py-3.5 flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-2.5">
+                    <i class="fa-solid fa-pen-to-square text-xl text-amber-700"></i>
                     <div>
-                        <label class="block text-xs font-bold text-slate-700 mb-1">प्रैक्टिस सेट का नाम (Test Title) *</label>
-                        <input type="text" id="new-test-title" placeholder="उदाहरण: RRB NTPC CBT-1 Full Mock Set - 03" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none">
-                    </div>
-
-                    <div class="grid grid-cols-2 gap-3">
-                        <div>
-                            <label class="block text-xs font-bold text-slate-700 mb-1">Exam Category</label>
-                            <select id="new-test-category" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white">
-                                <option value="RRB NTPC">RRB NTPC</option>
-                                <option value="RRB Group D">RRB Group D</option>
-                                <option value="RRB ALP / Tech">RRB ALP / Tech</option>
-                                <option value="RPF SI / Constable">RPF SI / Constable</option>
-                                <option value="RRB JE">RRB JE</option>
-                            </select>
-                        </div>
-                        <div>
-                            <label class="block text-xs font-bold text-slate-700 mb-1">Access Mode</label>
-                            <select id="new-test-access" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white font-semibold">
-                                <option value="PAID">Paid Pass Only (₹100 Plan)</option>
-                                <option value="FREE">Free Demo (सबके लिए फ्री)</option>
-                            </select>
-                        </div>
-                    </div>
-
-                    <div class="grid grid-cols-3 gap-2.5">
-                        <div>
-                            <label class="block text-xs font-bold text-slate-700 mb-1">समय (Min)</label>
-                            <input type="number" id="new-test-duration" value="90" min="1" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
-                        </div>
-                        <div>
-                            <label class="block text-xs font-bold text-slate-700 mb-1">सही अंक (+)</label>
-                            <input type="number" id="new-test-marks" value="1" step="0.5" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
-                        </div>
-                        <div>
-                            <label class="block text-xs font-bold text-slate-700 mb-1">Negative (-)</label>
-                            <select id="new-test-neg" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white">
-                                <option value="0.3333">1/3 (0.33)</option>
-                                <option value="0.25">1/4 (0.25)</option>
-                                <option value="0">No Negative</option>
-                            </select>
-                        </div>
+                        <p class="font-extrabold text-amber-950 text-sm">Edit Mode चालू है: <span id="editing-set-label" class="underline">Set Name</span></p>
+                        <p class="text-xs text-amber-800">आप यहाँ इस सेट का नाम बदल सकते हैं और नीचे नए प्रश्न पेस्ट करके जोड़ (Append) सकते हैं।</p>
                     </div>
                 </div>
-
-                <!-- Bulk Upload Card -->
-                <div class="bg-white rounded-2xl shadow-sm border-2 border-blue-200 p-5 space-y-4">
-                    <div class="flex items-center justify-between border-b border-slate-100 pb-2">
-                        <h3 class="font-bold text-base text-blue-950">
-                            <i class="fa-solid fa-file-csv text-emerald-600 mr-1"></i>
-                            2. एक साथ सभी सवाल जोड़ें (Bulk Upload)
-                        </h3>
-                        <button onclick="downloadSampleCSV()" class="text-xs font-bold text-blue-600 hover:underline flex items-center gap-1">
-                            <i class="fa-solid fa-download"></i> Sample CSV
-                        </button>
-                    </div>
-
-                    <div class="border-2 border-dashed border-slate-300 rounded-xl p-4 text-center hover:border-blue-500 transition bg-slate-50">
-                        <input type="file" id="csv-file-input" accept=".csv,.txt" onchange="handleCSVFileUpload(event)" class="hidden">
-                        <label for="csv-file-input" class="cursor-pointer block space-y-1">
-                            <i class="fa-solid fa-cloud-arrow-up text-2xl text-blue-600"></i>
-                            <p class="text-xs font-bold text-slate-800">तरीका 1: Excel / CSV फाइल चुनें (.csv)</p>
-                            <p class="text-[11px] text-slate-500">Excel में सवाल लिखकर CSV (UTF-8) में सेव करके अपलोड करें</p>
-                        </label>
-                    </div>
-
-                    <div>
-                        <div class="flex justify-between items-center mb-1">
-                            <label class="text-xs font-bold text-slate-700">तरीका 2: सीधे टेक्स्ट पेस्ट करें (CSV या | चिह्न से अलग):</label>
-                            <button onclick="fillSamplePaste()" class="text-[11px] text-indigo-600 font-semibold hover:underline">उदाहरण भरें</button>
-                        </div>
-                        <textarea id="bulk-paste-textarea" rows="5" placeholder="Question_HI,Question_EN,OptA_HI,OptA_EN,OptB_HI,OptB_EN,OptC_HI,OptC_EN,OptD_HI,OptD_EN,Answer,Explanation" class="w-full p-2.5 rounded-xl border border-slate-300 text-xs font-mono focus:ring-2 focus:ring-blue-500 focus:outline-none"></textarea>
-                        <button onclick="parseBulkTextarea()" class="mt-2 w-full py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs shadow transition">
-                            <i class="fa-solid fa-wand-magic-sparkles mr-1"></i> पेस्ट किए गए सभी सवालों को लिस्ट में जोड़ें
-                        </button>
-                    </div>
-                </div>
+                <button onclick="cancelEditSetMode()" class="px-3.5 py-1.5 rounded-xl bg-white hover:bg-amber-50 text-amber-950 border border-amber-400 text-xs font-bold">
+                    ✕ Edit रद्द करें (नया सेट बनाएं)
+                </button>
             </div>
 
-            <!-- Right 7 Cols: Staged Questions Preview & Publish -->
-            <div class="lg:col-span-7 bg-white rounded-2xl shadow-sm border border-slate-200 p-5 flex flex-col">
-                <div class="flex flex-wrap items-center justify-between gap-3 pb-3 mb-4 border-b border-slate-200">
-                    <div>
-                        <h3 class="font-bold text-base text-slate-900">
-                            तैयार किए गए प्रश्न (Staged Questions: <span id="staged-q-count" class="text-blue-600">0</span>)
-                        </h3>
-                        <p class="text-xs text-slate-500">सभी प्रश्न जांचने के बाद नीचे हरे बटन से सेट पब्लिश करें।</p>
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- Left 5 Cols: Set Settings & Bulk Upload -->
+                <div class="lg:col-span-5 space-y-5">
+                    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 space-y-4">
+                        <h3 class="font-bold text-base text-slate-900 border-b border-slate-100 pb-2">1. टेस्ट सेट की जानकारी (Set Name & Details)</h3>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">प्रैक्टिस सेट का नाम (Test Title) *</label>
+                            <input type="text" id="new-test-title" placeholder="उदाहरण: RRB NTPC CBT-1 Full Mock Set - 04" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">Exam Category</label>
+                                <select id="new-test-category" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white">
+                                    <option value="RRB NTPC">RRB NTPC</option>
+                                    <option value="RRB Group D">RRB Group D</option>
+                                    <option value="RRB ALP / Tech">RRB ALP / Tech</option>
+                                    <option value="RPF SI / Constable">RPF SI / Constable</option>
+                                    <option value="RRB JE">RRB JE</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">Access Mode</label>
+                                <select id="new-test-access" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white font-semibold">
+                                    <option value="PAID">Paid Pass Only (₹100 Plan)</option>
+                                    <option value="FREE">Free Demo (सबके लिए फ्री)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-3 gap-2.5">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">समय (Min)</label>
+                                <input type="number" id="new-test-duration" value="90" min="1" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">सही अंक (+)</label>
+                                <input type="number" id="new-test-marks" value="1" step="0.5" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">Negative (-)</label>
+                                <select id="new-test-neg" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white">
+                                    <option value="0.3333">1/3 (0.33)</option>
+                                    <option value="0.25">1/4 (0.25)</option>
+                                    <option value="0">No Negative</option>
+                                </select>
+                            </div>
+                        </div>
                     </div>
-                    <div class="flex gap-2">
-                        <button onclick="openSingleQuestionForm()" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold">
-                            + 1 सवाल मैन्युअल जोड़ें
+
+                    <!-- Bulk Upload / Append Card -->
+                    <div class="bg-white rounded-2xl shadow-sm border-2 border-blue-200 p-5 space-y-4">
+                        <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+                            <h3 class="font-bold text-base text-blue-950">
+                                <i class="fa-solid fa-file-csv text-emerald-600 mr-1"></i>
+                                2. नए सवाल जोड़ें (Upload / Append CSV)
+                            </h3>
+                            <button onclick="downloadSampleCSV()" class="text-xs font-bold text-blue-600 hover:underline flex items-center gap-1">
+                                <i class="fa-solid fa-download"></i> Sample CSV
+                            </button>
+                        </div>
+
+                        <div class="border-2 border-dashed border-slate-300 rounded-xl p-4 text-center hover:border-blue-500 transition bg-slate-50">
+                            <input type="file" id="csv-file-input" accept=".csv,.txt" onchange="handleCSVFileUpload(event)" class="hidden">
+                            <label for="csv-file-input" class="cursor-pointer block space-y-1">
+                                <i class="fa-solid fa-cloud-arrow-up text-2xl text-blue-600"></i>
+                                <p class="text-xs font-bold text-slate-800">तरीका 1: CSV फाइल चुनें (.csv)</p>
+                                <p class="text-[11px] text-slate-500">चुनते ही प्रश्न नीचे की लिस्ट में जुड़ जाएंगे</p>
+                            </label>
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between items-center mb-1">
+                                <label class="text-xs font-bold text-slate-700">तरीका 2: बचे हुए प्रश्न पेस्ट करें (CSV या | फॉर्मेट):</label>
+                                <button onclick="fillSamplePaste()" class="text-[11px] text-indigo-600 font-semibold hover:underline">उदाहरण भरें</button>
+                            </div>
+                            <textarea id="bulk-paste-textarea" rows="5" placeholder="यहाँ नए या बचे हुए प्रश्नों की CSV लाइनें पेस्ट करें और नीचे बटन दबाएं..." class="w-full p-2.5 rounded-xl border border-slate-300 text-xs font-mono focus:ring-2 focus:ring-blue-500 focus:outline-none"></textarea>
+                            <button onclick="parseBulkTextarea()" class="mt-2 w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs shadow transition">
+                                <i class="fa-solid fa-plus mr-1"></i> पेस्ट किए गए सवालों को लिस्ट में जोड़ें (Append)
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right 7 Cols: Staged Questions Preview & Publish/Update -->
+                <div class="lg:col-span-7 bg-white rounded-2xl shadow-sm border border-slate-200 p-5 flex flex-col">
+                    <div class="flex flex-wrap items-center justify-between gap-3 pb-3 mb-4 border-b border-slate-200">
+                        <div>
+                            <h3 class="font-bold text-base text-slate-900">
+                                कुल प्रश्न (Total Questions: <span id="staged-q-count" class="text-blue-600 text-lg">0</span>)
+                            </h3>
+                            <p class="text-xs text-slate-500">आप किसी भी एक सवाल को हटा भी सकते हैं या नया सवाल जोड़ सकते हैं।</p>
+                        </div>
+                        <div class="flex gap-2">
+                            <button onclick="openSingleQuestionForm()" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold">
+                                + 1 सवाल मैन्युअल जोड़ें
+                            </button>
+                            <button onclick="clearDraftQuestions()" class="px-3 py-1.5 rounded-xl bg-red-50 hover:bg-red-100 text-red-600 text-xs font-bold">
+                                Clear All
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Optional Single Question Manual Box -->
+                    <div id="single-q-box" class="hidden mb-4 p-4 rounded-xl bg-slate-50 border border-slate-300 space-y-2.5">
+                        <div class="flex justify-between items-center">
+                            <span class="text-xs font-bold text-blue-900">नया प्रश्न जोड़ें (Manual Entry)</span>
+                            <button onclick="document.getElementById('single-q-box').classList.add('hidden')" class="text-xs text-slate-500">✕ बंद करें</button>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                            <input type="text" id="sq-hi" placeholder="प्रश्न (हिंदी में) *" class="px-3 py-1.5 rounded-lg border text-xs">
+                            <input type="text" id="sq-en" placeholder="Question (in English)" class="px-3 py-1.5 rounded-lg border text-xs">
+                        </div>
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                            <input type="text" id="sq-a" placeholder="Option A *" class="px-2.5 py-1.5 rounded-lg border text-xs">
+                            <input type="text" id="sq-b" placeholder="Option B *" class="px-2.5 py-1.5 rounded-lg border text-xs">
+                            <input type="text" id="sq-c" placeholder="Option C *" class="px-2.5 py-1.5 rounded-lg border text-xs">
+                            <input type="text" id="sq-d" placeholder="Option D *" class="px-2.5 py-1.5 rounded-lg border text-xs">
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                            <select id="sq-ans" class="px-2.5 py-1.5 rounded-lg border text-xs bg-white font-bold">
+                                <option value="A">सही उत्तर: Option A</option>
+                                <option value="B">सही उत्तर: Option B</option>
+                                <option value="C">सही उत्तर: Option C</option>
+                                <option value="D">सही उत्तर: Option D</option>
+                            </select>
+                            <input type="text" id="sq-exp" placeholder="व्याख्या / Solution (Optional)" class="sm:col-span-2 px-3 py-1.5 rounded-lg border text-xs">
+                        </div>
+                        <button onclick="addSingleManualQuestion()" class="px-4 py-1.5 rounded-lg bg-blue-600 text-white text-xs font-bold">Add Question to List</button>
+                    </div>
+
+                    <!-- Staged Questions List -->
+                    <div id="staged-questions-list" class="flex-1 overflow-y-auto max-h-[420px] space-y-2.5 pr-1">
+                        <div class="text-center py-12 text-slate-400 text-sm">
+                            <i class="fa-regular fa-folder-open text-3xl mb-2 block"></i>
+                            अभी कोई प्रश्न नहीं जोड़ा गया है। बाईं ओर से CSV अपलोड करें या सवाल पेस्ट करें।
+                        </div>
+                    </div>
+
+                    <div class="pt-4 mt-4 border-t border-slate-200">
+                        <button onclick="publishNewTestSet()" id="publish-save-btn" class="w-full py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm sm:text-base shadow-lg transition flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-rocket"></i>
+                            <span id="publish-save-btn-text">Save & Publish Test Set (सभी कंप्यूटर पर लाइव करें)</span>
                         </button>
-                        <button onclick="clearDraftQuestions()" class="px-3 py-1.5 rounded-xl bg-red-50 hover:bg-red-100 text-red-600 text-xs font-bold">
-                            Clear All
-                        </button>
                     </div>
-                </div>
-
-                <!-- Optional Single Question Manual Box -->
-                <div id="single-q-box" class="hidden mb-4 p-4 rounded-xl bg-slate-50 border border-slate-300 space-y-2.5">
-                    <div class="flex justify-between items-center">
-                        <span class="text-xs font-bold text-blue-900">नया प्रश्न जोड़ें (Manual Entry)</span>
-                        <button onclick="document.getElementById('single-q-box').classList.add('hidden')" class="text-xs text-slate-500">✕ बंद करें</button>
-                    </div>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                        <input type="text" id="sq-hi" placeholder="प्रश्न (हिंदी में) *" class="px-3 py-1.5 rounded-lg border text-xs">
-                        <input type="text" id="sq-en" placeholder="Question (in English)" class="px-3 py-1.5 rounded-lg border text-xs">
-                    </div>
-                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
-                        <input type="text" id="sq-a" placeholder="Option A *" class="px-2.5 py-1.5 rounded-lg border text-xs">
-                        <input type="text" id="sq-b" placeholder="Option B *" class="px-2.5 py-1.5 rounded-lg border text-xs">
-                        <input type="text" id="sq-c" placeholder="Option C *" class="px-2.5 py-1.5 rounded-lg border text-xs">
-                        <input type="text" id="sq-d" placeholder="Option D *" class="px-2.5 py-1.5 rounded-lg border text-xs">
-                    </div>
-                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-                        <select id="sq-ans" class="px-2.5 py-1.5 rounded-lg border text-xs bg-white font-bold">
-                            <option value="A">सही उत्तर: Option A</option>
-                            <option value="B">सही उत्तर: Option B</option>
-                            <option value="C">सही उत्तर: Option C</option>
-                            <option value="D">सही उत्तर: Option D</option>
-                        </select>
-                        <input type="text" id="sq-exp" placeholder="व्याख्या / Solution (Optional)" class="sm:col-span-2 px-3 py-1.5 rounded-lg border text-xs">
-                    </div>
-                    <button onclick="addSingleManualQuestion()" class="px-4 py-1.5 rounded-lg bg-blue-600 text-white text-xs font-bold">Add Question to List</button>
-                </div>
-
-                <!-- Staged Questions List -->
-                <div id="staged-questions-list" class="flex-1 overflow-y-auto max-h-[420px] space-y-2.5 pr-1">
-                    <div class="text-center py-12 text-slate-400 text-sm">
-                        <i class="fa-regular fa-folder-open text-3xl mb-2 block"></i>
-                        अभी कोई प्रश्न नहीं जोड़ा गया है। बाईं ओर से CSV अपलोड करें या सवाल पेस्ट करें।
-                    </div>
-                </div>
-
-                <div class="pt-4 mt-4 border-t border-slate-200">
-                    <button onclick="publishNewTestSet()" class="w-full py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm sm:text-base shadow-lg transition flex items-center justify-center gap-2">
-                        <i class="fa-solid fa-rocket"></i>
-                        <span>Save & Publish Test Set (सभी कंप्यूटर पर लाइव करें)</span>
-                    </button>
                 </div>
             </div>
         </div>
 
-        <!-- ================================================================= -->
-        <!-- ADMIN TAB 3: MANAGE EXISTING SETS & STUDENT RESULTS               -->
-        <!-- ================================================================= -->
+        <!-- ADMIN TAB 3: MANAGE EXISTING SETS (WITH EDIT/APPEND BUTTON) & RESULTS -->
         <div id="admin-tab-manage" class="hidden space-y-6">
             <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
-                <h3 class="text-base font-extrabold text-slate-900 mb-4">उपलब्ध प्रैक्टिस सेट्स (Manage Test Sets)</h3>
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                    <div>
+                        <h3 class="text-base font-extrabold text-slate-900">उपलब्ध प्रैक्टिस सेट्स (Manage & Edit Test Sets)</h3>
+                        <p class="text-xs text-slate-500">किसी भी सेट का नाम बदलने या उसमें बचे हुए नए प्रश्न जोड़ने के लिए <strong>"✏️ Edit / + प्रश्न जोड़ें"</strong> पर क्लिक करें।</p>
+                    </div>
+                </div>
                 <div id="admin-sets-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
             </div>
 
@@ -926,11 +928,8 @@
             </div>
         </div>
 
-        <!-- ================================================================= -->
-        <!-- ADMIN TAB 4: CHANGE ADMIN PASSWORD & CLOUD SETTINGS               -->
-        <!-- ================================================================= -->
+        <!-- ADMIN TAB 4: CHANGE ADMIN PASSWORD & CLOUD SETTINGS -->
         <div id="admin-tab-settings" class="hidden grid grid-cols-1 lg:grid-cols-2 gap-6">
-            <!-- Change Admin Password Card -->
             <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 space-y-4">
                 <div class="flex items-center justify-between gap-2 pb-2 border-b border-slate-100">
                     <div class="flex items-center gap-2 text-slate-900">
@@ -966,7 +965,6 @@
                 </button>
             </div>
 
-            <!-- Right Column: Free Demo Toggle & Cloud Sync Status -->
             <div class="space-y-6">
                 <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 space-y-3">
                     <div class="flex items-center justify-between">
@@ -1161,6 +1159,8 @@
         let registeredStudents = [];
         let studentResults = [];
         let draftQuestions = [];
+        let editingSetId = null;
+        let isAdminLoggedIn = false;
         let allowFreeDemo = true;
         let currentAdminPassword = localStorage.getItem('sdl_admin_pass') || 'admin123';
 
@@ -1212,15 +1212,24 @@
                     if (!firebase.apps.length) {
                         firebase.initializeApp(EMBEDDED_FIREBASE_CONFIG);
                     }
+                    // Suppress noisy Firestore network timeout logs in restricted/offline sandboxes
+                    if (firebase.firestore.setLogLevel) {
+                        firebase.firestore.setLogLevel('silent');
+                    }
                     db = firebase.firestore();
+                    // Use long polling for reliable connectivity behind library routers/iframes
+                    db.settings({
+                        experimentalForceLongPolling: true,
+                        merge: true
+                    });
                     isCloudMode = true;
-                    updateSyncBadge(true);
+                    updateSyncBadge(false); // Will turn green once server responds
                     attachFirestoreListeners();
                 } else {
                     updateSyncBadge(false);
                 }
             } catch (e) {
-                console.warn('Firebase init fallback to local:', e);
+                isCloudMode = false;
                 updateSyncBadge(false);
             }
         }
@@ -1234,14 +1243,17 @@
                 txt.textContent = 'Cloud Sync Live (savitritestbook)';
             } else {
                 dot.className = 'w-2 h-2 rounded-full bg-amber-400';
-                txt.textContent = 'Local PC Mode';
+                txt.textContent = 'Local Offline Mode (Auto-Sync Ready)';
             }
         }
 
         function attachFirestoreListeners() {
             if (!db) return;
 
-            db.collection('testSets').onSnapshot(snap => {
+            db.collection('testSets').onSnapshot({ includeMetadataChanges: true }, snap => {
+                if (!snap.metadata.fromCache) {
+                    updateSyncBadge(true);
+                }
                 if (!snap.empty) {
                     testSets = snap.docs.map(d => ({ id: d.id, ...d.data() }));
                     localStorage.setItem('sdl_test_sets_v2', JSON.stringify(testSets));
@@ -1249,13 +1261,13 @@
                     if (!document.getElementById('view-admin').classList.contains('hidden')) {
                         renderAdminManageSets();
                     }
-                } else {
+                } else if (!snap.metadata.fromCache) {
                     testSets.forEach(s => {
                         db.collection('testSets').doc(s.id).set(s).catch(() => {});
                     });
                 }
-            }, err => {
-                console.warn('Firestore testSets listener warning:', err);
+            }, () => {
+                updateSyncBadge(false);
             });
 
             db.collection('students').onSnapshot(snap => {
@@ -1266,14 +1278,12 @@
                     if (!document.getElementById('view-admin').classList.contains('hidden')) {
                         renderAdminStudentsTable();
                     }
-                } else {
+                } else if (!snap.metadata.fromCache) {
                     registeredStudents.forEach(st => {
                         db.collection('students').doc(st.mobile).set(st).catch(() => {});
                     });
                 }
-            }, err => {
-                console.warn('Firestore students listener warning:', err);
-            });
+            }, () => {});
 
             db.collection('studentResults').orderBy('timestamp', 'desc').limit(200).onSnapshot(snap => {
                 studentResults = snap.docs.map(d => d.data());
@@ -1281,22 +1291,19 @@
                 if (!document.getElementById('view-admin').classList.contains('hidden')) {
                     renderAdminResultsTable();
                 }
-            });
+            }, () => {});
 
-            // Cloud-synced Admin Password listener (sdl_config/admin)
             db.collection('sdl_config').doc('admin').onSnapshot(doc => {
                 if (doc.exists && doc.data() && doc.data().password) {
                     currentAdminPassword = doc.data().password;
                     localStorage.setItem('sdl_admin_pass', currentAdminPassword);
-                } else {
+                } else if (!doc.metadata.fromCache) {
                     db.collection('sdl_config').doc('admin').set({
                         password: currentAdminPassword,
                         updatedAt: new Date().toISOString()
                     }).catch(() => {});
                 }
-            }, err => {
-                console.warn('Admin password cloud sync warning:', err);
-            });
+            }, () => {});
         }
 
         async function persistTestSets() {
@@ -1305,6 +1312,13 @@
                 for (const s of testSets) {
                     await db.collection('testSets').doc(s.id).set(s).catch(() => {});
                 }
+            }
+        }
+
+        async function persistSingleTestSet(setObj) {
+            localStorage.setItem('sdl_test_sets_v2', JSON.stringify(testSets));
+            if (isCloudMode && db) {
+                await db.collection('testSets').doc(setObj.id).set(setObj).catch(() => {});
             }
         }
 
@@ -1496,11 +1510,16 @@
             modal.classList.remove('flex');
         }
 
-        // 7. TEST CARDS & START MODAL
+        // 7. TEST CARDS & START MODAL (WITH QUICK ADMIN EDIT BUTTON)
         function renderTestCards() {
             const grid = document.getElementById('test-sets-grid');
             const accessFilter = document.getElementById('filter-access').value;
             const catFilter = document.getElementById('filter-category').value;
+
+            const adminStrip = document.getElementById('home-admin-strip');
+            if (adminStrip) {
+                adminStrip.classList.toggle('hidden', !isAdminLoggedIn);
+            }
 
             const filtered = testSets.filter(s => {
                 const isFree = s.accessType === 'FREE';
@@ -1521,9 +1540,19 @@
                     ? `<span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-extrabold"><i class="fa-solid fa-unlock mr-1"></i>FREE DEMO</span>`
                     : `<span class="px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 text-[11px] font-extrabold"><i class="fa-solid fa-crown mr-1"></i>PAID PASS</span>`;
 
+                const adminQuickBar = isAdminLoggedIn ? `
+                    <div class="mb-3 pb-2.5 border-b border-amber-200 flex items-center justify-between gap-2">
+                        <span class="text-[11px] font-bold text-amber-800"><i class="fa-solid fa-wrench mr-1"></i>Admin Control:</span>
+                        <button onclick="openEditSetMode('${set.id}')" class="px-3 py-1 rounded-lg bg-amber-400 hover:bg-amber-300 text-blue-950 text-xs font-extrabold shadow-2xs transition flex items-center gap-1">
+                            <i class="fa-solid fa-pen-to-square"></i> Edit Name / + प्रश्न जोड़ें
+                        </button>
+                    </div>
+                ` : '';
+
                 return `
-                    <div class="bg-white rounded-2xl shadow-sm hover:shadow-md border border-slate-200 p-5 flex flex-col justify-between transition">
+                    <div class="bg-white rounded-2xl shadow-sm hover:shadow-md border ${isAdminLoggedIn ? 'border-amber-300' : 'border-slate-200'} p-5 flex flex-col justify-between transition">
                         <div>
+                            ${adminQuickBar}
                             <div class="flex items-center justify-between gap-2 mb-3">
                                 <span class="px-2.5 py-1 rounded-lg bg-blue-950 text-white text-[11px] font-bold">${set.category}</span>
                                 ${badgeHtml}
@@ -2032,8 +2061,12 @@
             list.innerHTML = items || `<p class="text-center text-slate-500 py-8 text-sm">इस श्रेणी में कोई प्रश्न नहीं है।</p>`;
         }
 
-        // 10. ADMIN PANEL, PASS MANAGEMENT & CLOUD PASSWORD UPDATE
+        // 10. ADMIN PANEL, EDIT SET, PASS MANAGEMENT & CLOUD PASSWORD UPDATE
         function openAdminLogin() {
+            if (isAdminLoggedIn) {
+                switchView('admin');
+                return;
+            }
             document.getElementById('admin-password-input').value = '';
             const modal = document.getElementById('admin-login-modal');
             modal.classList.remove('hidden');
@@ -2051,12 +2084,19 @@
             const entered = document.getElementById('admin-password-input').value;
             const actualPass = currentAdminPassword || localStorage.getItem('sdl_admin_pass') || 'admin123';
             if (entered === actualPass) {
+                isAdminLoggedIn = true;
                 closeAdminLogin();
                 switchView('admin');
                 showToast('Admin Panel में स्वागत है!', 'success');
             } else {
                 showToast('गलत पासवर्ड! कृपया सही पासवर्ड डालें।', 'error');
             }
+        }
+
+        function adminLogout() {
+            isAdminLoggedIn = false;
+            renderTestCards();
+            showToast('Admin Mode बंद कर दिया गया है।', 'info');
         }
 
         function switchAdminTab(tab) {
@@ -2073,6 +2113,53 @@
                 renderAdminManageSets();
                 renderAdminResultsTable();
             }
+        }
+
+        // Open existing set to rename or append new questions
+        function openEditSetMode(setId) {
+            const targetSet = testSets.find(s => s.id === setId);
+            if (!targetSet) {
+                showToast('सेट नहीं मिला!', 'error');
+                return;
+            }
+
+            editingSetId = setId;
+            switchView('admin');
+            switchAdminTab('create');
+
+            document.getElementById('edit-mode-banner').classList.remove('hidden');
+            document.getElementById('editing-set-label').textContent = `${targetSet.title} (${targetSet.questions.length} प्रश्न)`;
+
+            document.getElementById('new-test-title').value = targetSet.title || '';
+            document.getElementById('new-test-category').value = targetSet.category || 'RRB NTPC';
+            document.getElementById('new-test-access').value = targetSet.accessType || 'PAID';
+            document.getElementById('new-test-duration').value = targetSet.duration || 90;
+            document.getElementById('new-test-marks').value = targetSet.marksPerQ || 1;
+            document.getElementById('new-test-neg').value = String(targetSet.negativeMark ?? 0.3333);
+
+            // Load existing questions into draftQuestions so new questions append right after them
+            draftQuestions = JSON.parse(JSON.stringify(targetSet.questions || []));
+            renderStagedQuestions();
+
+            document.getElementById('publish-save-btn-text').textContent = 'Save & Update Set (नाम व नए प्रश्न सेव करें)';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            showToast(`"${targetSet.title}" एडिट के लिए खुल गया है! अब नए प्रश्न जोड़ें या नाम बदलें।`, 'info');
+        }
+
+        function startFreshSetCreate() {
+            cancelEditSetMode(false);
+            switchAdminTab('create');
+        }
+
+        function cancelEditSetMode(notify = true) {
+            editingSetId = null;
+            draftQuestions = [];
+            document.getElementById('edit-mode-banner').classList.add('hidden');
+            document.getElementById('new-test-title').value = '';
+            document.getElementById('new-test-duration').value = 90;
+            document.getElementById('publish-save-btn-text').textContent = 'Save & Publish Test Set (सभी कंप्यूटर पर लाइव करें)';
+            renderStagedQuestions();
+            if (notify) showToast('Edit Mode बंद कर दिया गया। अब आप नया सेट बना सकते हैं।', 'info');
         }
 
         function autoSetPlanFee(planVal) {
@@ -2201,7 +2288,7 @@
             }).join('');
         }
 
-        // Bulk Question Parser & Publishing
+        // Bulk Question Parser & Publishing / Updating
         function downloadSampleCSV() {
             const csvContent = [
                 'Question_HI,Question_EN,OptA_HI,OptA_EN,OptB_HI,OptB_EN,OptC_HI,OptC_EN,OptD_HI,OptD_EN,Answer,Explanation',
@@ -2313,7 +2400,7 @@
             if (addedCount > 0) {
                 renderStagedQuestions();
                 document.getElementById('bulk-paste-textarea').value = '';
-                showToast(`${addedCount} नए प्रश्न सफलतापूर्वक जोड़ दिए गए!`, 'success');
+                showToast(`${addedCount} नए प्रश्न जोड़ दिए गए! अब कुल ${draftQuestions.length} प्रश्न हैं।`, 'success');
             } else {
                 showToast('सही फॉर्मेट में कोई प्रश्न नहीं मिला। कृपया Sample CSV फॉर्मेट देखें।', 'error');
             }
@@ -2362,8 +2449,10 @@
         }
 
         function clearDraftQuestions() {
-            draftQuestions = [];
-            renderStagedQuestions();
+            showCustomConfirm('सभी प्रश्न हटाएं?', 'क्या आप इस लिस्ट के सभी प्रश्न साफ़ करना चाहते हैं?', () => {
+                draftQuestions = [];
+                renderStagedQuestions();
+            });
         }
 
         function renderStagedQuestions() {
@@ -2382,7 +2471,7 @@
                         <p class="text-slate-600">(A) ${q.options[0].hi} | (B) ${q.options[1].hi} | (C) ${q.options[2].hi} | (D) ${q.options[3].hi}</p>
                         <span class="inline-block px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold">Ans: ${q.ans}</span>
                     </div>
-                    <button onclick="removeDraftQuestion(${idx})" class="text-red-500 hover:text-red-700 p-1"><i class="fa-solid fa-trash"></i></button>
+                    <button onclick="removeDraftQuestion(${idx})" class="text-red-500 hover:text-red-700 p-1" title="Remove Question"><i class="fa-solid fa-trash"></i></button>
                 </div>
             `).join('');
         }
@@ -2404,26 +2493,49 @@
                 return;
             }
 
-            const newSet = {
-                id: 'set-' + Date.now(),
-                title,
-                category,
-                accessType,
-                duration,
-                marksPerQ,
-                negativeMark,
-                createdAt: new Date().toISOString().split('T')[0],
-                questions: [...draftQuestions]
-            };
+            if (editingSetId) {
+                // Update existing set
+                const idx = testSets.findIndex(s => s.id === editingSetId);
+                if (idx >= 0) {
+                    const updatedSet = {
+                        ...testSets[idx],
+                        title,
+                        category,
+                        accessType,
+                        duration,
+                        marksPerQ,
+                        negativeMark,
+                        questions: [...draftQuestions]
+                    };
+                    testSets[idx] = updatedSet;
+                    await persistSingleTestSet(updatedSet);
+                    showToast(`"${title}" अब कुल ${updatedSet.questions.length} प्रश्नों के साथ अपडेट हो गया!`, 'success');
+                }
+                cancelEditSetMode(false);
+            } else {
+                // Create brand new set
+                const newSet = {
+                    id: 'set-' + Date.now(),
+                    title,
+                    category,
+                    accessType,
+                    duration,
+                    marksPerQ,
+                    negativeMark,
+                    createdAt: new Date().toISOString().split('T')[0],
+                    questions: [...draftQuestions]
+                };
 
-            testSets.unshift(newSet);
-            await persistTestSets();
+                testSets.unshift(newSet);
+                await persistSingleTestSet(newSet);
 
-            draftQuestions = [];
-            document.getElementById('new-test-title').value = '';
-            renderStagedQuestions();
+                draftQuestions = [];
+                document.getElementById('new-test-title').value = '';
+                renderStagedQuestions();
+                showToast(`"${title}" (${newSet.questions.length} सवाल) सफलतापूर्वक लाइव हो गया!`, 'success');
+            }
+
             renderTestCards();
-            showToast(`"${title}" (${newSet.questions.length} सवाल) सफलतापूर्वक लाइव हो गया!`, 'success');
             switchAdminTab('manage');
         }
 
@@ -2437,11 +2549,16 @@
                             <span class="text-[11px] font-extrabold ${set.accessType === 'FREE' ? 'text-emerald-700' : 'text-amber-700'}">${set.accessType}</span>
                         </div>
                         <h4 class="font-bold text-slate-900 text-sm">${set.title}</h4>
-                        <p class="text-xs text-slate-500 mt-1">${set.questions.length} Questions • ${set.duration} Min</p>
+                        <p class="text-xs font-semibold text-blue-700 mt-1">${set.questions.length} Questions • ${set.duration} Min</p>
                     </div>
-                    <button onclick="deleteTestSet('${set.id}')" class="w-full py-1.5 rounded-lg bg-red-100 hover:bg-red-200 text-red-700 text-xs font-bold transition">
-                        <i class="fa-solid fa-trash mr-1"></i> Delete Set
-                    </button>
+                    <div class="grid grid-cols-2 gap-2">
+                        <button onclick="openEditSetMode('${set.id}')" class="py-2 rounded-lg bg-amber-400 hover:bg-amber-300 text-blue-950 text-xs font-extrabold transition flex items-center justify-center gap-1">
+                            <i class="fa-solid fa-pen-to-square"></i> Edit / + जोड़ें
+                        </button>
+                        <button onclick="deleteTestSet('${set.id}')" class="py-2 rounded-lg bg-red-100 hover:bg-red-200 text-red-700 text-xs font-bold transition flex items-center justify-center gap-1">
+                            <i class="fa-solid fa-trash"></i> Delete
+                        </button>
+                    </div>
                 </div>
             `).join('');
         }
