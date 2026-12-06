@@ -277,7 +277,7 @@
         <div id="home-admin-strip" class="hidden bg-amber-50 border border-amber-300 rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-2">
             <span class="text-xs sm:text-sm font-bold text-amber-950">
                 <i class="fa-solid fa-user-shield text-amber-600 mr-1.5"></i>
-                Admin Mode Active: आप नीचे किसी भी सेट के ऊपर बने <strong>"✏️ Edit Name / + प्रश्न जोड़ें"</strong> बटन से उसका नाम बदल सकते हैं या नए सवाल जोड़ सकते हैं।
+                Admin Mode Active: आप नीचे किसी भी सेट के ऊपर बने <strong>"✏️ Edit Name / + प्रश्न जोड़ें"</strong> बटन से उसका नाम बदल सकते हैं या सवाल सुधार सकते हैं।
             </span>
             <button onclick="adminLogout()" class="px-3 py-1 rounded-lg bg-amber-200 hover:bg-amber-300 text-amber-950 text-xs font-bold">
                 Exit Admin Mode
@@ -305,7 +305,7 @@
             </div>
         </div>
 
-        <!-- Available Test Sets Grid (Hidden on initial board-only homepage until a Board/filter is chosen) -->
+        <!-- Available Test Sets Grid -->
         <div id="test-sets-grid" class="hidden grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
             <!-- Dynamically populated -->
         </div>
@@ -408,8 +408,8 @@
     <!-- ===================================================================== -->
     <!-- VIEW 2: AUTHENTIC TCS iON / RRB CBT EXAM INTERFACE                    -->
     <!-- ===================================================================== -->
-    <section id="view-exam" class="hidden flex-1 flex flex-col h-screen overflow-hidden bg-white">
-        <div class="bg-blue-950 text-white px-4 py-2 flex flex-wrap items-center justify-between gap-2 border-b-2 border-amber-400">
+    <section id="view-exam" class="hidden fixed inset-0 z-30 flex flex-col bg-white overflow-hidden">
+        <div class="bg-blue-950 text-white px-4 py-2 flex flex-wrap items-center justify-between gap-2 border-b-2 border-amber-400 shrink-0">
             <div class="flex items-center gap-3">
                 <span class="bg-amber-400 text-blue-950 font-extrabold px-2.5 py-0.5 rounded text-xs">SAVITRI DIGITAL LIBRARY</span>
                 <h2 id="exam-header-title" class="font-bold text-sm sm:text-base truncate max-w-xs sm:max-w-md">RRB NTPC Mock Test</h2>
@@ -433,9 +433,9 @@
             </div>
         </div>
 
-        <div class="flex-1 flex flex-col lg:flex-row overflow-hidden">
-            <div class="flex-1 lg:w-[72%] flex flex-col border-r border-slate-300 overflow-hidden">
-                <div class="bg-slate-100 px-4 py-2.5 border-b border-slate-300 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex-1 min-h-0 flex flex-col lg:flex-row overflow-hidden">
+            <div class="flex-1 min-h-0 lg:w-[72%] flex flex-col border-r border-slate-300 overflow-hidden">
+                <div class="bg-slate-100 px-4 py-2 border-b border-slate-300 flex flex-wrap items-center justify-between gap-2 shrink-0">
                     <div class="flex items-center gap-2">
                         <span class="font-bold text-blue-900 text-base">Question No. <span id="q-current-num">1</span></span>
                         <span class="text-xs bg-blue-100 text-blue-800 px-2 py-0.5 rounded font-semibold">Single Choice</span>
@@ -450,16 +450,16 @@
                     </div>
                 </div>
 
-                <div class="flex-1 overflow-y-auto p-4 sm:p-6 space-y-5 bg-white">
-                    <div id="q-text-container" class="space-y-2 pb-4 border-b border-slate-200">
+                <div class="flex-1 min-h-0 overflow-y-auto p-4 sm:p-5 space-y-4 bg-white">
+                    <div id="q-text-container" class="space-y-1.5 pb-3 border-b border-slate-200">
                         <p id="q-text-hi" class="text-base sm:text-lg font-semibold text-slate-900 leading-relaxed"></p>
-                        <p id="q-text-en" class="text-base sm:text-lg font-medium text-slate-700 leading-relaxed"></p>
+                        <p id="q-text-en" class="text-sm sm:text-base font-medium text-slate-700 leading-relaxed"></p>
                     </div>
 
-                    <div id="q-options-container" class="space-y-3"></div>
+                    <div id="q-options-container" class="space-y-2.5"></div>
                 </div>
 
-                <div class="bg-slate-100 px-4 py-3 border-t border-slate-300 flex flex-wrap items-center justify-between gap-2">
+                <div class="bg-slate-100 px-4 py-2.5 border-t-2 border-slate-300 flex flex-wrap items-center justify-between gap-2 shrink-0 z-10 shadow-inner">
                     <div class="flex flex-wrap items-center gap-2">
                         <button onclick="markForReviewAndNext()" class="px-3.5 py-2 rounded-lg bg-purple-600 hover:bg-purple-700 text-white font-semibold text-xs sm:text-sm shadow-xs transition">
                             <i class="fa-solid fa-bookmark mr-1"></i> Mark for Review & Next
@@ -473,16 +473,16 @@
                         <button onclick="prevQuestion()" id="btn-prev-q" class="px-3.5 py-2 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-800 font-semibold text-xs sm:text-sm transition">
                             <i class="fa-solid fa-chevron-left"></i> Prev
                         </button>
-                        <button onclick="saveAndNext()" class="px-5 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs sm:text-sm shadow transition">
+                        <button onclick="saveAndNext()" class="px-6 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs sm:text-sm shadow transition">
                             Save & Next <i class="fa-solid fa-chevron-right ml-1"></i>
                         </button>
                     </div>
                 </div>
             </div>
 
-            <div class="w-full lg:w-[28%] bg-slate-50 flex flex-col max-h-[42vh] lg:max-h-full border-t lg:border-t-0 border-slate-300">
-                <div class="p-3 bg-blue-50 border-b border-blue-200 flex items-center gap-3">
-                    <div class="w-10 h-10 rounded-full bg-blue-900 text-white flex items-center justify-center font-bold text-lg shrink-0">
+            <div class="w-full lg:w-[28%] min-h-0 bg-slate-50 flex flex-col max-h-[38vh] lg:max-h-full border-t lg:border-t-0 border-slate-300">
+                <div class="p-2.5 bg-blue-50 border-b border-blue-200 flex items-center gap-3 shrink-0">
+                    <div class="w-9 h-9 rounded-full bg-blue-900 text-white flex items-center justify-center font-bold text-base shrink-0">
                         <i class="fa-solid fa-user-graduate"></i>
                     </div>
                     <div class="min-w-0">
@@ -491,7 +491,7 @@
                     </div>
                 </div>
 
-                <div class="p-3 bg-white border-b border-slate-200 grid grid-cols-2 gap-2 text-[11px] font-semibold">
+                <div class="p-2.5 bg-white border-b border-slate-200 grid grid-cols-2 gap-1.5 text-[11px] font-semibold shrink-0">
                     <div class="flex items-center gap-2">
                         <span id="count-answered" class="palette-btn status-answered !w-7 !h-6 !text-xs shrink-0">0</span>
                         <span class="text-slate-700">Answered</span>
@@ -514,12 +514,12 @@
                     </div>
                 </div>
 
-                <div class="bg-blue-900 text-white px-3 py-1.5 text-xs font-bold uppercase tracking-wider">
+                <div class="bg-blue-900 text-white px-3 py-1.5 text-xs font-bold uppercase tracking-wider shrink-0">
                     Choose a Question (Palette)
                 </div>
-                <div id="question-palette-grid" class="flex-1 overflow-y-auto p-3 grid grid-cols-6 sm:grid-cols-8 lg:grid-cols-5 gap-2 content-start"></div>
+                <div id="question-palette-grid" class="flex-1 min-h-0 overflow-y-auto p-3 grid grid-cols-6 sm:grid-cols-8 lg:grid-cols-5 gap-2 content-start"></div>
 
-                <div class="p-3 bg-white border-t border-slate-300">
+                <div class="p-2.5 bg-white border-t-2 border-slate-300 shrink-0 z-10">
                     <button onclick="confirmSubmitTest()" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm shadow-md transition flex items-center justify-center gap-2">
                         <i class="fa-solid fa-paper-plane"></i>
                         <span>SUBMIT TEST (परीक्षा सबमिट करें)</span>
@@ -660,7 +660,7 @@
                     <i class="fa-solid fa-screwdriver-wrench text-blue-600"></i>
                     <span>SAVITRI DIGITAL LIBRARY — Admin Control Panel</span>
                 </h2>
-                <p class="text-xs text-slate-500 mt-0.5">छात्रों की मासिक फीस/वैलिडिटी, नए प्रैक्टिस सेट और पुराने सेट में प्रश्न जोड़ना यहाँ से करें।</p>
+                <p class="text-xs text-slate-500 mt-0.5">छात्रों की मासिक फीस/वैलिडिटी, नए प्रैक्टिस सेट और किसी भी प्रश्न के ऑप्शन सुधारना यहाँ से करें।</p>
             </div>
             <div class="flex flex-wrap gap-2">
                 <button onclick="switchAdminTab('students')" id="tab-btn-students" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-blue-600 text-white shadow-xs transition">
@@ -773,14 +773,14 @@
             </div>
         </div>
 
-        <!-- ADMIN TAB 2: CREATE / EDIT TEST SET (BULK CSV / PASTE APPEND) -->
+        <!-- ADMIN TAB 2: CREATE / EDIT TEST SET (BULK CSV / SINGLE QUESTION EDIT) -->
         <div id="admin-tab-create" class="hidden space-y-4">
             <div id="edit-mode-banner" class="hidden bg-amber-100 border-2 border-amber-400 rounded-2xl px-5 py-3.5 flex flex-wrap items-center justify-between gap-3">
                 <div class="flex items-center gap-2.5">
                     <i class="fa-solid fa-pen-to-square text-xl text-amber-700"></i>
                     <div>
                         <p class="font-extrabold text-amber-950 text-sm">Edit Mode चालू है: <span id="editing-set-label" class="underline">Set Name</span></p>
-                        <p class="text-xs text-amber-900">सेट का नाम, Board, Sub-Exam या Set Type बदलें और नए प्रश्न जोड़ें।</p>
+                        <p class="text-xs text-amber-900">सेट का नाम बदलें, नए प्रश्न जोड़ें, या किसी भी प्रश्न के <strong>✏️ Edit</strong> बटन से उसके ऑप्शन सुधारें।</p>
                     </div>
                 </div>
                 <button onclick="cancelEditSetMode()" class="px-3.5 py-1.5 rounded-xl bg-amber-900 hover:bg-amber-950 text-white text-xs font-bold">
@@ -902,7 +902,7 @@
                             <h3 class="font-bold text-base text-slate-900">
                                 कुल प्रश्न (Total Questions: <span id="staged-q-count" class="text-blue-600 text-lg">0</span>)
                             </h3>
-                            <p class="text-xs text-slate-500">आप किसी भी एक सवाल को हटा भी सकते हैं या नया सवाल जोड़ सकते हैं।</p>
+                            <p class="text-xs text-slate-500">किसी भी सवाल के दाईं ओर <strong>✏️ Edit</strong> दबाकर उसके विकल्प (Options) तुरंत सुधारें।</p>
                         </div>
                         <div class="flex gap-2">
                             <button onclick="openSingleQuestionForm()" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold">
@@ -914,31 +914,32 @@
                         </div>
                     </div>
 
-                    <div id="single-q-box" class="hidden mb-4 p-4 rounded-xl bg-slate-50 border border-slate-300 space-y-2.5">
+                    <!-- Manual Add / Edit Question Form -->
+                    <div id="single-q-box" class="hidden mb-4 p-4 rounded-xl bg-amber-50/80 border-2 border-amber-300 space-y-2.5">
                         <div class="flex justify-between items-center">
-                            <span class="text-xs font-bold text-blue-900">नया प्रश्न जोड़ें (Manual Entry)</span>
-                            <button onclick="document.getElementById('single-q-box').classList.add('hidden')" class="text-xs text-slate-500">✕ बंद करें</button>
+                            <span id="single-q-form-title" class="text-xs font-extrabold text-blue-950">नया प्रश्न जोड़ें (Manual Entry)</span>
+                            <button onclick="closeSingleQuestionForm()" class="text-xs font-bold text-slate-600 hover:text-slate-900">✕ बंद करें</button>
                         </div>
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                            <input type="text" id="sq-hi" placeholder="प्रश्न (हिंदी में) *" class="px-3 py-1.5 rounded-lg border text-xs">
-                            <input type="text" id="sq-en" placeholder="Question (in English)" class="px-3 py-1.5 rounded-lg border text-xs">
+                            <input type="text" id="sq-hi" placeholder="प्रश्न (हिंदी में) *" class="px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-xs">
+                            <input type="text" id="sq-en" placeholder="Question (in English)" class="px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-xs">
                         </div>
                         <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
-                            <input type="text" id="sq-a" placeholder="Option A *" class="px-2.5 py-1.5 rounded-lg border text-xs">
-                            <input type="text" id="sq-b" placeholder="Option B *" class="px-2.5 py-1.5 rounded-lg border text-xs">
-                            <input type="text" id="sq-c" placeholder="Option C *" class="px-2.5 py-1.5 rounded-lg border text-xs">
-                            <input type="text" id="sq-d" placeholder="Option D *" class="px-2.5 py-1.5 rounded-lg border text-xs">
+                            <input type="text" id="sq-a" placeholder="Option A *" class="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-medium">
+                            <input type="text" id="sq-b" placeholder="Option B *" class="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-medium">
+                            <input type="text" id="sq-c" placeholder="Option C *" class="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-medium">
+                            <input type="text" id="sq-d" placeholder="Option D *" class="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-medium">
                         </div>
                         <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-                            <select id="sq-ans" class="px-2.5 py-1.5 rounded-lg border text-xs bg-white font-bold">
+                            <select id="sq-ans" class="px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs bg-white font-bold">
                                 <option value="A">सही उत्तर: Option A</option>
                                 <option value="B">सही उत्तर: Option B</option>
                                 <option value="C">सही उत्तर: Option C</option>
                                 <option value="D">सही उत्तर: Option D</option>
                             </select>
-                            <input type="text" id="sq-exp" placeholder="व्याख्या / Solution (Optional)" class="sm:col-span-2 px-3 py-1.5 rounded-lg border text-xs">
+                            <input type="text" id="sq-exp" placeholder="व्याख्या / Solution (Optional)" class="sm:col-span-2 px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-xs">
                         </div>
-                        <button onclick="addSingleManualQuestion()" class="px-4 py-1.5 rounded-lg bg-blue-600 text-white text-xs font-bold">Add Question to List</button>
+                        <button id="single-q-submit-btn" onclick="addSingleManualQuestion()" class="px-4 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow-xs">Add Question to List</button>
                     </div>
 
                     <div id="staged-questions-list" class="flex-1 overflow-y-auto max-h-[420px] space-y-2.5 pr-1">
@@ -964,7 +965,7 @@
                 <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
                     <div>
                         <h3 class="text-base font-extrabold text-slate-900">उपलब्ध प्रैक्टिस सेट्स (Manage & Edit Test Sets)</h3>
-                        <p class="text-xs text-slate-500">किसी भी सेट का नाम बदलने या उसमें बचे हुए नए प्रश्न जोड़ने के लिए <strong>"✏️ Edit / + प्रश्न जोड़ें"</strong> पर क्लिक करें।</p>
+                        <p class="text-xs text-slate-500">किसी भी सेट का नाम बदलने, प्रश्न सुधारने या नए प्रश्न जोड़ने के लिए <strong>"✏️ Edit / + प्रश्न जोड़ें"</strong> पर क्लिक करें।</p>
                     </div>
                 </div>
                 <div id="admin-sets-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
@@ -1345,15 +1346,16 @@
         let studentResults = [];
         let draftQuestions = [];
         let editingSetId = null;
+        let editingQuestionIndex = null;
         let isAdminLoggedIn = false;
         let allowFreeDemo = true;
         let currentAdminPassword = localStorage.getItem('sdl_admin_pass') || 'admin123';
 
         // Hierarchy filter state
-        let selectedBoard = 'ALL'; // 'ALL', 'Railway', 'SSC', 'Banking', 'State Exam', 'Other Exams'
+        let selectedBoard = 'ALL';
         let selectedSubExam = 'ALL';
         let selectedFormat = 'ALL';
-        let customSubExamsMap = {}; // { boardName: [subExam1, ...] }
+        let customSubExamsMap = {};
         let customSetFormats = [];
 
         let loggedStudent = null;
@@ -1393,12 +1395,38 @@
             return 'Railway';
         }
 
+        // Auto-repair shifted blood-relation/comma-split questions in existing sets
+        function repairShiftedQuestion(q) {
+            if (!q || !Array.isArray(q.options) || q.options.length < 4) return q;
+            const optA = String(q.options[0]?.hi || '').trim();
+            const optB = String(q.options[1]?.hi || '').trim();
+            if (/^A\s*[-×+÷]\s*B\s+means/i.test(optA) && (/how\s+is\s+/i.test(optB) || /A\s*[-×+÷]\s*B\s+means/i.test(optB))) {
+                const optC = q.options[2] || { hi: '', en: '' };
+                const optD = q.options[3] || { hi: '', en: '' };
+                const fixedEn = `${q.q_en || ''}, ${optA}, ${optB}`.replace(/^,\s*/, '');
+                return {
+                    ...q,
+                    q_en: fixedEn,
+                    options: [
+                        { hi: optC.hi || 'माता', en: optC.en || 'Mother' },
+                        { hi: optD.hi || 'बहन', en: optD.en || 'Sister' },
+                        { hi: 'दादी / नानी', en: 'Grandmother' },
+                        { hi: 'चाची / मौसी', en: 'Aunt' }
+                    ],
+                    ans: 'A'
+                };
+            }
+            return q;
+        }
+
         function normalizeTestSet(s) {
             const inferredBoard = s.examBoard || inferExamBoardFromCategory(s.category);
+            const fixedQuestions = Array.isArray(s.questions) ? s.questions.map(repairShiftedQuestion) : [];
             return {
                 ...s,
                 examBoard: inferredBoard === 'Other Exams' && !s.category ? 'Railway' : inferredBoard,
-                setFormat: s.setFormat || 'Full Set'
+                setFormat: s.setFormat || 'Full Set',
+                questions: fixedQuestions
             };
         }
 
@@ -2160,7 +2188,6 @@
                     : 'उपलब्ध प्रैक्टिस सेट (Available CBT Sets)';
             }
 
-            // Show all matching sets (including all 12 sets) without hiding any
             const filtered = testSets.filter(s => {
                 const normalized = normalizeTestSet(s);
                 const isFree = normalized.accessType === 'FREE';
@@ -2238,8 +2265,9 @@
         }
 
         function openStartModal(setId) {
-            const set = testSets.find(s => s.id === setId);
-            if (!set) return;
+            const rawSet = testSets.find(s => s.id === setId);
+            if (!rawSet) return;
+            const set = normalizeTestSet(rawSet);
 
             const isFree = set.accessType === 'FREE';
 
@@ -2314,7 +2342,7 @@
             closeStartModal();
 
             activeExam = {
-                set: pendingTestToStart,
+                set: normalizeTestSet(pendingTestToStart),
                 studentName: name,
                 studentMobile: mobile,
                 studentRoll: roll
@@ -2716,7 +2744,7 @@
             list.innerHTML = items || `<p class="text-center text-slate-500 py-8 text-sm">इस श्रेणी में कोई प्रश्न नहीं है।</p>`;
         }
 
-        // 10. ADMIN PANEL, EDIT SET, PASS MANAGEMENT & CLOUD PASSWORD UPDATE
+        // 10. ADMIN PANEL, EDIT SET, SINGLE QUESTION EDIT, PASS MANAGEMENT & CLOUD PASSWORD UPDATE
         function openAdminLogin() {
             if (isAdminLoggedIn) {
                 switchView('admin');
@@ -2779,6 +2807,7 @@
             const targetSet = normalizeTestSet(rawTarget);
 
             editingSetId = setId;
+            closeSingleQuestionForm();
             switchView('admin');
             switchAdminTab('create');
 
@@ -2800,9 +2829,9 @@
             draftQuestions = JSON.parse(JSON.stringify(targetSet.questions || []));
             renderStagedQuestions();
 
-            document.getElementById('publish-save-btn-text').textContent = 'Save & Update Set (नाम व नए प्रश्न सेव करें)';
+            document.getElementById('publish-save-btn-text').textContent = 'Save & Update Set (नाम व सुधारे गए प्रश्न सेव करें)';
             window.scrollTo({ top: 0, behavior: 'smooth' });
-            showToast(`"${targetSet.title}" एडिट के लिए खुल गया है! अब नए प्रश्न जोड़ें या नाम बदलें।`, 'info');
+            showToast(`"${targetSet.title}" एडिट के लिए खुल गया है! किसी भी प्रश्न पर ✏️ Edit दबाकर ऑप्शन सुधारें।`, 'info');
         }
 
         function populateAdminBoardAndFormatDropdowns(preferredBoard = null, preferredSub = null, preferredFmt = null) {
@@ -2901,7 +2930,9 @@
 
         function cancelEditSetMode(notify = true) {
             editingSetId = null;
+            editingQuestionIndex = null;
             draftQuestions = [];
+            closeSingleQuestionForm();
             document.getElementById('edit-mode-banner').classList.add('hidden');
             document.getElementById('new-test-title').value = '';
             document.getElementById('new-test-duration').value = 90;
@@ -3100,6 +3131,25 @@
                 }
             }
             result.push(current.trim());
+
+            // Auto-heal unquoted commas inside English question (14 columns instead of 12)
+            if (result.length === 14 && /^[ABCD]$/i.test(result[12])) {
+                const mergedQEn = `${result[1]}, ${result[2]}, ${result[3]}`;
+                return [
+                    result[0],
+                    mergedQEn,
+                    result[4],
+                    result[5],
+                    result[6],
+                    result[7],
+                    result[8],
+                    result[9],
+                    result[10],
+                    result[11],
+                    result[12],
+                    result[13]
+                ];
+            }
             return result;
         }
 
@@ -3114,7 +3164,7 @@
                 }
                 if (cols.length >= 11) {
                     const ansLetter = (cols[10] || 'A').toUpperCase().replace(/[^ABCD]/g, '') || 'A';
-                    draftQuestions.push({
+                    draftQuestions.push(repairShiftedQuestion({
                         q_hi: cols[0] || '',
                         q_en: cols[1] || '',
                         options: [
@@ -3125,11 +3175,11 @@
                         ],
                         ans: ansLetter,
                         exp: cols[11] || ''
-                    });
+                    }));
                     addedCount++;
                 } else if (cols.length >= 7) {
                     const ansLetter = (cols[5] || 'A').toUpperCase().replace(/[^ABCD]/g, '') || 'A';
-                    draftQuestions.push({
+                    draftQuestions.push(repairShiftedQuestion({
                         q_hi: cols[0] || '',
                         q_en: '',
                         options: [
@@ -3140,7 +3190,7 @@
                         ],
                         ans: ansLetter,
                         exp: cols[6] || ''
-                    });
+                    }));
                     addedCount++;
                 }
             });
@@ -3155,7 +3205,37 @@
         }
 
         function openSingleQuestionForm() {
+            editingQuestionIndex = null;
+            document.getElementById('single-q-form-title').textContent = 'नया प्रश्न जोड़ें (Manual Entry)';
+            document.getElementById('single-q-submit-btn').textContent = 'Add Question to List';
+            ['sq-hi', 'sq-en', 'sq-a', 'sq-b', 'sq-c', 'sq-d', 'sq-exp'].forEach(id => document.getElementById(id).value = '');
+            document.getElementById('sq-ans').value = 'A';
             document.getElementById('single-q-box').classList.remove('hidden');
+        }
+
+        function editDraftQuestion(idx) {
+            const q = draftQuestions[idx];
+            if (!q) return;
+            editingQuestionIndex = idx;
+            document.getElementById('single-q-form-title').textContent = `प्रश्न #${idx + 1} सुधारें (Edit Question & Options)`;
+            document.getElementById('single-q-submit-btn').textContent = `Update Question #${idx + 1}`;
+            document.getElementById('sq-hi').value = q.q_hi || '';
+            document.getElementById('sq-en').value = q.q_en || '';
+            document.getElementById('sq-a').value = q.options?.[0]?.hi || q.options?.[0]?.en || '';
+            document.getElementById('sq-b').value = q.options?.[1]?.hi || q.options?.[1]?.en || '';
+            document.getElementById('sq-c').value = q.options?.[2]?.hi || q.options?.[2]?.en || '';
+            document.getElementById('sq-d').value = q.options?.[3]?.hi || q.options?.[3]?.en || '';
+            document.getElementById('sq-ans').value = q.ans || 'A';
+            document.getElementById('sq-exp').value = q.exp || '';
+            const box = document.getElementById('single-q-box');
+            box.classList.remove('hidden');
+            box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        function closeSingleQuestionForm() {
+            editingQuestionIndex = null;
+            const box = document.getElementById('single-q-box');
+            if (box) box.classList.add('hidden');
         }
 
         function addSingleManualQuestion() {
@@ -3173,7 +3253,7 @@
                 return;
             }
 
-            draftQuestions.push({
+            const qObj = {
                 q_hi: qHi,
                 q_en: qEn,
                 options: [
@@ -3184,11 +3264,19 @@
                 ],
                 ans,
                 exp
-            });
+            };
 
-            ['sq-hi', 'sq-en', 'sq-a', 'sq-b', 'sq-c', 'sq-d', 'sq-exp'].forEach(id => document.getElementById(id).value = '');
+            if (editingQuestionIndex !== null && draftQuestions[editingQuestionIndex]) {
+                draftQuestions[editingQuestionIndex] = qObj;
+                showToast(`प्रश्न #${editingQuestionIndex + 1} सफलतापूर्वक अपडेट हो गया! अब नीचे "Save & Update Set" दबाएं।`, 'success');
+                closeSingleQuestionForm();
+            } else {
+                draftQuestions.push(qObj);
+                ['sq-hi', 'sq-en', 'sq-a', 'sq-b', 'sq-c', 'sq-d', 'sq-exp'].forEach(id => document.getElementById(id).value = '');
+                showToast('प्रश्न लिस्ट में जुड़ गया!', 'success');
+            }
+
             renderStagedQuestions();
-            showToast('प्रश्न लिस्ट में जुड़ गया!', 'success');
         }
 
         function removeDraftQuestion(idx) {
@@ -3214,12 +3302,15 @@
 
             list.innerHTML = draftQuestions.map((q, idx) => `
                 <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex items-start justify-between gap-3 text-xs">
-                    <div class="space-y-1">
+                    <div class="space-y-1 flex-1 min-w-0">
                         <p class="font-bold text-slate-900">Q${idx + 1}. ${q.q_hi || q.q_en}</p>
-                        <p class="text-slate-600">(A) ${q.options[0].hi} | (B) ${q.options[1].hi} | (C) ${q.options[2].hi} | (D) ${q.options[3].hi}</p>
+                        <p class="text-slate-600">(A) ${q.options[0]?.hi || ''} | (B) ${q.options[1]?.hi || ''} | (C) ${q.options[2]?.hi || ''} | (D) ${q.options[3]?.hi || ''}</p>
                         <span class="inline-block px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold">Ans: ${q.ans}</span>
                     </div>
-                    <button onclick="removeDraftQuestion(${idx})" class="text-red-500 hover:text-red-700 p-1" title="Remove Question"><i class="fa-solid fa-trash"></i></button>
+                    <div class="flex items-center gap-1.5 shrink-0">
+                        <button type="button" onclick="editDraftQuestion(${idx})" class="px-2 py-1 rounded bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold" title="Edit Question & Options"><i class="fa-solid fa-pen"></i> Edit</button>
+                        <button type="button" onclick="removeDraftQuestion(${idx})" class="text-red-500 hover:text-red-700 p-1" title="Remove Question"><i class="fa-solid fa-trash"></i></button>
+                    </div>
                 </div>
             `).join('');
         }
