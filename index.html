@@ -377,6 +377,9 @@
                 <h3 class="text-base sm:text-lg font-extrabold text-slate-900">सभी उपलब्ध टेस्ट सेट (<span id="admin-allsets-count">0</span> Sets)</h3>
                 <div class="flex flex-wrap gap-2">
                     <input type="text" id="admin-allsets-search" oninput="renderAdminAllSetsGrid()" placeholder="सेट खोजें..." class="px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-semibold">
+                    <button onclick="pushAllLocalSetsToCloud()" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold">
+                        <i class="fa-solid fa-cloud-arrow-up mr-1"></i>Sync All to Students' Phones
+                    </button>
                     <button onclick="exportAllSetsBackup()" class="px-3 py-1.5 rounded-lg bg-blue-900 text-white text-xs font-bold">Download JSON Backup</button>
                     <label class="px-3 py-1.5 rounded-lg bg-amber-400 text-blue-950 text-xs font-extrabold cursor-pointer">
                         Restore JSON
@@ -387,11 +390,19 @@
             <div id="admin-allsets-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
         </div>
 
-        <!-- TAB 2: CREATE / EDIT SET (LEFT CSV CODE, RIGHT LIVE PREVIEW) -->
+        <!-- TAB 2: CREATE / EDIT SET (CLASSIC SIDE-BY-SIDE: LEFT CODE, RIGHT FULL QUESTIONS) -->
         <div id="admin-tab-create" class="hidden bg-white rounded-2xl border border-slate-200 p-5 space-y-4">
-            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
-                <h3 id="create-form-heading" class="text-lg font-extrabold text-slate-900">नया टेस्ट सेट बनाएँ (Create / Edit Set)</h3>
-                <button onclick="resetCreateForm()" class="text-xs text-blue-700 font-bold hover:underline">Reset Form</button>
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+                <div>
+                    <h3 id="create-form-heading" class="text-lg font-extrabold text-slate-900">नया टेस्ट सेट बनाएँ (Create / Edit Set)</h3>
+                    <p class="text-xs text-slate-500">बाईं ओर CSV कोड पेस्ट करें — दाईं ओर पूरे प्रश्न व विकल्प अपने आप तैयार होकर दिखेंगे।</p>
+                </div>
+                <div class="flex gap-2">
+                    <button onclick="resetCreateForm()" class="px-3 py-1.5 rounded-lg border border-slate-300 text-xs text-slate-700 font-bold hover:bg-slate-50">Reset Form</button>
+                    <button id="save-set-btn" onclick="saveTestSetToCloud()" class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs sm:text-sm shadow">
+                        <i class="fa-solid fa-cloud-arrow-up mr-1"></i> Save & Publish Set
+                    </button>
+                </div>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
@@ -444,43 +455,40 @@
                 </div>
             </div>
 
-            <!-- LEFT CSV INPUT, RIGHT LIVE QUESTIONS PREVIEW -->
-            <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-3">
-                <div class="flex flex-wrap items-center justify-between gap-2">
-                    <span class="text-sm font-extrabold text-slate-900">CSV कोड पेस्ट करें (बाईं ओर कोड डालें, दाईं ओर प्रश्न दिखेंगे)</span>
-                    <button onclick="importCSVToDraft()" class="px-4 py-1.5 rounded-lg bg-blue-800 hover:bg-blue-900 text-white text-xs font-extrabold">
-                        + CSV से प्रश्न जोड़ें
-                    </button>
-                </div>
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
-                    <div class="lg:col-span-6">
-                        <textarea id="adm-csv-input" rows="9" oninput="renderLiveCSVPreview()" placeholder="यहाँ CSV कोड पेस्ट करें..." class="w-full p-3 rounded-lg border border-slate-300 bg-white font-mono text-xs"></textarea>
-                    </div>
-                    <div class="lg:col-span-6 flex flex-col">
-                        <div class="flex justify-between text-xs font-bold mb-1">
-                            <span>Live Questions Preview</span>
-                            <span id="live-csv-q-count" class="text-blue-900">0 Questions</span>
-                        </div>
-                        <div id="adm-csv-live-preview" class="flex-1 max-h-56 overflow-y-auto p-3 rounded-lg border border-slate-300 bg-white space-y-2 text-xs">
-                            <div class="text-slate-400">बाईं ओर CSV डालने पर यहाँ प्रश्न दिखेंगे...</div>
+            <!-- CLASSIC SPLIT VIEW: LEFT = CSV CODE EDITOR, RIGHT = FULL QUESTIONS DISPLAY -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 pt-1">
+                <!-- LEFT SIDE: CODE BOX -->
+                <div class="lg:col-span-5 flex flex-col bg-slate-900 rounded-xl p-3.5 text-white space-y-2.5">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-xs font-extrabold text-amber-400">
+                            <i class="fa-solid fa-code mr-1"></i> बाईं ओर CSV कोड डालें
+                        </span>
+                        <div class="flex gap-1.5">
+                            <button onclick="importCSVToDraft()" class="px-3 py-1 rounded bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-[11px] font-extrabold">
+                                + Append to Set
+                            </button>
+                            <button onclick="clearDraftQuestions()" class="px-2.5 py-1 rounded bg-rose-600 hover:bg-rose-500 text-white text-[11px] font-bold">
+                                Clear
+                            </button>
                         </div>
                     </div>
+                    <textarea id="adm-csv-input" rows="20" oninput="handleLiveCSVCodeInput()" placeholder="यहाँ 100 प्रश्नों का CSV कोड पेस्ट करें...&#10;&#10;पेस्ट करते ही दाईं ओर सारे प्रश्न, चारों विकल्प और सही उत्तर दिखने लगेंगे।" class="w-full flex-1 p-3 rounded-lg border border-slate-700 bg-slate-950 text-emerald-300 font-mono text-xs leading-relaxed focus:outline-none focus:border-amber-400"></textarea>
                 </div>
-            </div>
 
-            <!-- DRAFT QUESTIONS LIST -->
-            <div class="space-y-2">
-                <div class="flex items-center justify-between">
-                    <h4 class="text-sm font-extrabold text-slate-900">सेट में जुड़े हुए प्रश्न (<span id="draft-q-count">0</span>)</h4>
-                    <button onclick="clearDraftQuestions()" class="text-xs text-rose-600 font-bold">Clear All</button>
+                <!-- RIGHT SIDE: FULL QUESTIONS DISPLAY -->
+                <div class="lg:col-span-7 flex flex-col bg-slate-50 rounded-xl border border-slate-200 p-3.5 space-y-2.5">
+                    <div class="flex items-center justify-between border-b border-slate-200 pb-2">
+                        <span class="text-xs sm:text-sm font-extrabold text-blue-950">
+                            <i class="fa-solid fa-list-check text-emerald-600 mr-1"></i> दाईं ओर पूरे प्रश्न (<span id="draft-q-count">0</span> Questions)
+                        </span>
+                        <button onclick="openAddManualQuestionModal()" class="px-3 py-1 rounded-lg bg-blue-900 hover:bg-blue-950 text-white text-[11px] font-bold">
+                            + 1 नया प्रश्न जोड़ें
+                        </button>
+                    </div>
+                    <div id="draft-questions-preview" class="max-h-[480px] overflow-y-auto space-y-2.5 pr-1">
+                        <div class="p-8 text-center text-xs text-slate-500">बाईं ओर CSV कोड पेस्ट करने पर यहाँ पूरे प्रश्न और चारों विकल्प दिखाई देंगे।</div>
+                    </div>
                 </div>
-                <div id="draft-questions-preview" class="max-h-64 overflow-y-auto border border-slate-200 rounded-xl divide-y divide-slate-100"></div>
-            </div>
-
-            <div class="flex justify-end">
-                <button id="save-set-btn" onclick="saveTestSetToCloud()" class="px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm shadow">
-                    <i class="fa-solid fa-cloud-arrow-up mr-1"></i> Save & Publish Set
-                </button>
             </div>
         </div>
 
@@ -728,7 +736,6 @@
             try {
                 if (typeof firebase !== "undefined" && EMBEDDED_FIREBASE_CONFIG.apiKey) {
                     if (!firebase.apps.length) firebase.initializeApp(EMBEDDED_FIREBASE_CONFIG);
-                    if (navigator.onLine === false) return;
                     db = firebase.firestore();
                     isCloudReady = true;
                 }
@@ -738,7 +745,7 @@
             }
         }
 
-        function withCloudTimeout(promise, ms = 3000) {
+        function withCloudTimeout(promise, ms = 8000) {
             return Promise.race([
                 promise,
                 new Promise((_, reject) => setTimeout(() => reject(new Error("timeout")), ms))
@@ -805,15 +812,22 @@
 
             if (isCloudReady && db) {
                 try {
-                    const snap = await withCloudTimeout(db.collection("testSets").get(), 3000);
+                    const snap = await withCloudTimeout(db.collection("testSets").get(), 8000);
                     if (!snap.empty) {
                         const cloudSets = [];
                         snap.forEach(doc => cloudSets.push(normalizeSetObject({ id: doc.id, ...doc.data() })));
-                        mergedSets = mergeSetLists(mergedSets, cloudSets);
+                        mergedSets = mergeSetLists(cloudSets, mergedSets);
                     }
-                } catch (_) {
-                    isCloudReady = false;
-                }
+                    const resSnap = await withCloudTimeout(db.collection("testResults").limit(200).get(), 5000);
+                    if (!resSnap.empty) {
+                        const cloudRes = [];
+                        resSnap.forEach(doc => cloudRes.push({ id: doc.id, ...doc.data() }));
+                        const rMap = new Map();
+                        [...allResults, ...cloudRes].forEach(r => { if (r && r.id) rMap.set(r.id, r); });
+                        allResults = Array.from(rMap.values()).sort((a, b) => (b.submittedAt || 0) - (a.submittedAt || 0));
+                        localStorage.setItem("savitri_test_results", JSON.stringify(allResults));
+                    }
+                } catch (_) {}
             }
 
             if (!mergedSets.length) {
@@ -1331,6 +1345,7 @@
             document.getElementById("adm-neg").value = s.negMarks !== undefined ? s.negMarks : 0.33;
 
             draftQuestions = JSON.parse(JSON.stringify(s.questions || []));
+            document.getElementById("adm-csv-input").value = "";
             renderDraftQuestionsPreview();
         }
 
@@ -1356,88 +1371,100 @@
                 if (ch === '"') {
                     if (inQ && line[i + 1] === '"') { cur += '"'; i++; }
                     else inQ = !inQ;
-                } else if (ch === "," && !inQ) {
+                } else if (ch === ',' && !inQ) {
                     cells.push(cur.trim());
                     cur = "";
-                } else cur += ch;
+                } else {
+                    cur += ch;
+                }
             }
             cells.push(cur.trim());
             return cells;
         }
 
-        function parseCSVBlockToQuestions(rawText) {
-            const lines = (rawText || "").split(/\r?\n/).map(l => l.trim()).filter(l => l && !/^Question_HI\s*,/i.test(l));
-            const out = [];
+        function parseCSVBlockToQuestions(text) {
+            const lines = (text || "").split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+            const result = [];
             for (const line of lines) {
-                const c = parseCSVRow(line).map(x => (x || "").replace(/^"|"$/g, "").trim());
-                if (c.length < 6) continue;
-                let opts = [], ans = "A", exp = "";
-                if (c.length >= 11) {
-                    opts = [
+                if (/^Question_HI\s*,/i.test(line)) continue;
+                const c = parseCSVRow(line);
+                if (c.length < 11) continue;
+                const ansRaw = (c[10] || "A").trim().toUpperCase();
+                const ans = ["A", "B", "C", "D"].includes(ansRaw) ? ansRaw : "A";
+                result.push({
+                    q_hi: c[0] || "",
+                    q_en: c[1] || "",
+                    options: [
                         { hi: c[2] || "", en: c[3] || "" },
                         { hi: c[4] || "", en: c[5] || "" },
                         { hi: c[6] || "", en: c[7] || "" },
                         { hi: c[8] || "", en: c[9] || "" }
-                    ];
-                    ans = (c[10] || "A").toUpperCase();
-                    exp = c[11] || "";
-                } else {
-                    const rest = c.slice(1).filter(Boolean);
-                    for (let i = 0; i < 4; i++) opts.push({ hi: rest[i] || "", en: rest[i] || "" });
-                    ans = (rest[4] || "A").toUpperCase();
-                    exp = rest[5] || "";
-                }
-                if (!["A", "B", "C", "D"].includes(ans)) ans = "A";
-                out.push({ q_hi: c[0] || "", q_en: c[1] || "", options: opts, ans, exp });
+                    ],
+                    ans,
+                    exp: c[11] || ""
+                });
             }
-            return out;
+            return result;
         }
 
-        function renderLiveCSVPreview() {
+        function handleLiveCSVCodeInput() {
             const raw = document.getElementById("adm-csv-input")?.value || "";
-            const box = document.getElementById("adm-csv-live-preview");
-            const cnt = document.getElementById("live-csv-q-count");
-            if (!box) return;
-            const qs = parseCSVBlockToQuestions(raw);
-            if (cnt) cnt.textContent = `${qs.length} Questions`;
-            if (!qs.length) {
-                box.innerHTML = `<div class="text-slate-400">बाईं ओर CSV डालने पर यहाँ प्रश्न दिखेंगे...</div>`;
-                return;
+            const parsed = parseCSVBlockToQuestions(raw);
+            if (!editingSetId) {
+                draftQuestions = parsed;
             }
-            const letters = ["A", "B", "C", "D"];
-            box.innerHTML = qs.map((q, i) => `
-                <div class="p-2 rounded border bg-slate-50 space-y-1">
-                    <div class="font-bold">Q${i + 1}. ${q.q_hi || q.q_en}</div>
-                    <div class="text-[11px] text-slate-600">${q.options.map((o, idx) => `(${letters[idx]}) ${o.hi || o.en}`).join(" | ")} • <strong>Ans: ${q.ans}</strong></div>
-                </div>
-            `).join("");
+            renderDraftQuestionsPreview(parsed);
         }
 
         function importCSVToDraft() {
             const qs = parseCSVBlockToQuestions(document.getElementById("adm-csv-input").value);
             if (!qs.length) return showToast("मान्य CSV प्रश्न नहीं मिले।", "error");
             draftQuestions.push(...qs);
+            document.getElementById("adm-csv-input").value = "";
             renderDraftQuestionsPreview();
-            showToast(`${qs.length} प्रश्न जुड़ गए!`, "success");
+            showToast(`${qs.length} प्रश्न सेट में जुड़ गए!`, "success");
         }
 
-        function renderDraftQuestionsPreview() {
-            document.getElementById("draft-q-count").textContent = draftQuestions.length;
+        function openAddManualQuestionModal() {
+            draftQuestions.push({
+                q_hi: "",
+                q_en: "",
+                options: [{ hi: "", en: "" }, { hi: "", en: "" }, { hi: "", en: "" }, { hi: "", en: "" }],
+                ans: "A",
+                exp: ""
+            });
+            renderDraftQuestionsPreview();
+            openEditDraftQuestion(draftQuestions.length - 1);
+        }
+
+        function renderDraftQuestionsPreview(previewOverride = null) {
+            const listToShow = (draftQuestions.length > 0) ? draftQuestions : (previewOverride || []);
+            document.getElementById("draft-q-count").textContent = listToShow.length;
             const box = document.getElementById("draft-questions-preview");
-            if (!draftQuestions.length) {
-                box.innerHTML = `<div class="p-4 text-center text-xs text-slate-500">अभी कोई प्रश्न नहीं है।</div>`;
+            if (!listToShow.length) {
+                box.innerHTML = `<div class="p-8 text-center text-xs text-slate-500">बाईं ओर CSV कोड पेस्ट करने पर यहाँ पूरे प्रश्न और चारों विकल्प दिखाई देंगे।</div>`;
                 return;
             }
-            box.innerHTML = draftQuestions.map((q, idx) => `
-                <div class="p-2.5 flex items-start justify-between gap-2 bg-white text-xs">
-                    <div class="min-w-0">
-                        <div class="font-bold">Q${idx + 1}. ${q.q_hi || q.q_en}</div>
-                        <div class="text-slate-500">A: ${q.options[0]?.hi || ""} | B: ${q.options[1]?.hi || ""} | C: ${q.options[2]?.hi || ""} | D: ${q.options[3]?.hi || ""} (Ans: ${q.ans})</div>
+            const letters = ["A", "B", "C", "D"];
+            box.innerHTML = listToShow.map((q, idx) => `
+                <div class="p-3.5 rounded-xl border border-slate-200 bg-white shadow-2xs space-y-2 text-xs">
+                    <div class="flex items-start justify-between gap-2">
+                        <div class="font-extrabold text-blue-950 whitespace-pre-line">Q.${idx + 1} ${formatBilingualText(q.q_hi, q.q_en, "BOTH")}</div>
+                        <div class="flex gap-1.5 shrink-0">
+                            <span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-extrabold">Ans: ${q.ans}</span>
+                            <button onclick="openEditDraftQuestion(${idx})" class="px-2 py-0.5 rounded bg-amber-100 hover:bg-amber-200 text-amber-950 font-bold">Edit</button>
+                            <button onclick="removeDraftQuestion(${idx})" class="px-2 py-0.5 rounded bg-rose-100 hover:bg-rose-200 text-rose-800 font-bold">X</button>
+                        </div>
                     </div>
-                    <div class="flex gap-1 shrink-0">
-                        <button onclick="openEditDraftQuestion(${idx})" class="px-2 py-1 rounded bg-amber-100 text-amber-950 font-bold">Edit</button>
-                        <button onclick="removeDraftQuestion(${idx})" class="px-2 py-1 rounded bg-rose-100 text-rose-800 font-bold">X</button>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+                        ${(q.options || []).slice(0, 4).map((o, i) => {
+                            const isCorrect = letters[i] === q.ans;
+                            return `<div class="px-2.5 py-1.5 rounded border ${isCorrect ? 'border-emerald-500 bg-emerald-50 text-emerald-950 font-bold' : 'border-slate-200 bg-slate-50 text-slate-700'}">
+                                <strong>(${letters[i]})</strong> ${formatBilingualText(o.hi, o.en, "BOTH")}
+                            </div>`;
+                        }).join("")}
                     </div>
+                    ${q.exp ? `<div class="text-[11px] text-slate-600 bg-amber-50/70 px-2.5 py-1 rounded border border-amber-100"><strong>व्याख्या:</strong> ${q.exp}</div>` : ""}
                 </div>
             `).join("");
         }
@@ -1488,23 +1515,29 @@
 
         function clearDraftQuestions() {
             draftQuestions = [];
+            const inp = document.getElementById("adm-csv-input");
+            if (inp) inp.value = "";
             renderDraftQuestionsPreview();
         }
 
         function resetCreateForm() {
             editingSetId = null;
-            document.getElementById("create-form-heading").textContent = "नया टेस्ट सेट बनाएँ";
+            document.getElementById("create-form-heading").textContent = "नया टेस्ट सेट बनाएँ (Create / Edit Set)";
             document.getElementById("adm-title").value = "";
             document.getElementById("adm-csv-input").value = "";
             draftQuestions = [];
-            renderLiveCSVPreview();
             renderDraftQuestionsPreview();
         }
 
         async function saveTestSetToCloud() {
             const title = document.getElementById("adm-title").value.trim();
             if (!title) return showToast("कृपया सेट का नाम लिखें।", "error");
-            if (!draftQuestions.length) return showToast("कृपया कम से कम 1 प्रश्न जोड़ें।", "error");
+            if (!draftQuestions.length) {
+                const raw = document.getElementById("adm-csv-input")?.value || "";
+                const parsed = parseCSVBlockToQuestions(raw);
+                if (parsed.length) draftQuestions = parsed;
+            }
+            if (!draftQuestions.length) return showToast("कृपया बाईं ओर CSV कोड पेस्ट करें या प्रश्न जोड़ें।", "error");
 
             const setId = editingSetId || ("set_" + Date.now());
             const setObj = normalizeSetObject({
@@ -1526,8 +1559,12 @@
             else testSets.unshift(setObj);
 
             localStorage.setItem("savitri_test_sets", JSON.stringify(testSets));
+            let cloudSynced = false;
             if (isCloudReady && db) {
-                try { await withCloudTimeout(db.collection("testSets").doc(setId).set(setObj, { merge: true }), 3000); } catch (_) {}
+                try {
+                    await withCloudTimeout(db.collection("testSets").doc(setId).set(setObj, { merge: true }), 8000);
+                    cloudSynced = true;
+                } catch (_) {}
             }
 
             updateHeroStats();
@@ -1535,7 +1572,21 @@
             renderSetsGrid();
             resetCreateForm();
             switchAdminTab("allsets");
-            showToast(`"${title}" सेव हो गया!`, "success");
+            showToast(cloudSynced ? `"${title}" सेव होकर सभी छात्रों के फ़ोन के लिए लाइव हो गया!` : `"${title}" लोकल में सेव हो गया!`, "success");
+        }
+
+        async function pushAllLocalSetsToCloud() {
+            if (!isCloudReady || !db) return showToast("Cloud कनेक्ट नहीं है।", "error");
+            if (!testSets.length) return showToast("सिंक करने के लिए कोई सेट नहीं है।", "warning");
+            showToast(`${testSets.length} सेट छात्रों के फ़ोन के लिए Cloud पर भेजे जा रहे हैं...`, "info");
+            let count = 0;
+            for (const s of testSets) {
+                try {
+                    await withCloudTimeout(db.collection("testSets").doc(s.id).set(normalizeSetObject(s), { merge: true }), 8000);
+                    count++;
+                } catch (_) {}
+            }
+            showToast(`${count} / ${testSets.length} सेट सभी छात्रों के फ़ोन पर लाइव हो गए!`, "success");
         }
 
         async function deleteTestSet(setId) {
