@@ -29,8 +29,16 @@
     <style>
         body {
             font-family: 'Inter', 'Noto Sans Devanagari', sans-serif;
-            background-color: #f1f5f9;
+            background-color: #eef2f6;
             user-select: none;
+        }
+        .tcs-topbar {
+            background: linear-gradient(90deg, #0f294a 0%, #163a66 100%);
+            border-bottom: 2px solid #f59e0b;
+        }
+        .tcs-subbar {
+            background-color: #f8fafc;
+            border-bottom: 1px solid #cbd5e1;
         }
         .cbt-palette-btn {
             width: 34px;
@@ -40,15 +48,15 @@
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            border-radius: 4px;
+            border-radius: 3px;
             cursor: pointer;
             transition: transform 0.08s ease;
         }
         .cbt-palette-btn:hover { transform: scale(1.06); }
-        .palette-not-visited { background-color: #e2e8f0; color: #334155; border: 1px solid #cbd5e1; }
-        .palette-not-answered { background-color: #ef4444; color: #ffffff; border: 1px solid #dc2626; }
-        .palette-answered { background-color: #16a34a; color: #ffffff; border: 1px solid #15803d; }
-        .palette-marked { background-color: #7e22ce; color: #ffffff; border: 1px solid #6b21a8; }
+        .palette-not-visited { background-color: #e2e8f0; color: #1e293b; border: 1px solid #94a3b8; }
+        .palette-not-answered { background-color: #dc2626; color: #ffffff; border: 1px solid #991b1b; }
+        .palette-answered { background-color: #16a34a; color: #ffffff; border: 1px solid #166534; }
+        .palette-marked { background-color: #7e22ce; color: #ffffff; border: 1px solid #581c87; }
         .palette-marked-answered { background-color: #7e22ce; color: #ffffff; border: 2px solid #16a34a; position: relative; }
         .palette-marked-answered::after {
             content: "✓";
@@ -93,20 +101,19 @@
             <div class="flex items-center gap-1.5 sm:gap-2">
                 <button onclick="syncAllSetsFromCloud(true)" class="px-2.5 sm:px-3 py-1.5 rounded-lg bg-blue-800 hover:bg-blue-700 text-xs font-semibold flex items-center gap-1.5 transition" title="Sync Latest Sets">
                     <i id="sync-icon" class="fa-solid fa-rotate"></i>
-                    <span class="hidden md:inline">Sync Sets</span>
+                    <span>Sync Sets</span>
                 </button>
                 <button onclick="openStudentPanel()" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-xs font-bold flex items-center gap-1.5 transition shadow">
-                    <i class="fa-solid fa-user-graduate"></i>
-                    <span id="student-nav-label">Student Panel</span>
+                    <i class="fa-solid fa-square-poll-vertical"></i>
+                    <span id="student-nav-label">My Results</span>
                 </button>
-                <button onclick="copyPortalShareLink()" class="px-2.5 sm:px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-500 text-xs font-bold flex items-center gap-1.5 transition" title="Share Test Link with Students">
+                <button onclick="copyPortalShareLink()" class="hidden sm:flex px-2.5 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-500 text-xs font-bold items-center gap-1.5 transition" title="Share Test Link with Students">
                     <i class="fa-solid fa-share-nodes"></i>
-                    <span class="hidden sm:inline">Share Link</span>
+                    <span>Share Link</span>
                 </button>
-                <!-- Admin button is hidden by default for normal students; unlocked only via admin URL (#savitri-admin or ?admin=1) or Ctrl+Shift+A -->
                 <button onclick="openAdminLoginModal()" id="admin-nav-btn" class="hidden px-3 py-1.5 rounded-lg bg-amber-400 hover:bg-amber-300 text-blue-950 text-xs font-extrabold flex items-center gap-1.5 transition shadow">
                     <i class="fa-solid fa-user-shield"></i>
-                    <span id="admin-nav-label">Admin Panel</span>
+                    <span id="admin-nav-label">Admin Dashboard</span>
                 </button>
             </div>
         </div>
@@ -115,7 +122,6 @@
     <!-- HOME VIEW -->
     <main id="home-view" class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-4 py-4 sm:py-5 space-y-5 sm:space-y-6">
 
-        <!-- HERO BANNER -->
         <section class="bg-gradient-to-r from-blue-950 via-blue-900 to-indigo-900 rounded-2xl p-4 sm:p-7 text-white shadow-lg relative overflow-hidden">
             <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-center">
                 <div class="lg:col-span-8 space-y-3">
@@ -163,7 +169,6 @@
             </div>
         </section>
 
-        <!-- CATEGORY & EXAM SELECTOR -->
         <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5 space-y-4">
             <div class="flex items-center justify-between flex-wrap gap-2">
                 <h2 class="text-sm sm:text-lg font-extrabold text-slate-900 flex items-center gap-2">
@@ -196,7 +201,6 @@
             </div>
         </section>
 
-        <!-- ADMIN QUICK BAR (ONLY VISIBLE TO ADMIN) -->
         <div id="admin-active-banner" class="hidden bg-amber-50 border border-amber-300 rounded-xl p-3.5 flex flex-wrap items-center justify-between gap-3">
             <div class="flex items-center gap-2.5 text-xs sm:text-sm text-amber-950 font-semibold">
                 <i class="fa-solid fa-crown text-amber-600 text-lg"></i>
@@ -212,7 +216,6 @@
             </div>
         </div>
 
-        <!-- SETS LISTING -->
         <section class="space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-3">
                 <div>
@@ -242,7 +245,6 @@
             <div id="sets-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
         </section>
 
-        <!-- STUDENT PASS & MOBILE ACCESS BANNER -->
         <section class="bg-white border border-slate-200 rounded-2xl p-5 flex flex-col md:flex-row items-center justify-between gap-4 shadow-sm">
             <div class="space-y-1 text-center md:text-left">
                 <span class="text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded bg-emerald-100 text-emerald-900">Student Mobile & Pass Access</span>
@@ -279,7 +281,6 @@
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-            <!-- Student Profile Card -->
             <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-4">
                 <h3 class="text-base font-extrabold text-slate-900 flex items-center gap-2">
                     <i class="fa-solid fa-id-badge text-emerald-600"></i> छात्र प्रोफ़ाइल (Student Profile)
@@ -309,7 +310,6 @@
                 </div>
             </div>
 
-            <!-- Student Attempts & Rank Card -->
             <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-4">
                 <div class="flex flex-wrap items-center justify-between gap-2">
                     <h3 class="text-base font-extrabold text-slate-900 flex items-center gap-2">
@@ -326,16 +326,16 @@
     </div>
 
     <!-- CBT EXAM INTERFACE -->
-    <div id="exam-view" class="hidden fixed inset-0 z-40 bg-slate-100 flex flex-col">
-        <div class="bg-blue-950 text-white px-3 sm:px-5 py-2 flex items-center justify-between gap-2 shadow shrink-0">
+    <div id="exam-view" class="hidden fixed inset-0 z-40 bg-[#eef2f6] flex flex-col">
+        <div class="tcs-topbar text-white px-3 sm:px-5 py-2 flex items-center justify-between gap-2 shadow shrink-0">
             <div class="flex items-center gap-2.5 min-w-0">
-                <span class="bg-amber-400 text-blue-950 font-extrabold text-xs px-2 py-0.5 rounded shrink-0">CBT LIVE</span>
+                <span class="bg-amber-400 text-blue-950 font-extrabold text-[11px] px-2 py-0.5 rounded-xs shrink-0 tracking-wide">CBT EXAM</span>
                 <h2 id="exam-test-title" class="font-bold text-sm sm:text-base truncate">Test Title</h2>
             </div>
 
-            <div class="flex items-center gap-2 sm:gap-5 shrink-0">
-                <div class="flex items-center gap-1.5 text-xs bg-blue-900/90 px-2.5 py-1 rounded-lg border border-blue-700">
-                    <span class="text-blue-200 hidden sm:inline">View in:</span>
+            <div class="flex items-center gap-2 sm:gap-4 shrink-0">
+                <div class="flex items-center gap-1.5 text-xs bg-white/10 px-2.5 py-1 rounded-sm border border-white/20">
+                    <span class="text-blue-100 hidden sm:inline">View in:</span>
                     <select id="exam-lang-select" onchange="changeExamLanguage(this.value)" class="bg-transparent text-white font-bold focus:outline-none cursor-pointer">
                         <option value="BOTH" class="text-slate-900">Hindi & English</option>
                         <option value="HI" class="text-slate-900">हिन्दी (HI)</option>
@@ -343,20 +343,19 @@
                     </select>
                 </div>
 
-                <div class="flex items-center gap-1.5 bg-slate-900 px-2.5 sm:px-3 py-1 rounded-lg border border-amber-400/50">
+                <div class="flex items-center gap-1.5 bg-slate-950/90 px-2.5 sm:px-3 py-1 rounded-sm border border-amber-400/70">
                     <i class="fa-regular fa-clock text-amber-400 text-xs sm:text-sm"></i>
                     <span class="text-[11px] text-slate-300 hidden md:inline">Time Left:</span>
-                    <span id="exam-timer" class="font-mono font-extrabold text-xs sm:text-base text-amber-400">90:00</span>
+                    <span id="exam-timer" class="font-mono font-extrabold text-xs sm:text-base text-amber-400">01:30:00</span>
                 </div>
             </div>
         </div>
 
-        <div class="bg-white border-b border-slate-200 px-3 sm:px-5 py-1.5 flex flex-wrap items-center justify-between gap-2 text-xs shrink-0">
+        <div class="tcs-subbar px-3 sm:px-5 py-1.5 flex flex-wrap items-center justify-between gap-2 text-xs shrink-0">
             <div class="flex items-center gap-2 sm:gap-3">
-                <span class="font-bold text-blue-950" id="q-type-badge">Question No. 1</span>
-                <span class="text-slate-400">|</span>
-                <span class="text-emerald-700 font-semibold" id="q-marks-pos">Right Marks: +1</span>
-                <span class="text-rose-600 font-semibold" id="q-marks-neg">Negative Marks: -0.33</span>
+                <span class="font-extrabold text-[#0f294a] bg-blue-100/80 px-2 py-0.5 rounded-xs border border-blue-200" id="q-type-badge">Question No. 1 • Single Choice</span>
+                <span class="text-emerald-700 font-bold" id="q-marks-pos">Right Marks: +1</span>
+                <span class="text-rose-600 font-bold" id="q-marks-neg">Negative Marks: -0.33</span>
             </div>
             <div class="flex items-center gap-2">
                 <span class="text-slate-500">Candidate:</span>
@@ -365,36 +364,36 @@
         </div>
 
         <div class="flex-1 flex flex-col lg:flex-row overflow-hidden min-h-0">
-            <div class="flex-1 flex flex-col bg-white lg:border-r border-slate-200 min-h-0">
+            <div class="flex-1 flex flex-col bg-white lg:border-r border-slate-300 min-h-0">
                 <div class="flex-1 overflow-y-auto p-4 sm:p-6 space-y-5">
-                    <div id="question-text-box" class="text-sm sm:text-base font-semibold text-slate-900 leading-relaxed whitespace-pre-line"></div>
+                    <div id="question-text-box" class="text-sm sm:text-base font-bold text-slate-900 leading-relaxed whitespace-pre-line pb-3 border-b border-slate-100"></div>
                     <div id="question-options-box" class="space-y-2.5 max-w-3xl"></div>
                 </div>
 
-                <div class="bg-slate-50 border-t border-slate-200 px-3 sm:px-5 py-2.5 flex flex-wrap items-center justify-between gap-2 shrink-0 shadow-inner">
+                <div class="bg-slate-100 border-t border-slate-300 px-3 sm:px-5 py-2.5 flex flex-wrap items-center justify-between gap-2 shrink-0">
                     <div class="flex flex-wrap items-center gap-2">
-                        <button onclick="markForReviewAndNext()" class="px-3 py-2 rounded-lg border border-purple-300 bg-purple-50 hover:bg-purple-100 text-purple-900 font-bold text-xs transition">
+                        <button onclick="markForReviewAndNext()" class="px-3 py-2 rounded-xs border border-purple-400 bg-purple-50 hover:bg-purple-100 text-purple-950 font-bold text-xs transition">
                             Mark for Review & Next
                         </button>
-                        <button onclick="clearResponse()" class="px-3 py-2 rounded-lg border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 font-bold text-xs transition">
+                        <button onclick="clearResponse()" class="px-3 py-2 rounded-xs border border-slate-400 bg-white hover:bg-slate-200 text-slate-800 font-bold text-xs transition">
                             Clear Response
                         </button>
                     </div>
 
                     <div class="flex items-center gap-2">
-                        <button onclick="prevQuestion()" class="px-3.5 py-2 rounded-lg border border-slate-300 bg-white hover:bg-slate-100 text-slate-800 font-bold text-xs flex items-center gap-1 transition">
+                        <button onclick="prevQuestion()" class="px-3.5 py-2 rounded-xs border border-slate-400 bg-white hover:bg-slate-200 text-slate-800 font-bold text-xs flex items-center gap-1 transition">
                             <i class="fa-solid fa-chevron-left text-[10px]"></i> Prev
                         </button>
-                        <button onclick="saveAndNext()" class="px-4 py-2 rounded-lg bg-blue-700 hover:bg-blue-800 text-white font-extrabold text-xs sm:text-sm shadow flex items-center gap-1.5 transition">
+                        <button onclick="saveAndNext()" class="px-4 py-2 rounded-xs bg-[#163a66] hover:bg-[#0f294a] text-white font-extrabold text-xs sm:text-sm shadow-xs flex items-center gap-1.5 transition">
                             Save & Next <i class="fa-solid fa-chevron-right text-[10px]"></i>
                         </button>
                     </div>
                 </div>
             </div>
 
-            <aside class="w-full lg:w-80 bg-slate-50 flex flex-col max-h-[38vh] lg:max-h-full shrink-0">
+            <aside class="w-full lg:w-80 bg-[#f8fafc] flex flex-col max-h-[38vh] lg:max-h-full shrink-0">
                 <div class="p-2.5 sm:p-3 bg-white border-b border-slate-200 flex items-center gap-3">
-                    <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-blue-100 text-blue-900 flex items-center justify-center font-bold">
+                    <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-blue-100 text-blue-900 flex items-center justify-center font-bold border border-blue-200">
                         <i class="fa-solid fa-user"></i>
                     </div>
                     <div class="min-w-0">
@@ -404,19 +403,19 @@
                 </div>
 
                 <div class="p-2 sm:p-2.5 bg-slate-100 border-b border-slate-200 grid grid-cols-2 gap-1.5 text-[11px] font-semibold">
-                    <div class="flex items-center gap-1.5"><span class="w-4 h-4 rounded bg-green-600 text-white text-[10px] inline-flex items-center justify-center font-bold" id="cnt-answered">0</span> Answered</div>
-                    <div class="flex items-center gap-1.5"><span class="w-4 h-4 rounded bg-red-500 text-white text-[10px] inline-flex items-center justify-center font-bold" id="cnt-not-answered">0</span> Not Answered</div>
-                    <div class="flex items-center gap-1.5"><span class="w-4 h-4 rounded bg-slate-200 border border-slate-300 text-slate-700 text-[10px] inline-flex items-center justify-center font-bold" id="cnt-not-visited">0</span> Not Visited</div>
-                    <div class="flex items-center gap-1.5"><span class="w-4 h-4 rounded bg-purple-700 text-white text-[10px] inline-flex items-center justify-center font-bold" id="cnt-marked">0</span> Marked for Review</div>
+                    <div class="flex items-center gap-1.5"><span class="w-4 h-4 rounded-xs bg-green-600 text-white text-[10px] inline-flex items-center justify-center font-bold" id="cnt-answered">0</span> Answered</div>
+                    <div class="flex items-center gap-1.5"><span class="w-4 h-4 rounded-xs bg-red-600 text-white text-[10px] inline-flex items-center justify-center font-bold" id="cnt-not-answered">0</span> Not Answered</div>
+                    <div class="flex items-center gap-1.5"><span class="w-4 h-4 rounded-xs bg-slate-200 border border-slate-400 text-slate-800 text-[10px] inline-flex items-center justify-center font-bold" id="cnt-not-visited">0</span> Not Visited</div>
+                    <div class="flex items-center gap-1.5"><span class="w-4 h-4 rounded-xs bg-purple-700 text-white text-[10px] inline-flex items-center justify-center font-bold" id="cnt-marked">0</span> Marked for Review</div>
                 </div>
 
-                <div class="bg-blue-900 text-white px-3 py-1.5 text-xs font-bold tracking-wide">
+                <div class="bg-[#163a66] text-white px-3 py-1.5 text-xs font-bold tracking-wide">
                     CHOOSE A QUESTION (PALETTE)
                 </div>
                 <div id="question-palette-grid" class="p-2.5 sm:p-3 overflow-y-auto flex-1 flex flex-wrap content-start gap-1.5"></div>
 
-                <div class="p-2.5 bg-white border-t border-slate-200 shrink-0">
-                    <button onclick="confirmSubmitExam()" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs sm:text-sm shadow flex items-center justify-center gap-2 transition">
+                <div class="p-2.5 bg-white border-t border-slate-300 shrink-0">
+                    <button onclick="confirmSubmitExam()" class="w-full py-2.5 rounded-xs bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs sm:text-sm shadow-xs flex items-center justify-center gap-2 transition">
                         <i class="fa-solid fa-check-double"></i> SUBMIT TEST
                     </button>
                 </div>
@@ -424,75 +423,63 @@
         </div>
     </div>
 
-    <!-- RESULT VIEW -->
+    <!-- RESULT & SOLUTION REVIEW VIEW -->
     <div id="result-view" class="hidden flex-1 max-w-6xl w-full mx-auto px-3 sm:px-4 py-6 space-y-6">
         <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-5">
-            <div class="flex flex-wrap items-start justify-between gap-4 border-b border-slate-100 pb-4">
+            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
                 <div>
-                    <span class="text-xs font-extrabold uppercase px-2.5 py-1 rounded bg-blue-100 text-blue-900">CBT Score Card & Rank Analysis</span>
-                    <h2 id="res-test-title" class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-1.5">Test Title</h2>
-                    <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
-                        Candidate: <strong id="res-student-name" class="text-slate-800"></strong> (<span id="res-student-mobile" class="font-mono"></span>) • Submitted on <span id="res-date"></span>
+                    <span class="text-[11px] font-extrabold uppercase px-2.5 py-0.5 rounded bg-blue-100 text-blue-900">CBT Score Card</span>
+                    <h2 id="res-test-title" class="text-lg sm:text-2xl font-extrabold text-slate-900 mt-1">Test Title</h2>
+                    <p class="text-xs text-slate-500">
+                        Candidate: <strong id="res-student-name">Name</strong> (<span id="res-student-mobile" class="font-mono"></span>) • <span id="res-date"></span>
                     </p>
                 </div>
-                <div class="flex flex-wrap gap-2">
-                    <button onclick="goHome()" class="px-4 py-2 rounded-xl bg-blue-950 hover:bg-blue-900 text-white text-xs sm:text-sm font-bold flex items-center gap-1.5">
-                        <i class="fa-solid fa-home"></i> Back to Sets
-                    </button>
-                    <button onclick="window.print()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs sm:text-sm font-bold flex items-center gap-1.5">
-                        <i class="fa-solid fa-print"></i> Print / PDF
-                    </button>
-                </div>
+                <button onclick="goHome()" class="px-4 py-2 rounded-xl bg-blue-900 hover:bg-blue-950 text-white text-xs sm:text-sm font-bold">
+                    <i class="fa-solid fa-house mr-1"></i> Back to Sets
+                </button>
             </div>
 
-            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 text-center">
                 <div class="p-3.5 rounded-xl bg-blue-50 border border-blue-200">
-                    <div class="text-[11px] font-bold text-blue-800 uppercase">Net Score</div>
-                    <div id="res-net-score" class="text-2xl font-extrabold text-blue-950 mt-0.5">0</div>
-                    <div id="res-max-marks" class="text-[11px] text-blue-700">out of 100</div>
+                    <div class="text-[11px] font-bold text-blue-800">Net Score</div>
+                    <div id="res-net-score" class="text-xl sm:text-2xl font-extrabold text-blue-950 mt-0.5">0</div>
+                    <div id="res-max-marks" class="text-[11px] text-blue-700">out of 0</div>
                 </div>
                 <div class="p-3.5 rounded-xl bg-amber-50 border border-amber-200">
-                    <div class="text-[11px] font-bold text-amber-800 uppercase">Your Rank</div>
-                    <div id="res-rank" class="text-2xl font-extrabold text-amber-950 mt-0.5">#1</div>
+                    <div class="text-[11px] font-bold text-amber-800">Rank</div>
+                    <div id="res-rank" class="text-xl sm:text-2xl font-extrabold text-amber-950 mt-0.5">#1</div>
                     <div id="res-total-attempts" class="text-[11px] text-amber-700">of 1 attempt</div>
                 </div>
                 <div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200">
-                    <div class="text-[11px] font-bold text-emerald-800 uppercase">Correct</div>
-                    <div id="res-correct" class="text-2xl font-extrabold text-emerald-700 mt-0.5">0</div>
-                    <div class="text-[11px] text-emerald-600">Right answers</div>
+                    <div class="text-[11px] font-bold text-emerald-800">Correct</div>
+                    <div id="res-correct" class="text-xl sm:text-2xl font-extrabold text-emerald-900 mt-0.5">0</div>
                 </div>
                 <div class="p-3.5 rounded-xl bg-rose-50 border border-rose-200">
-                    <div class="text-[11px] font-bold text-rose-800 uppercase">Wrong</div>
-                    <div id="res-wrong" class="text-2xl font-extrabold text-rose-700 mt-0.5">0</div>
-                    <div class="text-[11px] text-rose-600">Negative applied</div>
+                    <div class="text-[11px] font-bold text-rose-800">Wrong</div>
+                    <div id="res-wrong" class="text-xl sm:text-2xl font-extrabold text-rose-900 mt-0.5">0</div>
                 </div>
                 <div class="p-3.5 rounded-xl bg-slate-100 border border-slate-200">
-                    <div class="text-[11px] font-bold text-slate-600 uppercase">Skipped</div>
-                    <div id="res-skipped" class="text-2xl font-extrabold text-slate-800 mt-0.5">0</div>
-                    <div class="text-[11px] text-slate-500">Unattempted</div>
+                    <div class="text-[11px] font-bold text-slate-700">Skipped</div>
+                    <div id="res-skipped" class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-0.5">0</div>
                 </div>
-                <div class="p-3.5 rounded-xl bg-purple-50 border border-purple-200">
-                    <div class="text-[11px] font-bold text-purple-800 uppercase">Accuracy</div>
-                    <div id="res-accuracy" class="text-2xl font-extrabold text-purple-900 mt-0.5">0%</div>
-                    <div class="text-[11px] text-purple-700">Precision rate</div>
+                <div class="p-3.5 rounded-xl bg-indigo-50 border border-indigo-200">
+                    <div class="text-[11px] font-bold text-indigo-800">Accuracy</div>
+                    <div id="res-accuracy" class="text-xl sm:text-2xl font-extrabold text-indigo-950 mt-0.5">0%</div>
                 </div>
             </div>
 
-            <div class="bg-emerald-50/70 border border-emerald-200 rounded-xl p-4 space-y-3">
-                <div class="flex items-center justify-between flex-wrap gap-2">
-                    <div class="flex items-center gap-2 text-emerald-950 font-extrabold text-sm">
-                        <i class="fa-brands fa-whatsapp text-emerald-600 text-lg"></i>
-                        <span>WhatsApp पर Result व पूरा Question Paper + Solutions भेजें</span>
-                    </div>
-                    <span class="text-[11px] text-emerald-800 font-semibold">Summary लिंक खुलती है और पूरा प्रश्न-पत्र Clipboard पर Copy होता है</span>
+            <div class="bg-emerald-50/80 border border-emerald-200 rounded-xl p-4 flex flex-wrap items-center justify-between gap-3">
+                <div class="text-xs text-emerald-950 space-y-0.5">
+                    <div class="font-extrabold text-sm"><i class="fa-brands fa-whatsapp text-emerald-600 mr-1"></i> Share Result & Question Paper on WhatsApp</div>
+                    <p>पूरा प्रश्न-पत्र व हल Clipboard पर कॉपी हो जाएगा ताकि आप WhatsApp में पेस्ट कर सकें।</p>
                 </div>
-                <div class="flex flex-col sm:flex-row gap-2.5">
-                    <input type="tel" id="wa-target-mobile" maxlength="10" oninput="this.value=this.value.replace(/[^0-9]/g,'')" placeholder="10-Digit WhatsApp No. (e.g. 9876543210)" class="sm:w-64 px-3.5 py-2 rounded-lg border border-emerald-300 bg-white text-sm font-bold focus:outline-none focus:ring-2 focus:ring-emerald-500">
-                    <button onclick="sendFullPaperOnWhatsApp()" class="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs sm:text-sm shadow flex items-center justify-center gap-2 transition">
-                        <i class="fa-solid fa-paper-plane"></i> Send Result & Copy Full Paper for WhatsApp
+                <div class="flex flex-wrap items-center gap-2">
+                    <input type="tel" id="wa-target-mobile" maxlength="10" oninput="this.value=this.value.replace(/[^0-9]/g,'')" placeholder="10-Digit WhatsApp No." class="w-44 px-3 py-2 rounded-lg border border-emerald-300 bg-white text-xs font-mono font-bold">
+                    <button onclick="sendFullPaperOnWhatsApp()" class="px-3.5 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold">
+                        Send on WhatsApp
                     </button>
-                    <button onclick="copyFullPaperText()" class="px-3.5 py-2 rounded-lg bg-white hover:bg-emerald-100 text-emerald-900 border border-emerald-300 font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition">
-                        <i class="fa-regular fa-copy"></i> Copy Full Paper Text
+                    <button onclick="copyFullPaperText()" class="px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold">
+                        Copy Full Paper Text
                     </button>
                 </div>
             </div>
@@ -514,7 +501,7 @@
         </div>
     </div>
 
-    <!-- ADMIN PANEL VIEW (ONLY ACCESSIBLE TO ADMIN) -->
+    <!-- ADMIN PANEL VIEW -->
     <div id="admin-view" class="hidden flex-1 max-w-7xl w-full mx-auto px-3 sm:px-4 py-6 space-y-6">
         <div class="bg-blue-950 text-white rounded-2xl p-5 flex flex-wrap items-center justify-between gap-4 shadow">
             <div>
@@ -526,6 +513,7 @@
                 <button onclick="switchAdminTab('create')" id="tab-btn-create" class="px-4 py-2 rounded-xl bg-amber-400 text-blue-950 font-extrabold text-xs sm:text-sm">+ नया सेट / प्रश्न जोड़ें</button>
                 <button onclick="switchAdminTab('manage')" id="tab-btn-manage" class="px-4 py-2 rounded-xl bg-blue-800 hover:bg-blue-700 text-white font-bold text-xs sm:text-sm">सभी सेट (Edit / Backup)</button>
                 <button onclick="switchAdminTab('results')" id="tab-btn-results" class="px-4 py-2 rounded-xl bg-blue-800 hover:bg-blue-700 text-white font-bold text-xs sm:text-sm">Student Results & Ranks</button>
+                <button onclick="switchAdminTab('security')" id="tab-btn-security" class="px-4 py-2 rounded-xl bg-blue-800 hover:bg-blue-700 text-white font-bold text-xs sm:text-sm"><i class="fa-solid fa-key mr-1"></i>Admin ID & Password</button>
                 <button onclick="goHome()" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-xs sm:text-sm">Home</button>
             </div>
         </div>
@@ -672,53 +660,64 @@
             </div>
             <div id="admin-results-table" class="overflow-x-auto"></div>
         </div>
+
+        <div id="admin-tab-security" class="hidden bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-5">
+            <div class="border-b border-slate-100 pb-3">
+                <h3 class="text-lg font-extrabold text-slate-900"><i class="fa-solid fa-user-lock text-amber-500 mr-1.5"></i> Admin ID और Password बदलें</h3>
+                <p class="text-xs text-slate-500 mt-0.5">यहाँ से अपनी नई Admin ID और नया Password सेट करें। यह इसी ब्राउज़र पर सुरक्षित रूप से सेव हो जाएगा।</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-2xl">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">वर्तमान Password *</label>
+                    <input type="password" id="sec-current-pass" placeholder="वर्तमान Password डालें" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold">
+                </div>
+                <div class="hidden md:block"></div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">नई Admin ID *</label>
+                    <input type="text" id="sec-new-id" placeholder="नई Admin ID लिखें" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">नया Password *</label>
+                    <input type="password" id="sec-new-pass" placeholder="नया Password (कम से कम 4 अक्षर)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">नया Password दोबारा लिखें *</label>
+                    <input type="password" id="sec-confirm-pass" placeholder="नया Password कन्फर्म करें" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold">
+                </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3 pt-1">
+                <button onclick="updateAdminCredentials()" class="px-5 py-2.5 rounded-xl bg-blue-950 hover:bg-blue-900 text-white font-extrabold text-xs sm:text-sm shadow flex items-center gap-2">
+                    <i class="fa-solid fa-floppy-disk text-amber-400"></i> Save New Admin ID & Password
+                </button>
+                <button onclick="resetAdminCredentialsDefault()" class="px-4 py-2.5 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-700 font-bold text-xs sm:text-sm">
+                    Reset Default
+                </button>
+            </div>
+        </div>
     </div>
 
     <!-- MODALS -->
     <div id="student-login-modal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
         <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4">
             <div class="flex items-center justify-between border-b border-slate-100 pb-3">
-                <h3 class="text-lg font-extrabold text-blue-950">Candidate CBT Verification</h3>
+                <h3 class="text-lg font-extrabold text-blue-950"><i class="fa-solid fa-user-graduate text-emerald-600 mr-1.5"></i> Student Details</h3>
                 <button onclick="closeModal('student-login-modal')" class="text-slate-400 hover:text-slate-700"><i class="fa-solid fa-xmark text-lg"></i></button>
             </div>
-            <p class="text-xs text-slate-600">
-                परीक्षा शुरू करने के लिए अपना नाम और 10 अंकों का मोबाइल नंबर दर्ज करें। आपका स्कोर और रैंक इसी विवरण से सेव होगा।
-            </p>
             <div class="space-y-3">
                 <div>
-                    <label class="block text-xs font-bold text-slate-700 mb-1">पूरा नाम (Student Name) *</label>
-                    <input type="text" id="stu-name-input" placeholder="अपना नाम लिखें" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-blue-600">
+                    <label class="block text-xs font-bold text-slate-700 mb-1">पूरा नाम *</label>
+                    <input type="text" id="stu-name-input" placeholder="अपना नाम लिखें" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold">
                 </div>
                 <div>
-                    <label class="block text-xs font-bold text-slate-700 mb-1">मोबाइल नंबर (10-Digit Mobile) *</label>
-                    <input type="tel" id="stu-mobile-input" maxlength="10" oninput="this.value=this.value.replace(/[^0-9]/g,'')" placeholder="10 अंकों का मोबाइल नंबर" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-mono font-bold focus:outline-none focus:ring-2 focus:ring-blue-600">
+                    <label class="block text-xs font-bold text-slate-700 mb-1">10 अंकों का मोबाइल नंबर *</label>
+                    <input type="tel" id="stu-mobile-input" maxlength="10" oninput="this.value=this.value.replace(/[^0-9]/g,'')" placeholder="मोबाइल नंबर" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-mono font-bold">
                 </div>
+                <button onclick="proceedWithStudentLogin()" class="w-full py-2.5 rounded-xl bg-blue-900 hover:bg-blue-950 text-white font-extrabold text-sm shadow">
+                    Start CBT Exam
+                </button>
             </div>
-            <button onclick="proceedWithStudentLogin()" class="w-full py-3 rounded-xl bg-blue-900 hover:bg-blue-950 text-white font-extrabold text-sm shadow flex items-center justify-center gap-2">
-                <span>Continue to Exam</span> <i class="fa-solid fa-arrow-right"></i>
-            </button>
-        </div>
-    </div>
-
-    <div id="admin-login-modal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
-        <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl space-y-4">
-            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
-                <h3 class="text-lg font-extrabold text-blue-950"><i class="fa-solid fa-user-shield text-amber-500 mr-1.5"></i> Admin Login</h3>
-                <button onclick="closeModal('admin-login-modal')" class="text-slate-400 hover:text-slate-700"><i class="fa-solid fa-xmark text-lg"></i></button>
-            </div>
-            <div class="space-y-3">
-                <div>
-                    <label class="block text-xs font-bold text-slate-700 mb-1">Admin ID</label>
-                    <input type="text" id="adm-id-input" placeholder="Admin ID" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm font-semibold">
-                </div>
-                <div>
-                    <label class="block text-xs font-bold text-slate-700 mb-1">Password</label>
-                    <input type="password" id="adm-pass-input" placeholder="••••••••" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm font-semibold">
-                </div>
-            </div>
-            <button onclick="verifyAdminLogin()" class="w-full py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-blue-950 font-extrabold text-sm shadow">
-                Login to Admin Panel
-            </button>
         </div>
     </div>
 
@@ -728,51 +727,143 @@
                 <h3 class="text-lg font-extrabold text-blue-950"><i class="fa-solid fa-key text-amber-500 mr-1.5"></i> CBT Test Pass</h3>
                 <button onclick="closeModal('pass-modal')" class="text-slate-400 hover:text-slate-700"><i class="fa-solid fa-xmark text-lg"></i></button>
             </div>
-            <div id="pass-status-box" class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs space-y-1"></div>
-            <div class="space-y-2.5">
-                <label class="block text-xs font-bold text-slate-700">Pass Code दर्ज करें</label>
-                <input type="text" id="pass-code-input" placeholder="Enter Pass Code (e.g. SAVITRI2026)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-bold uppercase">
-                <button onclick="activatePassCode()" class="w-full py-2.5 rounded-xl bg-blue-900 hover:bg-blue-950 text-white font-extrabold text-sm">
-                    Activate Pass Now
+            <div id="pass-status-box" class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs"></div>
+            <div class="flex gap-2">
+                <input type="text" id="pass-code-input" placeholder="Enter Pass Code" class="flex-1 px-3.5 py-2 rounded-xl border border-slate-300 text-sm font-mono font-bold uppercase">
+                <button onclick="activatePassCode()" class="px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-blue-950 text-xs font-extrabold">Activate</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="admin-login-modal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                <h3 class="text-lg font-extrabold text-blue-950"><i class="fa-solid fa-user-shield text-amber-500 mr-1.5"></i> Admin Login</h3>
+                <button onclick="closeModal('admin-login-modal')" class="text-slate-400 hover:text-slate-700"><i class="fa-solid fa-xmark text-lg"></i></button>
+            </div>
+            <div class="space-y-3">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Admin ID</label>
+                    <input type="text" id="adm-id-input" placeholder="Admin ID" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Password</label>
+                    <input type="password" id="adm-pass-input" placeholder="Password" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold">
+                </div>
+                <button onclick="verifyAdminLogin()" class="w-full py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-blue-950 font-extrabold text-sm shadow">
+                    Login to Admin Panel
                 </button>
             </div>
         </div>
     </div>
 
+    <div id="edit-question-modal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-2xl w-full p-6 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                <h3 class="text-lg font-extrabold text-blue-950"><i class="fa-solid fa-pen-to-square text-amber-500 mr-1.5"></i> प्रश्न बदलें (Edit Question <span id="edit-q-num">1</span>)</h3>
+                <button onclick="closeModal('edit-question-modal')" class="text-slate-400 hover:text-slate-700"><i class="fa-solid fa-xmark text-lg"></i></button>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">प्रश्न (हिन्दी)</label>
+                    <textarea id="eq-hi" rows="2" class="w-full p-2.5 rounded-lg border border-slate-300 text-xs sm:text-sm"></textarea>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Question (English)</label>
+                    <textarea id="eq-en" rows="2" class="w-full p-2.5 rounded-lg border border-slate-300 text-xs sm:text-sm"></textarea>
+                </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Option A (HI)</label>
+                    <input type="text" id="eq-oa-hi" class="w-full p-2 rounded-lg border border-slate-300 text-xs">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Option A (EN)</label>
+                    <input type="text" id="eq-oa-en" class="w-full p-2 rounded-lg border border-slate-300 text-xs">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Option B (HI)</label>
+                    <input type="text" id="eq-ob-hi" class="w-full p-2 rounded-lg border border-slate-300 text-xs">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Option B (EN)</label>
+                    <input type="text" id="eq-ob-en" class="w-full p-2 rounded-lg border border-slate-300 text-xs">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Option C (HI)</label>
+                    <input type="text" id="eq-oc-hi" class="w-full p-2 rounded-lg border border-slate-300 text-xs">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Option C (EN)</label>
+                    <input type="text" id="eq-oc-en" class="w-full p-2 rounded-lg border border-slate-300 text-xs">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Option D (HI)</label>
+                    <input type="text" id="eq-od-hi" class="w-full p-2 rounded-lg border border-slate-300 text-xs">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Option D (EN)</label>
+                    <input type="text" id="eq-od-en" class="w-full p-2 rounded-lg border border-slate-300 text-xs">
+                </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 items-center">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">सही उत्तर (Correct Option)</label>
+                    <select id="eq-ans" class="w-full p-2 rounded-lg border border-slate-300 text-xs font-bold">
+                        <option value="A">Option A</option>
+                        <option value="B">Option B</option>
+                        <option value="C">Option C</option>
+                        <option value="D">Option D</option>
+                    </select>
+                </div>
+                <div class="sm:col-span-2">
+                    <label class="block text-xs font-bold text-slate-700 mb-1">व्याख्या / Solution</label>
+                    <input type="text" id="eq-exp" class="w-full p-2 rounded-lg border border-slate-300 text-xs">
+                </div>
+            </div>
+            <div class="flex justify-end gap-2 pt-2">
+                <button onclick="closeModal('edit-question-modal')" class="px-4 py-2 rounded-lg border border-slate-300 text-xs font-bold text-slate-700">Cancel</button>
+                <button onclick="saveEditedDraftQuestion()" class="px-5 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold">Save Question</button>
+            </div>
+        </div>
+    </div>
+
     <script>
-        const ADMIN_CREDENTIALS = { id: "admin", pass: "savitri@123" };
+        const DEFAULT_ADMIN_CREDENTIALS = { id: "admin", pass: "savitri@123" };
+        let ADMIN_CREDENTIALS = loadSavedAdminCredentials();
         const VALID_PASS_CODES = ["SAVITRI2026", "RAILWAY100", "CBTFREE", "LIBRARYPASS"];
 
         const EXAM_BOARD_CONFIG = {
             "Railway": {
-                icon: "fa-train-subway",
+                icon: "fa-train",
                 color: "blue",
                 tagline: "NTPC • Group D • ALP • RPF • JE",
                 subExams: ["सभी परीक्षाएं (All)", "RRB NTPC", "RRB Group D", "RRB ALP / Tech", "RPF SI / Constable", "RRB JE"]
             },
             "SSC": {
-                icon: "fa-building-columns",
+                icon: "fa-landmark",
                 color: "indigo",
                 tagline: "CGL • CHSL • MTS • GD • CPO",
-                subExams: ["सभी परीक्षाएं (All)", "SSC CGL", "SSC CHSL", "SSC MTS", "SSC GD Constable", "SSC CPO"]
+                subExams: ["सभी परीक्षाएं (All)", "SSC CGL", "SSC CHSL", "SSC MTS", "SSC GD", "SSC CPO"]
             },
             "Banking": {
-                icon: "fa-landmark",
+                icon: "fa-building-columns",
                 color: "emerald",
-                tagline: "IBPS PO/Clerk • SBI • RRB PO/Clerk",
-                subExams: ["सभी परीक्षाएं (All)", "IBPS PO", "IBPS Clerk", "SBI PO / Clerk", "RRB PO / Clerk", "RBI Assistant"]
+                tagline: "IBPS PO/Clerk • SBI • RRB",
+                subExams: ["सभी परीक्षाएं (All)", "IBPS PO", "IBPS Clerk", "SBI PO / Clerk", "RRB PO / Clerk"]
             },
             "State Exam": {
                 icon: "fa-map-location-dot",
                 color: "purple",
-                tagline: "BSSC • BPSC • UPPSC • Police • SI",
-                subExams: ["सभी परीक्षाएं (All)", "Bihar SSC / SI", "UP Police / SI", "JSSC / State CGL", "MP / Rajasthan Exam", "State Teacher / TET"]
+                tagline: "BPSC • UPPSC • Bihar/UP Police",
+                subExams: ["सभी परीक्षाएं (All)", "Bihar Police / SI", "BPSC", "UP Police / SI", "UPPSC"]
             },
             "Other Exams": {
-                icon: "fa-file-lines",
+                icon: "fa-layer-group",
                 color: "amber",
-                tagline: "Current Affairs • Static GK • Practice",
-                subExams: ["सभी परीक्षाएं (All)", "Current Affairs Special", "General Awareness", "Computer & Science", "Mixed Mock Series"]
+                tagline: "Current Affairs • GK • Practice",
+                subExams: ["सभी परीक्षाएं (All)", "Current Affairs Special", "General Awareness", "State TET / Others"]
             }
         };
 
@@ -879,13 +970,69 @@
             }
         ];
 
+        function loadSavedAdminCredentials() {
+            try {
+                const raw = localStorage.getItem("savitri_admin_creds");
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (parsed && parsed.id && parsed.pass) {
+                        return { id: String(parsed.id).trim(), pass: String(parsed.pass) };
+                    }
+                }
+            } catch (_) {}
+            return { ...DEFAULT_ADMIN_CREDENTIALS };
+        }
+
+        function populateSecurityForm() {
+            const curPassEl = document.getElementById("sec-current-pass");
+            const newIdEl = document.getElementById("sec-new-id");
+            const newPassEl = document.getElementById("sec-new-pass");
+            const confPassEl = document.getElementById("sec-confirm-pass");
+            if (curPassEl) curPassEl.value = "";
+            if (newIdEl) newIdEl.value = ADMIN_CREDENTIALS.id;
+            if (newPassEl) newPassEl.value = "";
+            if (confPassEl) confPassEl.value = "";
+        }
+
+        function updateAdminCredentials() {
+            const currentPass = document.getElementById("sec-current-pass").value;
+            const newId = document.getElementById("sec-new-id").value.trim();
+            const newPass = document.getElementById("sec-new-pass").value;
+            const confirmPass = document.getElementById("sec-confirm-pass").value;
+
+            if (currentPass !== ADMIN_CREDENTIALS.pass) {
+                return showToast("वर्तमान Password गलत है!", "error");
+            }
+            if (!newId) {
+                return showToast("कृपया नई Admin ID दर्ज करें।", "error");
+            }
+            if (!newPass || newPass.length < 4) {
+                return showToast("नया Password कम से कम 4 अक्षरों का होना चाहिए।", "error");
+            }
+            if (newPass !== confirmPass) {
+                return showToast("नया Password और Confirm Password मेल नहीं खा रहे हैं।", "error");
+            }
+
+            ADMIN_CREDENTIALS = { id: newId, pass: newPass };
+            localStorage.setItem("savitri_admin_creds", JSON.stringify(ADMIN_CREDENTIALS));
+            populateSecurityForm();
+            showToast("नई Admin ID और Password सफलतापूर्वक सेव हो गए हैं!", "success");
+        }
+
+        function resetAdminCredentialsDefault() {
+            ADMIN_CREDENTIALS = { ...DEFAULT_ADMIN_CREDENTIALS };
+            localStorage.removeItem("savitri_admin_creds");
+            populateSecurityForm();
+            showToast("Admin ID और Password डिफ़ॉल्ट पर रीसेट हो गए हैं।", "info");
+        }
+
         let db = null;
         let isCloudReady = false;
         let testSets = [];
         let allResults = [];
         let draftQuestions = [];
         let editingSetId = null;
-
+        let editingQuestionIdx = null;
         let selectedBoard = "Railway";
         let selectedSubExam = "सभी परीक्षाएं (All)";
         let selectedSetType = "सभी (All)";
@@ -1425,7 +1572,7 @@
         function updateStudentUI() {
             const navLabel = document.getElementById("student-nav-label");
             if (navLabel) {
-                navLabel.textContent = currentStudent?.name ? currentStudent.name.split(" ")[0] : "Student Panel";
+                navLabel.textContent = "My Results";
             }
         }
 
@@ -1937,7 +2084,7 @@
         }
 
         function switchAdminTab(tab) {
-            ["create", "manage", "results"].forEach(t => {
+            ["create", "manage", "results", "security"].forEach(t => {
                 document.getElementById(`admin-tab-${t}`).classList.toggle("hidden", t !== tab);
                 const btn = document.getElementById(`tab-btn-${t}`);
                 if (t === tab) {
@@ -1949,6 +2096,7 @@
 
             if (tab === "manage") renderAdminSetsTable();
             if (tab === "results") renderAdminResultsTable();
+            if (tab === "security") populateSecurityForm();
         }
 
         function populateAdminFormDropdowns() {
@@ -2084,11 +2232,77 @@
                 <div class="p-3 flex items-start justify-between gap-3 bg-white text-xs">
                     <div class="space-y-1">
                         <div class="font-bold text-slate-900">Q${i + 1}. ${q.q_hi || q.q_en}</div>
+                        <div class="text-[11px] text-slate-600">
+                            (A) ${q.options?.[0]?.hi || q.options?.[0]?.en || ""} •
+                            (B) ${q.options?.[1]?.hi || q.options?.[1]?.en || ""} •
+                            (C) ${q.options?.[2]?.hi || q.options?.[2]?.en || ""} •
+                            (D) ${q.options?.[3]?.hi || q.options?.[3]?.en || ""}
+                        </div>
                         <div class="text-[11px] text-emerald-700 font-bold">Ans: ${q.ans} ${q.exp ? `• ${q.exp}` : ""}</div>
                     </div>
-                    <button onclick="removeDraftQuestion(${i})" class="text-rose-600 hover:text-rose-800 font-bold px-2 py-1"><i class="fa-solid fa-trash"></i></button>
+                    <div class="flex items-center gap-1.5 shrink-0">
+                        <button onclick="openEditDraftQuestionModal(${i})" class="px-2.5 py-1 rounded bg-blue-100 hover:bg-blue-200 text-blue-900 font-bold text-[11px]">
+                            <i class="fa-solid fa-pen mr-1"></i>Edit
+                        </button>
+                        <button onclick="removeDraftQuestion(${i})" class="text-rose-600 hover:text-rose-800 font-bold px-2 py-1">
+                            <i class="fa-solid fa-trash"></i>
+                        </button>
+                    </div>
                 </div>
             `).join("");
+        }
+
+        function openEditDraftQuestionModal(idx) {
+            const q = draftQuestions[idx];
+            if (!q) return;
+            editingQuestionIdx = idx;
+            document.getElementById("edit-q-num").textContent = idx + 1;
+            document.getElementById("eq-hi").value = q.q_hi || "";
+            document.getElementById("eq-en").value = q.q_en || "";
+            document.getElementById("eq-oa-hi").value = q.options?.[0]?.hi || "";
+            document.getElementById("eq-oa-en").value = q.options?.[0]?.en || "";
+            document.getElementById("eq-ob-hi").value = q.options?.[1]?.hi || "";
+            document.getElementById("eq-ob-en").value = q.options?.[1]?.en || "";
+            document.getElementById("eq-oc-hi").value = q.options?.[2]?.hi || "";
+            document.getElementById("eq-oc-en").value = q.options?.[2]?.en || "";
+            document.getElementById("eq-od-hi").value = q.options?.[3]?.hi || "";
+            document.getElementById("eq-od-en").value = q.options?.[3]?.en || "";
+            document.getElementById("eq-ans").value = (q.ans || "A").toUpperCase();
+            document.getElementById("eq-exp").value = q.exp || "";
+            document.getElementById("edit-question-modal").classList.remove("hidden");
+        }
+
+        function saveEditedDraftQuestion() {
+            if (editingQuestionIdx === null || !draftQuestions[editingQuestionIdx]) return;
+            const qHi = document.getElementById("eq-hi").value.trim();
+            const qEn = document.getElementById("eq-en").value.trim();
+            const oaHi = document.getElementById("eq-oa-hi").value.trim();
+            const oaEn = document.getElementById("eq-oa-en").value.trim() || oaHi;
+            const obHi = document.getElementById("eq-ob-hi").value.trim();
+            const obEn = document.getElementById("eq-ob-en").value.trim() || obHi;
+            const ocHi = document.getElementById("eq-oc-hi").value.trim();
+            const ocEn = document.getElementById("eq-oc-en").value.trim() || ocHi;
+            const odHi = document.getElementById("eq-od-hi").value.trim();
+            const odEn = document.getElementById("eq-od-en").value.trim() || odHi;
+            const ans = document.getElementById("eq-ans").value;
+            const exp = document.getElementById("eq-exp").value.trim();
+
+            draftQuestions[editingQuestionIdx] = {
+                q_hi: qHi,
+                q_en: qEn,
+                options: [
+                    { hi: oaHi, en: oaEn },
+                    { hi: obHi, en: obEn },
+                    { hi: ocHi, en: ocEn },
+                    { hi: odHi, en: odEn }
+                ],
+                ans,
+                exp
+            };
+            editingQuestionIdx = null;
+            closeModal("edit-question-modal");
+            renderDraftQuestionsPreview();
+            showToast("प्रश्न अपडेट हो गया! सेट सेव करने के लिए 'Update Test Set' दबाएं।", "success");
         }
 
         function resetCreateForm() {
