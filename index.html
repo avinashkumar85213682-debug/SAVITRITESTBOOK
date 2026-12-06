@@ -232,10 +232,13 @@
                         <i class="fa-solid fa-sitemap mr-1"></i> Exam & Subject Hierarchy
                     </span>
                     <h3 class="text-base sm:text-lg font-extrabold text-slate-900 mt-1">
-                        अपना Exam Board चुनें — बोर्ड के अंदर Sub-Exam और Test Type (Full / Half / Chapterwise / Subject) खुलेंगे
+                        अपना Exam Board चुनें — बोर्ड के अंदर Sub-Exam और Test Type (Full / Half / Chapterwise / Subject / Current Affairs) खुलेंगे
                     </h3>
                 </div>
-                <div class="flex items-center gap-2">
+                <div class="flex flex-wrap items-center gap-2">
+                    <button type="button" onclick="markBulkSetsAsPYQ()" class="px-3 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-300 text-amber-950 text-xs font-bold transition" title="पुराने/अपलोड किए गए सेट्स को Previous Year (PYQ) सेक्शन में अलग करें">
+                        <i class="fa-solid fa-clock-rotate-left mr-1"></i> Tag Old Sets as PYQ
+                    </button>
                     <button type="button" onclick="syncLocalSetsToCloud()" class="px-3 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-800 text-xs font-bold transition" title="इस ब्राउज़र के सभी सेट को Cloud से जोड़ें">
                         <i class="fa-solid fa-cloud-arrow-up mr-1"></i> Sync Sets
                     </button>
@@ -291,6 +294,11 @@
                 <span id="sets-section-heading">उपलब्ध प्रैक्टिस सेट (Available CBT Sets)</span>
             </h3>
             <div class="flex flex-wrap items-center gap-2">
+                <select id="filter-source" onchange="syncDropdownToState('source', this.value)" class="px-3.5 py-2 rounded-xl border border-amber-300 bg-amber-50/70 text-xs sm:text-sm font-bold text-amber-950 focus:outline-none focus:ring-2 focus:ring-amber-500">
+                    <option value="ALL">सभी सेट (PYQ + New Mock)</option>
+                    <option value="PYQ">केवल Previous Year (PYQ)</option>
+                    <option value="NEW">केवल New / Mock सेट</option>
+                </select>
                 <select id="filter-access" onchange="renderTestCards()" class="px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500">
                     <option value="ALL">सभी सेट (Free + Paid)</option>
                     <option value="FREE">केवल Free Demo सेट</option>
@@ -300,13 +308,13 @@
                     <option value="ALL">सभी परीक्षाएं (All Exams)</option>
                 </select>
                 <select id="filter-format" onchange="syncDropdownToState('format', this.value)" class="px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500">
-                    <option value="ALL">सभी प्रकार (Full / Half / Chapter / Subject)</option>
+                    <option value="ALL">सभी प्रकार (Full / Half / Chapter / Subject / CA)</option>
                 </select>
             </div>
         </div>
 
         <!-- Available Test Sets Grid -->
-        <div id="test-sets-grid" class="hidden grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div id="test-sets-grid" class="hidden space-y-8">
             <!-- Dynamically populated -->
         </div>
     </main>
@@ -841,6 +849,14 @@
                                     </select>
                                 </div>
                             </div>
+
+                            <div class="grid grid-cols-1 gap-2 pt-1 border-t border-blue-200/70">
+                                <label class="block text-xs font-bold text-amber-950">5. Set Category Tag (Previous Year या New Mock)</label>
+                                <select id="new-test-source" class="w-full px-3 py-2 rounded-xl border border-amber-300 text-sm bg-amber-50/70 font-bold text-amber-950">
+                                    <option value="PYQ">Previous Year Question (PYQ)</option>
+                                    <option value="NEW">New / Practice Mock Set</option>
+                                </select>
+                            </div>
                         </div>
 
                         <div class="grid grid-cols-3 gap-2.5">
@@ -1181,6 +1197,7 @@
             'Only Math',
             'Only Reasoning',
             'Only GS',
+            'Current Affairs',
             'Only English'
         ];
 
@@ -1192,6 +1209,7 @@
                 examBoard: 'Railway',
                 category: 'RRB NTPC',
                 setFormat: 'Full Set',
+                setSource: 'PYQ',
                 accessType: 'FREE',
                 duration: 10,
                 marksPerQ: 1,
@@ -1266,6 +1284,7 @@
                 examBoard: 'Railway',
                 category: 'RRB ALP / Tech',
                 setFormat: 'Only GS',
+                setSource: 'PYQ',
                 accessType: 'PAID',
                 duration: 12,
                 marksPerQ: 1,
@@ -1355,6 +1374,7 @@
         let selectedBoard = 'ALL';
         let selectedSubExam = 'ALL';
         let selectedFormat = 'ALL';
+        let selectedSource = 'ALL';
         let customSubExamsMap = {};
         let customSetFormats = [];
 
@@ -1395,6 +1415,17 @@
             return 'Railway';
         }
 
+        function inferSetSource(item) {
+            if (item && (item.setSource === 'PYQ' || item.setSource === 'NEW')) {
+                return item.setSource;
+            }
+            const t = String(item?.title || '').toLowerCase();
+            if (t.includes('pyq') || t.includes('previous') || t.includes('shift') || t.includes('rrb') || t.includes('2025') || t.includes('2026')) {
+                return 'PYQ';
+            }
+            return 'PYQ';
+        }
+
         // Auto-repair shifted blood-relation/comma-split questions in existing sets
         function repairShiftedQuestion(q) {
             if (!q || !Array.isArray(q.options) || q.options.length < 4) return q;
@@ -1426,6 +1457,7 @@
                 ...s,
                 examBoard: inferredBoard === 'Other Exams' && !s.category ? 'Railway' : inferredBoard,
                 setFormat: s.setFormat || 'Full Set',
+                setSource: inferSetSource(s),
                 questions: fixedQuestions
             };
         }
@@ -1530,6 +1562,18 @@
                 const toggleEl = document.getElementById('toggle-free-demo');
                 if (toggleEl) toggleEl.checked = allowFreeDemo;
             }
+        }
+
+        async function markBulkSetsAsPYQ() {
+            testSets = testSets.map(s => normalizeTestSet({ ...s, setSource: 'PYQ' }));
+            localStorage.setItem('sdl_test_sets_v2', JSON.stringify(testSets));
+            if (db) {
+                for (const s of testSets) {
+                    await db.collection('testSets').doc(s.id).set({ setSource: 'PYQ' }, { merge: true }).catch(() => {});
+                }
+            }
+            renderTestCards();
+            showToast(`सभी ${testSets.length} सेट को "Previous Year (PYQ)" सेक्शन में अलग कर दिया गया है!`, 'success');
         }
 
         let listenersAttached = false;
@@ -1784,6 +1828,8 @@
                 }
             } else if (kind === 'format') {
                 selectedFormat = val;
+            } else if (kind === 'source') {
+                selectedSource = val;
             }
             renderHierarchySelectors();
             renderTestCards();
@@ -1793,12 +1839,15 @@
             selectedBoard = 'ALL';
             selectedSubExam = 'ALL';
             selectedFormat = 'ALL';
+            selectedSource = 'ALL';
             const catSelect = document.getElementById('filter-category');
             const fmtSelect = document.getElementById('filter-format');
             const accSelect = document.getElementById('filter-access');
+            const srcSelect = document.getElementById('filter-source');
             if (catSelect) catSelect.value = 'ALL';
             if (fmtSelect) fmtSelect.value = 'ALL';
             if (accSelect) accSelect.value = 'ALL';
+            if (srcSelect) srcSelect.value = 'ALL';
             renderHierarchySelectors();
             renderTestCards();
         }
@@ -1937,7 +1986,7 @@
             }).join('');
 
             if (fmtDropdown) {
-                fmtDropdown.innerHTML = `<option value="ALL">सभी प्रकार (Full / Half / Chapter / Subject)</option>` +
+                fmtDropdown.innerHTML = `<option value="ALL">सभी प्रकार (Full / Half / Chapter / Subject / CA)</option>` +
                     formats.map(fmt => `<option value="${fmt}" ${selectedFormat === fmt ? 'selected' : ''}>${fmt}</option>`).join('');
             }
         }
@@ -2141,11 +2190,71 @@
             modal.classList.remove('flex');
         }
 
-        // 7. TEST CARDS & START MODAL (WITH QUICK ADMIN EDIT BUTTON)
+        // 7. TEST CARDS & START MODAL (SEPARATED BY PREVIOUS YEAR vs NEW MOCK)
+        function buildSetCardHtml(rawSet) {
+            const set = normalizeTestSet(rawSet);
+            const isFree = set.accessType === 'FREE';
+            const isPyq = set.setSource === 'PYQ';
+
+            const badgeHtml = isFree
+                ? `<span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-extrabold"><i class="fa-solid fa-unlock mr-1"></i>FREE DEMO</span>`
+                : `<span class="px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 text-[11px] font-extrabold"><i class="fa-solid fa-crown mr-1"></i>PAID PASS</span>`;
+
+            const sourcePill = isPyq
+                ? `<span class="px-2 py-0.5 rounded-md bg-amber-100 text-amber-900 border border-amber-300 text-[10px] font-extrabold"><i class="fa-solid fa-clock-rotate-left mr-0.5"></i>PYQ</span>`
+                : `<span class="px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-900 border border-emerald-300 text-[10px] font-extrabold">NEW MOCK</span>`;
+
+            const adminQuickBar = isAdminLoggedIn ? `
+                <div class="mb-3 pb-2.5 border-b border-amber-200 flex items-center justify-between gap-2">
+                    <span class="text-[11px] font-bold text-amber-800"><i class="fa-solid fa-wrench mr-1"></i>Admin Control:</span>
+                    <button onclick="openEditSetMode('${set.id}')" class="px-3 py-1 rounded-lg bg-amber-400 hover:bg-amber-300 text-blue-950 text-xs font-extrabold shadow-2xs transition flex items-center gap-1">
+                        <i class="fa-solid fa-pen-to-square"></i> Edit Name / + प्रश्न जोड़ें
+                    </button>
+                </div>
+            ` : '';
+
+            return `
+                <div class="bg-white rounded-2xl shadow-sm hover:shadow-md border ${isAdminLoggedIn ? 'border-amber-300' : 'border-slate-200'} p-5 flex flex-col justify-between transition">
+                    <div>
+                        ${adminQuickBar}
+                        <div class="flex flex-wrap items-center justify-between gap-1.5 mb-3">
+                            <div class="flex flex-wrap items-center gap-1.5">
+                                ${sourcePill}
+                                <span class="px-2 py-0.5 rounded-md bg-slate-800 text-amber-300 text-[10px] font-extrabold uppercase">${set.examBoard}</span>
+                                <span class="px-2.5 py-0.5 rounded-lg bg-blue-950 text-white text-[11px] font-bold">${set.category}</span>
+                                <span class="px-2 py-0.5 rounded-md bg-indigo-50 text-indigo-800 border border-indigo-200 text-[10px] font-extrabold">${set.setFormat}</span>
+                            </div>
+                            ${badgeHtml}
+                        </div>
+                        <h4 class="font-extrabold text-slate-900 text-base sm:text-lg leading-snug mb-3">${set.title}</h4>
+                        <div class="grid grid-cols-3 gap-2 bg-slate-50 p-2.5 rounded-xl border border-slate-100 text-center text-xs mb-4">
+                            <div>
+                                <span class="text-slate-400 block text-[11px]">Questions</span>
+                                <strong class="text-slate-800">${set.questions.length}</strong>
+                            </div>
+                            <div class="border-x border-slate-200">
+                                <span class="text-slate-400 block text-[11px]">Time</span>
+                                <strong class="text-slate-800">${set.duration} Min</strong>
+                            </div>
+                            <div>
+                                <span class="text-slate-400 block text-[11px]">Marking</span>
+                                <strong class="text-red-600">${set.negativeMark > 0 ? '1/3 Neg.' : 'No Neg.'}</strong>
+                            </div>
+                        </div>
+                    </div>
+                    <button onclick="openStartModal('${set.id}')" class="w-full py-2.5 rounded-xl ${isFree ? 'bg-blue-700 hover:bg-blue-800' : 'bg-slate-900 hover:bg-blue-900'} text-white font-bold text-sm shadow-xs transition flex items-center justify-center gap-2">
+                        <span>${isFree ? 'Attempt CBT Test' : 'Unlock with CBT Pass'}</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            `;
+        }
+
         function renderTestCards() {
             const grid = document.getElementById('test-sets-grid');
             const toolbar = document.getElementById('sets-section-toolbar');
             const accessFilter = document.getElementById('filter-access')?.value || 'ALL';
+            const sourceFilter = selectedSource !== 'ALL' ? selectedSource : (document.getElementById('filter-source')?.value || 'ALL');
             const catFilter = selectedSubExam !== 'ALL' ? selectedSubExam : (document.getElementById('filter-category')?.value || 'ALL');
             const fmtFilter = selectedFormat !== 'ALL' ? selectedFormat : (document.getElementById('filter-format')?.value || 'ALL');
             const headingEl = document.getElementById('sets-section-heading');
@@ -2155,7 +2264,7 @@
                 adminStrip.classList.toggle('hidden', !isAdminLoggedIn);
             }
 
-            const hasSelection = (selectedBoard && selectedBoard !== 'ALL') || catFilter !== 'ALL' || fmtFilter !== 'ALL' || accessFilter !== 'ALL';
+            const hasSelection = (selectedBoard && selectedBoard !== 'ALL') || catFilter !== 'ALL' || fmtFilter !== 'ALL' || accessFilter !== 'ALL' || sourceFilter !== 'ALL';
             if (!hasSelection) {
                 if (toolbar) {
                     toolbar.classList.add('hidden');
@@ -2163,7 +2272,6 @@
                 }
                 if (grid) {
                     grid.classList.add('hidden');
-                    grid.classList.remove('grid');
                     grid.innerHTML = '';
                 }
                 return;
@@ -2175,7 +2283,6 @@
             }
             if (grid) {
                 grid.classList.remove('hidden');
-                grid.classList.add('grid');
             }
 
             if (headingEl) {
@@ -2183,6 +2290,7 @@
                 if (selectedBoard !== 'ALL') parts.push(selectedBoard);
                 if (catFilter !== 'ALL') parts.push(catFilter);
                 if (fmtFilter !== 'ALL') parts.push(fmtFilter);
+                if (sourceFilter !== 'ALL') parts.push(sourceFilter === 'PYQ' ? 'Previous Year (PYQ)' : 'New Mock');
                 headingEl.textContent = parts.length > 0
                     ? `उपलब्ध प्रैक्टिस सेट — ${parts.join(' • ')}`
                     : 'उपलब्ध प्रैक्टिस सेट (Available CBT Sets)';
@@ -2193,6 +2301,7 @@
                 const isFree = normalized.accessType === 'FREE';
                 if (accessFilter === 'FREE' && !isFree) return false;
                 if (accessFilter === 'PAID' && isFree) return false;
+                if (sourceFilter !== 'ALL' && normalized.setSource !== sourceFilter) return false;
                 if (selectedBoard !== 'ALL' && normalized.examBoard !== selectedBoard) return false;
                 if (catFilter !== 'ALL' && normalized.category !== catFilter) return false;
                 if (fmtFilter !== 'ALL' && normalized.setFormat !== fmtFilter) return false;
@@ -2201,8 +2310,8 @@
 
             if (filtered.length === 0) {
                 grid.innerHTML = `
-                    <div class="col-span-full bg-white rounded-2xl p-10 text-center text-slate-500 border border-slate-200 space-y-3">
-                        <p class="font-semibold">इस चयन (Board / Exam / Set Type) में अभी कोई प्रैक्टिस सेट उपलब्ध नहीं है।</p>
+                    <div class="bg-white rounded-2xl p-10 text-center text-slate-500 border border-slate-200 space-y-3">
+                        <p class="font-semibold">इस चयन (Board / Exam / Set Type / PYQ) में अभी कोई प्रैक्टिस सेट उपलब्ध नहीं है।</p>
                         <button type="button" onclick="resetHierarchyFilters()" class="px-4 py-2 rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-xs font-bold">
                             सभी सेट देखें (Show All Sets)
                         </button>
@@ -2211,57 +2320,46 @@
                 return;
             }
 
-            grid.innerHTML = filtered.map(rawSet => {
-                const set = normalizeTestSet(rawSet);
-                const isFree = set.accessType === 'FREE';
-                const badgeHtml = isFree
-                    ? `<span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-extrabold"><i class="fa-solid fa-unlock mr-1"></i>FREE DEMO</span>`
-                    : `<span class="px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 text-[11px] font-extrabold"><i class="fa-solid fa-crown mr-1"></i>PAID PASS</span>`;
+            const pyqSets = filtered.filter(s => normalizeTestSet(s).setSource === 'PYQ');
+            const newSets = filtered.filter(s => normalizeTestSet(s).setSource !== 'PYQ');
 
-                const adminQuickBar = isAdminLoggedIn ? `
-                    <div class="mb-3 pb-2.5 border-b border-amber-200 flex items-center justify-between gap-2">
-                        <span class="text-[11px] font-bold text-amber-800"><i class="fa-solid fa-wrench mr-1"></i>Admin Control:</span>
-                        <button onclick="openEditSetMode('${set.id}')" class="px-3 py-1 rounded-lg bg-amber-400 hover:bg-amber-300 text-blue-950 text-xs font-extrabold shadow-2xs transition flex items-center gap-1">
-                            <i class="fa-solid fa-pen-to-square"></i> Edit Name / + प्रश्न जोड़ें
-                        </button>
-                    </div>
-                ` : '';
+            let htmlOut = '';
 
-                return `
-                    <div class="bg-white rounded-2xl shadow-sm hover:shadow-md border ${isAdminLoggedIn ? 'border-amber-300' : 'border-slate-200'} p-5 flex flex-col justify-between transition">
-                        <div>
-                            ${adminQuickBar}
-                            <div class="flex flex-wrap items-center justify-between gap-1.5 mb-3">
-                                <div class="flex flex-wrap items-center gap-1.5">
-                                    <span class="px-2 py-0.5 rounded-md bg-slate-800 text-amber-300 text-[10px] font-extrabold uppercase">${set.examBoard}</span>
-                                    <span class="px-2.5 py-0.5 rounded-lg bg-blue-950 text-white text-[11px] font-bold">${set.category}</span>
-                                    <span class="px-2 py-0.5 rounded-md bg-indigo-50 text-indigo-800 border border-indigo-200 text-[10px] font-extrabold">${set.setFormat}</span>
-                                </div>
-                                ${badgeHtml}
-                            </div>
-                            <h4 class="font-extrabold text-slate-900 text-base sm:text-lg leading-snug mb-3">${set.title}</h4>
-                            <div class="grid grid-cols-3 gap-2 bg-slate-50 p-2.5 rounded-xl border border-slate-100 text-center text-xs mb-4">
-                                <div>
-                                    <span class="text-slate-400 block text-[11px]">Questions</span>
-                                    <strong class="text-slate-800">${set.questions.length}</strong>
-                                </div>
-                                <div class="border-x border-slate-200">
-                                    <span class="text-slate-400 block text-[11px]">Time</span>
-                                    <strong class="text-slate-800">${set.duration} Min</strong>
-                                </div>
-                                <div>
-                                    <span class="text-slate-400 block text-[11px]">Marking</span>
-                                    <strong class="text-red-600">${set.negativeMark > 0 ? '1/3 Neg.' : 'No Neg.'}</strong>
-                                </div>
-                            </div>
+            if (pyqSets.length > 0 && (sourceFilter === 'ALL' || sourceFilter === 'PYQ')) {
+                htmlOut += `
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between bg-amber-50 border border-amber-200 rounded-xl px-4 py-2.5">
+                            <h4 class="text-sm sm:text-base font-extrabold text-amber-950 flex items-center gap-2">
+                                <i class="fa-solid fa-clock-rotate-left text-amber-600"></i>
+                                <span>Previous Year Questions (PYQ Sets)</span>
+                            </h4>
+                            <span class="px-2.5 py-0.5 rounded-full bg-amber-200 text-amber-950 text-xs font-extrabold">${pyqSets.length} Sets</span>
                         </div>
-                        <button onclick="openStartModal('${set.id}')" class="w-full py-2.5 rounded-xl ${isFree ? 'bg-blue-700 hover:bg-blue-800' : 'bg-slate-900 hover:bg-blue-900'} text-white font-bold text-sm shadow-xs transition flex items-center justify-center gap-2">
-                            <span>${isFree ? 'Attempt CBT Test' : 'Unlock with CBT Pass'}</span>
-                            <i class="fa-solid fa-arrow-right"></i>
-                        </button>
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                            ${pyqSets.map(buildSetCardHtml).join('')}
+                        </div>
                     </div>
                 `;
-            }).join('');
+            }
+
+            if (newSets.length > 0 && (sourceFilter === 'ALL' || sourceFilter === 'NEW')) {
+                htmlOut += `
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between bg-emerald-50 border border-emerald-200 rounded-xl px-4 py-2.5">
+                            <h4 class="text-sm sm:text-base font-extrabold text-emerald-950 flex items-center gap-2">
+                                <i class="fa-solid fa-sparkles text-emerald-600"></i>
+                                <span>New / Practice Mock Sets</span>
+                            </h4>
+                            <span class="px-2.5 py-0.5 rounded-full bg-emerald-200 text-emerald-950 text-xs font-extrabold">${newSets.length} Sets</span>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                            ${newSets.map(buildSetCardHtml).join('')}
+                        </div>
+                    </div>
+                `;
+            }
+
+            grid.innerHTML = htmlOut;
         }
 
         function openStartModal(setId) {
@@ -2822,6 +2920,8 @@
             document.getElementById('new-test-category').value = targetSet.category || 'RRB NTPC';
             document.getElementById('new-test-format').value = targetSet.setFormat || 'Full Set';
             document.getElementById('new-test-access').value = targetSet.accessType || 'PAID';
+            const srcSel = document.getElementById('new-test-source');
+            if (srcSel) srcSel.value = targetSet.setSource || 'PYQ';
             document.getElementById('new-test-duration').value = targetSet.duration || 90;
             document.getElementById('new-test-marks').value = targetSet.marksPerQ || 1;
             document.getElementById('new-test-neg').value = String(targetSet.negativeMark ?? 0.3333);
@@ -3320,6 +3420,7 @@
             const examBoard = document.getElementById('new-test-board')?.value || inferExamBoardFromCategory(document.getElementById('new-test-category').value);
             const category = document.getElementById('new-test-category').value;
             const setFormat = document.getElementById('new-test-format')?.value || 'Full Set';
+            const setSource = document.getElementById('new-test-source')?.value || 'PYQ';
             const accessType = document.getElementById('new-test-access').value;
             const duration = parseInt(document.getElementById('new-test-duration').value, 10) || 90;
             const marksPerQ = parseFloat(document.getElementById('new-test-marks').value) || 1;
@@ -3343,6 +3444,7 @@
                         examBoard,
                         category,
                         setFormat,
+                        setSource,
                         accessType,
                         duration,
                         marksPerQ,
@@ -3361,6 +3463,7 @@
                     examBoard,
                     category,
                     setFormat,
+                    setSource,
                     accessType,
                     duration,
                     marksPerQ,
@@ -3394,6 +3497,7 @@
                     <div>
                         <div class="flex flex-wrap items-center justify-between gap-1.5 mb-1.5">
                             <div class="flex flex-wrap items-center gap-1">
+                                <span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded ${set.setSource === 'PYQ' ? 'bg-amber-200 text-amber-950' : 'bg-emerald-200 text-emerald-950'}">${set.setSource}</span>
                                 <span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded bg-slate-800 text-amber-300">${set.examBoard}</span>
                                 <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-blue-950 text-white">${set.category}</span>
                                 <span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded bg-indigo-100 text-indigo-800">${set.setFormat}</span>
