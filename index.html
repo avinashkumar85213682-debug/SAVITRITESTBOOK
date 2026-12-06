@@ -109,7 +109,7 @@
     <!-- HOME VIEW -->
     <main id="home-view" class="flex-1 max-w-7xl w-full mx-auto px-4 py-5 space-y-5">
 
-        <!-- HERO BANNER WITH STUDENT & ADMIN PANEL BUTTONS -->
+        <!-- HERO BANNER -->
         <section class="bg-gradient-to-r from-blue-950 via-blue-900 to-indigo-900 rounded-2xl p-5 text-white shadow-lg flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4">
             <div class="space-y-2">
                 <div class="inline-flex items-center gap-2 bg-white/10 border border-white/15 rounded-full px-3 py-1 text-[11px] font-bold text-amber-300">
@@ -120,14 +120,14 @@
                     SAVITRI DIGITAL LIBRARY — <span class="text-amber-400">All India CBT Test Portal</span>
                 </h1>
                 <p class="text-xs sm:text-sm text-blue-100">
-                    पहले अपना <strong>Exam Board</strong> चुनें → फिर <strong>Sub-Exam</strong> → फिर <strong>Set Type</strong> चुनकर परीक्षा दें।
+                    नीचे दिए गए <strong>Exam Board</strong> पर क्लिक करें — उसके अंदर के Sub-Exam, Set Type और टेस्ट सेट खुल जाएंगे।
                 </p>
                 <div class="flex flex-wrap gap-2 pt-1">
                     <button onclick="openStudentPanel()" class="px-4 py-2 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-blue-950 font-extrabold text-xs sm:text-sm shadow">
-                        <i class="fa-solid fa-user-graduate mr-1"></i> Student Panel (Results & Profile)
+                        <i class="fa-solid fa-user-graduate mr-1"></i> Student Panel
                     </button>
                     <button onclick="openAdminLoginModal()" class="px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-blue-950 font-extrabold text-xs sm:text-sm shadow">
-                        <i class="fa-solid fa-user-shield mr-1"></i> Admin Panel (Add Set / Board)
+                        <i class="fa-solid fa-user-shield mr-1"></i> Admin Panel
                     </button>
                     <button onclick="openPassModal()" class="px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white font-bold text-xs sm:text-sm">
                         <i class="fa-solid fa-key text-amber-400 mr-1"></i> Pass Code
@@ -151,68 +151,6 @@
             </div>
         </section>
 
-        <!-- STEP 1, 2, 3 HIERARCHY SELECTOR (BOARD -> SUB-EXAM -> SET TYPE) -->
-        <section class="bg-white rounded-2xl border border-slate-200 shadow-xs p-4 sm:p-5 space-y-4">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-                <h2 class="text-sm sm:text-base font-extrabold text-slate-900 flex items-center gap-2">
-                    <span class="w-6 h-6 rounded-full bg-blue-950 text-white text-xs flex items-center justify-center font-extrabold">1</span>
-                    <span>अपना Exam Board चुनें (Railway, SSC, Banking, State Exam, UPSC)</span>
-                </h2>
-                <div class="flex items-center gap-2">
-                    <span id="cloud-status-badge" class="text-[11px] font-bold px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200">
-                        <i class="fa-solid fa-cloud mr-1"></i> Cloud Live Sync Active
-                    </span>
-                    <button onclick="openCategoryManagerModal()" class="px-3 py-1 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-950 text-xs font-extrabold border border-amber-300">
-                        <i class="fa-solid fa-plus mr-1"></i>Board / Exam / Type जोड़ें
-                    </button>
-                </div>
-            </div>
-
-            <!-- STEP 1: BOARD CARDS -->
-            <div id="board-cards-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3"></div>
-
-            <!-- STEP 2: SUB-EXAMS UNDER SELECTED BOARD -->
-            <div class="pt-3 border-t border-slate-100 space-y-2">
-                <div class="flex items-center justify-between">
-                    <span class="text-xs sm:text-sm font-extrabold text-blue-950 flex items-center gap-2">
-                        <span class="w-5 h-5 rounded-full bg-blue-900 text-white text-[11px] flex items-center justify-center font-extrabold">2</span>
-                        <span id="subexam-step-label">Railway के अंतर्गत परीक्षाएं (Sub-Exams) चुनें:</span>
-                    </span>
-                    <button onclick="openCategoryManagerModal()" class="text-[11px] font-bold text-blue-700 hover:underline">+ नया Sub-Exam जोड़ें</button>
-                </div>
-                <div id="subexam-pills-grid" class="flex flex-wrap gap-2"></div>
-            </div>
-
-            <!-- STEP 3: SET TYPE / SUBJECT FILTER -->
-            <div class="pt-3 border-t border-slate-100 space-y-2">
-                <div class="flex flex-wrap items-center justify-between gap-2">
-                    <span class="text-xs sm:text-sm font-extrabold text-blue-950 flex items-center gap-2">
-                        <span class="w-5 h-5 rounded-full bg-blue-900 text-white text-[11px] flex items-center justify-center font-extrabold">3</span>
-                        <span>Set Type / Subject चुनें (Full Set, Half Set, Only Math, GS, Current Affairs...):</span>
-                    </span>
-                    <button onclick="openCategoryManagerModal()" class="text-[11px] font-bold text-blue-700 hover:underline">+ नया Set Type जोड़ें</button>
-                </div>
-                <div id="settype-pills-grid" class="flex flex-wrap gap-2"></div>
-            </div>
-
-            <!-- EXTRA FILTERS (PYQ / NEW & FREE / PAID) -->
-            <div class="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
-                <div class="flex flex-wrap items-center gap-2">
-                    <select id="filter-source-type" onchange="renderSetsGrid()" class="text-xs bg-slate-50 border border-slate-300 rounded-lg px-3 py-1.5 font-bold">
-                        <option value="ALL">सभी सेट (PYQ + New Mock)</option>
-                        <option value="PYQ">केवल Previous Year (PYQ)</option>
-                        <option value="NEW">केवल New / Mock Set</option>
-                    </select>
-                    <select id="filter-access-type" onchange="renderSetsGrid()" class="text-xs bg-slate-50 border border-slate-300 rounded-lg px-3 py-1.5 font-bold">
-                        <option value="ALL">सभी (Free + Paid)</option>
-                        <option value="FREE">Free Demo Only</option>
-                        <option value="PAID">Paid Pass Only</option>
-                    </select>
-                </div>
-                <div class="text-xs font-bold text-slate-600" id="active-breadcrumb-text">Railway → सभी परीक्षाएं → सभी Set Type</div>
-            </div>
-        </section>
-
         <!-- ADMIN QUICK BAR -->
         <div id="admin-active-banner" class="hidden bg-amber-50 border border-amber-300 rounded-xl p-3.5 flex flex-wrap items-center justify-between gap-3">
             <div class="text-xs sm:text-sm text-amber-950 font-semibold">
@@ -225,14 +163,79 @@
             </div>
         </div>
 
-        <!-- AVAILABLE SETS GRID -->
-        <section class="space-y-3">
-            <div class="flex items-center justify-between">
-                <h2 class="text-base sm:text-lg font-extrabold text-slate-900" id="sets-section-title">उपलब्ध टेस्ट सेट</h2>
-                <span class="text-xs text-slate-500 font-bold" id="sets-section-subtitle"></span>
+        <!-- STEP 1: ONLY BOARDS ON HOMEPAGE INITIALLY -->
+        <section id="board-selection-section" class="bg-white rounded-2xl border border-slate-200 shadow-xs p-5 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                    <h2 class="text-base sm:text-lg font-extrabold text-slate-900">अपना Exam Board चुनें</h2>
+                    <p class="text-xs text-slate-500">किसी भी बोर्ड पर क्लिक करने पर उसके अंदर के सभी Sub-Exams और टेस्ट सेट खुलेंगे।</p>
+                </div>
+                <div class="flex items-center gap-2">
+                    <span id="cloud-status-badge" class="text-[11px] font-bold px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200">
+                        <i class="fa-solid fa-cloud mr-1"></i> Cloud Live Sync
+                    </span>
+                    <button onclick="openCategoryManagerModal()" class="px-3 py-1.5 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-950 text-xs font-extrabold border border-amber-300">
+                        <i class="fa-solid fa-plus mr-1"></i>Board / Exam जोड़ें
+                    </button>
+                </div>
             </div>
-            <div id="sets-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+
+            <div id="board-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
         </section>
+
+        <!-- STEP 2 & 3: HIDDEN UNTIL A BOARD IS CLICKED -->
+        <div id="board-details-wrapper" class="hidden space-y-5">
+            <section class="bg-white rounded-2xl border border-slate-200 shadow-xs p-4 sm:p-5 space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+                    <div class="flex items-center gap-2.5">
+                        <button onclick="backToAllBoards()" class="px-3.5 py-1.5 rounded-xl bg-blue-950 hover:bg-blue-900 text-white text-xs font-extrabold flex items-center gap-1.5 shadow-xs">
+                            <i class="fa-solid fa-arrow-left"></i>
+                            <span>सभी Exam Boards पर वापस जाएं</span>
+                        </button>
+                        <span class="text-sm sm:text-base font-extrabold text-blue-950" id="selected-board-heading">Railway</span>
+                    </div>
+                    <button onclick="openCategoryManagerModal()" class="text-xs font-bold text-blue-700 hover:underline">+ नया Sub-Exam / Type जोड़ें</button>
+                </div>
+
+                <!-- SUB-EXAMS UNDER SELECTED BOARD -->
+                <div class="space-y-2">
+                    <div class="text-xs sm:text-sm font-extrabold text-slate-800" id="subexam-step-label">Sub-Exam चुनें:</div>
+                    <div id="subexam-pills-grid" class="flex flex-wrap gap-2"></div>
+                </div>
+
+                <!-- SET TYPE / SUBJECT FILTER -->
+                <div class="pt-3 border-t border-slate-100 space-y-2">
+                    <div class="text-xs sm:text-sm font-extrabold text-slate-800">Set Type / Subject चुनें:</div>
+                    <div id="settype-pills-grid" class="flex flex-wrap gap-2"></div>
+                </div>
+
+                <!-- EXTRA FILTERS -->
+                <div class="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <select id="filter-source-type" onchange="renderSetsGrid()" class="text-xs bg-slate-50 border border-slate-300 rounded-lg px-3 py-1.5 font-bold">
+                            <option value="ALL">सभी सेट (PYQ + New Mock)</option>
+                            <option value="PYQ">केवल Previous Year (PYQ)</option>
+                            <option value="NEW">केवल New / Mock Set</option>
+                        </select>
+                        <select id="filter-access-type" onchange="renderSetsGrid()" class="text-xs bg-slate-50 border border-slate-300 rounded-lg px-3 py-1.5 font-bold">
+                            <option value="ALL">सभी (Free + Paid)</option>
+                            <option value="FREE">Free Demo Only</option>
+                            <option value="PAID">Paid Pass Only</option>
+                        </select>
+                    </div>
+                    <div class="text-xs font-bold text-slate-600" id="active-breadcrumb-text"></div>
+                </div>
+            </section>
+
+            <!-- AVAILABLE SETS GRID -->
+            <section class="space-y-3">
+                <div class="flex items-center justify-between">
+                    <h2 class="text-base sm:text-lg font-extrabold text-slate-900" id="sets-section-title">उपलब्ध टेस्ट सेट</h2>
+                    <span class="text-xs text-slate-500 font-bold" id="sets-section-subtitle"></span>
+                </div>
+                <div id="sets-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+            </section>
+        </div>
     </main>
 
     <!-- STUDENT PANEL VIEW -->
@@ -886,7 +889,7 @@
         let draftQuestions = [];
         let editingSetId = null;
         let editingQuestionIdx = null;
-        let selectedBoard = "Railway";
+        let selectedBoard = null;
         let selectedSubExam = "ALL";
         let selectedSetType = "ALL";
 
@@ -946,6 +949,7 @@
                         testSets = mergeSetLists([sharedSet], testSets);
                         persistAllSetsLocally();
                         window.history.replaceState(null, "", getBasePortalUrl());
+                        selectBoard(sharedSet.board);
                         showToast(`नया सेट "${sharedSet.title}" आपके फ़ोन में जुड़ गया!`, "success");
                     }
                 }
@@ -1036,8 +1040,10 @@
                         localStorage.setItem("savitri_set_types", JSON.stringify(SET_TYPES));
                     }
                     renderBoardCards();
-                    renderSubExamPills();
-                    renderSetTypePills();
+                    if (selectedBoard) {
+                        renderSubExamPills();
+                        renderSetTypePills();
+                    }
                     if (!document.getElementById("admin-view").classList.contains("hidden")) {
                         populateAdminFormDropdowns();
                         renderCategoriesSummary();
@@ -1057,9 +1063,11 @@
                     testSets = mergeSetLists(cloudSets, testSets);
                     persistAllSetsLocally();
                     renderBoardCards();
-                    renderSubExamPills();
-                    renderSetTypePills();
-                    renderSetsGrid();
+                    if (selectedBoard) {
+                        renderSubExamPills();
+                        renderSetTypePills();
+                        renderSetsGrid();
+                    }
                     updateHeroStats();
                     if (!document.getElementById("admin-view").classList.contains("hidden")) {
                         renderAdminAllSetsGrid();
@@ -1181,9 +1189,11 @@
             persistAllSetsLocally();
 
             renderBoardCards();
-            renderSubExamPills();
-            renderSetTypePills();
-            renderSetsGrid();
+            if (selectedBoard) {
+                renderSubExamPills();
+                renderSetTypePills();
+                renderSetsGrid();
+            }
             updateHeroStats();
             updateAdminUI();
         }
@@ -1199,7 +1209,7 @@
             if (icon) icon.classList.add("fa-spin");
             await loadInitialData();
             if (icon) setTimeout(() => icon.classList.remove("fa-spin"), 400);
-            if (msg) showToast(`सिंक पूरा हुआ! कुल ${testSets.length} सेट सभी डिवाइस पर उपलब्ध हैं।`, "success");
+            if (msg) showToast(`सिंक पूरा हुआ! कुल ${testSets.length} सेट उपलब्ध हैं।`, "success");
         }
 
         function updateHeroStats() {
@@ -1210,7 +1220,7 @@
             if (tc) tc.textContent = testSets.length;
         }
 
-        // STEP 1: BOARD CARDS
+        // STEP 1: ONLY BOARD CARDS ON HOMEPAGE
         function renderBoardCards() {
             const box = document.getElementById("board-cards-grid");
             const colorMap = {
@@ -1227,15 +1237,18 @@
                 const active = selectedBoard === b;
                 const activeCls = colorMap[cfg.color] || colorMap.blue;
                 return `
-                    <div onclick="selectBoard('${b}')" class="cursor-pointer rounded-2xl p-3.5 border-2 transition ${active ? activeCls + ' shadow-md scale-[1.01]' : 'border-slate-200 bg-slate-50 hover:bg-white hover:border-blue-300 text-slate-900'}">
-                        <div class="flex items-center justify-between mb-1.5">
-                            <div class="w-8 h-8 rounded-lg flex items-center justify-center ${active ? 'bg-amber-400 text-blue-950' : 'bg-blue-100 text-blue-900'}">
+                    <div onclick="selectBoard('${b}')" class="cursor-pointer rounded-2xl p-4 border-2 transition ${active ? activeCls + ' shadow-md' : 'border-slate-200 bg-slate-50 hover:bg-white hover:border-blue-400 hover:shadow-sm text-slate-900'}">
+                        <div class="flex items-center justify-between mb-2">
+                            <div class="w-10 h-10 rounded-xl flex items-center justify-center text-lg ${active ? 'bg-amber-400 text-blue-950' : 'bg-blue-100 text-blue-900'}">
                                 <i class="fa-solid ${cfg.icon || 'fa-book-open'}"></i>
                             </div>
-                            <span class="text-[11px] font-extrabold px-2 py-0.5 rounded-full ${active ? 'bg-amber-400 text-blue-950' : 'bg-slate-200 text-slate-700'}">${count} Sets</span>
+                            <span class="text-xs font-extrabold px-2.5 py-1 rounded-full ${active ? 'bg-amber-400 text-blue-950' : 'bg-blue-100 text-blue-900'}">${count} Sets</span>
                         </div>
-                        <div class="font-extrabold text-sm sm:text-base">${b}</div>
-                        <div class="text-[11px] truncate ${active ? 'text-blue-200' : 'text-slate-500'}">${cfg.desc || ((cfg.subExams || []).slice(0, 3).join(', '))}</div>
+                        <div class="font-extrabold text-base sm:text-lg">${b}</div>
+                        <div class="text-xs mt-0.5 ${active ? 'text-blue-200' : 'text-slate-500'}">${cfg.desc || ((cfg.subExams || []).slice(0, 4).join(', '))}</div>
+                        <div class="mt-2.5 text-[11px] font-extrabold ${active ? 'text-amber-300' : 'text-blue-700'}">
+                            Open ${b} Exams →
+                        </div>
                     </div>
                 `;
             }).join("");
@@ -1244,13 +1257,30 @@
         function selectBoard(b) {
             selectedBoard = b;
             selectedSubExam = "ALL";
+            selectedSetType = "ALL";
+
+            document.getElementById("board-selection-section").classList.add("hidden");
+            document.getElementById("board-details-wrapper").classList.remove("hidden");
+            document.getElementById("selected-board-heading").textContent = `${b} — परीक्षाएं और टेस्ट सेट`;
+
             renderBoardCards();
             renderSubExamPills();
+            renderSetTypePills();
             renderSetsGrid();
+        }
+
+        function backToAllBoards() {
+            selectedBoard = null;
+            selectedSubExam = "ALL";
+            selectedSetType = "ALL";
+            document.getElementById("board-details-wrapper").classList.add("hidden");
+            document.getElementById("board-selection-section").classList.remove("hidden");
+            renderBoardCards();
         }
 
         // STEP 2: SUB-EXAM PILLS UNDER SELECTED BOARD
         function renderSubExamPills() {
+            if (!selectedBoard) return;
             const cfg = EXAM_BOARD_CONFIG[selectedBoard] || { subExams: [] };
             document.getElementById("subexam-step-label").textContent = `${selectedBoard} के अंतर्गत परीक्षाएं (Sub-Exams) चुनें:`;
             const subs = ["ALL", ...(cfg.subExams || [])];
@@ -1287,6 +1317,7 @@
         }
 
         function renderSetsGrid() {
+            if (!selectedBoard) return;
             const sourceFilter = document.getElementById("filter-source-type").value;
             const accessFilter = document.getElementById("filter-access-type").value;
             const grid = document.getElementById("sets-grid");
@@ -1645,7 +1676,7 @@
             window.open(/^\d{10}$/.test(phone) ? `https://wa.me/91${phone}?text=${msg}` : `https://wa.me/?text=${msg}`, "_blank");
         }
 
-        // ADMIN FUNCTIONS & DYNAMIC BOARD / SUB-EXAM / SET TYPE MANAGEMENT
+        // ADMIN FUNCTIONS
         function updateAdminUI() {
             const banner = document.getElementById("admin-active-banner");
             if (isAdminLoggedIn) banner?.classList.remove("hidden");
@@ -1679,7 +1710,7 @@
                 sessionStorage.setItem("savitri_admin_auth", "true");
                 closeModal("admin-login-modal");
                 updateAdminUI();
-                renderSetsGrid();
+                if (selectedBoard) renderSetsGrid();
                 if (pendingActionAfterLogin) {
                     const fn = pendingActionAfterLogin;
                     pendingActionAfterLogin = null;
@@ -1697,7 +1728,6 @@
             isAdminLoggedIn = false;
             sessionStorage.removeItem("savitri_admin_auth");
             updateAdminUI();
-            renderSetsGrid();
             goHome();
         }
 
@@ -1832,17 +1862,18 @@
 
         function populateAdminFormDropdowns() {
             const boards = Object.keys(EXAM_BOARD_CONFIG);
+            const defaultBoard = selectedBoard && boards.includes(selectedBoard) ? selectedBoard : boards[0];
             const bSel = document.getElementById("adm-board");
             if (bSel) {
                 const cur = bSel.value;
                 bSel.innerHTML = boards.map(b => `<option value="${b}">${b}</option>`).join("");
-                bSel.value = boards.includes(cur) ? cur : selectedBoard;
+                bSel.value = boards.includes(cur) ? cur : defaultBoard;
                 populateAdminSubExams();
             }
             const catBoard = document.getElementById("cat-target-board");
             if (catBoard) {
                 catBoard.innerHTML = boards.map(b => `<option value="${b}">${b}</option>`).join("");
-                catBoard.value = selectedBoard;
+                catBoard.value = defaultBoard;
             }
             const stSel = document.getElementById("adm-settype");
             if (stSel) {
@@ -1954,8 +1985,10 @@
             persistAllSetsLocally();
             updateHeroStats();
             renderBoardCards();
-            renderSubExamPills();
-            renderSetsGrid();
+            if (selectedBoard) {
+                renderSubExamPills();
+                renderSetsGrid();
+            }
             renderAdminAllSetsGrid();
             showToast(`${added} CSV सेट अपलोड होकर सभी डिवाइस पर सिंक हो गए!`, "success");
             e.target.value = "";
@@ -2107,9 +2140,11 @@
 
             updateHeroStats();
             renderBoardCards();
-            renderSubExamPills();
-            renderSetTypePills();
-            renderSetsGrid();
+            if (selectedBoard) {
+                renderSubExamPills();
+                renderSetTypePills();
+                renderSetsGrid();
+            }
             resetCreateForm();
             switchAdminTab("allsets");
             showToast(cloudOk ? `"${title}" सभी फ़ोन और लैपटॉप पर लाइव हो गया!` : `"${title}" सेव हो गया!`, "success");
@@ -2137,8 +2172,10 @@
             }
             updateHeroStats();
             renderBoardCards();
-            renderSubExamPills();
-            renderSetsGrid();
+            if (selectedBoard) {
+                renderSubExamPills();
+                renderSetsGrid();
+            }
             renderAdminAllSetsGrid();
             showToast("सेट हटा दिया गया।", "info");
         }
@@ -2165,8 +2202,10 @@
                 await pushAllLocalSetsToCloud(false);
                 updateHeroStats();
                 renderBoardCards();
-                renderSubExamPills();
-                renderSetsGrid();
+                if (selectedBoard) {
+                    renderSubExamPills();
+                    renderSetsGrid();
+                }
                 renderAdminAllSetsGrid();
                 showToast(`${list.length} सेट Restore होकर सभी डिवाइस पर सिंक हो गए!`, "success");
             } catch (_) {
@@ -2226,7 +2265,7 @@
                 hasActivePass = true;
                 localStorage.setItem("savitri_pass_active", "true");
                 closeModal("pass-modal");
-                renderSetsGrid();
+                if (selectedBoard) renderSetsGrid();
                 showToast("Pass सक्रिय हो गया!", "success");
             } else {
                 showToast("गलत Pass Code!", "error");
@@ -2239,10 +2278,7 @@
             ["exam-view", "result-view", "student-panel-view", "admin-view"].forEach(id => document.getElementById(id).classList.add("hidden"));
             document.getElementById("main-navbar").classList.remove("hidden");
             document.getElementById("home-view").classList.remove("hidden");
-            renderBoardCards();
-            renderSubExamPills();
-            renderSetTypePills();
-            renderSetsGrid();
+            backToAllBoards();
             updateHeroStats();
         }
 
