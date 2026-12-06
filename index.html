@@ -90,6 +90,14 @@
             </div>
 
             <div class="flex flex-wrap items-center gap-2">
+                <button onclick="shareFullPortalLink()" class="px-3.5 py-1.5 rounded-lg bg-cyan-400 hover:bg-cyan-300 text-blue-950 text-xs font-extrabold flex items-center gap-1.5 shadow">
+                    <i class="fa-brands fa-whatsapp text-sm"></i>
+                    <span>Share Website Link</span>
+                </button>
+                <button onclick="copyFullPortalLink()" class="px-3 py-1.5 rounded-lg bg-blue-800 hover:bg-blue-700 text-xs font-bold flex items-center gap-1.5">
+                    <i class="fa-solid fa-link"></i>
+                    <span>Copy Link</span>
+                </button>
                 <button onclick="syncAllSetsFromCloud(true)" class="px-3 py-1.5 rounded-lg bg-blue-800 hover:bg-blue-700 text-xs font-bold flex items-center gap-1.5">
                     <i id="sync-icon" class="fa-solid fa-rotate"></i>
                     <span>Sync Live</span>
@@ -123,6 +131,12 @@
                     नीचे दिए गए <strong>Exam Board</strong> पर क्लिक करें — उसके अंदर के Sub-Exam, Set Type और टेस्ट सेट खुल जाएंगे।
                 </p>
                 <div class="flex flex-wrap gap-2 pt-1">
+                    <button onclick="shareFullPortalLink()" class="px-4 py-2 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-blue-950 font-extrabold text-xs sm:text-sm shadow">
+                        <i class="fa-brands fa-whatsapp mr-1"></i> Share Website Link to Students
+                    </button>
+                    <button onclick="copyFullPortalLink()" class="px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white font-bold text-xs sm:text-sm">
+                        <i class="fa-solid fa-copy mr-1"></i> Copy Link
+                    </button>
                     <button onclick="openStudentPanel()" class="px-4 py-2 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-blue-950 font-extrabold text-xs sm:text-sm shadow">
                         <i class="fa-solid fa-user-graduate mr-1"></i> Student Panel
                     </button>
@@ -980,7 +994,28 @@
             const url = new URL(window.location.href);
             url.search = "";
             url.hash = "";
+            if (url.protocol === "about:" || url.protocol === "blob:" || url.hostname === "localhost" || url.hostname === "127.0.0.1") {
+                return "https://avinashkumar85213682-debug.github.io/SAVITRITESTBOOK/";
+            }
             return url.toString();
+        }
+
+        function copyFullPortalLink() {
+            const link = getBasePortalUrl();
+            copyTextToClipboard(link, false);
+            showToast(`वेबसाइट लिंक कॉपी हो गया: ${link}`, "success");
+        }
+
+        function shareFullPortalLink() {
+            const link = getBasePortalUrl();
+            copyTextToClipboard(link, false);
+            const msg = encodeURIComponent(
+                `*SAVITRI DIGITAL LIBRARY — All India CBT Mock Test Portal*\n\n` +
+                `Railway (NTPC, Group D, ALP, RPF), SSC, Banking, State Exam & UPSC के सभी मॉक टेस्ट अपने फ़ोन या लैपटॉप पर देने के लिए नीचे दिए गए लिंक पर क्लिक करें:\n\n` +
+                `${link}`
+            );
+            window.open(`https://wa.me/?text=${msg}`, "_blank");
+            showToast("वेबसाइट का लिंक WhatsApp पर शेयर करने के लिए खुल गया!", "success");
         }
 
         function shareSingleSetDirectly(setId) {
