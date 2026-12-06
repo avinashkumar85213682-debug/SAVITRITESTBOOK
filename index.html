@@ -11,6 +11,11 @@
     <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
 
     <script>
+        // Disable verbose Firestore internal debug logs that surface connection timeouts as console errors
+        if (typeof firebase !== "undefined" && firebase.firestore && typeof firebase.firestore.setLogLevel === "function") {
+            firebase.firestore.setLogLevel("silent");
+        }
+
         const EMBEDDED_FIREBASE_CONFIG = {
             apiKey: "AIzaSyCmCilh3a0LGmQnQslBbdbsxi4kM4xA5HI",
             authDomain: "savitritestbook.firebaseapp.com",
@@ -87,7 +92,7 @@
             </div>
 
             <div class="flex items-center gap-2">
-                <button onclick="syncAllSetsFromCloud(true)" class="px-3 py-1.5 rounded-lg bg-blue-800 hover:bg-blue-700 text-xs font-semibold flex items-center gap-1.5 transition" title="Cloud Sets Sync">
+                <button onclick="syncAllSetsFromCloud(true)" class="px-3 py-1.5 rounded-lg bg-blue-800 hover:bg-blue-700 text-xs font-semibold flex items-center gap-1.5 transition" title="Safe Cloud Merge Sync">
                     <i id="sync-icon" class="fa-solid fa-rotate"></i>
                     <span class="hidden sm:inline">Sync Sets</span>
                 </button>
@@ -238,7 +243,7 @@
         </section>
     </main>
 
-    <!-- CBT EXAM INTERFACE (STICKY ACTION BAR SO NO SCROLL NEEDED FOR SAVE & NEXT) -->
+    <!-- CBT EXAM INTERFACE -->
     <div id="exam-view" class="hidden fixed inset-0 z-40 bg-slate-100 flex flex-col">
         <div class="bg-blue-950 text-white px-3 sm:px-5 py-2 flex items-center justify-between gap-2 shadow shrink-0">
             <div class="flex items-center gap-2.5 min-w-0">
@@ -284,7 +289,6 @@
                     <div id="question-options-box" class="space-y-2.5 max-w-3xl"></div>
                 </div>
 
-                <!-- PINNED / STICKY ACTION BAR AT BOTTOM OF QUESTION PANE -->
                 <div class="bg-slate-50 border-t border-slate-200 px-3 sm:px-5 py-2.5 flex flex-wrap items-center justify-between gap-2 shrink-0 shadow-inner">
                     <div class="flex flex-wrap items-center gap-2">
                         <button onclick="markForReviewAndNext()" class="px-3 py-2 rounded-lg border border-purple-300 bg-purple-50 hover:bg-purple-100 text-purple-900 font-bold text-xs transition">
@@ -398,7 +402,7 @@
                         <i class="fa-brands fa-whatsapp text-emerald-600 text-lg"></i>
                         <span>WhatsApp पर Result व पूरा Question Paper + Solutions भेजें</span>
                     </div>
-                    <span class="text-[11px] text-emerald-800 font-semibold">Summary लिंक खुलती है और पूरा 100-सवाल पेपर Clipboard पर Copy होता है</span>
+                    <span class="text-[11px] text-emerald-800 font-semibold">Summary लिंक खुलती है और पूरा प्रश्न-पत्र Clipboard पर Copy होता है</span>
                 </div>
                 <div class="flex flex-col sm:flex-row gap-2.5">
                     <input type="tel" id="wa-target-mobile" maxlength="10" oninput="this.value=this.value.replace(/[^0-9]/g,'')" placeholder="10-Digit WhatsApp No. (e.g. 9876543210)" class="sm:w-64 px-3.5 py-2 rounded-lg border border-emerald-300 bg-white text-sm font-bold focus:outline-none focus:ring-2 focus:ring-emerald-500">
@@ -434,11 +438,11 @@
             <div>
                 <span class="text-[11px] uppercase tracking-wider bg-amber-400 text-blue-950 font-extrabold px-2.5 py-0.5 rounded">Administrator Dashboard</span>
                 <h2 class="text-xl sm:text-2xl font-extrabold mt-1">SAVITRI DIGITAL LIBRARY — Test & Result Management</h2>
-                <p class="text-xs text-blue-200">नए सेट जोड़ें (PYQ या New Mock), Current Affairs / Exam Board / Sub-Exam चुनें और छात्रों के रिजल्ट देखें।</p>
+                <p class="text-xs text-blue-200">नए सेट जोड़ें (PYQ या New Mock), सभी सेट का JSON Backup डाउनलोड करें या Restore करें।</p>
             </div>
             <div class="flex flex-wrap gap-2">
                 <button onclick="switchAdminTab('create')" id="tab-btn-create" class="px-4 py-2 rounded-xl bg-amber-400 text-blue-950 font-extrabold text-xs sm:text-sm">+ नया सेट / प्रश्न जोड़ें</button>
-                <button onclick="switchAdminTab('manage')" id="tab-btn-manage" class="px-4 py-2 rounded-xl bg-blue-800 hover:bg-blue-700 text-white font-bold text-xs sm:text-sm">सभी सेट (Edit / Delete)</button>
+                <button onclick="switchAdminTab('manage')" id="tab-btn-manage" class="px-4 py-2 rounded-xl bg-blue-800 hover:bg-blue-700 text-white font-bold text-xs sm:text-sm">सभी सेट (Edit / Backup)</button>
                 <button onclick="switchAdminTab('results')" id="tab-btn-results" class="px-4 py-2 rounded-xl bg-blue-800 hover:bg-blue-700 text-white font-bold text-xs sm:text-sm">Student Results & Ranks</button>
                 <button onclick="goHome()" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-xs sm:text-sm">Home</button>
             </div>
@@ -564,7 +568,18 @@
         </div>
 
         <div id="admin-tab-manage" class="hidden bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-4">
-            <h3 class="text-lg font-extrabold text-slate-900">सभी उपलब्ध टेस्ट सेट (Manage Sets)</h3>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+                <h3 class="text-lg font-extrabold text-slate-900">सभी उपलब्ध टेस्ट सेट (Manage Sets & Backup)</h3>
+                <div class="flex flex-wrap gap-2">
+                    <button onclick="exportAllSetsBackup()" class="px-3.5 py-2 rounded-lg bg-blue-900 hover:bg-blue-800 text-white text-xs font-bold flex items-center gap-1.5">
+                        <i class="fa-solid fa-download"></i> Download All Sets JSON Backup
+                    </button>
+                    <label class="px-3.5 py-2 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-950 text-xs font-extrabold cursor-pointer flex items-center gap-1.5">
+                        <i class="fa-solid fa-upload"></i> Restore Backup JSON
+                        <input type="file" accept=".json,application/json" onchange="importSetsBackupFile(event)" class="hidden">
+                    </label>
+                </div>
+            </div>
             <div id="admin-sets-table" class="overflow-x-auto"></div>
         </div>
 
@@ -819,17 +834,35 @@
         function initFirebase() {
             try {
                 if (typeof firebase !== "undefined" && EMBEDDED_FIREBASE_CONFIG.apiKey) {
+                    if (firebase.firestore && typeof firebase.firestore.setLogLevel === "function") {
+                        firebase.firestore.setLogLevel("silent");
+                    }
                     if (!firebase.apps.length) {
                         firebase.initializeApp(EMBEDDED_FIREBASE_CONFIG);
+                    }
+                    // Skip Firestore network reachability calls inside sandboxed/preview frames if offline or blocked
+                    if (typeof navigator !== "undefined" && navigator.onLine === false) {
+                        db = null;
+                        isCloudReady = false;
+                        updateCloudBadge(false);
+                        return;
                     }
                     db = firebase.firestore();
                     isCloudReady = true;
                     updateCloudBadge(true);
                 }
             } catch (err) {
+                db = null;
                 isCloudReady = false;
                 updateCloudBadge(false);
             }
+        }
+
+        function withCloudTimeout(promise, ms = 3500) {
+            return Promise.race([
+                promise,
+                new Promise((_, reject) => setTimeout(() => reject(new Error("Cloud timeout")), ms))
+            ]);
         }
 
         function updateCloudBadge(online) {
@@ -894,42 +927,122 @@
             };
         }
 
-        async function loadInitialData() {
-            const localSetsRaw = localStorage.getItem("savitri_test_sets");
-            const localResultsRaw = localStorage.getItem("savitri_test_results");
+        function mergeSetLists(primaryList, secondaryList) {
+            const map = new Map();
+            (secondaryList || []).forEach(item => {
+                if (item && typeof item === "object") {
+                    const key = item.id || item.title || ("set_" + map.size);
+                    map.set(key, normalizeSetObject({ ...item, id: key }));
+                }
+            });
+            (primaryList || []).forEach(item => {
+                if (item && typeof item === "object") {
+                    const key = item.id || item.title || ("set_" + map.size);
+                    const existing = map.get(key);
+                    const norm = normalizeSetObject({ ...item, id: key });
+                    if (!existing || (norm.questions && norm.questions.length >= (existing.questions?.length || 0))) {
+                        map.set(key, norm);
+                    }
+                }
+            });
+            return Array.from(map.values());
+        }
 
-            testSets = localSetsRaw ? JSON.parse(localSetsRaw).map(normalizeSetObject) : DEFAULT_SAMPLE_SETS.map(normalizeSetObject);
+        function collectAllLocalSets() {
+            const candidateKeys = [
+                "savitri_test_sets",
+                "sdl_test_sets_v2",
+                "sdl_test_sets",
+                "testSets",
+                "test_sets",
+                "allSets"
+            ];
+
+            // Dynamically include any localStorage or sessionStorage keys likely holding sets
+            const dynamicKeys = new Set(candidateKeys);
+            try {
+                for (let i = 0; i < localStorage.length; i++) {
+                    const k = localStorage.key(i);
+                    if (k && /set|cbt|ntpc|mock|exam|quiz|savitri|sdl/i.test(k) && !/result|pass|student/i.test(k)) {
+                        dynamicKeys.add(k);
+                    }
+                }
+            } catch (_) {}
+
+            let collected = [];
+
+            const extractFromStore = (store) => {
+                dynamicKeys.forEach(key => {
+                    try {
+                        const raw = store.getItem(key);
+                        if (!raw) return;
+                        const parsed = JSON.parse(raw);
+                        const list = Array.isArray(parsed)
+                            ? parsed
+                            : (Array.isArray(parsed?.sets) ? parsed.sets : (Array.isArray(parsed?.data) ? parsed.data : []));
+                        const validSets = list.filter(x => x && typeof x === "object" && (Array.isArray(x.questions) || x.title));
+                        if (validSets.length) {
+                            collected = mergeSetLists(collected, validSets);
+                        }
+                    } catch (_) {
+                        // Ignore malformed storage entries
+                    }
+                });
+            };
+
+            extractFromStore(localStorage);
+            try {
+                if (typeof sessionStorage !== "undefined") {
+                    extractFromStore(sessionStorage);
+                }
+            } catch (_) {}
+
+            return collected;
+        }
+
+        async function loadInitialData() {
+            const localResultsRaw = localStorage.getItem("savitri_test_results");
+            let mergedSets = collectAllLocalSets();
             allResults = localResultsRaw ? JSON.parse(localResultsRaw) : [];
 
-            if (!localSetsRaw) {
-                localStorage.setItem("savitri_test_sets", JSON.stringify(testSets));
-            }
-
+            let cloudSets = [];
             if (isCloudReady && db) {
                 try {
-                    const setsSnap = await db.collection("testSets").get();
+                    const setsSnap = await withCloudTimeout(db.collection("testSets").get(), 3500);
                     if (!setsSnap.empty) {
-                        const cloudSets = [];
                         setsSnap.forEach(doc => cloudSets.push(normalizeSetObject({ id: doc.id, ...doc.data() })));
-                        testSets = cloudSets;
-                        localStorage.setItem("savitri_test_sets", JSON.stringify(testSets));
-                    } else {
-                        for (const s of testSets) {
-                            await db.collection("testSets").doc(s.id).set(s);
-                        }
+                        mergedSets = mergeSetLists(mergedSets, cloudSets);
                     }
 
-                    const resSnap = await db.collection("testResults").get();
+                    const resSnap = await withCloudTimeout(db.collection("testResults").get(), 3500);
                     if (!resSnap.empty) {
                         const cloudRes = [];
                         resSnap.forEach(doc => cloudRes.push({ id: doc.id, ...doc.data() }));
-                        allResults = cloudRes;
+                        const resMap = new Map();
+                        [...allResults, ...cloudRes].forEach(r => { if (r && r.id) resMap.set(r.id, r); });
+                        allResults = Array.from(resMap.values());
                         localStorage.setItem("savitri_test_results", JSON.stringify(allResults));
                     }
                 } catch (e) {
-                    console.warn("Firestore sync fallback:", e);
+                    isCloudReady = false;
+                    updateCloudBadge(false);
                 }
             }
+
+            // Only use built-in sample sets if no user/stored/cloud sets exist anywhere
+            if (!mergedSets.length) {
+                mergedSets = DEFAULT_SAMPLE_SETS.map(normalizeSetObject);
+                if (isCloudReady && db) {
+                    for (const s of mergedSets) {
+                        try {
+                            await withCloudTimeout(db.collection("testSets").doc(s.id).set(s, { merge: true }), 3000);
+                        } catch (_) {}
+                    }
+                }
+            }
+
+            testSets = mergedSets;
+            localStorage.setItem("savitri_test_sets", JSON.stringify(testSets));
 
             renderBoardCards();
             populateSubExamControls();
@@ -944,7 +1057,53 @@
             if (icon) icon.classList.add("fa-spin");
             await loadInitialData();
             if (icon) setTimeout(() => icon.classList.remove("fa-spin"), 500);
-            if (showMessage) showToast("सभी टेस्ट सेट और रिजल्ट सिंक हो गए हैं!", "success");
+            if (showMessage) showToast("सभी टेस्ट सेट सुरक्षित रूप से सिंक हो गए हैं!", "success");
+        }
+
+        function exportAllSetsBackup() {
+            const payload = {
+                exportedAt: new Date().toISOString(),
+                totalSets: testSets.length,
+                sets: testSets
+            };
+            const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = `savitri_sets_backup_${new Date().toISOString().slice(0, 10)}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast(`${testSets.length} सेट का Backup डाउनलोड हो गया है!`, "success");
+        }
+
+        async function importSetsBackupFile(event) {
+            const file = event.target.files?.[0];
+            if (!file) return;
+            try {
+                const text = await file.text();
+                const parsed = JSON.parse(text);
+                const incomingSets = Array.isArray(parsed) ? parsed : (parsed.sets || []);
+                if (!incomingSets.length) return showToast("बैकअप फ़ाइल में कोई सेट नहीं मिला।", "error");
+
+                testSets = mergeSetLists(incomingSets, testSets);
+                localStorage.setItem("savitri_test_sets", JSON.stringify(testSets));
+
+                if (isCloudReady && db) {
+                    for (const s of incomingSets) {
+                        const norm = normalizeSetObject(s);
+                        await db.collection("testSets").doc(norm.id).set(norm, { merge: true });
+                    }
+                }
+
+                updateHeroStats();
+                renderBoardCards();
+                renderSetsGrid();
+                renderAdminSetsTable();
+                showToast(`${incomingSets.length} सेट सफलतापूर्वक Restore हो गए!`, "success");
+            } catch (err) {
+                showToast("अमान्य JSON बैकअप फ़ाइल।", "error");
+            }
+            event.target.value = "";
         }
 
         function updateHeroStats() {
@@ -1408,9 +1567,13 @@
 
             if (isCloudReady && db) {
                 try {
-                    await db.collection("testResults").doc(record.id).set(record);
-                } catch (e) {
-                    console.warn("Could not save result to cloud:", e);
+                    for (const incoming of incomingSets) {
+                        const norm = normalizeSetObject(incoming);
+                        await withCloudTimeout(db.collection("testSets").doc(norm.id).set(norm, { merge: true }), 3000);
+                    }
+                } catch (err) {
+                    isCloudReady = false;
+                    updateCloudBadge(false);
                 }
             }
 
@@ -1607,7 +1770,7 @@
                 closeModal("admin-login-modal");
                 updateAdminUI();
                 renderSetsGrid();
-                showToast("Admin Login सफल! अब आप सेट एडिट कर सकते हैं या Admin Panel खोल सकते हैं।", "success");
+                showToast("Admin Login सफल!", "success");
                 openAdminDashboard();
             } else {
                 showToast("गलत Admin ID या Password!", "error");
@@ -1875,9 +2038,10 @@
 
             if (isCloudReady && db) {
                 try {
-                    await db.collection("testSets").doc(setObj.id).set(setObj);
+                    await withCloudTimeout(db.collection("testSets").doc(setObj.id).set(setObj, { merge: true }), 3500);
                 } catch (e) {
-                    console.warn("Cloud write error:", e);
+                    isCloudReady = false;
+                    updateCloudBadge(false);
                 }
             }
 
@@ -1933,13 +2097,19 @@
             testSets = testSets.filter(s => s.id !== setId);
             localStorage.setItem("savitri_test_sets", JSON.stringify(testSets));
             if (isCloudReady && db) {
-                try { await db.collection("testSets").doc(setId).delete(); } catch (e) {}
+                try {
+                    await withCloudTimeout(db.collection("testSets").doc(setId).delete(), 3000);
+                } catch (e) {
+                    isCloudReady = false;
+                    updateCloudBadge(false);
+                }
             }
+
             updateHeroStats();
             renderBoardCards();
             renderSetsGrid();
             renderAdminSetsTable();
-            showToast("सेट हटा दिया गया।", "info");
+            showToast("टेस्ट सेट सफलतापूर्वक हटा दिया गया है!", "success");
         }
 
         function renderAdminResultsTable() {
@@ -1949,14 +2119,9 @@
             const filtered = allResults.filter(r =>
                 !query ||
                 (r.studentName || "").toLowerCase().includes(query) ||
-                (r.studentMobile || "").includes(query) ||
+                (r.studentMobile || "").toLowerCase().includes(query) ||
                 (r.testTitle || "").toLowerCase().includes(query)
             );
-
-            if (!filtered.length) {
-                wrap.innerHTML = `<p class="text-xs text-slate-500 py-4">अभी कोई रिजल्ट रिकॉर्ड नहीं मिला।</p>`;
-                return;
-            }
 
             wrap.innerHTML = `
                 <table class="w-full text-left border-collapse text-xs sm:text-sm">
