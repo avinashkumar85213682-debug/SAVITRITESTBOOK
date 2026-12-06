@@ -615,6 +615,73 @@
                     </div>
                 </div>
             </div>
+
+            <div class="border border-slate-200 rounded-xl p-4 space-y-3">
+                <h4 class="text-sm font-extrabold text-slate-900">अथवा एक-एक करके प्रश्न जोड़ें</h4>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">प्रश्न (हिन्दी में) *</label>
+                        <textarea id="q-hi" rows="2" placeholder="हिन्दी प्रश्न..." class="w-full p-2.5 rounded-lg border border-slate-300 text-xs sm:text-sm"></textarea>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Question (In English)</label>
+                        <textarea id="q-en" rows="2" placeholder="English question..." class="w-full p-2.5 rounded-lg border border-slate-300 text-xs sm:text-sm"></textarea>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                    <input type="text" id="opt-a-hi" placeholder="Option A (HI) *" class="p-2 rounded-lg border border-slate-300 text-xs">
+                    <input type="text" id="opt-b-hi" placeholder="Option B (HI) *" class="p-2 rounded-lg border border-slate-300 text-xs">
+                    <input type="text" id="opt-c-hi" placeholder="Option C (HI) *" class="p-2 rounded-lg border border-slate-300 text-xs">
+                    <input type="text" id="opt-d-hi" placeholder="Option D (HI) *" class="p-2 rounded-lg border border-slate-300 text-xs">
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 items-center">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Correct Option *</label>
+                        <select id="q-ans" class="w-full p-2 rounded-lg border border-slate-300 text-xs font-bold">
+                            <option value="A">Option A</option>
+                            <option value="B">Option B</option>
+                            <option value="C">Option C</option>
+                            <option value="D">Option D</option>
+                        </select>
+                    </div>
+                    <div class="sm:col-span-2">
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Explanation / Solution</label>
+                        <input type="text" id="q-exp" placeholder="संक्षिप्त हल या व्याख्या..." class="w-full p-2 rounded-lg border border-slate-300 text-xs">
+                    </div>
+                </div>
+                <button onclick="addSingleQuestionToDraft()" class="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold">
+                    + Draft में प्रश्न जोड़ें
+                </button>
+            </div>
+
+            <div class="space-y-2.5">
+                <div class="flex items-center justify-between">
+                    <h4 class="text-sm font-extrabold text-slate-900">Draft Questions (<span id="draft-q-count">0</span>)</h4>
+                    <button onclick="clearDraftQuestions()" class="text-xs text-rose-600 font-bold hover:underline">Clear All Draft Qs</button>
+                </div>
+                <div id="draft-questions-preview" class="max-h-64 overflow-y-auto border border-slate-200 rounded-xl divide-y divide-slate-100 bg-slate-50"></div>
+            </div>
+
+            <div class="flex justify-end pt-2">
+                <button id="save-set-btn" onclick="saveTestSetToCloud()" class="px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm shadow flex items-center gap-2">
+                    <i class="fa-solid fa-cloud-arrow-up"></i> Save & Publish Test Set
+                </button>
+            </div>
+        </div>
+
+        <div id="admin-tab-manage" class="hidden bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+                <h3 class="text-lg font-extrabold text-slate-900">सभी उपलब्ध टेस्ट सेट (Manage Sets & Backup)</h3>
+                <div class="flex flex-wrap gap-2">
+                    <button onclick="exportAllSetsBackup()" class="px-3.5 py-2 rounded-lg bg-blue-900 hover:bg-blue-950 text-white text-xs font-bold flex items-center gap-1.5">
+                        <i class="fa-solid fa-download"></i> Download All Sets JSON Backup
+                    </button>
+                    <label class="px-3.5 py-2 rounded-lg bg-amber-400 hover:bg-amber-300 text-blue-950 text-xs font-extrabold cursor-pointer flex items-center gap-1.5">
+                        <i class="fa-solid fa-upload"></i> Restore Backup JSON
+                        <input type="file" accept=".json" onchange="importSetsBackupFile(event)" class="hidden">
+                    </label>
+                </div>
+            </div>
             <div id="admin-sets-table" class="overflow-x-auto"></div>
         </div>
 
@@ -1013,6 +1080,7 @@
         let examTimerInterval = null;
         let pendingActionAfterLogin = null;
         let lastResultReport = null;
+        let currentReviewFilter = "ALL";
 
         function getStudentShareUrl() {
             const url = new URL(window.location.href);
@@ -1021,10 +1089,39 @@
             return url.toString();
         }
 
+        function copyTextToClipboard(text, silentToast = true) {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).catch(() => fallbackCopy(text));
+            } else {
+                fallbackCopy(text);
+            }
+            if (silentToast) showToast("Clipboard पर कॉपी हो गया!", "success");
+        }
+
+        function fallbackCopy(text) {
+            const ta = document.createElement("textarea");
+            ta.value = text;
+            ta.style.position = "fixed";
+            ta.style.opacity = "0";
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand("copy");
+            document.body.removeChild(ta);
+        }
+
         function copyPortalShareLink() {
             const shareUrl = getStudentShareUrl();
             copyTextToClipboard(shareUrl, false);
             showToast("Student Test Link कॉपी हो गया है! छात्रों को WhatsApp पर भेजें।", "success");
+        }
+
+        function formatBilingualText(hiText, enText, lang = "BOTH") {
+            const h = (hiText || "").trim();
+            const e = (enText || "").trim();
+            if (lang === "HI") return h || e;
+            if (lang === "EN") return e || h;
+            if (h && e && h !== e) return `${h}\n${e}`;
+            return h || e;
         }
 
         function initFirebase() {
@@ -1195,13 +1292,17 @@
         async function loadInitialData() {
             const localResultsRaw = localStorage.getItem("savitri_test_results");
             let mergedSets = collectAllLocalSets();
-            allResults = localResultsRaw ? JSON.parse(localResultsRaw) : [];
+            try {
+                allResults = localResultsRaw ? JSON.parse(localResultsRaw) : [];
+            } catch (_) {
+                allResults = [];
+            }
 
-            let cloudSets = [];
             if (isCloudReady && db) {
                 try {
                     const setsSnap = await withCloudTimeout(db.collection("testSets").get(), 3500);
                     if (!setsSnap.empty) {
+                        const cloudSets = [];
                         setsSnap.forEach(doc => cloudSets.push(normalizeSetObject({ id: doc.id, ...doc.data() })));
                         mergedSets = mergeSetLists(mergedSets, cloudSets);
                     }
@@ -1283,7 +1384,7 @@
                 if (isCloudReady && db) {
                     for (const s of incomingSets) {
                         const norm = normalizeSetObject(s);
-                        await db.collection("testSets").doc(norm.id).set(norm, { merge: true });
+                        await withCloudTimeout(db.collection("testSets").doc(norm.id).set(norm, { merge: true }), 3000);
                     }
                 }
 
@@ -1430,12 +1531,13 @@
                 return `
                     <div class="bg-white rounded-2xl border border-slate-200 shadow-xs hover:shadow-md transition p-4 sm:p-5 flex flex-col justify-between gap-4">
                         <div class="space-y-2.5">
-                <div class="flex items-center justify-between">
-                    <h4 class="text-sm font-extrabold text-slate-900">Draft Questions (<span id="draft-q-count">0</span>)</h4>
-                    <button onclick="clearDraftQuestions()" class="text-xs text-rose-600 font-bold hover:underline">Clear All Draft Qs</button>
-                </div>
-                <div id="draft-questions-preview" class="max-h-64 overflow-y-auto border border-slate-200 rounded-xl divide-y divide-slate-100 bg-slate-50"></div>
-            </div>
+                            ${isAdminLoggedIn ? `
+                            <div class="flex items-center justify-between bg-amber-50 border border-amber-200 rounded-lg px-2.5 py-1.5">
+                                <span class="text-[11px] font-extrabold text-amber-900"><i class="fa-solid fa-wrench mr-1"></i> Admin Control:</span>
+                                <button onclick="openEditSetInAdmin('${setObj.id}')" class="px-2.5 py-1 rounded bg-amber-400 hover:bg-amber-300 text-blue-950 font-extrabold text-[11px] shadow-2xs">
+                                    <i class="fa-solid fa-pen-to-square mr-1"></i> Edit Name / + प्रश्न जोड़ें
+                                </button>
+                            </div>
                             ` : ""}
 
                             <div class="flex items-center justify-between gap-2 flex-wrap">
@@ -1555,6 +1657,490 @@
 
             document.getElementById("home-view").classList.add("hidden");
             document.getElementById("student-panel-view").classList.add("hidden");
+            document.getElementById("result-view").classList.add("hidden");
+            document.getElementById("admin-view").classList.add("hidden");
+            document.getElementById("main-navbar").classList.add("hidden");
+            document.getElementById("exam-view").classList.remove("hidden");
+
+            document.getElementById("exam-test-title").textContent = setObj.title;
+            document.getElementById("q-marks-pos").textContent = `Right Marks: +${setObj.posMarks}`;
+            document.getElementById("q-marks-neg").textContent = `Negative Marks: -${setObj.negMarks}`;
+            document.getElementById("exam-candidate-name").textContent = currentStudent?.name || "Student";
+            document.getElementById("palette-student-name").textContent = currentStudent?.name || "Candidate";
+            document.getElementById("palette-student-mobile").textContent = currentStudent?.mobile || "----------";
+
+            renderQuestion();
+            renderPalette();
+            startExamTimer();
+        }
+
+        function startExamTimer() {
+            if (examTimerInterval) clearInterval(examTimerInterval);
+            updateTimerDisplay();
+            examTimerInterval = setInterval(() => {
+                if (!examState) return;
+                examState.secondsLeft--;
+                updateTimerDisplay();
+                if (examState.secondsLeft <= 0) {
+                    clearInterval(examTimerInterval);
+                    showToast("समय समाप्त! टेस्ट ऑटो-सबमिट हो रहा है।", "warning");
+                    submitExam(true);
+                }
+            }, 1000);
+        }
+
+        function updateTimerDisplay() {
+            if (!examState) return;
+            const s = Math.max(0, examState.secondsLeft);
+            const hrs = String(Math.floor(s / 3600)).padStart(2, "0");
+            const mins = String(Math.floor((s % 3600) / 60)).padStart(2, "0");
+            const secs = String(s % 60).padStart(2, "0");
+            document.getElementById("exam-timer").textContent = `${hrs}:${mins}:${secs}`;
+        }
+
+        function changeExamLanguage(lang) {
+            if (!examState) return;
+            examState.lang = lang;
+            renderQuestion();
+        }
+
+        function renderQuestion() {
+            if (!examState) return;
+            const idx = examState.currentIndex;
+            const q = examState.setObj.questions[idx];
+            examState.visited[idx] = true;
+
+            document.getElementById("q-type-badge").textContent = `Question No. ${idx + 1} • Single Choice`;
+            document.getElementById("question-text-box").textContent = formatBilingualText(q.q_hi, q.q_en, examState.lang);
+
+            const letters = ["A", "B", "C", "D"];
+            const selectedAns = examState.answers[idx];
+            const optionsBox = document.getElementById("question-options-box");
+
+            optionsBox.innerHTML = (q.options || []).slice(0, 4).map((opt, i) => {
+                const letter = letters[i];
+                const isChecked = selectedAns === letter;
+                const labelText = formatBilingualText(opt.hi, opt.en, examState.lang);
+                return `
+                    <label onclick="selectOption('${letter}')" class="cursor-pointer flex items-start gap-3 p-3 rounded-lg border transition ${isChecked ? 'border-blue-700 bg-blue-50/80 shadow-2xs' : 'border-slate-300 bg-white hover:bg-slate-50'}">
+                        <input type="radio" name="cbt_opt" value="${letter}" ${isChecked ? "checked" : ""} class="mt-1 accent-blue-900">
+                        <div class="text-xs sm:text-sm font-semibold text-slate-800 whitespace-pre-line">
+                            <span class="font-extrabold text-blue-950 mr-1.5">${letter}.</span>${labelText}
+                        </div>
+                    </label>
+                `;
+            }).join("");
+
+            renderPalette();
+        }
+
+        function selectOption(letter) {
+            if (!examState) return;
+            examState.answers[examState.currentIndex] = letter;
+            renderQuestion();
+        }
+
+        function clearResponse() {
+            if (!examState) return;
+            examState.answers[examState.currentIndex] = null;
+            renderQuestion();
+        }
+
+        function saveAndNext() {
+            if (!examState) return;
+            const total = examState.setObj.questions.length;
+            if (examState.currentIndex < total - 1) {
+                examState.currentIndex++;
+                renderQuestion();
+            } else {
+                showToast("यह अंतिम प्रश्न है। SUBMIT TEST से टेस्ट जमा करें।", "info");
+                renderPalette();
+            }
+        }
+
+        function prevQuestion() {
+            if (!examState) return;
+            if (examState.currentIndex > 0) {
+                examState.currentIndex--;
+                renderQuestion();
+            }
+        }
+
+        function markForReviewAndNext() {
+            if (!examState) return;
+            const idx = examState.currentIndex;
+            examState.marked[idx] = true;
+            const total = examState.setObj.questions.length;
+            if (idx < total - 1) {
+                examState.currentIndex++;
+                renderQuestion();
+            } else {
+                renderQuestion();
+            }
+        }
+
+        function jumpToQuestion(idx) {
+            if (!examState) return;
+            examState.currentIndex = idx;
+            renderQuestion();
+        }
+
+        function renderPalette() {
+            if (!examState) return;
+            const total = examState.setObj.questions.length;
+            let answeredCnt = 0;
+            let notAnsweredCnt = 0;
+            let notVisitedCnt = 0;
+            let markedCnt = 0;
+
+            const grid = document.getElementById("question-palette-grid");
+            grid.innerHTML = Array.from({ length: total }, (_, idx) => {
+                const hasAns = Boolean(examState.answers[idx]);
+                const isMarked = Boolean(examState.marked[idx]);
+                const isVisited = Boolean(examState.visited[idx]) || idx === examState.currentIndex;
+
+                let cls = "palette-not-visited";
+                if (!isVisited && !hasAns && !isMarked) {
+                    notVisitedCnt++;
+                    cls = "palette-not-visited";
+                } else if (isMarked && hasAns) {
+                    markedCnt++;
+                    cls = "palette-marked-answered";
+                } else if (isMarked) {
+                    markedCnt++;
+                    cls = "palette-marked";
+                } else if (hasAns) {
+                    answeredCnt++;
+                    cls = "palette-answered";
+                } else {
+                    notAnsweredCnt++;
+                    cls = "palette-not-answered";
+                }
+
+                const activeRing = idx === examState.currentIndex ? "ring-2 ring-amber-400 ring-offset-1" : "";
+                return `<button onclick="jumpToQuestion(${idx})" class="cbt-palette-btn ${cls} ${activeRing}">${idx + 1}</button>`;
+            }).join("");
+
+            document.getElementById("cnt-answered").textContent = answeredCnt;
+            document.getElementById("cnt-not-answered").textContent = notAnsweredCnt;
+            document.getElementById("cnt-not-visited").textContent = notVisitedCnt;
+            document.getElementById("cnt-marked").textContent = markedCnt;
+        }
+
+        function confirmSubmitExam() {
+            if (!examState) return;
+            const answered = examState.answers.filter(Boolean).length;
+            const total = examState.setObj.questions.length;
+            if (confirm(`आपने ${total} में से ${answered} प्रश्नों के उत्तर दिए हैं। क्या आप टेस्ट सबमिट करना चाहते हैं?`)) {
+                submitExam(false);
+            }
+        }
+
+        async function submitExam(auto = false) {
+            if (!examState) return;
+            if (examTimerInterval) clearInterval(examTimerInterval);
+
+            const { setObj, answers } = examState;
+            const pos = Number(setObj.posMarks) || 1;
+            const neg = setObj.negMarks !== undefined ? Number(setObj.negMarks) : 0.33;
+
+            let correct = 0;
+            let wrong = 0;
+            let skipped = 0;
+
+            const details = (setObj.questions || []).map((q, idx) => {
+                const userAns = answers[idx] || null;
+                const correctAns = (q.ans || "A").toUpperCase();
+                let status = "SKIPPED";
+                if (!userAns) {
+                    skipped++;
+                    status = "SKIPPED";
+                } else if (userAns === correctAns) {
+                    correct++;
+                    status = "CORRECT";
+                } else {
+                    wrong++;
+                    status = "WRONG";
+                }
+                return { q, idx, userAns, correctAns, status };
+            });
+
+            const rawScore = (correct * pos) - (wrong * neg);
+            const netScore = Number(rawScore.toFixed(2));
+            const maxMarks = Number((setObj.questions.length * pos).toFixed(2));
+            const attempted = correct + wrong;
+            const accuracy = attempted > 0 ? Math.round((correct / attempted) * 100) : 0;
+
+            const record = {
+                id: "res_" + Date.now(),
+                testId: setObj.id,
+                testTitle: setObj.title,
+                studentName: currentStudent?.name || "Student",
+                studentMobile: currentStudent?.mobile || "0000000000",
+                correct,
+                wrong,
+                skipped,
+                netScore,
+                maxMarks,
+                accuracy,
+                submittedAt: Date.now()
+            };
+
+            allResults.unshift(record);
+            localStorage.setItem("savitri_test_results", JSON.stringify(allResults));
+
+            if (isCloudReady && db) {
+                try {
+                    await withCloudTimeout(db.collection("testResults").doc(record.id).set(record), 3000);
+                } catch (_) {}
+            }
+
+            lastResultReport = { record, details, setObj };
+            examState = null;
+
+            document.getElementById("exam-view").classList.add("hidden");
+            document.getElementById("main-navbar").classList.remove("hidden");
+            document.getElementById("result-view").classList.remove("hidden");
+
+            renderResultView();
+            if (!auto) showToast("टेस्ट सफलतापूर्वक सबमिट हो गया!", "success");
+        }
+
+        function renderResultView() {
+            if (!lastResultReport) return;
+            const { record, details } = lastResultReport;
+
+            document.getElementById("res-test-title").textContent = record.testTitle;
+            document.getElementById("res-student-name").textContent = record.studentName;
+            document.getElementById("res-student-mobile").textContent = record.studentMobile;
+            document.getElementById("res-date").textContent = new Date(record.submittedAt).toLocaleString("hi-IN");
+
+            document.getElementById("res-net-score").textContent = record.netScore;
+            document.getElementById("res-max-marks").textContent = `out of ${record.maxMarks}`;
+            document.getElementById("res-correct").textContent = record.correct;
+            document.getElementById("res-wrong").textContent = record.wrong;
+            document.getElementById("res-skipped").textContent = record.skipped;
+            document.getElementById("res-accuracy").textContent = `${record.accuracy}%`;
+
+            const sameTest = allResults.filter(r => r.testId === record.testId).sort((a, b) => b.netScore - a.netScore);
+            const rank = sameTest.findIndex(r => r.id === record.id) + 1;
+            document.getElementById("res-rank").textContent = `#${rank || 1}`;
+            document.getElementById("res-total-attempts").textContent = `of ${sameTest.length || 1} attempt`;
+
+            currentReviewFilter = "ALL";
+            renderReviewQuestions();
+        }
+
+        function filterReview(type) {
+            currentReviewFilter = type;
+            renderReviewQuestions();
+        }
+
+        function renderReviewQuestions() {
+            if (!lastResultReport) return;
+            const listEl = document.getElementById("review-questions-list");
+            const filtered = lastResultReport.details.filter(d => currentReviewFilter === "ALL" || d.status === currentReviewFilter);
+            const letters = ["A", "B", "C", "D"];
+
+            if (!filtered.length) {
+                listEl.innerHTML = `<div class="p-4 text-center text-xs text-slate-500">इस श्रेणी में कोई प्रश्न नहीं है।</div>`;
+                return;
+            }
+
+            listEl.innerHTML = filtered.map(d => {
+                const badgeCls = d.status === "CORRECT"
+                    ? "bg-emerald-100 text-emerald-800"
+                    : d.status === "WRONG"
+                        ? "bg-rose-100 text-rose-800"
+                        : "bg-slate-200 text-slate-800";
+                return `
+                    <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/60 space-y-2 text-xs sm:text-sm">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="font-extrabold text-blue-950">Q${d.idx + 1}.</span>
+                            <span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full ${badgeCls}">${d.status}</span>
+                        </div>
+                        <div class="font-bold text-slate-900 whitespace-pre-line">${formatBilingualText(d.q.q_hi, d.q.q_en, "BOTH")}</div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-xs">
+                            ${(d.q.options || []).slice(0, 4).map((o, i) => {
+                                const l = letters[i];
+                                const isRight = l === d.correctAns;
+                                const isUser = l === d.userAns;
+                                return `<div class="p-2 rounded border ${isRight ? 'border-emerald-500 bg-emerald-50 font-bold text-emerald-950' : isUser ? 'border-rose-400 bg-rose-50 text-rose-900' : 'border-slate-200 bg-white'}">
+                                    <strong>${l}.</strong> ${formatBilingualText(o.hi, o.en, "BOTH")}
+                                </div>`;
+                            }).join("")}
+                        </div>
+                        ${d.q.exp ? `<div class="text-xs text-slate-700 bg-white p-2.5 rounded-lg border border-slate-200"><strong>व्याख्या:</strong> ${d.q.exp}</div>` : ""}
+                    </div>
+                `;
+            }).join("");
+        }
+
+        function buildFullPaperText() {
+            if (!lastResultReport) return "";
+            const { record, details } = lastResultReport;
+            const letters = ["A", "B", "C", "D"];
+            const lines = [
+                `SAVITRI DIGITAL LIBRARY — ${record.testTitle}`,
+                `Candidate: ${record.studentName} | Score: ${record.netScore}/${record.maxMarks} | Accuracy: ${record.accuracy}%`,
+                `Portal Link: ${getStudentShareUrl()}`,
+                "----------------------------------------"
+            ];
+            details.forEach(d => {
+                lines.push(`Q${d.idx + 1}. ${d.q.q_hi || d.q.q_en}`);
+                (d.q.options || []).slice(0, 4).forEach((o, i) => {
+                    lines.push(`  ${letters[i]}) ${o.hi || o.en}`);
+                });
+                lines.push(`  Answer: ${d.correctAns}${d.q.exp ? ` | ${d.q.exp}` : ""}`);
+                lines.push("");
+            });
+            return lines.join("\n");
+        }
+
+        function copyFullPaperText() {
+            const text = buildFullPaperText();
+            if (!text) return;
+            copyTextToClipboard(text, true);
+        }
+
+        function sendFullPaperOnWhatsApp() {
+            if (!lastResultReport) return;
+            const { record } = lastResultReport;
+            copyFullPaperText();
+            const phone = (document.getElementById("wa-target-mobile")?.value || "").trim();
+            const msg = encodeURIComponent(
+                `SAVITRI DIGITAL LIBRARY\nTest: ${record.testTitle}\nStudent: ${record.studentName}\nScore: ${record.netScore}/${record.maxMarks} (${record.accuracy}%)\nPortal: ${getStudentShareUrl()}\n\n(पूरा प्रश्न-पत्र व हल Clipboard पर कॉपी हो गया है — यहाँ Paste करें)`
+            );
+            const waUrl = phone && /^\d{10}$/.test(phone)
+                ? `https://wa.me/91${phone}?text=${msg}`
+                : `https://wa.me/?text=${msg}`;
+            window.open(waUrl, "_blank");
+        }
+
+        function updateAdminUI() {
+            const adminBtn = document.getElementById("admin-nav-btn");
+            const banner = document.getElementById("admin-active-banner");
+            const navLabel = document.getElementById("admin-nav-label");
+
+            if (isAdminEntryUnlocked || isAdminLoggedIn) {
+                adminBtn?.classList.remove("hidden");
+            } else {
+                adminBtn?.classList.add("hidden");
+            }
+
+            if (isAdminLoggedIn) {
+                if (navLabel) navLabel.textContent = "Admin Dashboard";
+                banner?.classList.remove("hidden");
+            } else {
+                if (navLabel) navLabel.textContent = "Admin Login";
+                banner?.classList.add("hidden");
+            }
+        }
+
+        function openAdminLoginModal() {
+            isAdminEntryUnlocked = true;
+            updateAdminUI();
+            if (isAdminLoggedIn) {
+                openAdminDashboard();
+                return;
+            }
+            document.getElementById("adm-id-input").value = "";
+            document.getElementById("adm-pass-input").value = "";
+            document.getElementById("admin-login-modal").classList.remove("hidden");
+        }
+
+        function verifyAdminLogin() {
+            const id = document.getElementById("adm-id-input").value.trim();
+            const pass = document.getElementById("adm-pass-input").value;
+            if (id === ADMIN_CREDENTIALS.id && pass === ADMIN_CREDENTIALS.pass) {
+                isAdminLoggedIn = true;
+                sessionStorage.setItem("savitri_admin_auth", "true");
+                closeModal("admin-login-modal");
+                updateAdminUI();
+                renderSetsGrid();
+                openAdminDashboard();
+                showToast("Admin Dashboard खुल गया है!", "success");
+            } else {
+                showToast("गलत Admin ID या Password!", "error");
+            }
+        }
+
+        function logoutAdmin() {
+            isAdminLoggedIn = false;
+            sessionStorage.removeItem("savitri_admin_auth");
+            updateAdminUI();
+            renderSetsGrid();
+            goHome();
+            showToast("Admin Mode बंद कर दिया गया।", "info");
+        }
+
+        function openAdminDashboard() {
+            if (!isAdminLoggedIn) {
+                openAdminLoginModal();
+                return;
+            }
+            document.getElementById("home-view").classList.add("hidden");
+            document.getElementById("student-panel-view").classList.add("hidden");
+            document.getElementById("exam-view").classList.add("hidden");
+            document.getElementById("result-view").classList.add("hidden");
+            document.getElementById("main-navbar").classList.remove("hidden");
+            document.getElementById("admin-view").classList.remove("hidden");
+
+            populateAdminFormDropdowns();
+            renderDraftQuestionsPreview();
+            renderLiveCSVPreview();
+            renderAdminAllSetsGrid();
+            renderAdminSetsTable();
+            renderAdminResultsTable();
+            populateSecurityForm();
+            switchAdminTab("create");
+        }
+
+        function switchAdminTab(tab) {
+            const tabs = ["create", "allsets", "manage", "results", "security"];
+            tabs.forEach(t => {
+                const panel = document.getElementById(`admin-tab-${t}`);
+                const btn = document.getElementById(`tab-btn-${t}`);
+                if (panel) panel.classList.toggle("hidden", t !== tab);
+                if (btn) {
+                    if (t === tab) {
+                        btn.className = "px-4 py-2 rounded-xl bg-amber-400 text-blue-950 font-extrabold text-xs sm:text-sm";
+                    } else {
+                        btn.className = "px-4 py-2 rounded-xl bg-blue-800 hover:bg-blue-700 text-white font-bold text-xs sm:text-sm";
+                    }
+                }
+            });
+            if (tab === "allsets") renderAdminAllSetsGrid();
+            if (tab === "manage") renderAdminSetsTable();
+            if (tab === "results") renderAdminResultsTable();
+            if (tab === "security") populateSecurityForm();
+        }
+
+        function openEditSetInAdmin(setId) {
+            const setObj = testSets.find(s => s.id === setId);
+            if (!setObj) return;
+            openAdminDashboard();
+            switchAdminTab("create");
+
+            editingSetId = setObj.id;
+            document.getElementById("create-form-heading").textContent = `सेट संपादित करें: ${setObj.title}`;
+            document.getElementById("save-set-btn").innerHTML = `<i class="fa-solid fa-floppy-disk"></i> Update Test Set`;
+
+            document.getElementById("adm-board").value = setObj.board || "Railway";
+            populateAdminSubExams();
+            document.getElementById("adm-subexam").value = setObj.subExam || "RRB NTPC";
+            document.getElementById("adm-settype").value = setObj.setType || "Full Set";
+            document.getElementById("adm-source-type").value = setObj.sourceType || "NEW";
+            document.getElementById("adm-access").value = setObj.access || "FREE";
+            document.getElementById("adm-title").value = setObj.title || "";
+            document.getElementById("adm-duration").value = setObj.durationMin || 90;
+            document.getElementById("adm-pos").value = setObj.posMarks || 1;
+            document.getElementById("adm-neg").value = setObj.negMarks !== undefined ? setObj.negMarks : 0.33;
+
+            draftQuestions = JSON.parse(JSON.stringify(setObj.questions || []));
+            renderDraftQuestionsPreview();
+        }
+
         function parseCSVRow(line) {
             const cells = [];
             let current = "";
