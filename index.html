@@ -511,11 +511,23 @@
             </div>
             <div class="flex flex-wrap gap-2">
                 <button onclick="switchAdminTab('create')" id="tab-btn-create" class="px-4 py-2 rounded-xl bg-amber-400 text-blue-950 font-extrabold text-xs sm:text-sm">+ नया सेट / प्रश्न जोड़ें</button>
+                <button onclick="switchAdminTab('allsets')" id="tab-btn-allsets" class="px-4 py-2 rounded-xl bg-blue-800 hover:bg-blue-700 text-white font-bold text-xs sm:text-sm">सभी सेट (Cards)</button>
                 <button onclick="switchAdminTab('manage')" id="tab-btn-manage" class="px-4 py-2 rounded-xl bg-blue-800 hover:bg-blue-700 text-white font-bold text-xs sm:text-sm">सभी सेट (Edit / Backup)</button>
                 <button onclick="switchAdminTab('results')" id="tab-btn-results" class="px-4 py-2 rounded-xl bg-blue-800 hover:bg-blue-700 text-white font-bold text-xs sm:text-sm">Student Results & Ranks</button>
                 <button onclick="switchAdminTab('security')" id="tab-btn-security" class="px-4 py-2 rounded-xl bg-blue-800 hover:bg-blue-700 text-white font-bold text-xs sm:text-sm"><i class="fa-solid fa-key mr-1"></i>Admin ID & Password</button>
                 <button onclick="goHome()" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-xs sm:text-sm">Home</button>
             </div>
+        </div>
+
+        <div id="admin-tab-allsets" class="hidden bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+                <div>
+                    <h3 class="text-lg font-extrabold text-slate-900">सभी उपलब्ध टेस्ट सेट (<span id="admin-allsets-count">0</span> Sets)</h3>
+                    <p class="text-xs text-slate-500">यहाँ सभी सेट कार्ड रूप में दिखते हैं — सीधे Edit Name / + प्रश्न जोड़ें या Attempt CBT Test करें।</p>
+                </div>
+                <input type="text" id="admin-allsets-search" oninput="renderAdminAllSetsGrid()" placeholder="सेट का नाम खोजें..." class="px-3 py-1.5 rounded-lg border border-slate-300 text-xs sm:text-sm font-semibold">
+            </div>
+            <div id="admin-allsets-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
         </div>
 
         <div id="admin-tab-create" class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-5">
@@ -2084,7 +2096,7 @@
         }
 
         function switchAdminTab(tab) {
-            ["create", "manage", "results", "security"].forEach(t => {
+            ["create", "allsets", "manage", "results", "security"].forEach(t => {
                 document.getElementById(`admin-tab-${t}`).classList.toggle("hidden", t !== tab);
                 const btn = document.getElementById(`tab-btn-${t}`);
                 if (t === tab) {
@@ -2094,457 +2106,83 @@
                 }
             });
 
+            if (tab === "allsets") renderAdminAllSetsGrid();
             if (tab === "manage") renderAdminSetsTable();
             if (tab === "results") renderAdminResultsTable();
             if (tab === "security") populateSecurityForm();
         }
 
-        function populateAdminFormDropdowns() {
-            const boardSel = document.getElementById("adm-board");
-            boardSel.innerHTML = Object.keys(EXAM_BOARD_CONFIG).map(b => `<option value="${b}">${b}</option>`).join("");
-            boardSel.value = selectedBoard;
-            populateAdminSubExams();
+        function renderAdminAllSetsGrid() {
+            const query = (document.getElementById("admin-allsets-search")?.value || "").trim().toLowerCase();
+            const grid = document.getElementById("admin-allsets-grid");
+            const countEl = document.getElementById("admin-allsets-count");
+            if (!grid) return;
 
-            const setTypeSel = document.getElementById("adm-settype");
-            setTypeSel.innerHTML = SET_TYPES.filter(s => s !== "सभी (All)").map(s => `<option value="${s}">${s}</option>`).join("");
-        }
-
-        function populateAdminSubExams() {
-            const b = document.getElementById("adm-board").value;
-            const subs = (EXAM_BOARD_CONFIG[b]?.subExams || []).filter(s => s !== "सभी परीक्षाएं (All)");
-            document.getElementById("adm-subexam").innerHTML = subs.map(s => `<option value="${s}">${s}</option>`).join("");
-        }
-
-        function fillSampleCSV() {
-            document.getElementById("adm-csv-input").value =
-`"भारत की सबसे लंबी नदी कौन-सी है?","Which is the longest river in India?",गंगा,Ganga,यमुना,Yamuna,गोदावरी,Godavari,ब्रह्मपुत्र,Brahmaputra,A,"गंगा नदी की कुल लंबाई लगभग 2,525 km है।"
-"कंप्यूटर का मस्तिष्क किसे कहा जाता है?","Which is called the brain of a computer?",CPU,CPU,RAM,RAM,Mouse,Mouse,Monitor,Monitor,A,"CPU सभी प्रोसेसिंग और नियंत्रण कार्य करता है।"`;
-        }
-
-        function parseCSVLine(line) {
-            const result = [];
-            let cur = "";
-            let inQuotes = false;
-            for (let i = 0; i < line.length; i++) {
-                const ch = line[i];
-                if (ch === '"') {
-                    if (inQuotes && line[i + 1] === '"') {
-                        cur += '"';
-                        i++;
-                    } else {
-                        inQuotes = !inQuotes;
-                    }
-                } else if (ch === "," && !inQuotes) {
-                    result.push(cur.trim());
-                    cur = "";
-                } else {
-                    cur += ch;
-                }
-            }
-            result.push(cur.trim());
-            return result;
-        }
-
-        function importCSVToDraft() {
-            const raw = document.getElementById("adm-csv-input").value.trim();
-            if (!raw) return showToast("कृपया CSV डेटा पेस्ट करें।", "error");
-
-            const lines = raw.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
-            let added = 0;
-
-            lines.forEach(line => {
-                if (/^Question_HI\s*,/i.test(line)) return;
-                const cols = parseCSVLine(line);
-                if (cols.length < 7) return;
-
-                const qObj = {
-                    q_hi: cols[0] || "",
-                    q_en: cols[1] || "",
-                    options: [
-                        { hi: cols[2] || "", en: cols[3] || cols[2] || "" },
-                        { hi: cols[4] || "", en: cols[5] || cols[4] || "" },
-                        { hi: cols[6] || "", en: cols[7] || cols[6] || "" },
-                        { hi: cols[8] || "", en: cols[9] || cols[8] || "" }
-                    ],
-                    ans: (cols[10] || "A").toUpperCase().replace(/[^ABCD]/g, "") || "A",
-                    exp: cols[11] || ""
-                };
-                draftQuestions.push(qObj);
-                added++;
-            });
-
-            renderDraftQuestionsPreview();
-            showToast(`${added} प्रश्न Draft में जुड़ गए हैं!`, "success");
-        }
-
-        function addSingleQuestionToDraft() {
-            const qHi = document.getElementById("q-hi").value.trim();
-            const qEn = document.getElementById("q-en").value.trim();
-            const a = document.getElementById("opt-a-hi").value.trim();
-            const b = document.getElementById("opt-b-hi").value.trim();
-            const c = document.getElementById("opt-c-hi").value.trim();
-            const d = document.getElementById("opt-d-hi").value.trim();
-            const ans = document.getElementById("q-ans").value;
-            const exp = document.getElementById("q-exp").value.trim();
-
-            if (!qHi && !qEn) return showToast("कृपया प्रश्न लिखें।", "error");
-            if (!a || !b || !c || !d) return showToast("कृपया चारों विकल्प (A, B, C, D) भरें।", "error");
-
-            draftQuestions.push({
-                q_hi: qHi,
-                q_en: qEn,
-                options: [
-                    { hi: a, en: a },
-                    { hi: b, en: b },
-                    { hi: c, en: c },
-                    { hi: d, en: d }
-                ],
-                ans,
-                exp
-            });
-
-            ["q-hi", "q-en", "opt-a-hi", "opt-b-hi", "opt-c-hi", "opt-d-hi", "q-exp"].forEach(id => {
-                document.getElementById(id).value = "";
-            });
-
-            renderDraftQuestionsPreview();
-            showToast("प्रश्न Draft में जोड़ा गया।", "success");
-        }
-
-        function removeDraftQuestion(idx) {
-            draftQuestions.splice(idx, 1);
-            renderDraftQuestionsPreview();
-        }
-
-        function clearDraftQuestions() {
-            draftQuestions = [];
-            renderDraftQuestionsPreview();
-        }
-
-        function renderDraftQuestionsPreview() {
-            document.getElementById("draft-q-count").textContent = draftQuestions.length;
-            const box = document.getElementById("draft-questions-preview");
-            if (!draftQuestions.length) {
-                box.innerHTML = `<div class="p-4 text-xs text-slate-500 text-center">अभी Draft में कोई प्रश्न नहीं है।</div>`;
-                return;
-            }
-            box.innerHTML = draftQuestions.map((q, i) => `
-                <div class="p-3 flex items-start justify-between gap-3 bg-white text-xs">
-                    <div class="space-y-1">
-                        <div class="font-bold text-slate-900">Q${i + 1}. ${q.q_hi || q.q_en}</div>
-                        <div class="text-[11px] text-slate-600">
-                            (A) ${q.options?.[0]?.hi || q.options?.[0]?.en || ""} •
-                            (B) ${q.options?.[1]?.hi || q.options?.[1]?.en || ""} •
-                            (C) ${q.options?.[2]?.hi || q.options?.[2]?.en || ""} •
-                            (D) ${q.options?.[3]?.hi || q.options?.[3]?.en || ""}
-                        </div>
-                        <div class="text-[11px] text-emerald-700 font-bold">Ans: ${q.ans} ${q.exp ? `• ${q.exp}` : ""}</div>
-                    </div>
-                    <div class="flex items-center gap-1.5 shrink-0">
-                        <button onclick="openEditDraftQuestionModal(${i})" class="px-2.5 py-1 rounded bg-blue-100 hover:bg-blue-200 text-blue-900 font-bold text-[11px]">
-                            <i class="fa-solid fa-pen mr-1"></i>Edit
-                        </button>
-                        <button onclick="removeDraftQuestion(${i})" class="text-rose-600 hover:text-rose-800 font-bold px-2 py-1">
-                            <i class="fa-solid fa-trash"></i>
-                        </button>
-                    </div>
-                </div>
-            `).join("");
-        }
-
-        function openEditDraftQuestionModal(idx) {
-            const q = draftQuestions[idx];
-            if (!q) return;
-            editingQuestionIdx = idx;
-            document.getElementById("edit-q-num").textContent = idx + 1;
-            document.getElementById("eq-hi").value = q.q_hi || "";
-            document.getElementById("eq-en").value = q.q_en || "";
-            document.getElementById("eq-oa-hi").value = q.options?.[0]?.hi || "";
-            document.getElementById("eq-oa-en").value = q.options?.[0]?.en || "";
-            document.getElementById("eq-ob-hi").value = q.options?.[1]?.hi || "";
-            document.getElementById("eq-ob-en").value = q.options?.[1]?.en || "";
-            document.getElementById("eq-oc-hi").value = q.options?.[2]?.hi || "";
-            document.getElementById("eq-oc-en").value = q.options?.[2]?.en || "";
-            document.getElementById("eq-od-hi").value = q.options?.[3]?.hi || "";
-            document.getElementById("eq-od-en").value = q.options?.[3]?.en || "";
-            document.getElementById("eq-ans").value = (q.ans || "A").toUpperCase();
-            document.getElementById("eq-exp").value = q.exp || "";
-            document.getElementById("edit-question-modal").classList.remove("hidden");
-        }
-
-        function saveEditedDraftQuestion() {
-            if (editingQuestionIdx === null || !draftQuestions[editingQuestionIdx]) return;
-            const qHi = document.getElementById("eq-hi").value.trim();
-            const qEn = document.getElementById("eq-en").value.trim();
-            const oaHi = document.getElementById("eq-oa-hi").value.trim();
-            const oaEn = document.getElementById("eq-oa-en").value.trim() || oaHi;
-            const obHi = document.getElementById("eq-ob-hi").value.trim();
-            const obEn = document.getElementById("eq-ob-en").value.trim() || obHi;
-            const ocHi = document.getElementById("eq-oc-hi").value.trim();
-            const ocEn = document.getElementById("eq-oc-en").value.trim() || ocHi;
-            const odHi = document.getElementById("eq-od-hi").value.trim();
-            const odEn = document.getElementById("eq-od-en").value.trim() || odHi;
-            const ans = document.getElementById("eq-ans").value;
-            const exp = document.getElementById("eq-exp").value.trim();
-
-            draftQuestions[editingQuestionIdx] = {
-                q_hi: qHi,
-                q_en: qEn,
-                options: [
-                    { hi: oaHi, en: oaEn },
-                    { hi: obHi, en: obEn },
-                    { hi: ocHi, en: ocEn },
-                    { hi: odHi, en: odEn }
-                ],
-                ans,
-                exp
-            };
-            editingQuestionIdx = null;
-            closeModal("edit-question-modal");
-            renderDraftQuestionsPreview();
-            showToast("प्रश्न अपडेट हो गया! सेट सेव करने के लिए 'Update Test Set' दबाएं।", "success");
-        }
-
-        function resetCreateForm() {
-            editingSetId = null;
-            document.getElementById("create-form-heading").textContent = "नया टेस्ट सेट बनाएँ (Create New Test Set)";
-            document.getElementById("save-set-btn").innerHTML = `<i class="fa-solid fa-cloud-arrow-up"></i> Save & Publish Test Set`;
-            document.getElementById("adm-title").value = "";
-            document.getElementById("adm-csv-input").value = "";
-            draftQuestions = [];
-            renderDraftQuestionsPreview();
-        }
-
-        async function saveTestSetToCloud() {
-            const board = document.getElementById("adm-board").value;
-            const subExam = document.getElementById("adm-subexam").value;
-            const setType = document.getElementById("adm-settype").value;
-            const sourceType = document.getElementById("adm-source-type").value;
-            const access = document.getElementById("adm-access").value;
-            const title = document.getElementById("adm-title").value.trim();
-            const durationMin = Number(document.getElementById("adm-duration").value) || 90;
-            const posMarks = Number(document.getElementById("adm-pos").value) || 1;
-            const negMarks = Number(document.getElementById("adm-neg").value) || 0;
-
-            if (!title) return showToast("कृपया Test Set Title दर्ज करें।", "error");
-            if (!draftQuestions.length) return showToast("कृपया कम से कम 1 प्रश्न जोड़ें।", "error");
-
-            const setObj = normalizeSetObject({
-                id: editingSetId || ("set_" + Date.now()),
-                board,
-                subExam,
-                setType,
-                sourceType,
-                title,
-                access,
-                durationMin,
-                posMarks,
-                negMarks,
-                questions: draftQuestions
-            });
-
-            const existingIdx = testSets.findIndex(s => s.id === setObj.id);
-            if (existingIdx >= 0) testSets[existingIdx] = setObj;
-            else testSets.unshift(setObj);
-
-            localStorage.setItem("savitri_test_sets", JSON.stringify(testSets));
-
-            if (isCloudReady && db) {
-                try {
-                    await withCloudTimeout(db.collection("testSets").doc(setObj.id).set(setObj, { merge: true }), 3500);
-                } catch (e) {
-                    isCloudReady = false;
-                    updateCloudBadge(false);
-                }
-            }
-
-            updateHeroStats();
-            renderBoardCards();
-            renderSetsGrid();
-            resetCreateForm();
-            showToast(`"${setObj.title}" सफलतापूर्वक सेव हो गया!`, "success");
-        }
-
-        function renderAdminSetsTable() {
-            const wrap = document.getElementById("admin-sets-table");
-            if (!testSets.length) {
-                wrap.innerHTML = `<p class="text-xs text-slate-500">कोई सेट उपलब्ध नहीं है।</p>`;
-                return;
-            }
-
-            wrap.innerHTML = `
-                <table class="w-full text-left border-collapse text-xs sm:text-sm">
-                    <thead>
-                        <tr class="bg-slate-100 text-slate-700 border-b border-slate-200">
-                            <th class="p-2.5">Title</th>
-                            <th class="p-2.5">Board / Exam</th>
-                            <th class="p-2.5">Category</th>
-                            <th class="p-2.5">Type</th>
-                            <th class="p-2.5">Qs</th>
-                            <th class="p-2.5">Access</th>
-                            <th class="p-2.5 text-right">Actions</th>
-                        </tr>
-                    </thead>
-                    <tbody class="divide-y divide-slate-100">
-                        ${testSets.map(s => `
-                            <tr>
-                                <td class="p-2.5 font-bold text-slate-900">${s.title}</td>
-                                <td class="p-2.5 text-xs">${s.board} • ${s.subExam}</td>
-                                <td class="p-2.5 text-xs font-bold">${s.sourceType === "PYQ" ? "PYQ" : "New Mock"}</td>
-                                <td class="p-2.5 text-xs">${s.setType}</td>
-                                <td class="p-2.5 font-bold">${s.questions?.length || 0}</td>
-                                <td class="p-2.5"><span class="px-2 py-0.5 rounded text-[11px] font-bold ${s.access === "PAID" ? "bg-amber-100 text-amber-900" : "bg-emerald-100 text-emerald-800"}">${s.access}</span></td>
-                                <td class="p-2.5 text-right space-x-1.5 whitespace-nowrap">
-                                    <button onclick="openEditSetInAdmin('${s.id}')" class="px-2.5 py-1 rounded bg-blue-100 hover:bg-blue-200 text-blue-900 text-xs font-bold">Edit</button>
-                                    <button onclick="deleteTestSet('${s.id}')" class="px-2.5 py-1 rounded bg-rose-100 hover:bg-rose-200 text-rose-800 text-xs font-bold">Delete</button>
-                                </td>
-                            </tr>
-                        `).join("")}
-                    </tbody>
-                </table>
-            `;
-        }
-
-        async function deleteTestSet(setId) {
-            if (!confirm("क्या आप इस टेस्ट सेट को हटाना चाहते हैं?")) return;
-            testSets = testSets.filter(s => s.id !== setId);
-            localStorage.setItem("savitri_test_sets", JSON.stringify(testSets));
-            if (isCloudReady && db) {
-                try {
-                    await withCloudTimeout(db.collection("testSets").doc(setId).delete(), 3000);
-                } catch (e) {
-                    isCloudReady = false;
-                    updateCloudBadge(false);
-                }
-            }
-
-            updateHeroStats();
-            renderBoardCards();
-            renderSetsGrid();
-            renderAdminSetsTable();
-            showToast("टेस्ट सेट सफलतापूर्वक हटा दिया गया है!", "success");
-        }
-
-        function renderAdminResultsTable() {
-            const query = (document.getElementById("admin-res-search")?.value || "").trim().toLowerCase();
-            const wrap = document.getElementById("admin-results-table");
-
-            const filtered = allResults.filter(r =>
+            const list = testSets.filter(s =>
                 !query ||
-                (r.studentName || "").toLowerCase().includes(query) ||
-                (r.studentMobile || "").toLowerCase().includes(query) ||
-                (r.testTitle || "").toLowerCase().includes(query)
+                (s.title || "").toLowerCase().includes(query) ||
+                (s.board || "").toLowerCase().includes(query) ||
+                (s.subExam || "").toLowerCase().includes(query)
             );
+            if (countEl) countEl.textContent = list.length;
 
-            wrap.innerHTML = `
-                <table class="w-full text-left border-collapse text-xs sm:text-sm">
-                    <thead>
-                        <tr class="bg-slate-100 text-slate-700 border-b border-slate-200">
-                            <th class="p-2.5">Student</th>
-                            <th class="p-2.5">Mobile</th>
-                            <th class="p-2.5">Test Set</th>
-                            <th class="p-2.5">Score</th>
-                            <th class="p-2.5">Accuracy</th>
-                            <th class="p-2.5">Date</th>
-                        </tr>
-                    </thead>
-                    <tbody class="divide-y divide-slate-100">
-                        ${filtered.map(r => `
-                            <tr>
-                                <td class="p-2.5 font-bold text-slate-900">${r.studentName}</td>
-                                <td class="p-2.5 font-mono text-xs">${r.studentMobile}</td>
-                                <td class="p-2.5 text-xs">${r.testTitle}</td>
-                                <td class="p-2.5 font-extrabold text-blue-900">${r.netScore} / ${r.maxMarks}</td>
-                                <td class="p-2.5 text-xs font-bold text-emerald-700">${r.accuracy}%</td>
-                                <td class="p-2.5 text-xs text-slate-500">${new Date(r.submittedAt).toLocaleDateString("hi-IN")}</td>
-                            </tr>
-                        `).join("")}
-                    </tbody>
-                </table>
-            `;
-        }
-
-        function openPassModal() {
-            const box = document.getElementById("pass-status-box");
-            if (hasActivePass) {
-                box.innerHTML = `<div class="text-emerald-700 font-extrabold"><i class="fa-solid fa-circle-check mr-1"></i> आपका CBT Test Pass Active है! सभी Paid Sets अनलॉक हैं।</div>`;
-            } else {
-                box.innerHTML = `<div class="text-slate-700 font-semibold">वर्तमान स्थिति: <span class="text-amber-700 font-extrabold">Pass Inactive</span> — Demo कोड <code class="bg-white px-1.5 py-0.5 rounded border">SAVITRI2026</code> या <code class="bg-white px-1.5 py-0.5 rounded border">CBTFREE</code> आज़माएँ।</div>`;
-            }
-            document.getElementById("pass-modal").classList.remove("hidden");
-        }
-
-        function activatePassCode() {
-            const code = document.getElementById("pass-code-input").value.trim().toUpperCase();
-            if (VALID_PASS_CODES.includes(code)) {
-                hasActivePass = true;
-                localStorage.setItem("savitri_pass_active", "true");
-                renderSetsGrid();
-                openPassModal();
-                showToast("CBT Test Pass सफलतापूर्वक एक्टिवेट हो गया है!", "success");
-            } else {
-                showToast("अमान्य Pass Code! कृपया सही कोड दर्ज करें।", "error");
-            }
-        }
-
-        function openStudentPanel() {
-            document.getElementById("home-view").classList.add("hidden");
-            document.getElementById("result-view").classList.add("hidden");
-            document.getElementById("exam-view").classList.add("hidden");
-            document.getElementById("admin-view").classList.add("hidden");
-            document.getElementById("main-navbar").classList.remove("hidden");
-            document.getElementById("student-panel-view").classList.remove("hidden");
-
-            document.getElementById("sp-name-input").value = currentStudent?.name || "";
-            document.getElementById("sp-mobile-input").value = currentStudent?.mobile || "";
-            document.getElementById("sp-share-url").value = getStudentShareUrl();
-
-            const searchInput = document.getElementById("history-mobile-search");
-            if (currentStudent?.mobile && !searchInput.value) {
-                searchInput.value = currentStudent.mobile;
-            }
-            loadStudentHistory();
-        }
-
-        function saveStudentProfileFromPanel() {
-            const name = document.getElementById("sp-name-input").value.trim();
-            const mobile = document.getElementById("sp-mobile-input").value.trim();
-            if (!name) return showToast("कृपया अपना पूरा नाम दर्ज करें।", "error");
-            if (!/^\d{10}$/.test(mobile)) return showToast("कृपया 10 अंकों का सही मोबाइल नंबर दर्ज करें।", "error");
-
-            currentStudent = { name, mobile };
-            localStorage.setItem("savitri_student", JSON.stringify(currentStudent));
-            document.getElementById("history-mobile-search").value = mobile;
-            updateStudentUI();
-            loadStudentHistory();
-            showToast("Student Profile सेव हो गया है!", "success");
-        }
-
-        function loadStudentHistory() {
-            const mobile = document.getElementById("history-mobile-search").value.trim();
-            const listEl = document.getElementById("student-history-list");
-
-            const matches = mobile
-                ? allResults.filter(r => r.studentMobile === mobile)
-                : allResults.slice(0, 15);
-
-            if (!matches.length) {
-                listEl.innerHTML = `<div class="text-center py-6 text-xs text-slate-500">इस नंबर के लिए कोई टेस्ट रिकॉर्ड नहीं मिला।</div>`;
+            if (!list.length) {
+                grid.innerHTML = `<div class="col-span-full p-6 text-center text-xs text-slate-500">कोई सेट नहीं मिला।</div>`;
                 return;
             }
 
-            listEl.innerHTML = matches.map(r => {
-                const sameTest = allResults.filter(x => x.testId === r.testId).sort((a, b) => b.netScore - a.netScore);
-                const rank = sameTest.findIndex(x => x.id === r.id) + 1;
+            grid.innerHTML = list.map(setObj => {
+                const isPaid = setObj.access === "PAID";
+                const isPYQ = (setObj.sourceType || "NEW") === "PYQ";
+                const qCount = setObj.questions ? setObj.questions.length : 0;
+
                 return `
-                    <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50 flex flex-wrap items-center justify-between gap-2">
-                        <div>
-                            <div class="font-bold text-sm text-slate-900">${r.testTitle}</div>
-                            <div class="text-xs text-slate-500">${r.studentName} (${r.studentMobile}) • ${new Date(r.submittedAt).toLocaleString("hi-IN")}</div>
+                    <div class="bg-white rounded-2xl border border-slate-200 shadow-xs hover:shadow-md transition p-4 sm:p-5 flex flex-col justify-between gap-4">
+                        <div class="space-y-2.5">
+                            <div class="flex items-center justify-between bg-amber-50 border border-amber-200 rounded-lg px-2.5 py-1.5">
+                                <span class="text-[11px] font-extrabold text-amber-900"><i class="fa-solid fa-wrench mr-1"></i> Admin Control:</span>
+                                <button onclick="openEditSetInAdmin('${setObj.id}')" class="px-2.5 py-1 rounded bg-amber-400 hover:bg-amber-300 text-blue-950 font-extrabold text-[11px] shadow-2xs">
+                                    <i class="fa-solid fa-pen-to-square mr-1"></i> Edit Name / + प्रश्न जोड़ें
+                                </button>
+                            </div>
+
+                            <div class="flex items-center justify-between gap-2 flex-wrap">
+                                <div class="flex items-center gap-1.5 flex-wrap">
+                                    <span class="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded bg-blue-100 text-blue-900">${setObj.board}</span>
+                                    <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-100 text-slate-700">${setObj.subExam}</span>
+                                    <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-indigo-50 text-indigo-800">${setObj.setType}</span>
+                                    <span class="text-[10px] font-extrabold px-2 py-0.5 rounded ${isPYQ ? 'bg-orange-100 text-orange-900 border border-orange-200' : 'bg-cyan-100 text-cyan-900 border border-cyan-200'}">
+                                        ${isPYQ ? 'PREVIOUS YEAR (PYQ)' : 'NEW MOCK'}
+                                    </span>
+                                </div>
+                                ${isPaid
+                                    ? `<span class="text-[10px] font-extrabold px-2 py-0.5 rounded bg-amber-100 text-amber-900 border border-amber-300"><i class="fa-solid fa-crown mr-1"></i>PAID PASS</span>`
+                                    : `<span class="text-[10px] font-extrabold px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 border border-emerald-300">FREE DEMO</span>`
+                                }
+                            </div>
+
+                            <h3 class="font-extrabold text-sm sm:text-base text-slate-900 leading-snug">${setObj.title}</h3>
                         </div>
-                        <div class="text-right">
-                            <div class="font-extrabold text-base text-blue-900">Score: ${r.netScore}/${r.maxMarks}</div>
-                            <div class="text-xs font-bold text-amber-700">Rank #${rank} of ${sameTest.length} • Acc: ${r.accuracy}%</div>
+
+                        <div class="space-y-3">
+                            <div class="grid grid-cols-3 gap-2 text-center bg-slate-50 rounded-xl p-2.5 border border-slate-100 text-xs">
+                                <div>
+                                    <div class="text-[10px] text-slate-500">Questions</div>
+                                    <div class="font-extrabold text-slate-800">${qCount}</div>
+                                </div>
+                                <div>
+                                    <div class="text-[10px] text-slate-500">Time</div>
+                                    <div class="font-extrabold text-slate-800">${setObj.durationMin} Min</div>
+                                </div>
+                                <div>
+                                    <div class="text-[10px] text-slate-500">Marking</div>
+                                    <div class="font-extrabold text-slate-800">+${setObj.posMarks}/-${setObj.negMarks}</div>
+                                </div>
+                            </div>
+
+                            <button onclick="startExamFlow('${setObj.id}')" class="w-full py-2.5 rounded-xl bg-blue-900 hover:bg-blue-950 text-white font-extrabold text-xs sm:text-sm shadow flex items-center justify-center gap-2 transition">
+                                <i class="fa-solid fa-laptop-code"></i> Attempt CBT Test <i class="fa-solid fa-arrow-right text-xs"></i>
+                            </button>
                         </div>
                     </div>
                 `;
