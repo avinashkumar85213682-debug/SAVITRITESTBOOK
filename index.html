@@ -71,7 +71,7 @@
 
     <div id="toast-container" class="fixed top-4 right-4 z-50 flex flex-col gap-2 max-w-sm"></div>
 
-    <!-- HEADER -->
+    <!-- HEADER (ADMIN BUTTON DIRECTLY VISIBLE ON HOMEPAGE) -->
     <header id="main-navbar" class="bg-blue-950 text-white shadow-md sticky top-0 z-30">
         <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-2">
             <div class="flex items-center gap-2.5 cursor-pointer" onclick="goHome()">
@@ -87,7 +87,7 @@
                 </div>
             </div>
 
-            <div class="flex items-center gap-2">
+            <div class="flex flex-wrap items-center gap-2">
                 <button onclick="syncAllSetsFromCloud(true)" class="px-3 py-1.5 rounded-lg bg-blue-800 hover:bg-blue-700 text-xs font-semibold flex items-center gap-1.5">
                     <i id="sync-icon" class="fa-solid fa-rotate"></i>
                     <span>Sync Sets</span>
@@ -100,7 +100,7 @@
                     <i class="fa-solid fa-share-nodes"></i>
                     <span>Share Link</span>
                 </button>
-                <button onclick="openAdminLoginModal()" id="admin-nav-btn" class="hidden px-3 py-1.5 rounded-lg bg-amber-400 hover:bg-amber-300 text-blue-950 text-xs font-extrabold flex items-center gap-1.5 shadow">
+                <button onclick="openAdminLoginModal()" id="admin-nav-btn" class="px-3.5 py-1.5 rounded-lg bg-amber-400 hover:bg-amber-300 text-blue-950 text-xs font-extrabold flex items-center gap-1.5 shadow">
                     <i class="fa-solid fa-user-shield"></i>
                     <span id="admin-nav-label">Admin Dashboard</span>
                 </button>
@@ -133,6 +133,9 @@
                     <button onclick="openPassModal()" class="px-4 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white font-bold text-xs sm:text-sm">
                         <i class="fa-solid fa-key text-amber-400 mr-1"></i> Pass Code
                     </button>
+                    <button onclick="openAdminLoginModal()" class="px-4 py-2 rounded-xl bg-amber-500/20 border border-amber-300/40 hover:bg-amber-500/30 text-amber-200 font-bold text-xs sm:text-sm">
+                        <i class="fa-solid fa-user-shield mr-1"></i> Admin Panel
+                    </button>
                 </div>
             </div>
 
@@ -157,7 +160,7 @@
             <div class="flex flex-wrap items-center justify-between gap-2">
                 <div class="flex flex-wrap gap-1.5" id="board-pills"></div>
                 <span id="cloud-status-badge" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
-                    <i class="fa-solid fa-circle-check mr-1"></i> Ready
+                    <i class="fa-solid fa-cloud-check mr-1"></i> Cloud & Local Sync Active
                 </span>
             </div>
 
@@ -177,11 +180,11 @@
             </div>
         </section>
 
-        <!-- ADMIN BANNER (ONLY FOR YOU) -->
+        <!-- ADMIN BANNER -->
         <div id="admin-active-banner" class="hidden bg-amber-50 border border-amber-300 rounded-xl p-3.5 flex flex-wrap items-center justify-between gap-3">
             <div class="text-xs sm:text-sm text-amber-950 font-semibold">
                 <i class="fa-solid fa-crown text-amber-600 mr-1.5"></i>
-                <strong>Admin Mode Active:</strong> आप किसी भी सेट के ऊपर <strong>Edit Name / + प्रश्न जोड़ें</strong> दबाकर सीधे सुधार कर सकते हैं।
+                <strong>Admin Mode Active:</strong> आप किसी भी सेट के ऊपर <strong>Edit / + प्रश्न</strong> दबाकर सीधे सुधार कर सकते हैं।
             </div>
             <div class="flex gap-2">
                 <button onclick="openAdminDashboard()" class="px-3 py-1.5 rounded-lg bg-amber-400 text-blue-950 text-xs font-extrabold hover:bg-amber-300">Admin Dashboard</button>
@@ -361,7 +364,7 @@
         <div class="bg-blue-950 text-white rounded-2xl p-5 flex flex-wrap items-center justify-between gap-3 shadow">
             <div>
                 <h2 class="text-xl font-extrabold">Admin Dashboard — SAVITRI DIGITAL LIBRARY</h2>
-                <p class="text-xs text-blue-200">यहाँ से सभी सेट देखें, नया सेट बनाएँ, Backup लें या Admin ID/Password बदलें।</p>
+                <p class="text-xs text-blue-200">यहाँ से सभी सेट देखें, नया सेट बनाएँ, CSV फ़ाइलें अपलोड करें, Backup लें या ID/Password बदलें।</p>
             </div>
             <div class="flex flex-wrap gap-2">
                 <button onclick="switchAdminTab('allsets')" id="tab-btn-allsets" class="px-4 py-2 rounded-xl bg-amber-400 text-blue-950 font-extrabold text-xs sm:text-sm">सभी सेट (Cards)</button>
@@ -371,12 +374,16 @@
             </div>
         </div>
 
-        <!-- TAB 1: ALL SETS CARDS + BACKUP -->
+        <!-- TAB 1: ALL SETS CARDS + BACKUP + BULK CSV IMPORT -->
         <div id="admin-tab-allsets" class="bg-white rounded-2xl border border-slate-200 p-5 space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
                 <h3 class="text-base sm:text-lg font-extrabold text-slate-900">सभी उपलब्ध टेस्ट सेट (<span id="admin-allsets-count">0</span> Sets)</h3>
                 <div class="flex flex-wrap gap-2">
                     <input type="text" id="admin-allsets-search" oninput="renderAdminAllSetsGrid()" placeholder="सेट खोजें..." class="px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-semibold">
+                    <label class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold cursor-pointer">
+                        <i class="fa-solid fa-file-csv mr-1"></i>Bulk Upload .CSV Files
+                        <input type="file" accept=".csv" multiple onchange="bulkImportCSVFiles(event)" class="hidden">
+                    </label>
                     <button onclick="pushAllLocalSetsToCloud()" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold">
                         <i class="fa-solid fa-cloud-arrow-up mr-1"></i>Sync All to Students' Phones
                     </button>
@@ -457,7 +464,6 @@
 
             <!-- CLASSIC SPLIT VIEW: LEFT = CSV CODE EDITOR, RIGHT = FULL QUESTIONS DISPLAY -->
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 pt-1">
-                <!-- LEFT SIDE: CODE BOX -->
                 <div class="lg:col-span-5 flex flex-col bg-slate-900 rounded-xl p-3.5 text-white space-y-2.5">
                     <div class="flex items-center justify-between gap-2">
                         <span class="text-xs font-extrabold text-amber-400">
@@ -475,7 +481,6 @@
                     <textarea id="adm-csv-input" rows="20" oninput="handleLiveCSVCodeInput()" placeholder="यहाँ 100 प्रश्नों का CSV कोड पेस्ट करें...&#10;&#10;पेस्ट करते ही दाईं ओर सारे प्रश्न, चारों विकल्प और सही उत्तर दिखने लगेंगे।" class="w-full flex-1 p-3 rounded-lg border border-slate-700 bg-slate-950 text-emerald-300 font-mono text-xs leading-relaxed focus:outline-none focus:border-amber-400"></textarea>
                 </div>
 
-                <!-- RIGHT SIDE: FULL QUESTIONS DISPLAY -->
                 <div class="lg:col-span-7 flex flex-col bg-slate-50 rounded-xl border border-slate-200 p-3.5 space-y-2.5">
                     <div class="flex items-center justify-between border-b border-slate-200 pb-2">
                         <span class="text-xs sm:text-sm font-extrabold text-blue-950">
@@ -542,9 +547,9 @@
                 <h3 class="font-extrabold text-blue-950">Admin Login</h3>
                 <button onclick="closeModal('admin-login-modal')"><i class="fa-solid fa-xmark"></i></button>
             </div>
-            <input type="text" id="adm-id-input" placeholder="Admin ID" class="w-full px-3 py-2 rounded-lg border text-sm">
-            <input type="password" id="adm-pass-input" placeholder="Password" class="w-full px-3 py-2 rounded-lg border text-sm">
-            <button onclick="verifyAdminLogin()" class="w-full py-2.5 rounded-xl bg-amber-400 text-blue-950 font-extrabold text-sm">Login</button>
+            <input type="text" id="adm-id-input" placeholder="Admin ID (default: admin)" class="w-full px-3 py-2 rounded-lg border text-sm">
+            <input type="password" id="adm-pass-input" placeholder="Password (default: savitri@123)" class="w-full px-3 py-2 rounded-lg border text-sm">
+            <button onclick="verifyAdminLogin()" class="w-full py-2.5 rounded-xl bg-amber-400 text-blue-950 font-extrabold text-sm">Login to Admin Panel</button>
         </div>
     </div>
 
@@ -683,7 +688,6 @@
 
         let currentStudent = JSON.parse(localStorage.getItem("savitri_student") || "null");
         let isAdminLoggedIn = sessionStorage.getItem("savitri_admin_auth") === "true";
-        let isAdminEntryUnlocked = isAdminLoggedIn || window.location.hash.toLowerCase().includes("admin") || new URLSearchParams(window.location.search).get("admin") === "1";
         let hasActivePass = localStorage.getItem("savitri_pass_active") === "true";
 
         let examState = null;
@@ -745,7 +749,7 @@
             }
         }
 
-        function withCloudTimeout(promise, ms = 8000) {
+        function withCloudTimeout(promise, ms = 10000) {
             return Promise.race([
                 promise,
                 new Promise((_, reject) => setTimeout(() => reject(new Error("timeout")), ms))
@@ -779,7 +783,11 @@
             [...(b || []), ...(a || [])].forEach(item => {
                 if (item && typeof item === "object") {
                     const key = item.id || item.title || ("set_" + map.size);
-                    map.set(key, normalizeSetObject({ ...item, id: key }));
+                    const existing = map.get(key);
+                    const norm = normalizeSetObject({ ...item, id: key });
+                    if (!existing || (norm.questions && norm.questions.length >= (existing.questions?.length || 0))) {
+                        map.set(key, norm);
+                    }
                 }
             });
             return Array.from(map.values());
@@ -812,11 +820,17 @@
 
             if (isCloudReady && db) {
                 try {
-                    const snap = await withCloudTimeout(db.collection("testSets").get(), 8000);
+                    const snap = await withCloudTimeout(db.collection("testSets").get(), 10000);
                     if (!snap.empty) {
                         const cloudSets = [];
                         snap.forEach(doc => cloudSets.push(normalizeSetObject({ id: doc.id, ...doc.data() })));
                         mergedSets = mergeSetLists(cloudSets, mergedSets);
+                    }
+                    const backupSnap = await withCloudTimeout(db.collection("testSets_backup").get(), 6000);
+                    if (!backupSnap.empty) {
+                        const bSets = [];
+                        backupSnap.forEach(doc => bSets.push(normalizeSetObject({ id: doc.id, ...doc.data() })));
+                        mergedSets = mergeSetLists(bSets, mergedSets);
                     }
                     const resSnap = await withCloudTimeout(db.collection("testResults").limit(200).get(), 5000);
                     if (!resSnap.empty) {
@@ -835,7 +849,7 @@
             }
 
             testSets = mergedSets;
-            localStorage.setItem("savitri_test_sets", JSON.stringify(testSets));
+            persistAllSetsLocally();
 
             renderBoardPills();
             populateFilterDropdowns();
@@ -844,12 +858,18 @@
             updateAdminUI();
         }
 
+        function persistAllSetsLocally() {
+            const payload = JSON.stringify(testSets);
+            localStorage.setItem("savitri_test_sets", payload);
+            localStorage.setItem("savitri_test_sets_safe_backup", payload);
+        }
+
         async function syncAllSetsFromCloud(msg = false) {
             const icon = document.getElementById("sync-icon");
             if (icon) icon.classList.add("fa-spin");
             await loadInitialData();
             if (icon) setTimeout(() => icon.classList.remove("fa-spin"), 400);
-            if (msg) showToast("सभी सेट सिंक हो गए!", "success");
+            if (msg) showToast(`कुल ${testSets.length} सेट सिंक होकर सुरक्षित हैं!`, "success");
         }
 
         function updateHeroStats() {
@@ -1252,15 +1272,12 @@
         function updateAdminUI() {
             const btn = document.getElementById("admin-nav-btn");
             const banner = document.getElementById("admin-active-banner");
-            if (isAdminEntryUnlocked || isAdminLoggedIn) btn?.classList.remove("hidden");
-            else btn?.classList.add("hidden");
+            btn?.classList.remove("hidden");
             if (isAdminLoggedIn) banner?.classList.remove("hidden");
             else banner?.classList.add("hidden");
         }
 
         function openAdminLoginModal() {
-            isAdminEntryUnlocked = true;
-            updateAdminUI();
             if (isAdminLoggedIn) return openAdminDashboard();
             document.getElementById("adm-id-input").value = "";
             document.getElementById("adm-pass-input").value = "";
@@ -1425,6 +1442,51 @@
             showToast(`${qs.length} प्रश्न सेट में जुड़ गए!`, "success");
         }
 
+        async function bulkImportCSVFiles(e) {
+            const files = Array.from(e.target.files || []);
+            if (!files.length) return;
+            let added = 0;
+            for (const f of files) {
+                try {
+                    const txt = await f.text();
+                    const qs = parseCSVBlockToQuestions(txt);
+                    if (!qs.length) continue;
+                    const baseName = f.name.replace(/\.csv$/i, "").replace(/[_-]+/g, " ").toUpperCase();
+                    const setId = "set_csv_" + f.name.replace(/[^a-zA-Z0-9]/g, "_").toLowerCase();
+                    const setObj = normalizeSetObject({
+                        id: setId,
+                        board: "Railway",
+                        subExam: "RRB NTPC",
+                        setType: "Full Set",
+                        sourceType: "PYQ",
+                        access: "FREE",
+                        title: baseName,
+                        durationMin: 90,
+                        posMarks: 1,
+                        negMarks: 0.33,
+                        questions: qs
+                    });
+                    const idx = testSets.findIndex(s => s.id === setId);
+                    if (idx >= 0) testSets[idx] = setObj;
+                    else testSets.unshift(setObj);
+                    if (isCloudReady && db) {
+                        try {
+                            await withCloudTimeout(db.collection("testSets").doc(setId).set(setObj, { merge: true }), 8000);
+                            await withCloudTimeout(db.collection("testSets_backup").doc(setId).set(setObj, { merge: true }), 5000);
+                        } catch (_) {}
+                    }
+                    added++;
+                } catch (_) {}
+            }
+            persistAllSetsLocally();
+            updateHeroStats();
+            renderBoardPills();
+            renderSetsGrid();
+            renderAdminAllSetsGrid();
+            showToast(`${added} CSV सेट अपलोड होकर सुरक्षित हो गए!`, "success");
+            e.target.value = "";
+        }
+
         function openAddManualQuestionModal() {
             draftQuestions.push({
                 q_hi: "",
@@ -1558,11 +1620,12 @@
             if (idx >= 0) testSets[idx] = setObj;
             else testSets.unshift(setObj);
 
-            localStorage.setItem("savitri_test_sets", JSON.stringify(testSets));
+            persistAllSetsLocally();
             let cloudSynced = false;
             if (isCloudReady && db) {
                 try {
-                    await withCloudTimeout(db.collection("testSets").doc(setId).set(setObj, { merge: true }), 8000);
+                    await withCloudTimeout(db.collection("testSets").doc(setId).set(setObj, { merge: true }), 10000);
+                    await withCloudTimeout(db.collection("testSets_backup").doc(setId).set(setObj, { merge: true }), 5000);
                     cloudSynced = true;
                 } catch (_) {}
             }
@@ -1582,7 +1645,9 @@
             let count = 0;
             for (const s of testSets) {
                 try {
-                    await withCloudTimeout(db.collection("testSets").doc(s.id).set(normalizeSetObject(s), { merge: true }), 8000);
+                    const norm = normalizeSetObject(s);
+                    await withCloudTimeout(db.collection("testSets").doc(s.id).set(norm, { merge: true }), 10000);
+                    await withCloudTimeout(db.collection("testSets_backup").doc(s.id).set(norm, { merge: true }), 5000);
                     count++;
                 } catch (_) {}
             }
@@ -1592,9 +1657,12 @@
         async function deleteTestSet(setId) {
             if (!confirm("क्या आप इस सेट को हटाना चाहते हैं?")) return;
             testSets = testSets.filter(s => s.id !== setId);
-            localStorage.setItem("savitri_test_sets", JSON.stringify(testSets));
+            persistAllSetsLocally();
             if (isCloudReady && db) {
-                try { await withCloudTimeout(db.collection("testSets").doc(setId).delete(), 2500); } catch (_) {}
+                try {
+                    await withCloudTimeout(db.collection("testSets").doc(setId).delete(), 3000);
+                    await withCloudTimeout(db.collection("testSets_backup").doc(setId).delete(), 3000);
+                } catch (_) {}
             }
             updateHeroStats();
             renderBoardPills();
@@ -1621,7 +1689,7 @@
                 const list = Array.isArray(parsed) ? parsed : (parsed.sets || []);
                 if (!list.length) return showToast("फ़ाइल खाली है।", "error");
                 testSets = mergeSetLists(list, testSets);
-                localStorage.setItem("savitri_test_sets", JSON.stringify(testSets));
+                persistAllSetsLocally();
                 updateHeroStats();
                 renderBoardPills();
                 renderSetsGrid();
