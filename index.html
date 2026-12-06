@@ -7,6 +7,7 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lz-string/1.5.0/lz-string.min.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
 
@@ -71,38 +72,34 @@
 
     <div id="toast-container" class="fixed top-4 right-4 z-50 flex flex-col gap-2 max-w-sm"></div>
 
-    <!-- HEADER (ADMIN BUTTON DIRECTLY VISIBLE ON HOMEPAGE) -->
+    <!-- TOP NAVBAR -->
     <header id="main-navbar" class="bg-blue-950 text-white shadow-md sticky top-0 z-30">
         <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-2">
             <div class="flex items-center gap-2.5 cursor-pointer" onclick="goHome()">
-                <div class="w-9 h-9 rounded-lg bg-amber-400 text-blue-950 flex items-center justify-center font-extrabold text-lg shadow">
+                <div class="w-9 h-9 rounded-lg bg-amber-400 text-blue-950 flex items-center justify-center font-extrabold text-lg">
                     <i class="fa-solid fa-train-subway"></i>
                 </div>
                 <div>
                     <div class="flex items-center gap-2">
                         <span class="font-extrabold tracking-wide text-sm sm:text-lg text-white">SAVITRI DIGITAL LIBRARY</span>
-                        <span class="hidden md:inline-block text-[10px] uppercase bg-amber-400 text-blue-950 font-extrabold px-2 py-0.5 rounded">Railway CBT</span>
+                        <span class="hidden sm:inline-block text-[10px] uppercase bg-amber-400 text-blue-950 font-extrabold px-2 py-0.5 rounded">Railway CBT</span>
                     </div>
-                    <p class="text-[11px] text-blue-200 hidden sm:block">Bilingual CBT Mock Test Portal (Hindi & English)</p>
+                    <p class="text-[11px] text-blue-200 hidden sm:block">Online CBT Mock Test Series (Hindi & English)</p>
                 </div>
             </div>
 
             <div class="flex flex-wrap items-center gap-2">
-                <button onclick="syncAllSetsFromCloud(true)" class="px-3 py-1.5 rounded-lg bg-blue-800 hover:bg-blue-700 text-xs font-semibold flex items-center gap-1.5">
+                <button onclick="syncAllSetsFromCloud(true)" class="px-3 py-1.5 rounded-lg bg-blue-800 hover:bg-blue-700 text-xs font-bold flex items-center gap-1.5">
                     <i id="sync-icon" class="fa-solid fa-rotate"></i>
-                    <span>Sync Sets</span>
+                    <span>Refresh Sets</span>
                 </button>
-                <button onclick="openStudentPanel()" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-xs font-bold flex items-center gap-1.5 shadow">
+                <button onclick="openStudentPanel()" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-xs font-bold flex items-center gap-1.5">
                     <i class="fa-solid fa-square-poll-vertical"></i>
-                    <span>Student Panel / Results</span>
+                    <span>My Results</span>
                 </button>
-                <button onclick="copyPortalShareLink()" class="px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-500 text-xs font-bold flex items-center gap-1.5">
-                    <i class="fa-solid fa-share-nodes"></i>
-                    <span>Share Link</span>
-                </button>
-                <button onclick="openAdminLoginModal()" id="admin-nav-btn" class="px-3.5 py-1.5 rounded-lg bg-amber-400 hover:bg-amber-300 text-blue-950 text-xs font-extrabold flex items-center gap-1.5 shadow">
+                <button onclick="openAdminLoginModal()" class="px-3.5 py-1.5 rounded-lg bg-amber-400 hover:bg-amber-300 text-blue-950 text-xs font-extrabold flex items-center gap-1.5 shadow">
                     <i class="fa-solid fa-user-shield"></i>
-                    <span id="admin-nav-label">Admin Dashboard</span>
+                    <span>Admin Panel</span>
                 </button>
             </div>
         </div>
@@ -112,29 +109,26 @@
     <main id="home-view" class="flex-1 max-w-7xl w-full mx-auto px-4 py-5 space-y-5">
 
         <!-- HERO BANNER -->
-        <section class="bg-gradient-to-r from-blue-950 via-blue-900 to-indigo-900 rounded-2xl p-5 sm:p-6 text-white shadow-lg flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4">
+        <section class="bg-gradient-to-r from-blue-950 via-blue-900 to-indigo-900 rounded-2xl p-5 text-white shadow-lg flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4">
             <div class="space-y-2">
-                <span class="inline-block bg-white/10 border border-white/20 px-3 py-1 rounded-full text-xs font-medium">
-                    RRB NTPC • Group D • ALP • RPF • JE — Real CBT Exam Pattern
-                </span>
-                <h1 class="text-xl sm:text-3xl font-extrabold">
-                    अपनी रेलवे CBT परीक्षा की तैयारी <span class="text-amber-400">असली एग्जाम पैटर्न</span> पर करें
+                <h1 class="text-xl sm:text-2xl font-extrabold">
+                    SAVITRI DIGITAL LIBRARY — <span class="text-amber-400">Railway & SSC CBT Mock Tests</span>
                 </h1>
                 <p class="text-xs sm:text-sm text-blue-100">
-                    नीचे से अपना एग्जाम और टेस्ट सेट चुनें। छात्र अपने फ़ोन में लिंक खोलकर सीधे टेस्ट दे सकते हैं।
+                    सभी प्री-लोडेड Previous Year (PYQ) व Mock सेट नीचे उपलब्ध हैं — किसी भी सेट पर <strong>Attempt CBT Test</strong> दबाकर परीक्षा शुरू करें।
                 </p>
                 <div class="flex flex-wrap gap-2 pt-1">
-                    <button onclick="quickStartDemo()" class="px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-blue-950 font-extrabold text-xs sm:text-sm shadow">
-                        <i class="fa-solid fa-play mr-1"></i> Start CBT Test
+                    <button onclick="quickStartDemo()" class="px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-blue-950 font-extrabold text-xs sm:text-sm">
+                        <i class="fa-solid fa-play mr-1"></i> Start Test
                     </button>
-                    <button onclick="openStudentPanel()" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs sm:text-sm shadow">
-                        <i class="fa-solid fa-user-graduate mr-1"></i> Student Panel
+                    <button onclick="openStudentPanel()" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs sm:text-sm">
+                        <i class="fa-solid fa-user-graduate mr-1"></i> Student Results
                     </button>
                     <button onclick="openPassModal()" class="px-4 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white font-bold text-xs sm:text-sm">
                         <i class="fa-solid fa-key text-amber-400 mr-1"></i> Pass Code
                     </button>
-                    <button onclick="openAdminLoginModal()" class="px-4 py-2 rounded-xl bg-amber-500/20 border border-amber-300/40 hover:bg-amber-500/30 text-amber-200 font-bold text-xs sm:text-sm">
-                        <i class="fa-solid fa-user-shield mr-1"></i> Admin Panel
+                    <button onclick="openAdminLoginModal()" class="px-4 py-2 rounded-xl bg-amber-500/20 border border-amber-300/40 text-amber-200 font-bold text-xs sm:text-sm">
+                        <i class="fa-solid fa-user-shield mr-1"></i> Admin Login
                     </button>
                 </div>
             </div>
@@ -155,48 +149,48 @@
             </div>
         </section>
 
-        <!-- SIMPLE FILTER BAR -->
-        <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 space-y-3">
+        <!-- FILTER BAR -->
+        <section class="bg-white rounded-2xl border border-slate-200 p-4 space-y-3">
             <div class="flex flex-wrap items-center justify-between gap-2">
                 <div class="flex flex-wrap gap-1.5" id="board-pills"></div>
-                <span id="cloud-status-badge" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
-                    <i class="fa-solid fa-cloud-check mr-1"></i> Cloud & Local Sync Active
+                <span id="cloud-status-badge" class="text-xs font-bold px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200">
+                    <i class="fa-solid fa-circle-check mr-1"></i> All Sets Built-In & Ready
                 </span>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 pt-2 border-t border-slate-100">
-                <select id="filter-subexam-dropdown" onchange="selectSubExam(this.value)" class="text-xs sm:text-sm bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 font-semibold text-slate-700"></select>
-                <select id="filter-settype-dropdown" onchange="selectSetType(this.value)" class="text-xs sm:text-sm bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 font-semibold text-slate-700"></select>
-                <select id="filter-source-type" onchange="renderSetsGrid()" class="text-xs sm:text-sm bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 font-semibold text-slate-700">
+                <select id="filter-subexam-dropdown" onchange="selectSubExam(this.value)" class="text-xs sm:text-sm bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 font-semibold"></select>
+                <select id="filter-settype-dropdown" onchange="selectSetType(this.value)" class="text-xs sm:text-sm bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 font-semibold"></select>
+                <select id="filter-source-type" onchange="renderSetsGrid()" class="text-xs sm:text-sm bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 font-semibold">
                     <option value="ALL">सभी सेट (PYQ + New Mock)</option>
-                    <option value="PYQ">केवल Previous Year (PYQ)</option>
-                    <option value="NEW">केवल New / Mock सेट</option>
+                    <option value="PYQ">Previous Year (PYQ)</option>
+                    <option value="NEW">New / Mock Set</option>
                 </select>
-                <select id="filter-access-type" onchange="renderSetsGrid()" class="text-xs sm:text-sm bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 font-semibold text-slate-700">
+                <select id="filter-access-type" onchange="renderSetsGrid()" class="text-xs sm:text-sm bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 font-semibold">
                     <option value="ALL">सभी (Free + Paid)</option>
-                    <option value="FREE">केवल Free Demo</option>
-                    <option value="PAID">केवल Paid Pass</option>
+                    <option value="FREE">Free Demo Only</option>
+                    <option value="PAID">Paid Pass Only</option>
                 </select>
             </div>
         </section>
 
-        <!-- ADMIN BANNER -->
+        <!-- ADMIN QUICK BAR -->
         <div id="admin-active-banner" class="hidden bg-amber-50 border border-amber-300 rounded-xl p-3.5 flex flex-wrap items-center justify-between gap-3">
             <div class="text-xs sm:text-sm text-amber-950 font-semibold">
-                <i class="fa-solid fa-crown text-amber-600 mr-1.5"></i>
-                <strong>Admin Mode Active:</strong> आप किसी भी सेट के ऊपर <strong>Edit / + प्रश्न</strong> दबाकर सीधे सुधार कर सकते हैं।
+                <i class="fa-solid fa-crown text-amber-600 mr-1"></i>
+                <strong>Admin Logged In:</strong> किसी भी सेट पर <strong>Share Set to Phone</strong> दबाकर छात्र को सीधे पूरा सेट भेज सकते हैं।
             </div>
             <div class="flex gap-2">
-                <button onclick="openAdminDashboard()" class="px-3 py-1.5 rounded-lg bg-amber-400 text-blue-950 text-xs font-extrabold hover:bg-amber-300">Admin Dashboard</button>
-                <button onclick="logoutAdmin()" class="px-3 py-1.5 rounded-lg bg-slate-800 text-white text-xs font-bold">Logout Admin</button>
+                <button onclick="openAdminDashboard()" class="px-3.5 py-1.5 rounded-lg bg-amber-400 text-blue-950 text-xs font-extrabold">Open Admin Panel</button>
+                <button onclick="logoutAdmin()" class="px-3 py-1.5 rounded-lg bg-slate-800 text-white text-xs font-bold">Logout</button>
             </div>
         </div>
 
-        <!-- SETS LIST -->
+        <!-- SETS GRID -->
         <section class="space-y-3">
             <div class="flex items-center justify-between">
-                <h2 class="text-base sm:text-lg font-extrabold text-slate-900" id="sets-section-title">उपलब्ध प्रैक्टिस सेट</h2>
-                <span class="text-xs text-slate-500 font-semibold" id="sets-section-subtitle"></span>
+                <h2 class="text-base sm:text-lg font-extrabold text-slate-900" id="sets-section-title">उपलब्ध टेस्ट सेट</h2>
+                <span class="text-xs text-slate-500 font-bold" id="sets-section-subtitle"></span>
             </div>
             <div id="sets-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
         </section>
@@ -204,38 +198,27 @@
 
     <!-- STUDENT PANEL VIEW -->
     <div id="student-panel-view" class="hidden flex-1 max-w-5xl w-full mx-auto px-4 py-5 space-y-5">
-        <div class="bg-blue-950 text-white rounded-2xl p-5 flex flex-wrap items-center justify-between gap-3 shadow">
+        <div class="bg-blue-950 text-white rounded-2xl p-5 flex items-center justify-between">
             <div>
-                <h2 class="text-lg sm:text-xl font-extrabold">Student Panel — Profile & Score History</h2>
-                <p class="text-xs text-blue-200">अपना नाम व मोबाइल सेव करें और अपने पुराने टेस्ट स्कोर देखें।</p>
+                <h2 class="text-lg font-extrabold">Student Profile & Score History</h2>
+                <p class="text-xs text-blue-200">अपना नाम व मोबाइल नंबर सेव करें और अपने रिजल्ट देखें।</p>
             </div>
-            <button onclick="goHome()" class="px-4 py-2 rounded-xl bg-amber-400 text-blue-950 font-extrabold text-xs sm:text-sm">
-                <i class="fa-solid fa-arrow-left mr-1"></i> Back to Tests
-            </button>
+            <button onclick="goHome()" class="px-4 py-2 rounded-xl bg-amber-400 text-blue-950 font-extrabold text-xs">Back to Sets</button>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-12 gap-5">
-            <div class="md:col-span-5 bg-white rounded-2xl border border-slate-200 p-5 space-y-3">
-                <h3 class="text-sm font-extrabold text-slate-900">छात्र प्रोफ़ाइल (Student Profile)</h3>
-                <input type="text" id="sp-name-input" placeholder="पूरा नाम लिखें" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm font-semibold">
-                <input type="tel" id="sp-mobile-input" maxlength="10" oninput="this.value=this.value.replace(/[^0-9]/g,'')" placeholder="10 अंकों का मोबाइल नंबर" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm font-mono font-bold">
-                <button onclick="saveStudentProfileFromPanel()" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm">
-                    Save Profile
-                </button>
-                <div class="pt-3 border-t border-slate-100 space-y-1.5">
-                    <div class="text-xs font-bold text-slate-600">फ़ोन पर टेस्ट देने के लिए लिंक:</div>
-                    <div class="flex gap-2">
-                        <input type="text" id="sp-share-url" readonly class="flex-1 px-2.5 py-1.5 rounded bg-slate-100 border border-slate-300 text-xs font-mono">
-                        <button onclick="copyPortalShareLink()" class="px-3 py-1.5 rounded bg-blue-900 text-white text-xs font-bold">Copy</button>
-                    </div>
-                </div>
+            <div class="md:col-span-5 bg-white rounded-2xl border p-5 space-y-3">
+                <h3 class="text-sm font-extrabold">छात्र विवरण (Student Details)</h3>
+                <input type="text" id="sp-name-input" placeholder="पूरा नाम" class="w-full px-3 py-2 rounded-lg border text-sm">
+                <input type="tel" id="sp-mobile-input" maxlength="10" oninput="this.value=this.value.replace(/[^0-9]/g,'')" placeholder="10 अंकों का मोबाइल नंबर" class="w-full px-3 py-2 rounded-lg border text-sm font-mono">
+                <button onclick="saveStudentProfileFromPanel()" class="w-full py-2.5 rounded-xl bg-emerald-600 text-white font-extrabold text-sm">Save Profile</button>
             </div>
 
-            <div class="md:col-span-7 bg-white rounded-2xl border border-slate-200 p-5 space-y-3">
+            <div class="md:col-span-7 bg-white rounded-2xl border p-5 space-y-3">
                 <div class="flex items-center justify-between gap-2">
-                    <h3 class="text-sm font-extrabold text-slate-900">मेरे टेस्ट स्कोर (My Results)</h3>
+                    <h3 class="text-sm font-extrabold">पिछले टेस्ट स्कोर</h3>
                     <div class="flex gap-1.5">
-                        <input type="tel" id="history-mobile-search" maxlength="10" oninput="this.value=this.value.replace(/[^0-9]/g,'')" placeholder="मोबाइल नंबर..." class="w-36 px-2.5 py-1 rounded border border-slate-300 text-xs font-mono">
+                        <input type="tel" id="history-mobile-search" maxlength="10" oninput="this.value=this.value.replace(/[^0-9]/g,'')" placeholder="मोबाइल नंबर..." class="w-36 px-2.5 py-1 rounded border text-xs font-mono">
                         <button onclick="loadStudentHistory()" class="px-3 py-1 rounded bg-blue-900 text-white text-xs font-bold">Search</button>
                     </div>
                 </div>
@@ -309,8 +292,8 @@
 
     <!-- RESULT VIEW -->
     <div id="result-view" class="hidden flex-1 max-w-5xl w-full mx-auto px-4 py-6 space-y-5">
-        <div class="bg-white rounded-2xl border border-slate-200 p-5 space-y-4">
-            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+        <div class="bg-white rounded-2xl border p-5 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b pb-3">
                 <div>
                     <h2 id="res-test-title" class="text-lg sm:text-xl font-extrabold text-slate-900">Result</h2>
                     <p class="text-xs text-slate-500">Candidate: <strong id="res-student-name"></strong> (<span id="res-student-mobile"></span>)</p>
@@ -347,47 +330,46 @@
             </div>
 
             <div class="flex flex-wrap items-center gap-2 pt-2">
-                <input type="tel" id="wa-target-mobile" maxlength="10" oninput="this.value=this.value.replace(/[^0-9]/g,'')" placeholder="WhatsApp No. (Optional)" class="w-44 px-3 py-2 rounded-lg border border-slate-300 text-xs font-mono">
-                <button onclick="sendFullPaperOnWhatsApp()" class="px-3.5 py-2 rounded-lg bg-emerald-600 text-white text-xs font-extrabold">Send on WhatsApp</button>
-                <button onclick="copyFullPaperText()" class="px-3.5 py-2 rounded-lg bg-slate-800 text-white text-xs font-bold">Copy Full Paper</button>
+                <input type="tel" id="wa-target-mobile" maxlength="10" oninput="this.value=this.value.replace(/[^0-9]/g,'')" placeholder="WhatsApp No." class="w-40 px-3 py-2 rounded-lg border text-xs font-mono">
+                <button onclick="sendFullPaperOnWhatsApp()" class="px-3.5 py-2 rounded-lg bg-emerald-600 text-white text-xs font-extrabold">WhatsApp पर भेजें</button>
+                <button onclick="copyFullPaperText()" class="px-3.5 py-2 rounded-lg bg-slate-800 text-white text-xs font-bold">Copy Paper</button>
             </div>
         </div>
 
-        <div class="bg-white rounded-2xl border border-slate-200 p-5 space-y-3">
-            <h3 class="text-base font-extrabold text-slate-900">Answer Key & Solutions</h3>
+        <div class="bg-white rounded-2xl border p-5 space-y-3">
+            <h3 class="text-base font-extrabold">Answer Key & Solutions</h3>
             <div id="review-questions-list" class="space-y-3"></div>
         </div>
     </div>
 
-    <!-- CLEAN ADMIN DASHBOARD VIEW -->
+    <!-- ADMIN DASHBOARD -->
     <div id="admin-view" class="hidden flex-1 max-w-7xl w-full mx-auto px-4 py-5 space-y-5">
         <div class="bg-blue-950 text-white rounded-2xl p-5 flex flex-wrap items-center justify-between gap-3 shadow">
             <div>
-                <h2 class="text-xl font-extrabold">Admin Dashboard — SAVITRI DIGITAL LIBRARY</h2>
-                <p class="text-xs text-blue-200">यहाँ से सभी सेट देखें, नया सेट बनाएँ, CSV फ़ाइलें अपलोड करें, Backup लें या ID/Password बदलें।</p>
+                <h2 class="text-xl font-extrabold">Admin Panel — SAVITRI DIGITAL LIBRARY</h2>
+                <p class="text-xs text-blue-200">सभी प्री-लोडेड सेट यहाँ सुरक्षित हैं। आप नया सेट जोड़ सकते हैं या किसी भी सेट को WhatsApp पर भेज सकते हैं।</p>
             </div>
             <div class="flex flex-wrap gap-2">
-                <button onclick="switchAdminTab('allsets')" id="tab-btn-allsets" class="px-4 py-2 rounded-xl bg-amber-400 text-blue-950 font-extrabold text-xs sm:text-sm">सभी सेट (Cards)</button>
-                <button onclick="switchAdminTab('create')" id="tab-btn-create" class="px-4 py-2 rounded-xl bg-blue-800 text-white font-bold text-xs sm:text-sm">+ नया सेट / प्रश्न जोड़ें</button>
-                <button onclick="switchAdminTab('security')" id="tab-btn-security" class="px-4 py-2 rounded-xl bg-blue-800 text-white font-bold text-xs sm:text-sm">ID & Password बदलें</button>
+                <button onclick="switchAdminTab('allsets')" id="tab-btn-allsets" class="px-4 py-2 rounded-xl bg-amber-400 text-blue-950 font-extrabold text-xs sm:text-sm">सभी सेट (<span id="tab-count-sets">0</span>)</button>
+                <button onclick="switchAdminTab('create')" id="tab-btn-create" class="px-4 py-2 rounded-xl bg-blue-800 text-white font-bold text-xs sm:text-sm">+ नया सेट बनाएँ</button>
+                <button onclick="switchAdminTab('security')" id="tab-btn-security" class="px-4 py-2 rounded-xl bg-blue-800 text-white font-bold text-xs sm:text-sm">ID / Password</button>
                 <button onclick="goHome()" class="px-3.5 py-2 rounded-xl bg-white/15 text-white font-bold text-xs sm:text-sm">Home</button>
             </div>
         </div>
 
-        <!-- TAB 1: ALL SETS CARDS + BACKUP + BULK CSV IMPORT -->
+        <!-- TAB 1: ALL SETS -->
         <div id="admin-tab-allsets" class="bg-white rounded-2xl border border-slate-200 p-5 space-y-4">
-            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
-                <h3 class="text-base sm:text-lg font-extrabold text-slate-900">सभी उपलब्ध टेस्ट सेट (<span id="admin-allsets-count">0</span> Sets)</h3>
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b pb-3">
+                <h3 class="text-base font-extrabold text-slate-900">सभी उपलब्ध सेट (<span id="admin-allsets-count">0</span>)</h3>
                 <div class="flex flex-wrap gap-2">
-                    <input type="text" id="admin-allsets-search" oninput="renderAdminAllSetsGrid()" placeholder="सेट खोजें..." class="px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-semibold">
                     <label class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold cursor-pointer">
-                        <i class="fa-solid fa-file-csv mr-1"></i>Bulk Upload .CSV Files
+                        <i class="fa-solid fa-file-csv mr-1"></i>Upload .CSV Files
                         <input type="file" accept=".csv" multiple onchange="bulkImportCSVFiles(event)" class="hidden">
                     </label>
                     <button onclick="pushAllLocalSetsToCloud()" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold">
-                        <i class="fa-solid fa-cloud-arrow-up mr-1"></i>Sync All to Students' Phones
+                        <i class="fa-solid fa-cloud-arrow-up mr-1"></i>Sync to Cloud
                     </button>
-                    <button onclick="exportAllSetsBackup()" class="px-3 py-1.5 rounded-lg bg-blue-900 text-white text-xs font-bold">Download JSON Backup</button>
+                    <button onclick="exportAllSetsBackup()" class="px-3 py-1.5 rounded-lg bg-blue-900 text-white text-xs font-bold">Backup JSON</button>
                     <label class="px-3 py-1.5 rounded-lg bg-amber-400 text-blue-950 text-xs font-extrabold cursor-pointer">
                         Restore JSON
                         <input type="file" accept=".json" onchange="importSetsBackupFile(event)" class="hidden">
@@ -397,37 +379,37 @@
             <div id="admin-allsets-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
         </div>
 
-        <!-- TAB 2: CREATE / EDIT SET (CLASSIC SIDE-BY-SIDE: LEFT CODE, RIGHT FULL QUESTIONS) -->
+        <!-- TAB 2: CREATE / EDIT SET -->
         <div id="admin-tab-create" class="hidden bg-white rounded-2xl border border-slate-200 p-5 space-y-4">
-            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b pb-3">
                 <div>
-                    <h3 id="create-form-heading" class="text-lg font-extrabold text-slate-900">नया टेस्ट सेट बनाएँ (Create / Edit Set)</h3>
-                    <p class="text-xs text-slate-500">बाईं ओर CSV कोड पेस्ट करें — दाईं ओर पूरे प्रश्न व विकल्प अपने आप तैयार होकर दिखेंगे।</p>
+                    <h3 id="create-form-heading" class="text-lg font-extrabold text-slate-900">नया टेस्ट सेट बनाएँ</h3>
+                    <p class="text-xs text-slate-500">बाईं ओर CSV कोड पेस्ट करें — दाईं ओर पूरे प्रश्न व चारों विकल्प अपने आप दिखेंगे।</p>
                 </div>
                 <div class="flex gap-2">
-                    <button onclick="resetCreateForm()" class="px-3 py-1.5 rounded-lg border border-slate-300 text-xs text-slate-700 font-bold hover:bg-slate-50">Reset Form</button>
-                    <button id="save-set-btn" onclick="saveTestSetToCloud()" class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs sm:text-sm shadow">
-                        <i class="fa-solid fa-cloud-arrow-up mr-1"></i> Save & Publish Set
+                    <button onclick="resetCreateForm()" class="px-3 py-1.5 rounded-lg border text-xs font-bold">Reset</button>
+                    <button onclick="saveTestSetToCloud()" class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs sm:text-sm shadow">
+                        <i class="fa-solid fa-check mr-1"></i> Save Set
                     </button>
                 </div>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
                 <div>
-                    <label class="block text-xs font-bold text-slate-700 mb-1">Exam Board *</label>
-                    <select id="adm-board" onchange="populateAdminSubExams()" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm font-semibold"></select>
+                    <label class="block text-xs font-bold mb-1">Exam Board *</label>
+                    <select id="adm-board" onchange="populateAdminSubExams()" class="w-full px-3 py-2 rounded-lg border text-sm font-semibold"></select>
                 </div>
                 <div>
-                    <label class="block text-xs font-bold text-slate-700 mb-1">Sub-Exam *</label>
-                    <select id="adm-subexam" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm font-semibold"></select>
+                    <label class="block text-xs font-bold mb-1">Sub-Exam *</label>
+                    <select id="adm-subexam" class="w-full px-3 py-2 rounded-lg border text-sm font-semibold"></select>
                 </div>
                 <div>
-                    <label class="block text-xs font-bold text-slate-700 mb-1">Set Type *</label>
-                    <select id="adm-settype" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm font-semibold"></select>
+                    <label class="block text-xs font-bold mb-1">Set Type *</label>
+                    <select id="adm-settype" class="w-full px-3 py-2 rounded-lg border text-sm font-semibold"></select>
                 </div>
                 <div>
-                    <label class="block text-xs font-bold text-slate-700 mb-1">Category (PYQ / New) *</label>
-                    <select id="adm-source-type" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm font-semibold">
+                    <label class="block text-xs font-bold mb-1">Category *</label>
+                    <select id="adm-source-type" class="w-full px-3 py-2 rounded-lg border text-sm font-semibold">
                         <option value="PYQ">Previous Year (PYQ)</option>
                         <option value="NEW">New / Mock Set</option>
                     </select>
@@ -436,59 +418,49 @@
 
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
                 <div class="lg:col-span-2">
-                    <label class="block text-xs font-bold text-slate-700 mb-1">Test Set Title *</label>
-                    <input type="text" id="adm-title" placeholder="e.g. RRB NTPC CBT-1 Set-21" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm font-semibold">
+                    <label class="block text-xs font-bold mb-1">Set Title *</label>
+                    <input type="text" id="adm-title" placeholder="e.g. RRB NTPC CBT-1 Set-11" class="w-full px-3 py-2 rounded-lg border text-sm font-semibold">
                 </div>
                 <div>
-                    <label class="block text-xs font-bold text-slate-700 mb-1">Access *</label>
-                    <select id="adm-access" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm font-semibold">
+                    <label class="block text-xs font-bold mb-1">Access *</label>
+                    <select id="adm-access" class="w-full px-3 py-2 rounded-lg border text-sm font-semibold">
                         <option value="FREE">FREE DEMO</option>
                         <option value="PAID">PAID PASS</option>
                     </select>
                 </div>
                 <div>
-                    <label class="block text-xs font-bold text-slate-700 mb-1">Time (Min)</label>
-                    <input type="number" id="adm-duration" value="90" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm font-bold">
+                    <label class="block text-xs font-bold mb-1">Time (Min)</label>
+                    <input type="number" id="adm-duration" value="90" class="w-full px-3 py-2 rounded-lg border text-sm font-bold">
                 </div>
                 <div class="grid grid-cols-2 gap-2">
                     <div>
-                        <label class="block text-xs font-bold text-slate-700 mb-1">Right (+)</label>
-                        <input type="number" id="adm-pos" value="1" step="0.25" class="w-full px-2 py-2 rounded-lg border border-slate-300 text-sm font-bold">
+                        <label class="block text-xs font-bold mb-1">Right (+)</label>
+                        <input type="number" id="adm-pos" value="1" step="0.25" class="w-full px-2 py-2 rounded-lg border text-sm font-bold">
                     </div>
                     <div>
-                        <label class="block text-xs font-bold text-slate-700 mb-1">Wrong (-)</label>
-                        <input type="number" id="adm-neg" value="0.33" step="0.01" class="w-full px-2 py-2 rounded-lg border border-slate-300 text-sm font-bold">
+                        <label class="block text-xs font-bold mb-1">Wrong (-)</label>
+                        <input type="number" id="adm-neg" value="0.33" step="0.01" class="w-full px-2 py-2 rounded-lg border text-sm font-bold">
                     </div>
                 </div>
             </div>
 
-            <!-- CLASSIC SPLIT VIEW: LEFT = CSV CODE EDITOR, RIGHT = FULL QUESTIONS DISPLAY -->
+            <!-- SPLIT SCREEN -->
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 pt-1">
-                <div class="lg:col-span-5 flex flex-col bg-slate-900 rounded-xl p-3.5 text-white space-y-2.5">
-                    <div class="flex items-center justify-between gap-2">
-                        <span class="text-xs font-extrabold text-amber-400">
-                            <i class="fa-solid fa-code mr-1"></i> बाईं ओर CSV कोड डालें
-                        </span>
+                <div class="lg:col-span-5 flex flex-col bg-slate-900 rounded-xl p-3.5 text-white space-y-2">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-extrabold text-amber-400">बाईं ओर CSV कोड पेस्ट करें</span>
                         <div class="flex gap-1.5">
-                            <button onclick="importCSVToDraft()" class="px-3 py-1 rounded bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-[11px] font-extrabold">
-                                + Append to Set
-                            </button>
-                            <button onclick="clearDraftQuestions()" class="px-2.5 py-1 rounded bg-rose-600 hover:bg-rose-500 text-white text-[11px] font-bold">
-                                Clear
-                            </button>
+                            <button onclick="importCSVToDraft()" class="px-2.5 py-1 rounded bg-emerald-500 text-slate-950 text-[11px] font-extrabold">+ Add More</button>
+                            <button onclick="clearDraftQuestions()" class="px-2.5 py-1 rounded bg-rose-600 text-white text-[11px] font-bold">Clear</button>
                         </div>
                     </div>
-                    <textarea id="adm-csv-input" rows="20" oninput="handleLiveCSVCodeInput()" placeholder="यहाँ 100 प्रश्नों का CSV कोड पेस्ट करें...&#10;&#10;पेस्ट करते ही दाईं ओर सारे प्रश्न, चारों विकल्प और सही उत्तर दिखने लगेंगे।" class="w-full flex-1 p-3 rounded-lg border border-slate-700 bg-slate-950 text-emerald-300 font-mono text-xs leading-relaxed focus:outline-none focus:border-amber-400"></textarea>
+                    <textarea id="adm-csv-input" rows="20" oninput="handleLiveCSVCodeInput()" placeholder="यहाँ 100 प्रश्नों का CSV कोड पेस्ट करें...&#10;&#10;पेस्ट करते ही दाईं ओर सारे प्रश्न और चारों विकल्प दिखने लगेंगे।" class="w-full flex-1 p-3 rounded-lg border border-slate-700 bg-slate-950 text-emerald-300 font-mono text-xs leading-relaxed focus:outline-none focus:border-amber-400"></textarea>
                 </div>
 
-                <div class="lg:col-span-7 flex flex-col bg-slate-50 rounded-xl border border-slate-200 p-3.5 space-y-2.5">
-                    <div class="flex items-center justify-between border-b border-slate-200 pb-2">
-                        <span class="text-xs sm:text-sm font-extrabold text-blue-950">
-                            <i class="fa-solid fa-list-check text-emerald-600 mr-1"></i> दाईं ओर पूरे प्रश्न (<span id="draft-q-count">0</span> Questions)
-                        </span>
-                        <button onclick="openAddManualQuestionModal()" class="px-3 py-1 rounded-lg bg-blue-900 hover:bg-blue-950 text-white text-[11px] font-bold">
-                            + 1 नया प्रश्न जोड़ें
-                        </button>
+                <div class="lg:col-span-7 flex flex-col bg-slate-50 rounded-xl border border-slate-200 p-3.5 space-y-2">
+                    <div class="flex items-center justify-between border-b pb-2">
+                        <span class="text-xs sm:text-sm font-extrabold text-blue-950">दाईं ओर पूरे प्रश्न (<span id="draft-q-count">0</span> Questions)</span>
+                        <button onclick="openAddManualQuestionModal()" class="px-3 py-1 rounded-lg bg-blue-900 text-white text-[11px] font-bold">+ 1 प्रश्न जोड़ें</button>
                     </div>
                     <div id="draft-questions-preview" class="max-h-[480px] overflow-y-auto space-y-2.5 pr-1">
                         <div class="p-8 text-center text-xs text-slate-500">बाईं ओर CSV कोड पेस्ट करने पर यहाँ पूरे प्रश्न और चारों विकल्प दिखाई देंगे।</div>
@@ -497,19 +469,19 @@
             </div>
         </div>
 
-        <!-- TAB 3: CHANGE ADMIN ID & PASSWORD -->
+        <!-- TAB 3: CHANGE ID & PASSWORD -->
         <div id="admin-tab-security" class="hidden bg-white rounded-2xl border border-slate-200 p-5 space-y-4">
-            <h3 class="text-lg font-extrabold text-slate-900">Admin ID और Password बदलें</h3>
+            <h3 class="text-lg font-extrabold">Admin ID और Password बदलें</h3>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-xl">
-                <input type="password" id="sec-current-pass" placeholder="वर्तमान Password *" class="px-3 py-2 rounded-lg border border-slate-300 text-sm">
+                <input type="password" id="sec-current-pass" placeholder="वर्तमान Password *" class="px-3 py-2 rounded-lg border text-sm">
                 <div></div>
-                <input type="text" id="sec-new-id" placeholder="नई Admin ID *" class="px-3 py-2 rounded-lg border border-slate-300 text-sm font-semibold">
-                <input type="password" id="sec-new-pass" placeholder="नया Password *" class="px-3 py-2 rounded-lg border border-slate-300 text-sm">
-                <input type="password" id="sec-confirm-pass" placeholder="नया Password दोबारा लिखें *" class="px-3 py-2 rounded-lg border border-slate-300 text-sm">
+                <input type="text" id="sec-new-id" placeholder="नई Admin ID *" class="px-3 py-2 rounded-lg border text-sm font-semibold">
+                <input type="password" id="sec-new-pass" placeholder="नया Password *" class="px-3 py-2 rounded-lg border text-sm">
+                <input type="password" id="sec-confirm-pass" placeholder="नया Password दोबारा *" class="px-3 py-2 rounded-lg border text-sm">
             </div>
             <div class="flex gap-2">
-                <button onclick="updateAdminCredentials()" class="px-5 py-2 rounded-xl bg-blue-950 text-white font-extrabold text-xs sm:text-sm">Save New ID & Password</button>
-                <button onclick="resetAdminCredentialsDefault()" class="px-4 py-2 rounded-xl border border-slate-300 text-xs font-bold">Reset Default</button>
+                <button onclick="updateAdminCredentials()" class="px-5 py-2 rounded-xl bg-blue-950 text-white font-extrabold text-xs sm:text-sm">Save ID & Password</button>
+                <button onclick="resetAdminCredentialsDefault()" class="px-4 py-2 rounded-xl border text-xs font-bold">Reset Default</button>
             </div>
         </div>
     </div>
@@ -518,11 +490,11 @@
     <div id="student-login-modal" class="hidden fixed inset-0 z-50 bg-slate-950/60 flex items-center justify-center p-4">
         <div class="bg-white rounded-2xl max-w-md w-full p-5 shadow-xl space-y-3">
             <div class="flex justify-between items-center border-b pb-2">
-                <h3 class="font-extrabold text-blue-950">Student Details</h3>
+                <h3 class="font-extrabold text-blue-950">अपना नाम और मोबाइल लिखें</h3>
                 <button onclick="closeModal('student-login-modal')"><i class="fa-solid fa-xmark"></i></button>
             </div>
-            <input type="text" id="stu-name-input" placeholder="अपना नाम लिखें" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm">
-            <input type="tel" id="stu-mobile-input" maxlength="10" oninput="this.value=this.value.replace(/[^0-9]/g,'')" placeholder="10 अंकों का मोबाइल नंबर" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm font-mono">
+            <input type="text" id="stu-name-input" placeholder="पूरा नाम लिखें" class="w-full px-3 py-2 rounded-lg border text-sm">
+            <input type="tel" id="stu-mobile-input" maxlength="10" oninput="this.value=this.value.replace(/[^0-9]/g,'')" placeholder="10 अंकों का मोबाइल नंबर" class="w-full px-3 py-2 rounded-lg border text-sm font-mono">
             <button onclick="proceedWithStudentLogin()" class="w-full py-2.5 rounded-xl bg-blue-900 text-white font-extrabold text-sm">Start Test</button>
         </div>
     </div>
@@ -547,9 +519,9 @@
                 <h3 class="font-extrabold text-blue-950">Admin Login</h3>
                 <button onclick="closeModal('admin-login-modal')"><i class="fa-solid fa-xmark"></i></button>
             </div>
-            <input type="text" id="adm-id-input" placeholder="Admin ID (default: admin)" class="w-full px-3 py-2 rounded-lg border text-sm">
-            <input type="password" id="adm-pass-input" placeholder="Password (default: savitri@123)" class="w-full px-3 py-2 rounded-lg border text-sm">
-            <button onclick="verifyAdminLogin()" class="w-full py-2.5 rounded-xl bg-amber-400 text-blue-950 font-extrabold text-sm">Login to Admin Panel</button>
+            <input type="text" id="adm-id-input" placeholder="Admin ID (admin)" class="w-full px-3 py-2 rounded-lg border text-sm">
+            <input type="password" id="adm-pass-input" placeholder="Password (savitri@123)" class="w-full px-3 py-2 rounded-lg border text-sm">
+            <button onclick="verifyAdminLogin()" class="w-full py-2.5 rounded-xl bg-amber-400 text-blue-950 font-extrabold text-sm">Login</button>
         </div>
     </div>
 
@@ -587,6 +559,131 @@
         </div>
     </div>
 
+    <!-- EMBEDDED PRELOADED CSV SETS (PERMANENTLY BUILT INTO CODE FOR ALL STUDENTS) -->
+    <script type="text/plain" id="builtin-csv-set-04" data-title="RRB NTPC Graduate 2025 Set 04 (PYQ)" data-board="Railway" data-subexam="RRB NTPC" data-settype="Full Set" data-source="PYQ">
+"A, B की पत्नी है। B, C का पिता है। D, C का भाई है। E, D का पुत्र है। A का E से क्या संबंध है?",,माता,,माता की माता,,पति की पत्नी,,पिता की माता,,D,"B, D का पिता है और A, B की पत्नी है; D, E का पिता है; अतः A, E के पिता की माता (दादी) है।"
+भारत के पश्चिमी तटीय मैदान के दक्षिणी विस्तार को क्या कहा जाता है?,,मालाबार तट,,कोरोमंडल तट,,कन्नड़ तट,,कोंकण तट,,A,पश्चिमी तटीय मैदान के दक्षिणी भाग (केरल तट) को मालाबार तट कहा जाता है।
+"यदि $\cot A = \frac{3}{4}$ है, और A एक न्यून कोण है, तो $\sin 2A - \cos 3A$ का मान ज्ञात कीजिए।",,273/125,,3/125,,141/125,,237/125,,D,"sin A = 4/5, cos A = 3/5; sin 2A = 24/25; cos 3A = -117/125; अंतर = 237/125।"
+"सात व्यक्ति B, C, D, O, P, Q और R एक गोल मेज के परितः केंद्र की ओर अभिमुख होकर बैठे हैं। Q के बाईं ओर से तीसरे स्थान पर P बैठा है। R के दाईं ओर तीसरे स्थान पर कौन बैठा है?",,C,,P,,D,,O,,B,बैठने के क्रम के अनुसार R के दाईं ओर तीसरे स्थान पर P बैठा है।
+"कथन: कुछ चींटियाँ, छिपकलियाँ हैं। सभी छिपकलियाँ, मकड़ी हैं। कोई भी मकड़ी, चूहा नहीं है। निष्कर्ष: (I) कुछ चूहे, छिपकलियाँ हैं। (II) कुछ मकड़ी, चींटियाँ हैं।",,केवल निष्कर्ष (I) अनुसरण करता है,,केवल निष्कर्ष (II) अनुसरण करता है,,दोनों निष्कर्ष (I) और (II) अनुसरण करते हैं,,न तो निष्कर्ष (I) और न ही (II) अनुसरण करता है,,B,"कुछ चींटियाँ छिपकलियाँ हैं और सभी छिपकलियाँ मकड़ी हैं, अतः कुछ मकड़ी निश्चित रूप से चींटियाँ हैं (निष्कर्ष II सत्य)।"
+"संयुक्त राष्ट्र द्वारा 2025 में आयोजित कौन-सा कार्यक्रम इस बात पर प्रकाश डालता है कि सदस्य देश मानवाधिकार, पर्यावरण, दंड कानून और समुद्री कानून सहित अन्य क्षेत्रों में विभिन्न बहुपक्षीय संधियों की पुष्टि करना जारी रखे हुए हैं?",,संयुक्त राष्ट्र महासागर सम्मेलन,,संयुक्त राष्ट्र जैव विविधता शिखर सम्मेलन,,2025 संधि कार्यक्रम,,पेरिस जलवायु शिखर सम्मेलन,,C,संयुक्त राष्ट्र का वार्षिक 2025 संधि कार्यक्रम (2025 Treaty Event) बहुपक्षीय संधियों की पुष्टि को बढ़ावा देता है।
+1 से 63 तक की सभी प्राकृत संख्याओं का औसत ज्ञात कीजिए।,,32,,31.5,,33,,32.5,,A,1 से n तक प्राकृत संख्याओं का औसत = (n + 1)/2 = (63 + 1)/2 = 32।
+"₹7770 को A, B, C और D में इस प्रकार विभाजित किया जाता है कि A और B, B और C, तथा C और D के हिस्से क्रमशः 2:3, 4:5, और 6:7 के अनुपात में हैं। A का हिस्सा (₹ में) कितना है?",,1224,,1124,,1184,,1154,,C,A:B:C:D = 16:24:30:35; कुल अनुपात = 105; A का हिस्सा = (16/105) × 7770 = ₹1184।
+"निम्नलिखित में से कौन-सा कारक ऊटी में कोयंबटूर की तुलना में गर्मियों में ठंडी का कारण बनता है, जबकि दोनों लगभग समान अक्षांश पर स्थित हैं?",,"ऊटी अधिक ऊंचाई पर स्थित है, जिसके कारण वहां ताप कम रहता है।",,ऊटी उत्तर से आने वाली शीत मरुस्थल पवनों से प्रभावित होता है।,,कोयंबटूर में वर्ष भर कम सौर विकिरण प्राप्त होता है।,,"ऊटी समुद्र के निकट स्थित है, जबकि कोयंबटूर अन्तर्देशी है।",,A,तुंगता (ऊँचाई) बढ़ने के साथ वायुमंडल का तापमान घटता है; ऊटी पहाड़ी ऊँचाई पर स्थित होने के कारण ठंडा रहता है।
+हेडफ़ोन निम्नलिखित में से किस श्रेणी के अंतर्गत आते हैं?,,कैलकुलेटर डिवाइस,,आउटपुट डिवाइस,,इनपुट डिवाइस,,स्टोरेज डिवाइस,,B,"हेडफ़ोन कंप्यूटर से ऑडियो सिग्नल प्राप्त कर ध्वनि उत्पन्न करते हैं, अतः यह आउटपुट डिवाइस हैं।"
+"दो उम्मीदवारों के बीच हुए चुनाव में, पंजीकृत मतदाताओं में से 84% ने अपना वोट डाला और डाले गए वोटों में से 20% वोट अवैध पाए गए। विजयी उम्मीदवार को वैध वोटों का 58% प्राप्त हुआ और उसने 336 वोटों के अंतर से चुनाव जीत लिया। कुल कितने मतदाता पंजीकृत थे?",,3123,,3125,,3124,,3120,,B,वैध वोट = 0.84 × 0.80 N = 0.672 N; अंतर = 0.16 × 0.672 N = 336 => N = 3125।
+"दी गई श्रृंखला में '?' के स्थान पर क्या आना चाहिए? 64, 62, 59, 54, 47, ?",,32,,38,,36,,34,,C,"अभाज्य संख्याएं घटाने पर (-2, -3, -5, -7, -11): 47 - 11 = 36।"
+त्रिपक्षीय संघर्ष के दौरान कन्नौज पर किस राजवंश ने शासन किया?,,चालुक्य,,राष्ट्रकूट,,गुर्जर-प्रतिहार,,पाल - चोल,,C,"पाल, प्रतिहार और राष्ट्रकूट के बीच हुए त्रिपक्षीय संघर्ष में अंततः गुर्जर-प्रतिहार वंश ने कन्नौज पर अधिकार किया।"
+"कश्मीर के इतिहास को दर्ज करने वाली ऐतिहासिक कृति, 'राजतरंगिनी' किसने लिखी है?",,कल्हण,,बाण,,बिल्हण,,कालिदास,,A,12वीं शताब्दी में कश्मीरी इतिहासकार कल्हण ने संस्कृत में 'राजतरंगिनी' की रचना की।
+24 cm व्यास वाले तांबे के गोले को पिघलाकर 4 mm व्यास का तार बनाया जाता है। तार की लंबाई (मीटर में) कितनी है?,,580,,456,,576,,480,,C,"गोले की त्रिज्या R=12 cm, तार की त्रिज्या r=0.2 cm; (4/3)π(12)³ = π(0.2)²h => h = 576 m।"
+"नवंबर 2025 तक प्राप्त जानकारी के अनुसार, भारत की कुल स्थापित विद्युत क्षमता में गैर-जीवाश्म ईंधन विद्युत का योगदान कितना प्रतिशत है?",,45.8%,,51.5%,,40.2%,,60.0%,,B,नवंबर 2025 तक भारत की कुल स्थापित बिजली क्षमता में गैर-जीवाश्म ईंधन स्रोतों की हिस्सेदारी 51.5% तक पहुँच गई।
+"प्रारंभिक बौद्ध साहित्य के अनुसार, राजा बिम्बिसार के शासनकाल के दौरान मगध राज्य में कितने गामा (गाँव) विद्यमान थे?",,"1,00,000",,"80,000",,"40,000",,"60,000",,B,"बौद्ध ग्रंथ महावग्ग के अनुसार बिम्बिसार के शासनकाल में मगध में 80,000 ग्राम (गामा) थे।"
+भारतीय संविधान में किस संवैधानिक संशोधन के माध्यम से उद्देशिका में 'समाजवादी' शब्द जोड़ा गया?,,"42वां संशोधन, 1976",,"प्रथम संशोधन, 1951",,"44वां संशोधन, 1978",,"26वां संशोधन, 1971",,A,"42वें संविधान संशोधन अधिनियम, 1976 द्वारा प्रस्तावना में 'समाजवादी', 'पंथनिरपेक्ष' और 'अखंडता' शब्द जोड़े गए।"
+"अगस्त 2025 में घोषित, किस मिशन का लक्ष्य भारत को बहुस्तरीय स्वदेशी वायु और मिसाइल रक्षा प्रणाली प्रदान करना है?",,मिशन शक्ति,,एकीकृत वायु रक्षा मिशन,,अग्नि रक्षा पहल,,मिशन सुदर्शन चक्र,,D,भारत की बहुस्तरीय स्वदेशी वायु एवं मिसाइल रक्षा प्रणाली के लिए 'मिशन सुदर्शन चक्र' की घोषणा की गई।
+"मेंडल (Mendel) का कौन-सा नियम, युग्मक निर्माण के दौरान युग्मविकल्पी (allele) के पृथक्करण की व्याख्या करता है?",,अपव्यूहन का नियम,,विसंयोजन नियम (Law of Segregation),,प्रभाविता नियम,,विविधता का नियम,,B,मेंडल का विसंयोजन का नियम युग्मक निर्माण के समय एलील के पृथक्करण की व्याख्या करता है।
+    </script>
+
+    <script type="text/plain" id="builtin-csv-set-08" data-title="RRB NTPC Graduate 2025 Set 08 (18-03-2026 Shift 2)" data-board="Railway" data-subexam="RRB NTPC" data-settype="Full Set" data-source="PYQ">
+"दो संख्याओं का महत्तम समापवर्तक (HCF), पहली संख्या का एक-पाँचवाँ और दूसरी संख्या का एक-तिहाई है। HCF एक दो अंकों की अभाज्य संख्या है। पहली संख्या के तीन गुने और दूसरी संख्या के पाँच गुने का HCF एक ऐसी संख्या है, जो ___ का गुणनफल है।",Two numbers have HCF equal to one-fifth of the first and one-third of the second. HCF is a two-digit prime number. HCF of thrice the first and five times the second is a product of?,,चार अभाज्य संख्याओं,Four prime numbers,,पाँच अभाज्य संख्याओं,Five prime numbers,,तीन अभाज्य संख्याओं,Three prime numbers,,दो अभाज्य संख्याओं,Two prime numbers,,D,"माना HCF = p। पहली संख्या = 5p, दूसरी = 3p। 3(5p) = 15p और 5(3p) = 15p, जिनका HCF = 15p।"
+"टास्क मैनेजर में निम्नलिखित में से कौन-सा टैब CPU और मेमोरी उपयोग के ग्राफ़ दर्शाता है?",Which tab in Task Manager shows graphs of CPU and memory usage?,,Users,Users,,Startup,Startup,,Details,Details,,Performance,Performance,,D,"Task Manager के Performance टैब में CPU, Memory, Disk और Network के लाइव ग्राफ़ दिखते हैं।"
+"1193 ईस्वी में निर्मित 13वीं शताब्दी का कौन-सा स्मारक कुतुबुद्दीन ऐबक द्वारा बनवाया गया था?",Which 13th-century monument built in 1193 CE was constructed by Qutb-ud-din Aibak?,,जामा मस्जिद,Jama Masjid,,कुतुब मीनार,Qutb Minar,,लाल किला,Red Fort,,क़ुव्वत-उल-इस्लाम मस्जिद,Quwwat-ul-Islam Mosque,,D,"कुतुबुद्दीन ऐबक ने 1193 ईस्वी में दिल्ली में क़ुव्वत-उल-इस्लाम मस्जिद का निर्माण शुरू कराया था।"
+"2025 में, किस संगठन ने वैश्विक कार्बन बजट जारी किया था, जो वैश्विक कार्बन स्रोतों, सिंक और उत्सर्जन प्रवृत्तियों का सबसे व्यापक वार्षिक मूल्यांकन प्रदान करता है?",Which organization released the Global Carbon Budget in 2025?,,विश्व मौसम विज्ञान संगठन (WMO),WMO,,जलवायु परिवर्तन पर अंतर-सरकारी पैनल (IPCC),IPCC,,ग्लोबल कार्बन प्रोजेक्ट (GCP),Global Carbon Project (GCP),,संयुक्त राष्ट्र पर्यावरण कार्यक्रम (UNEP),UNEP,,C,"ग्लोबल कार्बन प्रोजेक्ट (GCP) प्रतिवर्ष वैश्विक कार्बन बजट रिपोर्ट जारी करता है।"
+"कैबिनेट मंत्री और स्वतंत्र प्रभार वाले राज्य मंत्री में मुख्य अंतर क्या होता है?",What is the main difference between a Cabinet Minister and a Minister of State (Independent Charge)?,,स्वतंत्र प्रभार वाला राज्य मंत्री, कैबिनेट मंत्री के अधीन हुए बिना किसी मंत्रालय का नेतृत्व कर सकता है।,MoS (IC) can head a ministry without being subordinate to a Cabinet Minister.,,राज्य मंत्रालय को मंत्रिमंडल की बैठकों में शामिल किया जाता है लेकिन महत्वपूर्ण शक्तियां नहीं होतीं।,Included in cabinet meetings without key powers.,,स्वतंत्र प्रभार वाले राज्य मंत्री किसी महत्वपूर्ण शक्ति का प्रयोग नहीं करते हैं।,Exercises no important powers.,,स्वतंत्र प्रभार वाले राज्य मंत्री के पास कोई विशिष्ट जिम्मेदारी नहीं होती है।,Has no specific responsibility.,,A,"राज्य मंत्री (स्वतंत्र प्रभार) अपने आवंटित विभाग/मंत्रालय के स्वतंत्र प्रमुख होते हैं और कैबिनेट मंत्री के अधीन नहीं होते।"
+"भारत यात्रा करने और भारतीय संस्कृति के बारे में जानने के पश्चात, अल-बरूनी (Al-Biruni) ने कौन-सी पुस्तक लिखी?",Which book did Al-Biruni write on Indian culture and society?,,किताब-उल-हिंद (Kitab-Ul-Hind),Kitab-Ul-Hind,,किरान-उस-सादेन,Qiran us Sa'dain,,बाबरनामा,Babarnama,,चाहर मक़ाला,Chahar Maqala,,A,"अल-बरूनी ने 11वीं शताब्दी में अरबी भाषा में 'किताब-उल-हिंद' (तहकीक-ए-हिंद) की रचना की।"
+"एक घनाभाकार जलाशय में 70 लीटर प्रति मिनट की दर से पानी डाला जा रहा है। जलाशय का आयतन 168 m³ है। जलाशय को भरने में लगने वाला समय (घंटों में) ज्ञात कीजिए।",Cuboidal reservoir of volume 168 m³ is filled at 70 L/min. Time in hours to fill?,,25,25,,40,40,,35,35,,30,30,,B,"आयतन = 168000 लीटर। प्रति घंटे दर = 4200 लीटर/घंटा। समय = 168000 / 4200 = 40 घंटे।"
+"निम्नलिखित में से किस घटना ने महात्मा गांधी को असहयोग आंदोलन वापस लेने के लिए प्रेरित किया?",Which event prompted Gandhiji to withdraw the Non-Cooperation Movement?,,खिलाफत आंदोलन का प्रत्याहरण,Withdrawal of Khilafat,,अलीपुर बम मामला,Alipore Bomb Case,,चौरी-चौरा घटना,Chauri Chaura incident,,रॉलेट एक्ट का निलंबन,Suspension of Rowlatt Act,,C,"5 फरवरी 1922 की चौरी-चौरा हिंसा के बाद गांधीजी ने असहयोग आंदोलन स्थगित कर दिया।"
+"जब कोई पिंड गति में हो तब भी कौन-सी भौतिक राशि शून्य हो सकती है?",Which physical quantity can be zero even when a body is in motion?,,चाल,Speed,,दूरी,Distance,,विस्थापन,Displacement,,वेग,Velocity,,C,"यदि कोई वस्तु वृत्ताकार पथ पर चलकर प्रारंभिक बिंदु पर लौट आती है, तो गतिमान होने पर भी उसका विस्थापन शून्य हो सकता है।"
+"कौन-सी बेसिन वैश्विक ज्ञात जैव विविधता के 10% से अधिक का निवास-स्थल है?",Which basin hosts over 10% of known global biodiversity?,,डेन्यूब बेसिन,Danube Basin,,नील बेसिन,Nile Basin,,अमेज़न बेसिन,Amazon Basin,,मिसिसिपी बेसिन,Mississippi Basin,,C,"अमेज़न वर्षावन/बेसिन पृथ्वी की ज्ञात जैव विविधता के 10% से अधिक का आवास है।"
+"पादपों में पाया जाने वाला वह हरा वर्णक कौन-सा है जो प्रकाश संश्लेषण के दौरान प्रकाश ऊर्जा के प्रग्रहण के लिए आवश्यक है?",Which green pigment in plants captures light energy during photosynthesis?,,ग्लूकोज,Glucose,,हीमोग्लोबिन,Hemoglobin,,इंसुलिन,Insulin,,पर्णहरित,Chlorophyll,,D,"पर्णहरित (Chlorophyll) पौधों में पाया जाने वाला हरा वर्णक है जो प्रकाश ऊर्जा अवशोषित करता है।"
+"भारत के केंद्रीय बजट 2025-26 में, सरकार ने बीमा क्षेत्र में FDI की सीमा को 74% से बढ़ाकर किस स्तर तक करने का प्रस्ताव रखा?",In Union Budget 2025-26, FDI limit in insurance sector was proposed to be raised from 74% to?,,100%,100%,,49%,49%,,90%,90%,,80%,80%,,A,"केंद्रीय बजट 2025-26 में बीमा क्षेत्र में FDI की सीमा 74% से बढ़ाकर 100% करने का प्रस्ताव रखा गया।"
+"भारत की स्वतंत्रता के बाद वर्ष 1948 में राष्ट्रीय खेलों की मेजबानी किस शहर ने की थी?",Which city hosted the 1948 National Games after independence?,,लखनऊ,Lucknow,,चेन्नई,Chennai,,कोलकाता,Kolkata,,दिल्ली,Delhi,,A,"स्वतंत्र भारत के पहले राष्ट्रीय खेल 1948 में लखनऊ में आयोजित किए गए थे।"
+"भारत ने संयुक्त राष्ट्र के सतत विकास लक्ष्यों (SDG) को किस वर्ष अपनाया था?",In which year did India adopt the UN Sustainable Development Goals (SDGs)?,,2011,2011,,1992,1992,,2015,2015,,2012,2012,,C,"संयुक्त राष्ट्र महासभा द्वारा वर्ष 2015 में अपनाए गए 17 सतत विकास लक्ष्यों (SDGs) को भारत ने भी अंगीकार किया।"
+"मार्च 1931 के गांधी-इरविन समझौते के तहत भारतीय राष्ट्रीय कांग्रेस किस प्रमुख जन आंदोलन से पीछे हटने पर सहमत हुई थी?",Which movement did Congress agree to suspend under the Gandhi-Irwin Pact of March 1931?,,सविनय अवज्ञा आंदोलन,Civil Disobedience Movement,,स्वदेशी आंदोलन,Swadeshi Movement,,भारत छोड़ो आंदोलन,Quit India Movement,,असहयोग आंदोलन,Non-Cooperation Movement,,A,"गांधी-इरविन समझौते (5 मार्च 1931) के तहत सविनय अवज्ञा आंदोलन स्थगित किया गया।"
+    </script>
+
+    <script type="text/plain" id="builtin-csv-set-09" data-title="RRB NTPC Graduate 2025 Set 09 (18-03-2026 Shift 3)" data-board="Railway" data-subexam="RRB NTPC" data-settype="Full Set" data-source="PYQ">
+"दी गई शृंखला में ‘?’ के स्थान पर क्या आना चाहिए? 21, 23, 26, 31, 38, ?",Complete the series: 21, 23, 26, 31, 38, ?,,49,49,,53,53,,51,51,,47,47,,A,"अंतर अभाज्य संख्याओं के क्रम में है (+2, +3, +5, +7, +11); अतः 38 + 11 = 49।"
+"13 नवंबर, 2025 के आदेश के अनुसार, सर्वोच्च न्यायालय ने राष्ट्रीय उद्यानों और अभयारण्यों के निकट खनन गतिविधियों को संकटकारी क्यों माना?",According to the Nov 13, 2025 order, why did the Supreme Court consider mining near national parks and sanctuaries hazardous?,,क्योंकि वे स्थानीय अर्थव्यवस्था को बढ़ावा देते हैं,Because they boost local economy,,क्योंकि वे जल स्रोत बनाते हैं,Because they create water sources,,क्योंकि वे वन्यजीवों के लिए खतरनाक हैं,Because they are dangerous for wildlife,,क्योंकि वे पर्यटन बढ़ाते हैं,Because they increase tourism,,C,"राष्ट्रीय उद्यानों और वन्यजीव अभयारण्यों के निकट खनन वन्यजीवों के आवास और पारिस्थितिकी संतुलन के लिए गंभीर खतरा है।"
+"भारतीय खेल इतिहास में 'पय्योली एक्सप्रेस (Payyoli Express)' के नाम से किसे जाना जाता था?",Who was known as 'Payyoli Express' in Indian sports history?,,शोएब अख्तर,Shoaib Akhtar,,सानिया मिर्जा,Sania Mirza,,पी.टी. उषा,P. T. Usha,,लिएंडर पेस,Leander Paes,,C,"प्रसिद्ध भारतीय ट्रैक एंड फील्ड एथलीट पी.टी. उषा को 'पय्योली एक्सप्रेस' के उपनाम से जाना जाता है।"
+"निम्नलिखित में से किस समाज सुधारक ने महिलाओं के हित के लिए आर्य महिला समाज की स्थापना की?",Which social reformer founded Arya Mahila Samaj for women's welfare?,,पंडिता रमाबाई,Pandita Ramabai,,ताराबाई प्रेमचंद,Tarabai Premchand,,मेहरबाई टाटा,Meherbai Tata,,सरला देवी चौधरी,Sarala Devi Choudhurani,,A,"पंडिता रमाबाई ने 1882 में पुणे में महिलाओं की शिक्षा और अधिकारों के उत्थान के लिए आर्य महिला समाज की स्थापना की।"
+"किस संविधान संशोधन के तहत राष्ट्रीय आपातकाल के लिए संसद द्वारा अनुमोदन की अवधि दो महीने से घटा कर एक महीने कर दी गई?",Under which constitutional amendment was the period for parliamentary approval of a National Emergency reduced from two months to one month?,,38वां संशोधन अधिनियम, 1975,38th Amendment Act, 1975,,42वां संशोधन अधिनियम, 1976,42nd Amendment Act, 1976,,44वां संशोधन अधिनियम, 1978,44th Amendment Act, 1978,,52वां संशोधन अधिनियम, 1985,52nd Amendment Act, 1985,,C,"44वें संविधान संशोधन अधिनियम, 1978 द्वारा अनुच्छेद 352 के अंतर्गत राष्ट्रीय आपातकाल के संसदीय अनुमोदन की अवधि 2 माह से घटाकर 1 माह कर दी गई।"
+"निम्नलिखित में से किस शासक ने 1321 में तुगलकाबाद किले का निर्माण करवाया था?",Which ruler constructed Tughlaqabad Fort in 1321?,,अलाउद्दीन खिलजी,Alauddin Khalji,,फिरोज शाह तुगलक,Firuz Shah Tughlaq,,गयासुद्दीन तुगलक,Ghiyasuddin Tughlaq,,मुहम्मद बिन तुगलक,Muhammad bin Tughlaq,,C,"तुगलक वंश के संस्थापक गयासुद्दीन तुगलक ने 1321 ईस्वी में दिल्ली के पास तुगलकाबाद किले का निर्माण कराया था।"
+"425 और 17 का मध्यानुपाती ज्ञात कीजिए।",Find the mean proportional between 425 and 17.,,75,75,,95,95,,85,85,,65,65,,C,"मध्यानुपाती = √(425 × 17) = 85।"
+"अंडमान और निकोबार द्वीप द्वारा कवर किया गया कुल क्षेत्रफल लगभग कितना है?",What is the approximate total area covered by the Andaman and Nicobar Islands?,,"8,249 sq. kms",8,249 sq. kms,,"7,567 sq. kms",7,567 sq. kms,,"5,163 sq. kms",5,163 sq. kms,,"6,249 sq. kms",6,249 sq. kms,,A,"अंडमान और निकोबार द्वीपसमूह का कुल भौगोलिक क्षेत्रफल लगभग 8,249 वर्ग किमी है।"
+"कौन-सी चित्रकला शैली, मिट्टी की दीवारों पर सफेद रंग का उपयोग करके अपनी एकवर्णी शैली के लिए जानी जाती है?",Which painting style is known for its monochrome style using white pigment on mud walls?,,मधुबनी,Madhubani,,वर्ली,Warli,,गोंड,Gond,,पहाड़ी,Pahari,,B,"महाराष्ट्र की वर्ली चित्रकला मिट्टी की दीवारों पर सफेद रंग से बनाई जाने वाली पारंपरिक एकवर्णी कला है।"
+"भारतीय संविधान के निम्नलिखित में से किस अनुच्छेद में मौलिक कर्तव्य शामिल है?",Which article of the Indian Constitution contains Fundamental Duties?,,अनुच्छेद 51A,Article 51A,,अनुच्छेद 31A,Article 31A,,अनुच्छेद 41A,Article 41A,,अनुच्छेद 61A,Article 61A,,A,"भारतीय संविधान के भाग IV-A के अनुच्छेद 51A में मौलिक कर्तव्य समाहित हैं।"
+"विश्व के पहले कमर्शियल माइक्रोप्रोसेसर, इंटेल 4004 को निम्नलिखित में से किस वर्ष लॉन्च किया गया था?",In which year was Intel 4004, the world's first commercial microprocessor, launched?,,1985,1985,,1960,1960,,1971,1971,,1945,1945,,C,"विश्व का पहला वाणिज्यिक माइक्रोप्रोसेसर Intel 4004 वर्ष 1971 में जारी किया गया था।"
+"2025 में लॉन्च किया गया कौन-सा स्वदेशी माइक्रोप्रोसेसर भारत की तकनीकी आत्मनिर्भरता में मील का पत्थर साबित हुआ, जो देश का पहला 1.0 GHz, 64-बिट ड्यूल-कोर प्रोसेसर था?",Which indigenous microprocessor launched in 2025 was India's first 1.0 GHz, 64-bit dual-core processor?,,BHARAT-Core 64,BHARAT-Core 64,,DHRUV64,DHRUV64,,SHAKTI-X64,SHAKTI-X64,,VEGA-64,VEGA-64,,B,"स्वदेशी DHRUV64 माइक्रोप्रोसेसर भारत का पहला 1.0 GHz, 64-बिट ड्यूल-कोर प्रोसेसर है।"
+"निम्नलिखित में से कौन, वर्धन शासक हर्ष का राज-कवि था?",Who was the court poet of Vardhana ruler Harsha?,,कलाशोक,Kalashoka,,हरिषेण,Harishena,,वसुमित्र,Vasumitra,,बाणभट्ट,Banabhatta,,D,"बाणभट्ट सम्राट हर्षवर्धन के दरबारी कवि थे जिन्होंने 'हर्षचरित' और 'कादंबरी' की रचना की।"
+"निम्नलिखित विकल्पों में से भारत के सबसे दक्षिणी परमाणु/नाभिकीय पावर स्टेशन की पहचान कीजिए।",Identify India's southernmost nuclear power station.,,कुडनकुलम न्यूक्लियर पावर स्टेशन,Kudankulam Nuclear Power Station,,मद्रास एटॉमिक पावर स्टेशन,Madras Atomic Power Station,,काकरापार एटॉमिक पावर स्टेशन,Kakrapar Atomic Power Station,,नरौरा एटॉमिक पावर स्टेशन,Narora Atomic Power Station,,A,"तमिलनाडु के तिरुनेलवेली जिले में स्थित कुडनकुलम परमाणु ऊर्जा संयंत्र भारत का सबसे दक्षिणी नाभिकीय ऊर्जा केंद्र है।"
+"भारत ने 1947 के बाद विभिन्न क्षेत्रकों के विकास को संतुलित करने के लिए कौन-सी आर्थिक प्रणाली अपनाई थी?",Which economic system did India adopt after 1947 to balance development across sectors?,,शुद्ध समाजवाद,Pure socialism,,मिश्रित अर्थव्यवस्था,Mixed economy,,शुद्ध पूँजीवाद,Pure capitalism,,निर्देशित अर्थव्यवस्था,Command economy,,B,"भारत ने सार्वजनिक और निजी दोनों क्षेत्रकों के सह-अस्तित्व वाली 'मिश्रित अर्थव्यवस्था' (Mixed Economy) को अपनाया।"
+    </script>
+
+    <script type="text/plain" id="builtin-csv-set-16" data-title="RRB NTPC Practice Set 16 (PYQ)" data-board="Railway" data-subexam="RRB NTPC" data-settype="Full Set" data-source="PYQ">
+"असंगत अक्षर-समूह युग्म चुनिए: IK-JL, MO-NP, QS-RT, UW-XZ",Odd one out letter pair: IK-JL, MO-NP, QS-RT, UW-XZ.,,UW-XZ,UW-XZ,,IK-JL,IK-JL,,MO-NP,MO-NP,,QS-RT,QS-RT,,A,"IK-JL, MO-NP और QS-RT में +1, +1 का अंतर है, जबकि UW-XZ में +3, +3 का अंतर है।"
+"भारत की सबसे बड़ी ताजे पानी की झीलों में से एक 'कोलेरू झील' किस राज्य में स्थित है?",In which Indian state is 'Kolleru Lake', one of the largest freshwater lakes in India, located?,,आंध्र प्रदेश,Andhra Pradesh,,ओडिशा,Odisha,,तमिलनाडु,Tamil Nadu,,कर्नाटक,Karnataka,,A,"कोलेरू झील आंध्र प्रदेश में कृष्णा और गोदावरी नदियों के डेल्टाओं के बीच स्थित है।"
+"1857 के विद्रोह के दौरान दिल्ली में वास्तविक सैन्य नेतृत्व किस सेनापति ने संभाला था?",Who exercised the actual military command in Delhi during the 1857 revolt?,,बख्त खान,Bakht Khan,,मंगल पांडे,Mangal Pandey,,तात्या टोपे,Tantia Tope,,कुँवर सिंह,Kunwar Singh,,A,"बरेली से दिल्ली पहुँचे जनरल बख्त खान ने 1857 के विद्रोह में दिल्ली में मुगल सेना का वास्तविक नेतृत्व संभाला।"
+"निम्नलिखित में से कौन-सी नदी अमरकंटक के निकट से निकलकर उत्तर-पूर्व दिशा में बहती हुई गंगा में मिलती है?",Which river originates near Amarkantak and flows northeast to join the Ganga?,,सोन,Son,,नर्मदा,Narmada,,ताप्ती,Tapti,,गोदावरी,Godavari,,A,"सोन नदी अमरकंटक पठार से निकलकर उत्तर-पूर्व की ओर बहती हुई पटना के निकट गंगा नदी में मिलती है।"
+"सिख धर्म के पाँचवें गुरु गुरु अर्जुन देव जी ने किस पवित्र ग्रंथ का संकलन किया था?",Which sacred scripture was compiled by Guru Arjan Dev Ji, the fifth Sikh Guru?,,आदि ग्रंथ (गुरु ग्रंथ साहिब),Adi Granth (Guru Granth Sahib),,दसम ग्रंथ,Dasam Granth,,जपुजी साहिब,Japji Sahib,,सुखमनी साहिब,Sukhmani Sahib,,A,"पाँचवें गुरु श्री गुरु अर्जुन देव जी ने 1604 ईस्वी में आदि ग्रंथ का संकलन कर हरिमंदिर साहिब में स्थापित किया।"
+"भारतीय संविधान के किस अनुच्छेद के अंतर्गत 'कार्यपालिका से न्यायपालिका का पृथक्करण' निर्देशित किया गया है?",Under which article of the Indian Constitution is 'Separation of Judiciary from Executive' directed?,,अनुच्छेद 50,Article 50,,अनुच्छेद 48,Article 48,,अनुच्छेद 44,Article 44,,अनुच्छेद 51,Article 51,,A,"राज्य के नीति निदेशक तत्वों के अंतर्गत अनुच्छेद 50 में कार्यपालिका से न्यायपालिका के पृथक्करण का निर्देश है।"
+"भारतीय संविधान के किस अनुच्छेद में 'अध्यादेश जारी करने की राष्ट्रपति की शक्ति (Ordinance Power)' का उल्लेख है?",Which article of the Indian Constitution deals with the 'Power of President to promulgate Ordinances'?,,अनुच्छेद 123,Article 123,,अनुच्छेद 213,Article 213,,अनुच्छेद 110,Article 110,,अनुच्छेद 143,Article 143,,A,"संविधान के अनुच्छेद 123 के तहत संसद का सत्र न चलने पर राष्ट्रपति अध्यादेश जारी कर सकते हैं।"
+"कंप्यूटर में 'ALU' का पूर्ण रूप क्या है?",What is the full form of 'ALU' in computers?,,Arithmetic Logic Unit,Arithmetic Logic Unit,,Algorithm Logic Unit,Algorithm Logic Unit,,Advanced Logic Unit,Advanced Logic Unit,,Array Logic Unit,Array Logic Unit,,A,"ALU (Arithmetic Logic Unit) CPU का वह भाग है जो सभी अंकगणितीय और तार्किक गणनाएं करता है।"
+"भारत में पंचवर्षीय योजनाओं (Five-Year Plans) को अंतिम स्वीकृति कौन देता था?",Which body gave final approval to the Five-Year Plans in India?,,राष्ट्रीय विकास परिषद (NDC),National Development Council (NDC),,नीति आयोग,NITI Aayog,,वित्त आयोग,Finance Commission,,भारतीय रिजर्व बैंक,Reserve Bank of India,,A,"योजना आयोग द्वारा तैयार पंचवर्षीय योजनाओं को अंतिम अनुमोदन राष्ट्रीय विकास परिषद (NDC) द्वारा दिया जाता था।"
+"खिलाफत आंदोलन (Khilafat Movement, 1919) का नेतृत्व भारत में किन बंधुओं ने किया था?",Which brothers led the Khilafat Movement (1919) in India?,,शौकत अली और मुहम्मद अली (अली बंधु),Shaukat Ali and Muhammad Ali (Ali Brothers),,चितरंजन दास और मोतीलाल नेहरू,C. R. Das and Motilal Nehru,,अरबिंदो घोष और बारिंद्र घोष,Aurobindo and Barindra Ghosh,,लाला लाजपत राय और अजीत सिंह,Lala Lajpat Rai and Ajit Singh,,A,"मौलाना मुहम्मद अली और शौकत अली (अली बंधुओं) ने भारत में खिलाफत आंदोलन का नेतृत्व किया।"
+    </script>
+
+    <script type="text/plain" id="builtin-csv-set-17" data-title="RRB NTPC Practice Set 17 (PYQ)" data-board="Railway" data-subexam="RRB NTPC" data-settype="Full Set" data-source="PYQ">
+"भारत की सबसे ऊँची झीलों में से एक 'गुरुडोंगमार झील' किस राज्य में स्थित है?",In which Indian state is 'Gurudongmar Lake', one of the highest lakes in India, located?,,सिक्किम,Sikkim,,उत्तराखंड,Uttarakhand,,हिमाचल प्रदेश,Himachal Pradesh,,अरुणाचल प्रदेश,Arunachal Pradesh,,A,"गुरुडोंगमार झील सिक्किम के उत्तरी भाग में लगभग 5,430 मीटर की ऊँचाई पर स्थित है।"
+"1857 के विद्रोह के दौरान बरेली (रुहेलखंड) में विद्रोह का नेतृत्व किसने किया था?",Who led the 1857 revolt in Bareilly (Rohilkhand)?,,खान बहादुर खान,Khan Bahadur Khan,,कुँवर सिंह,Kunwar Singh,,नाना साहब,Nana Saheb,,बेगम हज़रत महल,Begum Hazrat Mahal,,A,"बरेली (रुहेलखंड) में 1857 के विद्रोह का नेतृत्व खान बहादुर खान ने किया था।"
+"निम्नलिखित में से कौन-सी नदी तिब्बत में मानसरोवर झील के निकट से निकलकर लद्दाख से होते हुए बहती है?",Which of the following rivers originates near Lake Mansarovar in Tibet and flows through Ladakh?,,सिंधु (Indus),Indus,,गंगा (Ganga),Ganga,,यमुना (Yamuna),Yamuna,,गोदावरी (Godavari),Godavari,,A,"सिंधु नदी तिब्बत में मानसरोवर के निकट बोखर चू हिमनद से निकलती है और भारत में लद्दाख से होकर बहती है।"
+"सिख धर्म के नवें गुरु श्री गुरु तेग बहादुर जी का शहादत स्थल दिल्ली में किस गुरुद्वारे के रूप में प्रसिद्ध है?",Which Gurdwara in Delhi marks the martyrdom site of the ninth Sikh Guru, Sri Guru Tegh Bahadur Ji?,,गुरुद्वारा शीश गंज साहिब,Gurdwara Sis Ganj Sahib,,गुरुद्वारा बंगला साहिब,Gurdwara Bangla Sahib,,गुरुद्वारा रकाब गंज साहिब,Gurdwara Rakab Ganj Sahib,,गुरुद्वारा नानक प्याऊ,Gurdwara Nanak Piao,,A,"दिल्ली के चांदनी चौक स्थित गुरुद्वारा शीश गंज साहिब गुरु तेग बहादुर जी की शहादत से जुड़ा है।"
+"भारतीय संविधान के किस अनुच्छेद के अंतर्गत 'पर्यावरण का संरक्षण तथा संवर्धन और वन तथा वन्य जीवों की रक्षा' का उल्लेख किया गया है?",Under which article of the Indian Constitution is 'Protection and improvement of environment and safeguarding of forests and wildlife' mentioned?,,अनुच्छेद 48A,Article 48A,,अनुच्छेद 44,Article 44,,अनुच्छेद 50,Article 50,,अनुच्छेद 51,Article 51,,A,"42वें संविधान संशोधन (1976) द्वारा राज्य के नीति निदेशक तत्वों में अनुच्छेद 48A जोड़ा गया।"
+"भारत में 'नीति आयोग (NITI Aayog)' का गठन किस वर्ष किया गया था?",In which year was 'NITI Aayog' formed in India?,,2015,2015,,2014,2014,,2016,2016,,2012,2012,,A,"योजना आयोग के स्थान पर 1 जनवरी 2015 को नीति आयोग का गठन किया गया।"
+"'काकोरी ट्रेन एक्शन (काकोरी कांड)' किस वर्ष घटित हुआ था?",In which year did the 'Kakori Train Action' take place?,,1925,1925,,1922,1922,,1928,1928,,1931,1931,,A,"9 अगस्त 1925 को हिंदुस्तान रिपब्लिकन एसोसिएशन (HRA) के क्रांतिकारियों द्वारा काकोरी ट्रेन एक्शन को अंजाम दिया गया था।"
+"भारत की प्रसिद्ध 'पुलीकट झील' किन दो राज्यों की सीमा पर स्थित है?",On the border of which two Indian states is 'Pulicat Lake' located?,,आंध्र प्रदेश और तमिलनाडु,Andhra Pradesh and Tamil Nadu,,ओडिशा और आंध्र प्रदेश,Odisha and Andhra Pradesh,,तमिलनाडु और केरल,Tamil Nadu and Kerala,,कर्नाटक और केरल,Karnataka and Kerala,,A,"पुलीकट लैगून झील आंध्र प्रदेश और तमिलनाडु की सीमा पर स्थित है।"
+"निम्नलिखित में से किस शास्त्रीय नृत्य शैली का संबंध तमिलनाडु राज्य से है?",Which classical dance form is associated with Tamil Nadu?,,भरतनाट्यम (Bharatanatyam),Bharatanatyam,,कथकली (Kathakali),Kathakali,,कुचिपुड़ी (Kuchipudi),Kuchipudi,,ओडिसी (Odissi),Odissi,,A,"भरतनाट्यम तमिलनाडु की प्राचीन और प्रसिद्ध शास्त्रीय नृत्य शैली है।"
+"भारत में 'राष्ट्रीय प्रौद्योगिकी दिवस (National Technology Day)' प्रतिवर्ष किस तिथि को मनाया जाता है?",On which date is 'National Technology Day' celebrated annually in India?,,11 मई,May 11,,28 फरवरी,February 28,,15 सितंबर,September 15,,5 जून,June 5,,A,"11 मई 1998 को हुए पोखरण-II परमाणु परीक्षण की सफलता की स्मृति में प्रतिवर्ष 11 मई को राष्ट्रीय प्रौद्योगिकी दिवस मनाया जाता है।"
+    </script>
+
+    <script type="text/plain" id="builtin-csv-set-18" data-title="RRB NTPC Practice Set 18 (PYQ)" data-board="Railway" data-subexam="RRB NTPC" data-settype="Full Set" data-source="PYQ">
+"भारत की सबसे बड़ी खारे पानी की झील 'चिल्का' किस राज्य के तटीय क्षेत्र में स्थित है?",In which Indian state's coastal region is 'Chilika Lake' located?,,ओडिशा,Odisha,,पश्चिम बंगाल,West Bengal,,आंध्र प्रदेश,Andhra Pradesh,,तमिलनाडु,Tamil Nadu,,A,"चिल्का झील ओडिशा राज्य के पुरी, खुर्दा और गंजम जिलों में फैली भारत की सबसे बड़ी तटीय लैगून झील है।"
+"1857 के विद्रोह के दौरान अवध (फैज़ाबाद) में विद्रोह का नेतृत्व किसने किया था?",Who led the 1857 revolt in Faizabad (Awadh)?,,मौलवी अहमदुल्लाह शाह,Maulvi Ahmadullah Shah,,कुँवर सिंह,Kunwar Singh,,नाना साहब,Nana Saheb,,खान बहादुर खान,Khan Bahadur Khan,,A,"फैज़ाबाद में 1857 के विद्रोह का नेतृत्व मौलवी अहमदुल्लाह शाह ने किया था।"
+"सिख धर्म के दूसरे गुरु श्री गुरु अंगद देव जी ने किस लिपि का विकास और मानकीकरण किया था?",Which script was developed and standardized by the second Sikh Guru, Sri Guru Angad Dev Ji?,,गुरुमुखी लिपि,Gurmukhi script,,देवनागरी लिपि,Devanagari script,,शारदा लिपि,Sharada script,,ब्राह्मी लिपि,Brahmi script,,A,"दूसरे गुरु श्री गुरु अंगद देव जी ने पंजाबी भाषा की 'गुरुमुखी लिपि' को सुव्यवस्थित और लोकप्रिय बनाया।"
+"भारत में 'वस्तु एवं सेवा कर (GST)' किस तिथि को लागू किया गया था?",On which date was 'Goods and Services Tax (GST)' implemented in India?,,1 जुलाई 2017,July 1, 2017,,1 अप्रैल 2017,April 1, 2017,,8 नवंबर 2016,November 8, 2016,,1 जनवरी 2018,January 1, 2018,,A,"101वें संविधान संशोधन अधिनियम के तहत भारत में 1 जुलाई 2017 को GST लागू किया गया था।"
+"'स्वराज मेरा जन्मसिद्ध अधिकार है और मैं इसे लेकर रहूँगा' यह प्रसिद्ध उद्घोष किसने किया था?",Who gave the famous declaration 'Swaraj is my birthright and I shall have it'?,,बाल गंगाधर तिलक,Bal Gangadhar Tilak,,लाला लाजपत राय,Lala Lajpat Rai,,बिपिन चंद्र पाल,Bipin Chandra Pal,,गोपाल कृष्ण गोखले,Gopal Krishna Gokhale,,A,"लोकमान्य बाल गंगाधर तिलक ने होम रूल आंदोलन के दौरान यह अमर उद्घोष किया था।"
+"भारत में 'राष्ट्रीय कृषि और ग्रामीण विकास बैंक (NABARD)' की स्थापना किस वर्ष हुई थी?",In which year was NABARD established in India?,,1982,1982,,1980,1980,,1985,1985,,1990,1990,,A,"शिवरामन समिति की सिफारिश पर 12 जुलाई 1982 को NABARD की स्थापना की गई थी।"
+"रेडियोधर्मिता (Radioactivity) की SI इकाई क्या है?",What is the SI unit of Radioactivity?,,बेक्वेरल (Becquerel),Becquerel,,क्यूरी (Curie),Curie,,रदरफोर्ड (Rutherford),Rutherford,,ग्रे (Gray),Gray,,A,"रेडियोधर्मिता की SI इकाई बेक्वेरल (Bq) है।"
+"'सत्यमेव जयते' राष्ट्रीय आदर्श वाक्य किस उपनिषद से लिया गया है?",From which Upanishad is the national motto 'Satyameva Jayate' taken?,,मुंडकोपनिषद (Mundaka Upanishad),Mundaka Upanishad,,कठोपनिषद (Katha Upanishad),Katha Upanishad,,छांदोग्योपनिषद (Chandogya Upanishad),Chandogya Upanishad,,बृहदारण्यकोपनिषद (Brihadaranyaka Upanishad),Brihadaranyaka Upanishad,,A,"भारत का राष्ट्रीय आदर्श वाक्य 'सत्यमेव जयते' मुंडकोपनिषद से लिया गया है।"
+"भारत में 'राष्ट्रीय एकता दिवस (National Unity Day)' किस महान नेता की जयंती पर मनाया जाता है?",On whose birth anniversary is 'National Unity Day' celebrated in India?,,सरदार वल्लभभाई पटेल,Sardar Vallabhbhai Patel,,महात्मा गांधी,Mahatma Gandhi,,सुभाष चंद्र बोस,Subhas Chandra Bose,,डॉ. बी.आर. अम्बेडकर,Dr. B. R. Ambedkar,,A,"सरदार वल्लभभाई पटेल की जयंती के उपलक्ष्य में प्रतिवर्ष 31 अक्टूबर को राष्ट्रीय एकता दिवस मनाया जाता है।"
+"भारत में 'राष्ट्रीय वायुसेना दिवस (Indian Air Force Day)' प्रतिवर्ष किस तिथि को मनाया जाता है?",On which date is 'Indian Air Force Day' observed annually in India?,,8 अक्टूबर,October 8,,4 दिसंबर,December 4,,15 जनवरी,January 15,,7 दिसंबर,December 7,,A,"8 अक्टूबर 1932 को भारतीय वायुसेना की स्थापना के उपलक्ष्य में प्रतिवर्ष 8 अक्टूबर को वायुसेना दिवस मनाया जाता है।"
+    </script>
+
+    <script type="text/plain" id="builtin-csv-set-19" data-title="RRB NTPC Practice Set 19 (PYQ)" data-board="Railway" data-subexam="RRB NTPC" data-settype="Full Set" data-source="PYQ">
+"भारत की प्रसिद्ध 'दल झील' (Dal Lake) किस केंद्र शासित प्रदेश/राज्य में स्थित है?",In which Union Territory/State is the famous 'Dal Lake' located?,,जम्मू और कश्मीर,Jammu and Kashmir,,हिमाचल प्रदेश,Himachal Pradesh,,उत्तराखंड,Uttarakhand,,लद्दाख,Ladakh,,A,"दल झील जम्मू और कश्मीर की ग्रीष्मकालीन राजधानी श्रीनगर में स्थित एक प्रसिद्ध मीठे पानी की झील है।"
+"1857 के विद्रोह के दौरान इलाहाबाद (प्रयागराज) और बनारस में विद्रोह का नेतृत्व किसने किया था?",Who led the 1857 revolt in Allahabad (Prayagraj) and Banaras?,,मौलवी लियाकत अली,Maulvi Liaquat Ali,,कुँवर सिंह,Kunwar Singh,,नाना साहब,Nana Saheb,,तात्या टोपे,Tantia Tope,,A,"1857 के विद्रोह में इलाहाबाद और बनारस क्षेत्र का नेतृत्व मौलवी लियाकत अली ने किया था।"
+"निम्नलिखित में से कौन-सी नदी तिब्बत में मानसरोवर के निकट राकसताल झील से निकलती है?",Which of the following rivers originates from Rakshastal Lake near Mansarovar in Tibet?,,सतलज (Sutlej),Sutlej,,रावी (Ravi),Ravi,,व्यास (Beas),Beas,,चिनाब (Chenab),Chenab,,A,"सतलज नदी तिब्बत में मानसरोवर झील के निकट स्थित राकसताल से निकलती है और शिपकी ला दर्रे से भारत में प्रवेश करती है।"
+"सिख धर्म के चौथे गुरु श्री गुरु राम दास जी ने किस पवित्र नगर की स्थापना की थी?",Which sacred city was founded by the fourth Sikh Guru, Sri Guru Ram Das Ji?,,अमृतसर,Amritsar,,आनंदपुर साहिब,Anandpur Sahib,,करतारपुर,Kartarpur,,तरनतारन,Tarn Taran,,A,"चौथे गुरु श्री गुरु राम दास जी ने 1577 ईस्वी में पवित्र सरोवर और अमृतसर नगर की नींव रखी थी।"
+"भारत में 'राष्ट्रीय आय' की गणना सर्वप्रथम किसने की थी?",Who first estimated the 'National Income' in India?,,दादाभाई नौरोजी,Dadabhai Naoroji,,पी.सी. महालनोबिस,P. C. Mahalanobis,,वी.के.आर.वी. राव,V. K. R. V. Rao,,अमर्त्य सेन,Amartya Sen,,A,"दादाभाई नौरोजी ने 1867-68 में अपनी पुस्तक 'Poverty and Un-British Rule in India' में सर्वप्रथम भारत की प्रति व्यक्ति आय का आकलन किया।"
+"'भारत की कोकिला (Nightingale of India)' के नाम से किसे जाना जाता है?",Who is popularly known as the 'Nightingale of India'?,,सरोजिनी नायडू,Sarojini Naidu,,लता मंगेशकर,Lata Mangeshkar,,अरुणा आसफ अली,Aruna Asaf Ali,,विजयलक्ष्मी पंडित,Vijaya Lakshmi Pandit,,A,"स्वतंत्रता सेनानी और कवयित्री सरोजिनी नायडू को महात्मा गांधी ने 'भारत की कोकिला' की उपाधि दी थी।"
+"भारत में 'भारतीय प्रतिभूति एवं विनिमय बोर्ड (SEBI)' को वैधानिक दर्जा किस वर्ष प्राप्त हुआ था?",In which year did SEBI receive statutory status in India?,,1992,1992,,1988,1988,,1995,1995,,1990,1990,,A,"1988 में स्थापित SEBI को 30 जनवरी 1992 को सेबी अधिनियम 1992 के माध्यम से वैधानिक अधिकार प्रदान किए गए।"
+"भारत में 'राष्ट्रीय मतदाता दिवस (National Voters' Day)' प्रतिवर्ष किस तिथि को मनाया जाता है?",When is 'National Voters' Day' celebrated annually in India?,,25 जनवरी,January 25,,26 जनवरी,January 26,,24 जनवरी,January 24,,15 जनवरी,January 15,,A,"25 जनवरी 1950 को भारत के निर्वाचन आयोग की स्थापना के उपलक्ष्य में प्रतिवर्ष 25 जनवरी को राष्ट्रीय मतदाता दिवस मनाया जाता है।"
+"भारत में लिग्नाइट (भूरा कोयला) के विशाल भंडारों के लिए प्रसिद्ध 'नेवेली' (Neyveli) किस राज्य में स्थित है?",'Neyveli', famous for lignite coal reserves in India, is located in which state?,,तमिलनाडु,Tamil Nadu,,ओडिशा,Odisha,,झारखंड,Jharkhand,,गुजरात,Gujarat,,A,"नेवेली लिग्नाइट क्षेत्र तमिलनाडु के कुड्डालोर जिले में स्थित है।"
+"हड़प्पा सभ्यता का कौन-सा स्थल बिना दुर्ग (Citadel) वाला एकमात्र प्रमुख नगर था जहाँ मनके बनाने का कारखाना मिला है?",Which major Indus Valley city lacked a citadel and had a bead-making factory?,,चन्हूदड़ो (Chanhudaro),Chanhudaro,,लोथल (Lothal),Lothal,,कालीबंगन (Kalibangan),Kalibangan,,धौलावीरा (Dholavira),Dholavira,,A,"सिंध प्रांत में स्थित चन्हूदड़ो बिना किलेबंदी (दुर्ग) वाला एकमात्र सिंधु नगर था और मनके निर्माण के लिए प्रसिद्ध था।"
+    </script>
+
+    <script type="text/plain" id="builtin-csv-set-20" data-title="RRB NTPC Practice Set 20 (PYQ)" data-board="Railway" data-subexam="RRB NTPC" data-settype="Full Set" data-source="PYQ">
+"भारत की प्रसिद्ध 'पुष्कर झील' (Pushkar Lake) किस राज्य में स्थित है?",In which Indian state is the sacred 'Pushkar Lake' located?,,राजस्थान,Rajasthan,,गुजरात,Gujarat,,मध्य प्रदेश,Madhya Pradesh,,उत्तराखंड,Uttarakhand,,A,"पुष्कर झील राजस्थान के अजमेर जिले में स्थित एक पवित्र सरोवर है।"
+"सिख धर्म के छठे गुरु श्री गुरु हरगोबिंद जी ने अमृतसर में किस सर्वोच्च सांसारिक पीठ की स्थापना की थी?",Which supreme temporal seat in Amritsar was established by the sixth Sikh Guru, Sri Guru Hargobind Ji?,,अकाल तख्त साहिब,Akal Takht Sahib,,तख्त श्री पटना साहिब,Takht Sri Patna Sahib,,तख्त श्री दमदमा साहिब,Takht Sri Damdama Sahib,,तख्त श्री हजूर साहिब,Takht Sri Hazur Sahib,,A,"छठे गुरु श्री गुरु हरगोबिंद जी ने 1606 ईस्वी में हरिमंदिर साहिब के समक्ष अकाल तख्त साहिब की स्थापना की।"
+"भारतीय संविधान के किस अनुच्छेद में 'भारत के राष्ट्रपति का निर्वाचन (Election of President)' का उल्लेख है?",Which article of the Indian Constitution deals with the 'Election of President'?,,अनुच्छेद 54,Article 54,,अनुच्छेद 52,Article 52,,अनुच्छेद 61,Article 61,,अनुच्छेद 72,Article 72,,A,"संविधान के अनुच्छेद 54 में राष्ट्रपति के निर्वाचक मंडल का प्रावधान है।"
+"'करो या मरो (Do or Die)' का ऐतिहासिक नारा महात्मा गांधी ने किस आंदोलन के दौरान दिया था?",During which movement did Mahatma Gandhi give the historic slogan 'Do or Die'?,,भारत छोड़ो आंदोलन (1942),Quit India Movement (1942),,असहयोग आंदोलन (1920),Non-Cooperation Movement (1920),,सविनय अवज्ञा आंदोलन (1930),Civil Disobedience Movement (1930),,चंपारण सत्याग्रह (1917),Champaran Satyagraha (1917),,A,"8 अगस्त 1942 को बंबई के ग्वालिया टैंक मैदान से भारत छोड़ो आंदोलन की शुरुआत करते हुए गांधीजी ने 'करो या मरो' का नारा दिया।"
+"भारत में 'भारतीय लघु उद्योग विकास बैंक (SIDBI)' का मुख्यालय कहाँ स्थित है?",Where is the headquarters of 'Small Industries Development Bank of India (SIDBI)' located?,,लखनऊ,Lucknow,,मुंबई,Mumbai,,नई दिल्ली,New Delhi,,बेंगलुरु,Bengaluru,,A,"1990 में स्थापित SIDBI का मुख्यालय उत्तर प्रदेश की राजधानी लखनऊ में स्थित है।"
+"'जय हिंद' और 'दिल्ली चलो' के प्रसिद्ध नारे किसने दिए थे?",Who gave the famous slogans 'Jai Hind' and 'Dilli Chalo'?,,सुभाष चंद्र बोस,Subhas Chandra Bose,,महात्मा गांधी,Mahatma Gandhi,,जवाहरलाल नेहरू,Jawaharlal Nehru,,भगत सिंह,Bhagat Singh,,A,"नेताजी सुभाष चंद्र बोस ने आजाद हिंद फौज का नेतृत्व करते हुए 'जय हिंद' और 'दिल्ली चलो' के नारे दिए थे।"
+"भारत में यूरेनियम (Uranium) की प्रसिद्ध 'जादुगुड़ा खान' किस राज्य में स्थित है?",'Jaduguda Mine', famous for Uranium deposits in India, is located in which state?,,झारखंड,Jharkhand,,ओडिशा,Odisha,,छत्तीसगढ़,Chhattisgarh,,आंध्र प्रदेश,Andhra Pradesh,,A,"जादुगुड़ा यूरेनियम खान झारखंड के पूर्वी सिंहभूम जिले में स्थित है।"
+"हड़प्पा सभ्यता का कौन-सा स्थल अपने विशाल स्नानागार (Great Bath) के लिए विश्व प्रसिद्ध है?",Which Indus Valley site is world famous for its Great Bath?,,मोहनजोदड़ो (Mohenjo-daro),Mohenjo-daro,,हड़प्पा (Harappa),Harappa,,लोथल (Lothal),Lothal,,कालीबंगन (Kalibangan),Kalibangan,,A,"सिंध प्रांत के लरकाना जिले में स्थित मोहनजोदड़ो के दुर्ग क्षेत्र में विशाल स्नानागार (Great Bath) प्राप्त हुआ है।"
+"भारतीय संविधान के किस अनुच्छेद में 'धन विधेयक (Money Bill)' को प्रमाणित करने का अंतिम अधिकार लोकसभा अध्यक्ष को दिया गया है?",Who has the final authority to certify a bill as a 'Money Bill' in India?,,लोकसभा अध्यक्ष (Speaker),Speaker of Lok Sabha,,भारत के राष्ट्रपति,President of India,,केंद्रीय वित्त मंत्री,Union Finance Minister,,राज्यसभा सभापति,Chairman of Rajya Sabha,,A,"संविधान के अनुच्छेद 110(3) के अनुसार कोई विधेयक धन विधेयक है या नहीं, इस पर लोकसभा अध्यक्ष का निर्णय अंतिम होता है।"
+"भारतीय संविधान के किस अनुच्छेद में 'राजभाषा हिंदी और लिपि देवनागरी' का उल्लेख है?",Which article of the Indian Constitution declares Hindi in Devanagari script as the Official Language of the Union?,,अनुच्छेद 343,Article 343,,अनुच्छेद 344,Article 344,,अनुच्छेद 350,Article 350,,अनुच्छेद 351,Article 351,,A,"संविधान के अनुच्छेद 343(1) के अनुसार संघ की राजभाषा हिंदी और लिपि देवनागरी होगी।"
+    </script>
+
     <script>
         const DEFAULT_ADMIN_CREDENTIALS = { id: "admin", pass: "savitri@123" };
         let ADMIN_CREDENTIALS = loadSavedAdminCredentials();
@@ -602,34 +699,29 @@
 
         const SET_TYPES = ["सभी (All)", "Full Set", "Half Set", "Current Affairs", "Chapterwise", "Only Math", "Only Reasoning", "Only GS", "Only English"];
 
-        const DEFAULT_SAMPLE_SETS = [
-            {
-                id: "set-ntpc-demo-1",
-                board: "Railway",
-                subExam: "RRB NTPC",
-                setType: "Full Set",
-                sourceType: "PYQ",
-                title: "RRB NTPC CBT-1 Previous Year Mock-1",
-                access: "FREE",
-                durationMin: 90,
-                posMarks: 1,
-                negMarks: 0.33,
-                questions: [
-                    {
-                        q_hi: "भारत में 'राष्ट्रीय खेल दिवस' प्रतिवर्ष किस तिथि को मनाया जाता है?",
-                        q_en: "On which date is 'National Sports Day' celebrated annually in India?",
-                        options: [
-                            { hi: "29 अगस्त", en: "August 29" },
-                            { hi: "15 अगस्त", en: "August 15" },
-                            { hi: "5 सितंबर", en: "September 5" },
-                            { hi: "12 जनवरी", en: "January 12" }
-                        ],
-                        ans: "A",
-                        exp: "मेजर ध्यानचंद की जयंती पर प्रतिवर्ष 29 अगस्त को राष्ट्रीय खेल दिवस मनाया जाता है।"
-                    }
-                ]
-            }
-        ];
+        function buildEmbeddedSetsFromTemplates() {
+            const templates = document.querySelectorAll('script[type="text/plain"][id^="builtin-csv-"]');
+            const built = [];
+            templates.forEach(tpl => {
+                const qs = parseCSVBlockToQuestions(tpl.textContent || "");
+                if (qs.length > 0) {
+                    built.push(normalizeSetObject({
+                        id: tpl.id,
+                        board: tpl.dataset.board || "Railway",
+                        subExam: tpl.dataset.subexam || "RRB NTPC",
+                        setType: tpl.dataset.settype || "Full Set",
+                        sourceType: tpl.dataset.source || "PYQ",
+                        title: tpl.dataset.title || tpl.id,
+                        access: "FREE",
+                        durationMin: 90,
+                        posMarks: 1,
+                        negMarks: 0.33,
+                        questions: qs
+                    }));
+                }
+            });
+            return built;
+        }
 
         function loadSavedAdminCredentials() {
             try {
@@ -695,11 +787,56 @@
         let pendingActionAfterLogin = null;
         let lastResultReport = null;
 
-        function getStudentShareUrl() {
+        function getBasePortalUrl() {
             const url = new URL(window.location.href);
-            url.searchParams.delete("admin");
+            url.search = "";
             url.hash = "";
             return url.toString();
+        }
+
+        function shareSingleSetDirectly(setId) {
+            const s = testSets.find(x => x.id === setId);
+            if (!s) return;
+            try {
+                const payload = JSON.stringify({
+                    id: s.id,
+                    board: s.board,
+                    subExam: s.subExam,
+                    setType: s.setType,
+                    sourceType: s.sourceType,
+                    title: s.title,
+                    access: "FREE",
+                    durationMin: s.durationMin,
+                    posMarks: s.posMarks,
+                    negMarks: s.negMarks,
+                    questions: s.questions
+                });
+                const compressed = LZString.compressToEncodedURIComponent(payload);
+                const directUrl = `${getBasePortalUrl()}#set=${compressed}`;
+                copyTextToClipboard(directUrl, false);
+                const msg = encodeURIComponent(`*SAVITRI DIGITAL LIBRARY — CBT TEST*\nसेट: *${s.title}* (${s.questions.length} प्रश्न)\nसीधे फ़ोन पर टेस्ट देने के लिए नीचे दिए लिंक पर क्लिक करें:\n${directUrl}`);
+                window.open(`https://wa.me/?text=${msg}`, "_blank");
+                showToast(`"${s.title}" का पूरा सेट लिंक तैयार होकर WhatsApp खुल गया!`, "success");
+            } catch (e) {
+                showToast("लिंक बनाने में त्रुटि हुई।", "error");
+            }
+        }
+
+        function checkSharedSetInUrl() {
+            try {
+                const hash = window.location.hash || "";
+                if (hash.startsWith("#set=") && typeof LZString !== "undefined") {
+                    const encoded = hash.slice(5);
+                    const jsonStr = LZString.decompressFromEncodedURIComponent(encoded);
+                    if (jsonStr) {
+                        const sharedSet = normalizeSetObject(JSON.parse(jsonStr));
+                        testSets = mergeSetLists([sharedSet], testSets);
+                        persistAllSetsLocally();
+                        window.history.replaceState(null, "", getBasePortalUrl());
+                        showToast(`नया सेट "${sharedSet.title}" (${sharedSet.questions.length} प्रश्न) आपके फ़ोन में जुड़ गया!`, "success");
+                    }
+                }
+            } catch (_) {}
         }
 
         function copyTextToClipboard(text, silentToast = true) {
@@ -708,7 +845,7 @@
             } else {
                 fallbackCopy(text);
             }
-            if (silentToast) showToast("Clipboard पर कॉपी हो गया!", "success");
+            if (silentToast) showToast("कॉपी हो गया!", "success");
         }
 
         function fallbackCopy(text) {
@@ -720,11 +857,6 @@
             ta.select();
             document.execCommand("copy");
             document.body.removeChild(ta);
-        }
-
-        function copyPortalShareLink() {
-            copyTextToClipboard(getStudentShareUrl(), false);
-            showToast("Student Test Link कॉपी हो गया!", "success");
         }
 
         function formatBilingualText(hiText, enText, lang = "BOTH") {
@@ -811,7 +943,9 @@
         }
 
         async function loadInitialData() {
-            let mergedSets = collectAllLocalSets();
+            const builtInSets = buildEmbeddedSetsFromTemplates();
+            let mergedSets = mergeSetLists(collectAllLocalSets(), builtInSets);
+
             try {
                 allResults = JSON.parse(localStorage.getItem("savitri_test_results") || "[]");
             } catch (_) {
@@ -820,19 +954,13 @@
 
             if (isCloudReady && db) {
                 try {
-                    const snap = await withCloudTimeout(db.collection("testSets").get(), 10000);
+                    const snap = await withCloudTimeout(db.collection("testSets").get(), 8000);
                     if (!snap.empty) {
                         const cloudSets = [];
                         snap.forEach(doc => cloudSets.push(normalizeSetObject({ id: doc.id, ...doc.data() })));
                         mergedSets = mergeSetLists(cloudSets, mergedSets);
                     }
-                    const backupSnap = await withCloudTimeout(db.collection("testSets_backup").get(), 6000);
-                    if (!backupSnap.empty) {
-                        const bSets = [];
-                        backupSnap.forEach(doc => bSets.push(normalizeSetObject({ id: doc.id, ...doc.data() })));
-                        mergedSets = mergeSetLists(bSets, mergedSets);
-                    }
-                    const resSnap = await withCloudTimeout(db.collection("testResults").limit(200).get(), 5000);
+                    const resSnap = await withCloudTimeout(db.collection("testResults").limit(200).get(), 4000);
                     if (!resSnap.empty) {
                         const cloudRes = [];
                         resSnap.forEach(doc => cloudRes.push({ id: doc.id, ...doc.data() }));
@@ -844,11 +972,8 @@
                 } catch (_) {}
             }
 
-            if (!mergedSets.length) {
-                mergedSets = DEFAULT_SAMPLE_SETS.map(normalizeSetObject);
-            }
-
             testSets = mergedSets;
+            checkSharedSetInUrl();
             persistAllSetsLocally();
 
             renderBoardPills();
@@ -869,13 +994,15 @@
             if (icon) icon.classList.add("fa-spin");
             await loadInitialData();
             if (icon) setTimeout(() => icon.classList.remove("fa-spin"), 400);
-            if (msg) showToast(`कुल ${testSets.length} सेट सिंक होकर सुरक्षित हैं!`, "success");
+            if (msg) showToast(`कुल ${testSets.length} सेट उपलब्ध हैं!`, "success");
         }
 
         function updateHeroStats() {
             document.getElementById("stat-total-sets").textContent = testSets.length;
             document.getElementById("stat-total-qs").textContent = testSets.reduce((a, s) => a + (s.questions?.length || 0), 0);
             document.getElementById("stat-pyq-count").textContent = testSets.filter(s => s.sourceType === "PYQ").length;
+            const tc = document.getElementById("tab-count-sets");
+            if (tc) tc.textContent = testSets.length;
         }
 
         function renderBoardPills() {
@@ -946,13 +1073,13 @@
                 <div class="bg-white rounded-2xl border border-slate-200 shadow-xs hover:shadow-md transition p-4 flex flex-col justify-between gap-3">
                     <div class="space-y-2">
                         ${isAdminLoggedIn ? `
-                        <div class="flex items-center justify-between bg-amber-50 border border-amber-200 rounded-lg px-2.5 py-1.5">
-                            <span class="text-[11px] font-bold text-amber-900">Admin:</span>
-                            <div class="flex gap-1.5">
-                                <button onclick="openEditSetInAdmin('${setObj.id}')" class="px-2.5 py-1 rounded bg-amber-400 hover:bg-amber-300 text-blue-950 font-extrabold text-[11px]">
-                                    <i class="fa-solid fa-pen-to-square mr-1"></i>Edit / + प्रश्न
-                                </button>
-                                <button onclick="deleteTestSet('${setObj.id}')" class="px-2 py-1 rounded bg-rose-100 text-rose-800 font-bold text-[11px]">Delete</button>
+                        <div class="flex flex-wrap items-center justify-between gap-1.5 bg-amber-50 border border-amber-200 rounded-lg px-2.5 py-1.5">
+                            <button onclick="shareSingleSetDirectly('${setObj.id}')" class="px-2.5 py-1 rounded bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-[11px]">
+                                <i class="fa-brands fa-whatsapp mr-1"></i>Share Set to Phone
+                            </button>
+                            <div class="flex gap-1">
+                                <button onclick="openEditSetInAdmin('${setObj.id}')" class="px-2 py-1 rounded bg-amber-400 text-blue-950 font-extrabold text-[11px]">Edit</button>
+                                <button onclick="deleteTestSet('${setObj.id}')" class="px-2 py-1 rounded bg-rose-100 text-rose-800 font-bold text-[11px]">Del</button>
                             </div>
                         </div>
                         ` : ""}
@@ -1250,7 +1377,7 @@
             if (!lastResultReport) return;
             const { record, details } = lastResultReport;
             const letters = ["A", "B", "C", "D"];
-            const lines = [`SAVITRI DIGITAL LIBRARY - ${record.testTitle}`, `Score: ${record.netScore}/${record.maxMarks}`, `Link: ${getStudentShareUrl()}`, ""];
+            const lines = [`SAVITRI DIGITAL LIBRARY - ${record.testTitle}`, `Score: ${record.netScore}/${record.maxMarks}`, ""];
             details.forEach(d => {
                 lines.push(`Q${d.idx + 1}. ${d.q.q_hi || d.q.q_en}`);
                 (d.q.options || []).slice(0, 4).forEach((o, i) => lines.push(`  ${letters[i]}) ${o.hi || o.en}`));
@@ -1264,15 +1391,13 @@
             copyFullPaperText();
             const { record } = lastResultReport;
             const phone = (document.getElementById("wa-target-mobile")?.value || "").trim();
-            const msg = encodeURIComponent(`SAVITRI DIGITAL LIBRARY\nTest: ${record.testTitle}\nScore: ${record.netScore}/${record.maxMarks}\nLink: ${getStudentShareUrl()}`);
+            const msg = encodeURIComponent(`SAVITRI DIGITAL LIBRARY\nTest: ${record.testTitle}\nScore: ${record.netScore}/${record.maxMarks}\nLink: ${getBasePortalUrl()}`);
             window.open(/^\d{10}$/.test(phone) ? `https://wa.me/91${phone}?text=${msg}` : `https://wa.me/?text=${msg}`, "_blank");
         }
 
         // ADMIN FUNCTIONS
         function updateAdminUI() {
-            const btn = document.getElementById("admin-nav-btn");
             const banner = document.getElementById("admin-active-banner");
-            btn?.classList.remove("hidden");
             if (isAdminLoggedIn) banner?.classList.remove("hidden");
             else banner?.classList.add("hidden");
         }
@@ -1294,7 +1419,7 @@
                 updateAdminUI();
                 renderSetsGrid();
                 openAdminDashboard();
-                showToast("Admin Dashboard खुल गया!", "success");
+                showToast("Admin Panel खुल गया!", "success");
             } else {
                 showToast("गलत Admin ID या Password!", "error");
             }
@@ -1333,12 +1458,10 @@
         }
 
         function renderAdminAllSetsGrid() {
-            const q = (document.getElementById("admin-allsets-search")?.value || "").trim().toLowerCase();
-            const list = testSets.filter(s => !q || (s.title || "").toLowerCase().includes(q) || (s.subExam || "").toLowerCase().includes(q));
-            document.getElementById("admin-allsets-count").textContent = list.length;
+            document.getElementById("admin-allsets-count").textContent = testSets.length;
             const grid = document.getElementById("admin-allsets-grid");
-            grid.innerHTML = list.length
-                ? list.map(s => renderSingleSetCard(s)).join("")
+            grid.innerHTML = testSets.length
+                ? testSets.map(s => renderSingleSetCard(s)).join("")
                 : `<div class="col-span-full p-6 text-center text-xs text-slate-500">कोई सेट नहीं मिला।</div>`;
         }
 
@@ -1470,10 +1593,7 @@
                     if (idx >= 0) testSets[idx] = setObj;
                     else testSets.unshift(setObj);
                     if (isCloudReady && db) {
-                        try {
-                            await withCloudTimeout(db.collection("testSets").doc(setId).set(setObj, { merge: true }), 8000);
-                            await withCloudTimeout(db.collection("testSets_backup").doc(setId).set(setObj, { merge: true }), 5000);
-                        } catch (_) {}
+                        try { await withCloudTimeout(db.collection("testSets").doc(setId).set(setObj, { merge: true }), 8000); } catch (_) {}
                     }
                     added++;
                 } catch (_) {}
@@ -1483,7 +1603,7 @@
             renderBoardPills();
             renderSetsGrid();
             renderAdminAllSetsGrid();
-            showToast(`${added} CSV सेट अपलोड होकर सुरक्षित हो गए!`, "success");
+            showToast(`${added} CSV सेट अपलोड हो गए!`, "success");
             e.target.value = "";
         }
 
@@ -1509,13 +1629,13 @@
             }
             const letters = ["A", "B", "C", "D"];
             box.innerHTML = listToShow.map((q, idx) => `
-                <div class="p-3.5 rounded-xl border border-slate-200 bg-white shadow-2xs space-y-2 text-xs">
+                <div class="p-3.5 rounded-xl border border-slate-200 bg-white space-y-2 text-xs">
                     <div class="flex items-start justify-between gap-2">
                         <div class="font-extrabold text-blue-950 whitespace-pre-line">Q.${idx + 1} ${formatBilingualText(q.q_hi, q.q_en, "BOTH")}</div>
                         <div class="flex gap-1.5 shrink-0">
                             <span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-extrabold">Ans: ${q.ans}</span>
-                            <button onclick="openEditDraftQuestion(${idx})" class="px-2 py-0.5 rounded bg-amber-100 hover:bg-amber-200 text-amber-950 font-bold">Edit</button>
-                            <button onclick="removeDraftQuestion(${idx})" class="px-2 py-0.5 rounded bg-rose-100 hover:bg-rose-200 text-rose-800 font-bold">X</button>
+                            <button onclick="openEditDraftQuestion(${idx})" class="px-2 py-0.5 rounded bg-amber-100 text-amber-950 font-bold">Edit</button>
+                            <button onclick="removeDraftQuestion(${idx})" class="px-2 py-0.5 rounded bg-rose-100 text-rose-800 font-bold">X</button>
                         </div>
                     </div>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
@@ -1584,7 +1704,7 @@
 
         function resetCreateForm() {
             editingSetId = null;
-            document.getElementById("create-form-heading").textContent = "नया टेस्ट सेट बनाएँ (Create / Edit Set)";
+            document.getElementById("create-form-heading").textContent = "नया टेस्ट सेट बनाएँ";
             document.getElementById("adm-title").value = "";
             document.getElementById("adm-csv-input").value = "";
             draftQuestions = [];
@@ -1621,12 +1741,11 @@
             else testSets.unshift(setObj);
 
             persistAllSetsLocally();
-            let cloudSynced = false;
+            let cloudOk = false;
             if (isCloudReady && db) {
                 try {
-                    await withCloudTimeout(db.collection("testSets").doc(setId).set(setObj, { merge: true }), 10000);
-                    await withCloudTimeout(db.collection("testSets_backup").doc(setId).set(setObj, { merge: true }), 5000);
-                    cloudSynced = true;
+                    await withCloudTimeout(db.collection("testSets").doc(setId).set(setObj, { merge: true }), 8000);
+                    cloudOk = true;
                 } catch (_) {}
             }
 
@@ -1635,23 +1754,20 @@
             renderSetsGrid();
             resetCreateForm();
             switchAdminTab("allsets");
-            showToast(cloudSynced ? `"${title}" सेव होकर सभी छात्रों के फ़ोन के लिए लाइव हो गया!` : `"${title}" लोकल में सेव हो गया!`, "success");
+            showToast(cloudOk ? `"${title}" सेव होकर Cloud पर लाइव हो गया!` : `"${title}" सेव हो गया! 'Share Set to Phone' से छात्र को भेजें।`, "success");
         }
 
         async function pushAllLocalSetsToCloud() {
-            if (!isCloudReady || !db) return showToast("Cloud कनेक्ट नहीं है।", "error");
-            if (!testSets.length) return showToast("सिंक करने के लिए कोई सेट नहीं है।", "warning");
-            showToast(`${testSets.length} सेट छात्रों के फ़ोन के लिए Cloud पर भेजे जा रहे हैं...`, "info");
+            if (!isCloudReady || !db) return showToast("Cloud कनेक्ट नहीं है — सीधे 'Share Set to Phone' बटन का उपयोग करें।", "warning");
             let count = 0;
             for (const s of testSets) {
                 try {
-                    const norm = normalizeSetObject(s);
-                    await withCloudTimeout(db.collection("testSets").doc(s.id).set(norm, { merge: true }), 10000);
-                    await withCloudTimeout(db.collection("testSets_backup").doc(s.id).set(norm, { merge: true }), 5000);
+                    await withCloudTimeout(db.collection("testSets").doc(s.id).set(normalizeSetObject(s), { merge: true }), 8000);
                     count++;
                 } catch (_) {}
             }
-            showToast(`${count} / ${testSets.length} सेट सभी छात्रों के फ़ोन पर लाइव हो गए!`, "success");
+            if (count > 0) showToast(`${count} सेट Cloud पर सिंक हो गए!`, "success");
+            else showToast("सभी सेट पहले से ऐप में प्री-लोडेड हैं!", "info");
         }
 
         async function deleteTestSet(setId) {
@@ -1659,10 +1775,7 @@
             testSets = testSets.filter(s => s.id !== setId);
             persistAllSetsLocally();
             if (isCloudReady && db) {
-                try {
-                    await withCloudTimeout(db.collection("testSets").doc(setId).delete(), 3000);
-                    await withCloudTimeout(db.collection("testSets_backup").doc(setId).delete(), 3000);
-                } catch (_) {}
+                try { await withCloudTimeout(db.collection("testSets").doc(setId).delete(), 3000); } catch (_) {}
             }
             updateHeroStats();
             renderBoardPills();
@@ -1708,7 +1821,6 @@
             document.getElementById("student-panel-view").classList.remove("hidden");
             document.getElementById("sp-name-input").value = currentStudent?.name || "";
             document.getElementById("sp-mobile-input").value = currentStudent?.mobile || "";
-            document.getElementById("sp-share-url").value = getStudentShareUrl();
             if (currentStudent?.mobile) document.getElementById("history-mobile-search").value = currentStudent.mobile;
             loadStudentHistory();
         }
@@ -1781,12 +1893,8 @@
             el.className = `px-4 py-2.5 rounded-xl shadow-lg text-xs font-bold ${colors[type] || colors.info}`;
             el.textContent = msg;
             c.appendChild(el);
-            setTimeout(() => el.remove(), 3000);
+            setTimeout(() => el.remove(), 3500);
         }
-
-        window.addEventListener("keydown", (e) => {
-            if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === "a") openAdminLoginModal();
-        });
 
         window.addEventListener("DOMContentLoaded", () => {
             initFirebase();
