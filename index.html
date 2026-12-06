@@ -11,7 +11,6 @@
     <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
 
     <script>
-        // Disable verbose Firestore internal debug logs that surface connection timeouts as console errors
         if (typeof firebase !== "undefined" && firebase.firestore && typeof firebase.firestore.setLogLevel === "function") {
             firebase.firestore.setLogLevel("silent");
         }
@@ -77,30 +76,35 @@
 
     <!-- TOP BRAND HEADER -->
     <header id="main-navbar" class="bg-blue-950 text-white shadow-md sticky top-0 z-30">
-        <div class="max-w-7xl mx-auto px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
-            <div class="flex items-center gap-3 cursor-pointer" onclick="goHome()">
-                <div class="w-10 h-10 rounded-lg bg-amber-400 text-blue-950 flex items-center justify-center font-extrabold text-xl shadow">
+        <div class="max-w-7xl mx-auto px-3 sm:px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5 cursor-pointer" onclick="goHome()">
+                <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-lg bg-amber-400 text-blue-950 flex items-center justify-center font-extrabold text-lg sm:text-xl shadow shrink-0">
                     <i class="fa-solid fa-train-subway"></i>
                 </div>
-                <div>
+                <div class="min-w-0">
                     <div class="flex items-center gap-2">
-                        <span class="font-extrabold tracking-wide text-base sm:text-lg text-white">SAVITRI DIGITAL LIBRARY</span>
+                        <span class="font-extrabold tracking-wide text-sm sm:text-lg text-white truncate">SAVITRI DIGITAL LIBRARY</span>
                         <span class="hidden md:inline-block text-[10px] uppercase bg-amber-400 text-blue-950 font-extrabold px-2 py-0.5 rounded">Railway CBT</span>
                     </div>
-                    <p class="text-[11px] text-blue-200">CBT Mock Test Series • Bilingual (Hindi & English) • Instant Score & Rank</p>
+                    <p class="text-[11px] text-blue-200 hidden sm:block">CBT Mock Test Series • Bilingual (Hindi & English) • Instant Score & Rank</p>
                 </div>
             </div>
 
-            <div class="flex items-center gap-2">
-                <button onclick="syncAllSetsFromCloud(true)" class="px-3 py-1.5 rounded-lg bg-blue-800 hover:bg-blue-700 text-xs font-semibold flex items-center gap-1.5 transition" title="Safe Cloud Merge Sync">
+            <div class="flex items-center gap-1.5 sm:gap-2">
+                <button onclick="syncAllSetsFromCloud(true)" class="px-2.5 sm:px-3 py-1.5 rounded-lg bg-blue-800 hover:bg-blue-700 text-xs font-semibold flex items-center gap-1.5 transition" title="Sync Latest Sets">
                     <i id="sync-icon" class="fa-solid fa-rotate"></i>
-                    <span class="hidden sm:inline">Sync Sets</span>
+                    <span class="hidden md:inline">Sync Sets</span>
                 </button>
-                <button onclick="openStudentPortalModal()" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-xs font-semibold flex items-center gap-1.5 transition">
-                    <i class="fa-solid fa-id-card"></i>
-                    <span>My Results</span>
+                <button onclick="openStudentPanel()" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-xs font-bold flex items-center gap-1.5 transition shadow">
+                    <i class="fa-solid fa-user-graduate"></i>
+                    <span id="student-nav-label">Student Panel</span>
                 </button>
-                <button onclick="openAdminLoginModal()" id="admin-nav-btn" class="px-3 py-1.5 rounded-lg bg-amber-400 hover:bg-amber-300 text-blue-950 text-xs font-extrabold flex items-center gap-1.5 transition shadow">
+                <button onclick="copyPortalShareLink()" class="px-2.5 sm:px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-500 text-xs font-bold flex items-center gap-1.5 transition" title="Share Test Link with Students">
+                    <i class="fa-solid fa-share-nodes"></i>
+                    <span class="hidden sm:inline">Share Link</span>
+                </button>
+                <!-- Admin button is hidden by default for normal students; unlocked only via admin URL (#savitri-admin or ?admin=1) or Ctrl+Shift+A -->
+                <button onclick="openAdminLoginModal()" id="admin-nav-btn" class="hidden px-3 py-1.5 rounded-lg bg-amber-400 hover:bg-amber-300 text-blue-950 text-xs font-extrabold flex items-center gap-1.5 transition shadow">
                     <i class="fa-solid fa-user-shield"></i>
                     <span id="admin-nav-label">Admin Panel</span>
                 </button>
@@ -109,48 +113,51 @@
     </header>
 
     <!-- HOME VIEW -->
-    <main id="home-view" class="flex-1 max-w-7xl w-full mx-auto px-4 py-5 space-y-6">
+    <main id="home-view" class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-4 py-4 sm:py-5 space-y-5 sm:space-y-6">
 
         <!-- HERO BANNER -->
-        <section class="bg-gradient-to-r from-blue-950 via-blue-900 to-indigo-900 rounded-2xl p-5 sm:p-7 text-white shadow-lg relative overflow-hidden">
-            <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+        <section class="bg-gradient-to-r from-blue-950 via-blue-900 to-indigo-900 rounded-2xl p-4 sm:p-7 text-white shadow-lg relative overflow-hidden">
+            <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-center">
                 <div class="lg:col-span-8 space-y-3">
                     <div class="inline-flex items-center gap-2 bg-white/10 border border-white/20 px-3 py-1 rounded-full text-xs font-medium">
                         <i class="fa-solid fa-circle-check text-emerald-400"></i>
-                        <span>RRB NTPC • Group D • ALP • RPF • JE — Real CBT Interface</span>
+                        <span>RRB NTPC • Group D • ALP • RPF • JE — Mobile & Desktop CBT</span>
                     </div>
-                    <h1 class="text-2xl sm:text-3xl md:text-4xl font-extrabold leading-tight">
+                    <h1 class="text-xl sm:text-3xl md:text-4xl font-extrabold leading-tight">
                         अपनी रेलवे CBT परीक्षा की तैयारी <span class="text-amber-400">असली एग्जाम पैटर्न</span> पर करें
                     </h1>
                     <p class="text-xs sm:text-sm text-blue-100 max-w-2xl">
-                        <strong>Previous Year (PYQ)</strong> और <strong>New Mock Sets</strong> अलग-अलग फ़िल्टर करें, <strong>Current Affairs</strong> समेत सभी सेट हल करें और अपना स्कोर कार्ड देखें।
+                        छात्र अपने <strong>फ़ोन या कंप्यूटर</strong> से सीधे टेस्ट दें, <strong>Previous Year (PYQ)</strong> व <strong>Current Affairs</strong> फ़िल्टर करें और <strong>Student Panel</strong> में अपना स्कोर व रैंक देखें।
                     </p>
-                    <div class="flex flex-wrap gap-2.5 pt-1">
+                    <div class="flex flex-wrap gap-2 pt-1">
                         <button onclick="quickStartDemo()" class="px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-blue-950 font-extrabold text-xs sm:text-sm shadow flex items-center gap-2 transition">
-                            <i class="fa-solid fa-play"></i> Quick Start Free Demo Test
+                            <i class="fa-solid fa-play"></i> Start CBT Test Now
                         </button>
-                        <button onclick="openStudentPortalModal()" class="px-4 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-white font-semibold text-xs sm:text-sm flex items-center gap-2 transition">
-                            <i class="fa-solid fa-chart-line"></i> Check Past Score & Rank
+                        <button onclick="openStudentPanel()" class="px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs sm:text-sm shadow flex items-center gap-2 transition">
+                            <i class="fa-solid fa-user-graduate"></i> Open Student Panel
+                        </button>
+                        <button onclick="copyPortalShareLink()" class="px-4 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-white font-semibold text-xs sm:text-sm flex items-center gap-2 transition">
+                            <i class="fa-brands fa-whatsapp text-emerald-300"></i> Share Test Link
                         </button>
                     </div>
                 </div>
 
-                <div class="lg:col-span-4 grid grid-cols-2 gap-3">
-                    <div class="bg-white/10 backdrop-blur rounded-xl p-3.5 border border-white/15">
-                        <div class="text-2xl font-extrabold text-amber-400" id="stat-total-sets">0</div>
-                        <div class="text-xs text-blue-100 mt-0.5">Total Test Sets</div>
+                <div class="lg:col-span-4 grid grid-cols-2 gap-2.5 sm:gap-3">
+                    <div class="bg-white/10 backdrop-blur rounded-xl p-3 sm:p-3.5 border border-white/15">
+                        <div class="text-xl sm:text-2xl font-extrabold text-amber-400" id="stat-total-sets">0</div>
+                        <div class="text-[11px] sm:text-xs text-blue-100 mt-0.5">Total Test Sets</div>
                     </div>
-                    <div class="bg-white/10 backdrop-blur rounded-xl p-3.5 border border-white/15">
-                        <div class="text-2xl font-extrabold text-emerald-400" id="stat-total-qs">0</div>
-                        <div class="text-xs text-blue-100 mt-0.5">Total Questions</div>
+                    <div class="bg-white/10 backdrop-blur rounded-xl p-3 sm:p-3.5 border border-white/15">
+                        <div class="text-xl sm:text-2xl font-extrabold text-emerald-400" id="stat-total-qs">0</div>
+                        <div class="text-[11px] sm:text-xs text-blue-100 mt-0.5">Total Questions</div>
                     </div>
-                    <div class="bg-white/10 backdrop-blur rounded-xl p-3.5 border border-white/15">
-                        <div class="text-2xl font-extrabold text-sky-300">1/3</div>
-                        <div class="text-xs text-blue-100 mt-0.5">Negative Marking</div>
+                    <div class="bg-white/10 backdrop-blur rounded-xl p-3 sm:p-3.5 border border-white/15">
+                        <div class="text-xl sm:text-2xl font-extrabold text-sky-300">1/3</div>
+                        <div class="text-[11px] sm:text-xs text-blue-100 mt-0.5">Negative Marking</div>
                     </div>
-                    <div class="bg-white/10 backdrop-blur rounded-xl p-3.5 border border-white/15">
-                        <div class="text-2xl font-extrabold text-pink-300" id="stat-pyq-count">0 PYQ</div>
-                        <div class="text-xs text-blue-100 mt-0.5">Previous Year Sets</div>
+                    <div class="bg-white/10 backdrop-blur rounded-xl p-3 sm:p-3.5 border border-white/15">
+                        <div class="text-xl sm:text-2xl font-extrabold text-pink-300" id="stat-pyq-count">0 PYQ</div>
+                        <div class="text-[11px] sm:text-xs text-blue-100 mt-0.5">Previous Year Sets</div>
                     </div>
                 </div>
             </div>
@@ -159,8 +166,8 @@
         <!-- CATEGORY & EXAM SELECTOR -->
         <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5 space-y-4">
             <div class="flex items-center justify-between flex-wrap gap-2">
-                <h2 class="text-base sm:text-lg font-extrabold text-slate-900 flex items-center gap-2">
-                    <span class="w-7 h-7 rounded-lg bg-blue-100 text-blue-900 flex items-center justify-center text-sm font-bold">1</span>
+                <h2 class="text-sm sm:text-lg font-extrabold text-slate-900 flex items-center gap-2">
+                    <span class="w-6 h-6 sm:w-7 sm:h-7 rounded-lg bg-blue-100 text-blue-900 flex items-center justify-center text-xs sm:text-sm font-bold">1</span>
                     अपना Exam Board चुनें — बोर्ड के अंदर Sub-Exam और Test Type खुलेंगे
                 </h2>
                 <span id="cloud-status-badge" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
@@ -189,59 +196,134 @@
             </div>
         </section>
 
-        <!-- ADMIN QUICK BAR -->
+        <!-- ADMIN QUICK BAR (ONLY VISIBLE TO ADMIN) -->
         <div id="admin-active-banner" class="hidden bg-amber-50 border border-amber-300 rounded-xl p-3.5 flex flex-wrap items-center justify-between gap-3">
             <div class="flex items-center gap-2.5 text-xs sm:text-sm text-amber-950 font-semibold">
                 <i class="fa-solid fa-crown text-amber-600 text-lg"></i>
-                <span>Admin Mode Active: आप नीचे किसी भी सेट के ऊपर बने <strong>"Edit Name / + प्रश्न जोड़ें"</strong> बटन से उसका नाम बदल सकते हैं, PYQ/New टैग बदल सकते हैं या सवाल सुधार सकते हैं।</span>
+                <span>Admin Mode Active: केवल आपको Admin नियंत्रण दिख रहा है। आप सेट एडिट कर सकते हैं, Backup/Restore कर सकते हैं या Student Link साझा कर सकते हैं।</span>
             </div>
-            <button onclick="logoutAdmin()" class="px-3 py-1.5 rounded-lg bg-amber-900 text-white text-xs font-bold hover:bg-amber-800">
-                Exit Admin Mode
-            </button>
+            <div class="flex gap-2">
+                <button onclick="openAdminDashboard()" class="px-3 py-1.5 rounded-lg bg-amber-400 text-blue-950 text-xs font-extrabold hover:bg-amber-300">
+                    Open Dashboard
+                </button>
+                <button onclick="logoutAdmin()" class="px-3 py-1.5 rounded-lg bg-amber-900 text-white text-xs font-bold hover:bg-amber-800">
+                    Exit Admin Mode
+                </button>
+            </div>
         </div>
 
         <!-- SETS LISTING -->
         <section class="space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-3">
                 <div>
-                    <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 flex items-center gap-2">
+                    <h2 class="text-base sm:text-xl font-extrabold text-slate-900 flex items-center gap-2">
                         <i class="fa-solid fa-layer-group text-blue-800"></i>
                         <span id="sets-section-title">उपलब्ध प्रैक्टिस सेट</span>
                     </h2>
                     <p class="text-xs text-slate-500" id="sets-section-subtitle">सभी सेट का विवरण</p>
                 </div>
 
-                <div class="flex flex-wrap items-center gap-2">
-                    <select id="filter-source-type" onchange="renderSetsGrid()" class="text-xs sm:text-sm bg-white border border-slate-300 rounded-lg px-3 py-2 font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-600">
+                <div class="flex flex-wrap items-center gap-2 w-full sm:w-auto">
+                    <select id="filter-source-type" onchange="renderSetsGrid()" class="flex-1 sm:flex-none text-xs sm:text-sm bg-white border border-slate-300 rounded-lg px-3 py-2 font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-600">
                         <option value="ALL">सभी सेट (PYQ + New Mock)</option>
                         <option value="PYQ">केवल Previous Year (PYQ)</option>
                         <option value="NEW">केवल New / Mock सेट</option>
                     </select>
-                    <select id="filter-access-type" onchange="renderSetsGrid()" class="text-xs sm:text-sm bg-white border border-slate-300 rounded-lg px-3 py-2 font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-600">
+                    <select id="filter-access-type" onchange="renderSetsGrid()" class="flex-1 sm:flex-none text-xs sm:text-sm bg-white border border-slate-300 rounded-lg px-3 py-2 font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-600">
                         <option value="ALL">सभी सेट (Free + Paid)</option>
                         <option value="FREE">केवल Free Demo सेट</option>
                         <option value="PAID">केवल Paid Pass सेट</option>
                     </select>
-                    <select id="filter-subexam-dropdown" onchange="selectSubExam(this.value)" class="text-xs sm:text-sm bg-white border border-slate-300 rounded-lg px-3 py-2 font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-600"></select>
-                    <select id="filter-settype-dropdown" onchange="selectSetType(this.value)" class="text-xs sm:text-sm bg-white border border-slate-300 rounded-lg px-3 py-2 font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-600"></select>
+                    <select id="filter-subexam-dropdown" onchange="selectSubExam(this.value)" class="flex-1 sm:flex-none text-xs sm:text-sm bg-white border border-slate-300 rounded-lg px-3 py-2 font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-600"></select>
+                    <select id="filter-settype-dropdown" onchange="selectSetType(this.value)" class="flex-1 sm:flex-none text-xs sm:text-sm bg-white border border-slate-300 rounded-lg px-3 py-2 font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-600"></select>
                 </div>
             </div>
 
             <div id="sets-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
         </section>
 
-        <!-- PASS INFO BANNER -->
+        <!-- STUDENT PASS & MOBILE ACCESS BANNER -->
         <section class="bg-white border border-slate-200 rounded-2xl p-5 flex flex-col md:flex-row items-center justify-between gap-4 shadow-sm">
             <div class="space-y-1 text-center md:text-left">
-                <span class="text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded bg-amber-100 text-amber-900">CBT Test Pass</span>
-                <h3 class="text-lg font-extrabold text-slate-900">सभी Paid Sets अनलॉक करें — एक ही Pass में</h3>
-                <p class="text-xs sm:text-sm text-slate-600">Student Name और 10-Digit Mobile Number से लॉगिन करें और सभी फुल मॉक टेस्ट अनलॉक करें।</p>
+                <span class="text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded bg-emerald-100 text-emerald-900">Student Mobile & Pass Access</span>
+                <h3 class="text-base sm:text-lg font-extrabold text-slate-900">फ़ोन में टेस्ट बनाने व प्रैक्टिस करने के लिए लिंक शेयर करें</h3>
+                <p class="text-xs sm:text-sm text-slate-600">छात्रों को नीचे दिया पोर्टल लिंक भेजें—वे अपने फ़ोन में नाम व मोबाइल नंबर से <strong>Student Panel</strong> खोलकर टेस्ट दे सकते हैं और अपना स्कोर/रैंक देख सकते हैं।</p>
             </div>
-            <button onclick="openPassModal()" class="px-5 py-3 rounded-xl bg-blue-950 hover:bg-blue-900 text-white font-bold text-sm shadow flex items-center gap-2 shrink-0 transition">
-                <i class="fa-solid fa-key text-amber-400"></i> Pass Status / Activate Pass
-            </button>
+            <div class="flex flex-wrap gap-2 shrink-0">
+                <button onclick="openStudentPanel()" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm shadow flex items-center gap-2 transition">
+                    <i class="fa-solid fa-user-graduate"></i> Student Panel
+                </button>
+                <button onclick="openPassModal()" class="px-4 py-2.5 rounded-xl bg-blue-950 hover:bg-blue-900 text-white font-bold text-xs sm:text-sm shadow flex items-center gap-2 transition">
+                    <i class="fa-solid fa-key text-amber-400"></i> Pass Code
+                </button>
+            </div>
         </section>
     </main>
+
+    <!-- DEDICATED STUDENT PANEL VIEW -->
+    <div id="student-panel-view" class="hidden flex-1 max-w-6xl w-full mx-auto px-3 sm:px-4 py-5 space-y-5">
+        <div class="bg-gradient-to-r from-emerald-900 via-teal-900 to-blue-950 text-white rounded-2xl p-5 flex flex-wrap items-center justify-between gap-4 shadow">
+            <div>
+                <span class="text-[11px] uppercase tracking-wider bg-amber-400 text-blue-950 font-extrabold px-2.5 py-0.5 rounded">Student Portal</span>
+                <h2 class="text-xl sm:text-2xl font-extrabold mt-1">Student Panel — Profile, Tests & Score History</h2>
+                <p class="text-xs text-emerald-100">अपना छात्र विवरण सेट करें, मोबाइल या डेस्कटॉप पर CBT टेस्ट दें और अपनी रैंक देखें।</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+                <button onclick="goHome()" class="px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-blue-950 font-extrabold text-xs sm:text-sm">
+                    <i class="fa-solid fa-layer-group mr-1"></i> सभी टेस्ट सेट देखें
+                </button>
+                <button onclick="goHome()" class="px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white font-semibold text-xs sm:text-sm">
+                    Home
+                </button>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <!-- Student Profile Card -->
+            <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-4">
+                <h3 class="text-base font-extrabold text-slate-900 flex items-center gap-2">
+                    <i class="fa-solid fa-id-badge text-emerald-600"></i> छात्र प्रोफ़ाइल (Student Profile)
+                </h3>
+                <div class="space-y-3">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">पूरा नाम (Student Name) *</label>
+                        <input type="text" id="sp-name-input" placeholder="अपना नाम लिखें" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-600">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">मोबाइल नंबर (10-Digit Mobile) *</label>
+                        <input type="tel" id="sp-mobile-input" maxlength="10" oninput="this.value=this.value.replace(/[^0-9]/g,'')" placeholder="10 अंकों का मोबाइल नंबर" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-mono font-bold focus:outline-none focus:ring-2 focus:ring-emerald-600">
+                    </div>
+                    <button onclick="saveStudentProfileFromPanel()" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm shadow transition">
+                        <i class="fa-solid fa-check mr-1"></i> Save Student Profile
+                    </button>
+                </div>
+
+                <div class="pt-3 border-t border-slate-100 space-y-2">
+                    <div class="text-xs font-bold text-slate-700">फ़ोन पर छात्रों को भेजने के लिए Test Link:</div>
+                    <div class="flex gap-2">
+                        <input type="text" id="sp-share-url" readonly class="flex-1 px-3 py-2 rounded-lg bg-slate-100 border border-slate-300 text-xs font-mono text-slate-700">
+                        <button onclick="copyPortalShareLink()" class="px-3 py-2 rounded-lg bg-blue-900 hover:bg-blue-800 text-white text-xs font-bold shrink-0">
+                            Copy
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Student Attempts & Rank Card -->
+            <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <h3 class="text-base font-extrabold text-slate-900 flex items-center gap-2">
+                        <i class="fa-solid fa-trophy text-amber-500"></i> मेरे टेस्ट अटेम्प्ट और रैंक (My Score History)
+                    </h3>
+                    <div class="flex gap-2">
+                        <input type="tel" id="history-mobile-search" maxlength="10" oninput="this.value=this.value.replace(/[^0-9]/g,'')" placeholder="मोबाइल नंबर..." class="w-36 sm:w-44 px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-mono font-bold">
+                        <button onclick="loadStudentHistory()" class="px-3 py-1.5 rounded-lg bg-blue-900 text-white text-xs font-bold">Search</button>
+                    </div>
+                </div>
+                <div id="student-history-list" class="max-h-96 overflow-y-auto space-y-2.5 pr-1"></div>
+            </div>
+        </div>
+    </div>
 
     <!-- CBT EXAM INTERFACE -->
     <div id="exam-view" class="hidden fixed inset-0 z-40 bg-slate-100 flex flex-col">
@@ -251,7 +333,7 @@
                 <h2 id="exam-test-title" class="font-bold text-sm sm:text-base truncate">Test Title</h2>
             </div>
 
-            <div class="flex items-center gap-3 sm:gap-5 shrink-0">
+            <div class="flex items-center gap-2 sm:gap-5 shrink-0">
                 <div class="flex items-center gap-1.5 text-xs bg-blue-900/90 px-2.5 py-1 rounded-lg border border-blue-700">
                     <span class="text-blue-200 hidden sm:inline">View in:</span>
                     <select id="exam-lang-select" onchange="changeExamLanguage(this.value)" class="bg-transparent text-white font-bold focus:outline-none cursor-pointer">
@@ -261,16 +343,16 @@
                     </select>
                 </div>
 
-                <div class="flex items-center gap-1.5 bg-slate-900 px-3 py-1 rounded-lg border border-amber-400/50">
-                    <i class="fa-regular fa-clock text-amber-400 text-sm"></i>
+                <div class="flex items-center gap-1.5 bg-slate-900 px-2.5 sm:px-3 py-1 rounded-lg border border-amber-400/50">
+                    <i class="fa-regular fa-clock text-amber-400 text-xs sm:text-sm"></i>
                     <span class="text-[11px] text-slate-300 hidden md:inline">Time Left:</span>
-                    <span id="exam-timer" class="font-mono font-extrabold text-sm sm:text-base text-amber-400">90:00</span>
+                    <span id="exam-timer" class="font-mono font-extrabold text-xs sm:text-base text-amber-400">90:00</span>
                 </div>
             </div>
         </div>
 
         <div class="bg-white border-b border-slate-200 px-3 sm:px-5 py-1.5 flex flex-wrap items-center justify-between gap-2 text-xs shrink-0">
-            <div class="flex items-center gap-3">
+            <div class="flex items-center gap-2 sm:gap-3">
                 <span class="font-bold text-blue-950" id="q-type-badge">Question No. 1</span>
                 <span class="text-slate-400">|</span>
                 <span class="text-emerald-700 font-semibold" id="q-marks-pos">Right Marks: +1</span>
@@ -310,9 +392,9 @@
                 </div>
             </div>
 
-            <aside class="w-full lg:w-80 bg-slate-50 flex flex-col max-h-[42vh] lg:max-h-full shrink-0">
-                <div class="p-3 bg-white border-b border-slate-200 flex items-center gap-3">
-                    <div class="w-9 h-9 rounded-full bg-blue-100 text-blue-900 flex items-center justify-center font-bold">
+            <aside class="w-full lg:w-80 bg-slate-50 flex flex-col max-h-[38vh] lg:max-h-full shrink-0">
+                <div class="p-2.5 sm:p-3 bg-white border-b border-slate-200 flex items-center gap-3">
+                    <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-blue-100 text-blue-900 flex items-center justify-center font-bold">
                         <i class="fa-solid fa-user"></i>
                     </div>
                     <div class="min-w-0">
@@ -321,7 +403,7 @@
                     </div>
                 </div>
 
-                <div class="p-2.5 bg-slate-100 border-b border-slate-200 grid grid-cols-2 gap-1.5 text-[11px] font-semibold">
+                <div class="p-2 sm:p-2.5 bg-slate-100 border-b border-slate-200 grid grid-cols-2 gap-1.5 text-[11px] font-semibold">
                     <div class="flex items-center gap-1.5"><span class="w-4 h-4 rounded bg-green-600 text-white text-[10px] inline-flex items-center justify-center font-bold" id="cnt-answered">0</span> Answered</div>
                     <div class="flex items-center gap-1.5"><span class="w-4 h-4 rounded bg-red-500 text-white text-[10px] inline-flex items-center justify-center font-bold" id="cnt-not-answered">0</span> Not Answered</div>
                     <div class="flex items-center gap-1.5"><span class="w-4 h-4 rounded bg-slate-200 border border-slate-300 text-slate-700 text-[10px] inline-flex items-center justify-center font-bold" id="cnt-not-visited">0</span> Not Visited</div>
@@ -331,7 +413,7 @@
                 <div class="bg-blue-900 text-white px-3 py-1.5 text-xs font-bold tracking-wide">
                     CHOOSE A QUESTION (PALETTE)
                 </div>
-                <div id="question-palette-grid" class="p-3 overflow-y-auto flex-1 flex flex-wrap content-start gap-1.5"></div>
+                <div id="question-palette-grid" class="p-2.5 sm:p-3 overflow-y-auto flex-1 flex flex-wrap content-start gap-1.5"></div>
 
                 <div class="p-2.5 bg-white border-t border-slate-200 shrink-0">
                     <button onclick="confirmSubmitExam()" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs sm:text-sm shadow flex items-center justify-center gap-2 transition">
@@ -343,7 +425,7 @@
     </div>
 
     <!-- RESULT VIEW -->
-    <div id="result-view" class="hidden flex-1 max-w-6xl w-full mx-auto px-4 py-6 space-y-6">
+    <div id="result-view" class="hidden flex-1 max-w-6xl w-full mx-auto px-3 sm:px-4 py-6 space-y-6">
         <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-5">
             <div class="flex flex-wrap items-start justify-between gap-4 border-b border-slate-100 pb-4">
                 <div>
@@ -432,8 +514,8 @@
         </div>
     </div>
 
-    <!-- ADMIN PANEL VIEW -->
-    <div id="admin-view" class="hidden flex-1 max-w-7xl w-full mx-auto px-4 py-6 space-y-6">
+    <!-- ADMIN PANEL VIEW (ONLY ACCESSIBLE TO ADMIN) -->
+    <div id="admin-view" class="hidden flex-1 max-w-7xl w-full mx-auto px-3 sm:px-4 py-6 space-y-6">
         <div class="bg-blue-950 text-white rounded-2xl p-5 flex flex-wrap items-center justify-between gap-4 shadow">
             <div>
                 <span class="text-[11px] uppercase tracking-wider bg-amber-400 text-blue-950 font-extrabold px-2.5 py-0.5 rounded">Administrator Dashboard</span>
@@ -657,20 +739,6 @@
         </div>
     </div>
 
-    <div id="student-history-modal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
-        <div class="bg-white rounded-2xl max-w-2xl w-full p-6 shadow-2xl space-y-4 max-h-[85vh] flex flex-col">
-            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
-                <h3 class="text-lg font-extrabold text-blue-950"><i class="fa-solid fa-clock-rotate-left text-emerald-600 mr-1.5"></i> My Test Attempts & Ranks</h3>
-                <button onclick="closeModal('student-history-modal')" class="text-slate-400 hover:text-slate-700"><i class="fa-solid fa-xmark text-lg"></i></button>
-            </div>
-            <div class="flex gap-2">
-                <input type="tel" id="history-mobile-search" maxlength="10" oninput="this.value=this.value.replace(/[^0-9]/g,'')" placeholder="10 अंकों का मोबाइल नंबर डालें..." class="flex-1 px-3.5 py-2 rounded-xl border border-slate-300 text-sm font-mono font-bold">
-                <button onclick="loadStudentHistory()" class="px-4 py-2 rounded-xl bg-blue-900 text-white text-xs font-bold">Search</button>
-            </div>
-            <div id="student-history-list" class="overflow-y-auto flex-1 space-y-2.5 pr-1"></div>
-        </div>
-    </div>
-
     <script>
         const ADMIN_CREDENTIALS = { id: "admin", pass: "savitri@123" };
         const VALID_PASS_CODES = ["SAVITRI2026", "RAILWAY100", "CBTFREE", "LIBRARYPASS"];
@@ -784,10 +852,10 @@
                 negMarks: 0.33,
                 questions: [
                     {
-                        q_hi: "संयुक्त राष्ट्र द्वारा 2025 में आयोजित कौन-सा कार्यक्रम विभिन्न बहुपक्षीय संधियों की पुष्टि पर प्रकाश डालता है?",
-                        q_en: "Which UN event in 2025 highlights ratification of multilateral treaties?",
+                        q_hi: "संयुक्त राष्ट्र द्वारा आयोजित कौन-सा वार्षिक कार्यक्रम विभिन्न बहुपक्षीय संधियों की पुष्टि पर प्रकाश डालता है?",
+                        q_en: "Which UN event highlights ratification of multilateral treaties?",
                         options: [
-                            { hi: "2025 संधि कार्यक्रम", en: "2025 Treaty Event" },
+                            { hi: "संयुक्त राष्ट्र संधि कार्यक्रम (Treaty Event)", en: "UN Treaty Event" },
                             { hi: "पेरिस शिखर सम्मेलन", en: "Paris Summit" },
                             { hi: "UN महासागर सम्मेलन", en: "UN Ocean Conference" },
                             { hi: "जैव विविधता शिखर", en: "Biodiversity Summit" }
@@ -824,12 +892,28 @@
 
         let currentStudent = JSON.parse(localStorage.getItem("savitri_student") || "null");
         let isAdminLoggedIn = sessionStorage.getItem("savitri_admin_auth") === "true";
+        let isAdminEntryUnlocked = isAdminLoggedIn
+            || window.location.hash.toLowerCase().includes("admin")
+            || new URLSearchParams(window.location.search).get("admin") === "1";
         let hasActivePass = localStorage.getItem("savitri_pass_active") === "true";
 
         let examState = null;
         let examTimerInterval = null;
         let pendingActionAfterLogin = null;
         let lastResultReport = null;
+
+        function getStudentShareUrl() {
+            const url = new URL(window.location.href);
+            url.searchParams.delete("admin");
+            url.hash = "";
+            return url.toString();
+        }
+
+        function copyPortalShareLink() {
+            const shareUrl = getStudentShareUrl();
+            copyTextToClipboard(shareUrl, false);
+            showToast("Student Test Link कॉपी हो गया है! छात्रों को WhatsApp पर भेजें।", "success");
+        }
 
         function initFirebase() {
             try {
@@ -840,7 +924,6 @@
                     if (!firebase.apps.length) {
                         firebase.initializeApp(EMBEDDED_FIREBASE_CONFIG);
                     }
-                    // Skip Firestore network reachability calls inside sandboxed/preview frames if offline or blocked
                     if (typeof navigator !== "undefined" && navigator.onLine === false) {
                         db = null;
                         isCloudReady = false;
@@ -958,7 +1041,6 @@
                 "allSets"
             ];
 
-            // Dynamically include any localStorage or sessionStorage keys likely holding sets
             const dynamicKeys = new Set(candidateKeys);
             try {
                 for (let i = 0; i < localStorage.length; i++) {
@@ -984,9 +1066,7 @@
                         if (validSets.length) {
                             collected = mergeSetLists(collected, validSets);
                         }
-                    } catch (_) {
-                        // Ignore malformed storage entries
-                    }
+                    } catch (_) {}
                 });
             };
 
@@ -1029,7 +1109,6 @@
                 }
             }
 
-            // Only use built-in sample sets if no user/stored/cloud sets exist anywhere
             if (!mergedSets.length) {
                 mergedSets = DEFAULT_SAMPLE_SETS.map(normalizeSetObject);
                 if (isCloudReady && db) {
@@ -1050,6 +1129,7 @@
             renderSetsGrid();
             updateHeroStats();
             updateAdminUI();
+            updateStudentUI();
         }
 
         async function syncAllSetsFromCloud(showMessage = false) {
@@ -1223,7 +1303,7 @@
                     <div class="col-span-full bg-white border border-dashed border-slate-300 rounded-2xl p-8 text-center space-y-2">
                         <i class="fa-solid fa-folder-open text-3xl text-slate-400"></i>
                         <div class="font-bold text-slate-700">इस फ़िल्टर के अनुसार कोई सेट नहीं मिला।</div>
-                        <p class="text-xs text-slate-500">Admin Panel में जाकर नया सेट जोड़ें या फ़िल्टर बदलें।</p>
+                        <p class="text-xs text-slate-500">कृपया अन्य Board, Sub-Exam या Set Type चुनें।</p>
                     </div>
                 `;
                 return;
@@ -1236,7 +1316,7 @@
                 const qCount = setObj.questions ? setObj.questions.length : 0;
 
                 return `
-                    <div class="bg-white rounded-2xl border border-slate-200 shadow-xs hover:shadow-md transition p-5 flex flex-col justify-between gap-4">
+                    <div class="bg-white rounded-2xl border border-slate-200 shadow-xs hover:shadow-md transition p-4 sm:p-5 flex flex-col justify-between gap-4">
                         <div class="space-y-2.5">
                             ${isAdminLoggedIn ? `
                                 <div class="flex items-center justify-between bg-amber-50 border border-amber-200 rounded-lg px-2.5 py-1.5">
@@ -1262,7 +1342,7 @@
                                 }
                             </div>
 
-                            <h3 class="font-extrabold text-base text-slate-900 leading-snug">${setObj.title}</h3>
+                            <h3 class="font-extrabold text-sm sm:text-base text-slate-900 leading-snug">${setObj.title}</h3>
                         </div>
 
                         <div class="space-y-3">
@@ -1331,6 +1411,7 @@
 
             currentStudent = { name, mobile };
             localStorage.setItem("savitri_student", JSON.stringify(currentStudent));
+            updateStudentUI();
             closeModal("student-login-modal");
             showToast(`स्वागत है, ${name}!`, "success");
 
@@ -1338,6 +1419,13 @@
                 const fn = pendingActionAfterLogin;
                 pendingActionAfterLogin = null;
                 fn();
+            }
+        }
+
+        function updateStudentUI() {
+            const navLabel = document.getElementById("student-nav-label");
+            if (navLabel) {
+                navLabel.textContent = currentStudent?.name ? currentStudent.name.split(" ")[0] : "Student Panel";
             }
         }
 
@@ -1355,6 +1443,7 @@
             examState.visited[0] = true;
 
             document.getElementById("home-view").classList.add("hidden");
+            document.getElementById("student-panel-view").classList.add("hidden");
             document.getElementById("result-view").classList.add("hidden");
             document.getElementById("admin-view").classList.add("hidden");
             document.getElementById("main-navbar").classList.add("hidden");
@@ -1567,10 +1656,7 @@
 
             if (isCloudReady && db) {
                 try {
-                    for (const incoming of incomingSets) {
-                        const norm = normalizeSetObject(incoming);
-                        await withCloudTimeout(db.collection("testSets").doc(norm.id).set(norm, { merge: true }), 3000);
-                    }
+                    await withCloudTimeout(db.collection("testResults").doc(record.id).set(record), 3000);
                 } catch (err) {
                     isCloudReady = false;
                     updateCloudBadge(false);
@@ -1598,6 +1684,7 @@
 
             document.getElementById("exam-view").classList.add("hidden");
             document.getElementById("home-view").classList.add("hidden");
+            document.getElementById("student-panel-view").classList.add("hidden");
             document.getElementById("admin-view").classList.add("hidden");
             document.getElementById("main-navbar").classList.remove("hidden");
             document.getElementById("result-view").classList.remove("hidden");
@@ -1754,6 +1841,8 @@
         }
 
         function openAdminLoginModal() {
+            isAdminEntryUnlocked = true;
+            updateAdminUI();
             if (isAdminLoggedIn) {
                 openAdminDashboard();
                 return;
@@ -1766,6 +1855,7 @@
             const pass = document.getElementById("adm-pass-input").value.trim();
             if (id === ADMIN_CREDENTIALS.id && pass === ADMIN_CREDENTIALS.pass) {
                 isAdminLoggedIn = true;
+                isAdminEntryUnlocked = true;
                 sessionStorage.setItem("savitri_admin_auth", "true");
                 closeModal("admin-login-modal");
                 updateAdminUI();
@@ -1788,7 +1878,15 @@
 
         function updateAdminUI() {
             const banner = document.getElementById("admin-active-banner");
+            const navBtn = document.getElementById("admin-nav-btn");
             const navLabel = document.getElementById("admin-nav-label");
+
+            if (isAdminLoggedIn || isAdminEntryUnlocked) {
+                navBtn.classList.remove("hidden");
+            } else {
+                navBtn.classList.add("hidden");
+            }
+
             if (isAdminLoggedIn) {
                 banner.classList.remove("hidden");
                 navLabel.textContent = "Admin Dashboard";
@@ -1801,6 +1899,7 @@
         function openAdminDashboard() {
             if (!isAdminLoggedIn) return openAdminLoginModal();
             document.getElementById("home-view").classList.add("hidden");
+            document.getElementById("student-panel-view").classList.add("hidden");
             document.getElementById("result-view").classList.add("hidden");
             document.getElementById("exam-view").classList.add("hidden");
             document.getElementById("main-navbar").classList.remove("hidden");
@@ -2174,13 +2273,37 @@
             }
         }
 
-        function openStudentPortalModal() {
-            document.getElementById("student-history-modal").classList.remove("hidden");
-            const input = document.getElementById("history-mobile-search");
-            if (currentStudent?.mobile && !input.value) {
-                input.value = currentStudent.mobile;
+        function openStudentPanel() {
+            document.getElementById("home-view").classList.add("hidden");
+            document.getElementById("result-view").classList.add("hidden");
+            document.getElementById("exam-view").classList.add("hidden");
+            document.getElementById("admin-view").classList.add("hidden");
+            document.getElementById("main-navbar").classList.remove("hidden");
+            document.getElementById("student-panel-view").classList.remove("hidden");
+
+            document.getElementById("sp-name-input").value = currentStudent?.name || "";
+            document.getElementById("sp-mobile-input").value = currentStudent?.mobile || "";
+            document.getElementById("sp-share-url").value = getStudentShareUrl();
+
+            const searchInput = document.getElementById("history-mobile-search");
+            if (currentStudent?.mobile && !searchInput.value) {
+                searchInput.value = currentStudent.mobile;
             }
             loadStudentHistory();
+        }
+
+        function saveStudentProfileFromPanel() {
+            const name = document.getElementById("sp-name-input").value.trim();
+            const mobile = document.getElementById("sp-mobile-input").value.trim();
+            if (!name) return showToast("कृपया अपना पूरा नाम दर्ज करें।", "error");
+            if (!/^\d{10}$/.test(mobile)) return showToast("कृपया 10 अंकों का सही मोबाइल नंबर दर्ज करें।", "error");
+
+            currentStudent = { name, mobile };
+            localStorage.setItem("savitri_student", JSON.stringify(currentStudent));
+            document.getElementById("history-mobile-search").value = mobile;
+            updateStudentUI();
+            loadStudentHistory();
+            showToast("Student Profile सेव हो गया है!", "success");
         }
 
         function loadStudentHistory() {
@@ -2219,6 +2342,7 @@
             examState = null;
             document.getElementById("exam-view").classList.add("hidden");
             document.getElementById("result-view").classList.add("hidden");
+            document.getElementById("student-panel-view").classList.add("hidden");
             document.getElementById("admin-view").classList.add("hidden");
             document.getElementById("main-navbar").classList.remove("hidden");
             document.getElementById("home-view").classList.remove("hidden");
@@ -2244,6 +2368,12 @@
             container.appendChild(el);
             setTimeout(() => el.remove(), 3500);
         }
+
+        window.addEventListener("keydown", (e) => {
+            if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === "a") {
+                openAdminLoginModal();
+            }
+        });
 
         window.addEventListener("DOMContentLoaded", () => {
             initFirebase();
