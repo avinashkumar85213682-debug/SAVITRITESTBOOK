@@ -599,67 +599,20 @@
                         <button onclick="importCSVToDraft()" class="px-3.5 py-1.5 rounded-lg bg-blue-800 hover:bg-blue-900 text-white text-xs font-extrabold">CSV से प्रश्न जोड़ें</button>
                     </div>
                 </div>
-                <textarea id="adm-csv-input" rows="5" placeholder='यहाँ CSV लाइन्स पेस्ट करें...' class="w-full p-3 rounded-lg border border-slate-300 bg-white font-mono text-xs focus:outline-none focus:ring-2 focus:ring-blue-600"></textarea>
-            </div>
-
-            <div class="border border-slate-200 rounded-xl p-4 space-y-3">
-                <h4 class="text-sm font-extrabold text-slate-900">अथवा एक-एक करके प्रश्न जोड़ें</h4>
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-                    <textarea id="q-hi" rows="2" placeholder="प्रश्न (हिन्दी में) *" class="p-2.5 rounded-lg border border-slate-300 text-sm"></textarea>
-                    <textarea id="q-en" rows="2" placeholder="Question (in English)" class="p-2.5 rounded-lg border border-slate-300 text-sm"></textarea>
-                </div>
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
-                    <input type="text" id="opt-a-hi" placeholder="Option A (HI) *" class="p-2 rounded-lg border border-slate-300 text-xs">
-                    <input type="text" id="opt-b-hi" placeholder="Option B (HI) *" class="p-2 rounded-lg border border-slate-300 text-xs">
-                    <input type="text" id="opt-c-hi" placeholder="Option C (HI) *" class="p-2 rounded-lg border border-slate-300 text-xs">
-                    <input type="text" id="opt-d-hi" placeholder="Option D (HI) *" class="p-2 rounded-lg border border-slate-300 text-xs">
-                </div>
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 items-center">
-                    <div>
-                        <label class="block text-[11px] font-bold text-slate-600 mb-1">Correct Option *</label>
-                        <select id="q-ans" class="w-full p-2 rounded-lg border border-slate-300 text-xs font-bold">
-                            <option value="A">Option A</option>
-                            <option value="B">Option B</option>
-                            <option value="C">Option C</option>
-                            <option value="D">Option D</option>
-                        </select>
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
+                    <div class="lg:col-span-6 flex flex-col">
+                        <label class="block text-[11px] font-bold text-slate-700 mb-1">CSV / कोड पेस्ट करें (Left: CSV Input)</label>
+                        <textarea id="adm-csv-input" rows="8" oninput="renderLiveCSVPreview()" placeholder='यहाँ CSV लाइन्स पेस्ट करें...' class="flex-1 w-full p-3 rounded-lg border border-slate-300 bg-white font-mono text-xs focus:outline-none focus:ring-2 focus:ring-blue-600"></textarea>
                     </div>
-                    <div class="sm:col-span-2">
-                        <label class="block text-[11px] font-bold text-slate-600 mb-1">Explanation / Solution</label>
-                        <input type="text" id="q-exp" placeholder="संक्षिप्त हल या व्याख्या..." class="w-full p-2 rounded-lg border border-slate-300 text-xs">
+                    <div class="lg:col-span-6 flex flex-col">
+                        <div class="flex items-center justify-between mb-1">
+                            <label class="block text-[11px] font-bold text-slate-700">लाइव प्रश्न पूर्वावलोकन (Right: Live Questions Preview)</label>
+                            <span id="live-csv-q-count" class="text-[11px] font-extrabold px-2 py-0.5 rounded bg-blue-100 text-blue-900">0 Questions</span>
+                        </div>
+                        <div id="adm-csv-live-preview" class="flex-1 max-h-60 overflow-y-auto p-3 rounded-lg border border-slate-300 bg-white space-y-2.5 text-xs">
+                            <div class="text-slate-400 italic">बाईं ओर CSV कोड डालते ही यहाँ प्रश्न और विकल्प दिखेंगे...</div>
+                        </div>
                     </div>
-                </div>
-                <button onclick="addSingleQuestionToDraft()" class="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold">
-                    + Draft में प्रश्न जोड़ें
-                </button>
-            </div>
-
-            <div class="space-y-2.5">
-                <div class="flex items-center justify-between">
-                    <h4 class="text-sm font-extrabold text-slate-900">Draft Questions (<span id="draft-q-count">0</span>)</h4>
-                    <button onclick="clearDraftQuestions()" class="text-xs text-rose-600 font-bold hover:underline">Clear All Draft Qs</button>
-                </div>
-                <div id="draft-questions-preview" class="max-h-64 overflow-y-auto border border-slate-200 rounded-xl divide-y divide-slate-100 bg-slate-50"></div>
-            </div>
-
-            <div class="flex justify-end gap-3 pt-2">
-                <button onclick="saveTestSetToCloud()" id="save-set-btn" class="px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm shadow flex items-center gap-2">
-                    <i class="fa-solid fa-cloud-arrow-up"></i> Save & Publish Test Set
-                </button>
-            </div>
-        </div>
-
-        <div id="admin-tab-manage" class="hidden bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-4">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-                <h3 class="text-lg font-extrabold text-slate-900">सभी उपलब्ध टेस्ट सेट (Manage Sets & Backup)</h3>
-                <div class="flex flex-wrap gap-2">
-                    <button onclick="exportAllSetsBackup()" class="px-3.5 py-2 rounded-lg bg-blue-900 hover:bg-blue-800 text-white text-xs font-bold flex items-center gap-1.5">
-                        <i class="fa-solid fa-download"></i> Download All Sets JSON Backup
-                    </button>
-                    <label class="px-3.5 py-2 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-950 text-xs font-extrabold cursor-pointer flex items-center gap-1.5">
-                        <i class="fa-solid fa-upload"></i> Restore Backup JSON
-                        <input type="file" accept=".json,application/json" onchange="importSetsBackupFile(event)" class="hidden">
-                    </label>
                 </div>
             </div>
             <div id="admin-sets-table" class="overflow-x-auto"></div>
@@ -1477,13 +1430,12 @@
                 return `
                     <div class="bg-white rounded-2xl border border-slate-200 shadow-xs hover:shadow-md transition p-4 sm:p-5 flex flex-col justify-between gap-4">
                         <div class="space-y-2.5">
-                            ${isAdminLoggedIn ? `
-                                <div class="flex items-center justify-between bg-amber-50 border border-amber-200 rounded-lg px-2.5 py-1.5">
-                                    <span class="text-[11px] font-extrabold text-amber-900"><i class="fa-solid fa-wrench mr-1"></i> Admin Control:</span>
-                                    <button onclick="openEditSetInAdmin('${setObj.id}')" class="px-2.5 py-1 rounded bg-amber-400 hover:bg-amber-300 text-blue-950 font-extrabold text-[11px] shadow-2xs">
-                                        <i class="fa-solid fa-pen-to-square mr-1"></i> Edit Name / + प्रश्न जोड़ें
-                                    </button>
-                                </div>
+                <div class="flex items-center justify-between">
+                    <h4 class="text-sm font-extrabold text-slate-900">Draft Questions (<span id="draft-q-count">0</span>)</h4>
+                    <button onclick="clearDraftQuestions()" class="text-xs text-rose-600 font-bold hover:underline">Clear All Draft Qs</button>
+                </div>
+                <div id="draft-questions-preview" class="max-h-64 overflow-y-auto border border-slate-200 rounded-xl divide-y divide-slate-100 bg-slate-50"></div>
+            </div>
                             ` : ""}
 
                             <div class="flex items-center justify-between gap-2 flex-wrap">
@@ -1603,513 +1555,513 @@
 
             document.getElementById("home-view").classList.add("hidden");
             document.getElementById("student-panel-view").classList.add("hidden");
-            document.getElementById("result-view").classList.add("hidden");
-            document.getElementById("admin-view").classList.add("hidden");
-            document.getElementById("main-navbar").classList.add("hidden");
-            document.getElementById("exam-view").classList.remove("hidden");
-
-            document.getElementById("exam-test-title").textContent = setObj.title;
-            document.getElementById("exam-candidate-name").textContent = currentStudent.name;
-            document.getElementById("palette-student-name").textContent = currentStudent.name;
-            document.getElementById("palette-student-mobile").textContent = currentStudent.mobile;
-            document.getElementById("q-marks-pos").textContent = `Right Marks: +${setObj.posMarks}`;
-            document.getElementById("q-marks-neg").textContent = `Negative Marks: -${setObj.negMarks}`;
-
-            renderQuestion(0);
-            renderPalette();
-            startTimer();
-        }
-
-        function startTimer() {
-            if (examTimerInterval) clearInterval(examTimerInterval);
-            updateTimerDisplay();
-            examTimerInterval = setInterval(() => {
-                if (!examState) return;
-                examState.secondsLeft--;
-                updateTimerDisplay();
-                if (examState.secondsLeft <= 0) {
-                    clearInterval(examTimerInterval);
-                    showToast("समय समाप्त हो गया है! आपका टेस्ट स्वतः सबमिट किया जा रहा है।", "warning");
-                    finishAndScoreExam();
+        function parseCSVRow(line) {
+            const cells = [];
+            let current = "";
+            let inQuotes = false;
+            for (let i = 0; i < line.length; i++) {
+                const ch = line[i];
+                if (ch === '"') {
+                    if (inQuotes && line[i + 1] === '"') {
+                        current += '"';
+                        i++;
+                    } else {
+                        inQuotes = !inQuotes;
+                    }
+                } else if (ch === "," && !inQuotes) {
+                    cells.push(current.trim());
+                    current = "";
+                } else {
+                    current += ch;
                 }
-            }, 1000);
+            }
+            cells.push(current.trim());
+            return cells;
         }
 
-        function updateTimerDisplay() {
-            const sec = Math.max(0, examState.secondsLeft);
-            const hrs = Math.floor(sec / 3600);
-            const mins = Math.floor((sec % 3600) / 60);
-            const remSec = sec % 60;
-            const formatted = hrs > 0
-                ? `${String(hrs).padStart(2, "0")}:${String(mins).padStart(2, "0")}:${String(remSec).padStart(2, "0")}`
-                : `${String(mins).padStart(2, "0")}:${String(remSec).padStart(2, "0")}`;
-            document.getElementById("exam-timer").textContent = formatted;
+        function convertRowToQuestion(cells) {
+            if (!cells || cells.length < 6) return null;
+            const clean = cells.map(c => (c || "").replace(/^"|"$/g, "").trim());
+            let qHi = clean[0] || "";
+            let qEn = clean[1] || "";
+
+            let opts = [];
+            let ans = "A";
+            let exp = "";
+
+            if (clean.length >= 11) {
+                opts = [
+                    { hi: clean[2] || "", en: clean[3] || "" },
+                    { hi: clean[4] || "", en: clean[5] || "" },
+                    { hi: clean[6] || "", en: clean[7] || "" },
+                    { hi: clean[8] || "", en: clean[9] || "" }
+                ];
+                ans = (clean[10] || "A").toUpperCase();
+                exp = clean[11] || "";
+            } else {
+                const rest = clean.slice(1).filter(Boolean);
+                const possibleAns = (rest[rest.length - 2] || "").toUpperCase();
+                if (["A", "B", "C", "D"].includes(possibleAns)) {
+                    ans = possibleAns;
+                    exp = rest[rest.length - 1] || "";
+                    const optSlice = rest.slice(0, rest.length - 2);
+                    for (let i = 0; i < 4; i++) {
+                        opts.push({ hi: optSlice[i] || "", en: optSlice[i] || "" });
+                    }
+                } else {
+                    for (let i = 0; i < 4; i++) {
+                        opts.push({ hi: rest[i] || "", en: rest[i] || "" });
+                    }
+                    ans = (rest[4] || "A").toUpperCase();
+                    exp = rest[5] || "";
+                }
+            }
+
+            if (!["A", "B", "C", "D"].includes(ans)) ans = "A";
+            if (!qHi && !qEn) return null;
+            return { q_hi: qHi, q_en: qEn, options: opts, ans, exp };
         }
 
-        function changeExamLanguage(newLang) {
-            if (!examState) return;
-            examState.lang = newLang;
-            renderQuestion(examState.currentIndex);
+        function parseCSVBlockToQuestions(rawText) {
+            const lines = (rawText || "")
+                .split(/\r?\n/)
+                .map(l => l.trim())
+                .filter(l => l && !/^Question_HI\s*,/i.test(l));
+            const list = [];
+            for (const line of lines) {
+                const cells = parseCSVRow(line);
+                const q = convertRowToQuestion(cells);
+                if (q) list.push(q);
+            }
+            return list;
         }
 
-        function formatBilingualText(hi, en, lang) {
-            if (lang === "HI") return hi || en || "";
-            if (lang === "EN") return en || hi || "";
-            if (hi && en && hi.trim() !== en.trim()) return `${hi}\n${en}`;
-            return hi || en || "";
-        }
+        function renderLiveCSVPreview() {
+            const raw = document.getElementById("adm-csv-input")?.value || "";
+            const previewBox = document.getElementById("adm-csv-live-preview");
+            const countBadge = document.getElementById("live-csv-q-count");
+            if (!previewBox) return;
 
-        function renderQuestion(index) {
-            if (!examState) return;
-            const q = examState.setObj.questions[index];
-            examState.currentIndex = index;
-            examState.visited[index] = true;
+            if (!raw.trim()) {
+                if (countBadge) countBadge.textContent = "0 Questions";
+                previewBox.innerHTML = `<div class="text-slate-400 italic">बाईं ओर CSV कोड डालते ही यहाँ प्रश्न और विकल्प दिखेंगे...</div>`;
+                return;
+            }
 
-            document.getElementById("q-type-badge").textContent = `Question No. ${index + 1} of ${examState.setObj.questions.length} • Single Choice`;
-            document.getElementById("question-text-box").textContent = formatBilingualText(q.q_hi, q.q_en, examState.lang);
+            const parsedQs = parseCSVBlockToQuestions(raw);
+            if (countBadge) countBadge.textContent = `${parsedQs.length} Questions`;
+
+            if (!parsedQs.length) {
+                previewBox.innerHTML = `<div class="text-amber-700 font-semibold">लाइन्स पार्स हो रही हैं—कृपया सही CSV फ़ॉर्मेट जांचें।</div>`;
+                return;
+            }
 
             const letters = ["A", "B", "C", "D"];
-            const chosen = examState.answers[index];
-            const optsBox = document.getElementById("question-options-box");
-
-            optsBox.innerHTML = q.options.map((opt, idx) => {
-                const letter = letters[idx];
-                const isSelected = chosen === letter;
-                const labelText = formatBilingualText(opt.hi, opt.en, examState.lang);
-                return `
-                    <div onclick="selectOption('${letter}')" class="cursor-pointer flex items-start gap-3 p-3.5 rounded-xl border transition ${isSelected ? 'border-blue-700 bg-blue-50/90 ring-1 ring-blue-700' : 'border-slate-200 hover:border-blue-300 hover:bg-slate-50'}">
-                        <span class="w-7 h-7 rounded-full flex items-center justify-center text-xs font-extrabold shrink-0 ${isSelected ? 'bg-blue-800 text-white' : 'bg-slate-100 text-slate-700 border border-slate-300'}">${letter}</span>
-                        <span class="text-xs sm:text-sm font-medium text-slate-800 leading-relaxed whitespace-pre-line">${labelText}</span>
+            previewBox.innerHTML = parsedQs.map((q, idx) => `
+                <div class="p-2.5 rounded-lg border border-slate-200 bg-slate-50 space-y-1">
+                    <div class="font-bold text-slate-900">Q${idx + 1}. ${formatBilingualText(q.q_hi, q.q_en, "BOTH")}</div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-1 text-[11px] text-slate-700">
+                        ${q.options.map((o, i) => `<div class="${letters[i] === q.ans ? 'text-emerald-700 font-extrabold' : ''}">(${letters[i]}) ${formatBilingualText(o.hi, o.en, "BOTH")}</div>`).join("")}
                     </div>
-                `;
-            }).join("");
-
-            renderPalette();
+                    <div class="text-[10px] font-bold text-blue-900">Ans: ${q.ans}${q.exp ? ` • ${q.exp}` : ""}</div>
+                </div>
+            `).join("");
         }
 
-        function selectOption(letter) {
-            if (!examState) return;
-            examState.answers[examState.currentIndex] = letter;
-            renderQuestion(examState.currentIndex);
+        function fillSampleCSV() {
+            const sample = `"भारत में 'संविधान दिवस' प्रतिवर्ष किस तिथि को मनाया जाता है?","On which date is 'Constitution Day' observed annually in India?",26 नवंबर,November 26,26 जनवरी,January 26,15 अगस्त,August 15,30 जनवरी,January 30,A,"26 नवंबर 1949 को संविधान अंगीकृत होने की स्मृति में प्रतिवर्ष 26 नवंबर को संविधान दिवस मनाया जाता है।"`;
+            document.getElementById("adm-csv-input").value = sample;
+            renderLiveCSVPreview();
         }
 
-        function clearResponse() {
-            if (!examState) return;
-            examState.answers[examState.currentIndex] = null;
-            renderQuestion(examState.currentIndex);
+        function importCSVToDraft() {
+            const raw = document.getElementById("adm-csv-input").value;
+            const addedList = parseCSVBlockToQuestions(raw);
+            if (!addedList.length) {
+                return showToast("कोई मान्य CSV प्रश्न नहीं मिला। कृपया फ़ॉर्मेट जांचें।", "error");
+            }
+            draftQuestions.push(...addedList);
+            renderDraftQuestionsPreview();
+            showToast(`${addedList.length} प्रश्न Draft में जुड़ गए हैं!`, "success");
         }
 
-        function markForReviewAndNext() {
-            if (!examState) return;
-            examState.marked[examState.currentIndex] = true;
-            goToQuestion(examState.currentIndex + 1);
-        }
+        function addSingleQuestionToDraft() {
+            const qHi = document.getElementById("q-hi").value.trim();
+            const qEn = document.getElementById("q-en").value.trim();
+            const aHi = document.getElementById("opt-a-hi").value.trim();
+            const bHi = document.getElementById("opt-b-hi").value.trim();
+            const cHi = document.getElementById("opt-c-hi").value.trim();
+            const dHi = document.getElementById("opt-d-hi").value.trim();
+            const ans = document.getElementById("q-ans").value;
+            const exp = document.getElementById("q-exp").value.trim();
 
-        function saveAndNext() {
-            if (!examState) return;
-            goToQuestion(examState.currentIndex + 1);
-        }
+            if (!qHi && !qEn) return showToast("कृपया प्रश्न लिखें।", "error");
+            if (!aHi || !bHi || !cHi || !dHi) return showToast("कृपया चारों विकल्प (A, B, C, D) भरें।", "error");
 
-        function prevQuestion() {
-            if (!examState) return;
-            goToQuestion(examState.currentIndex - 1);
-        }
-
-        function goToQuestion(targetIdx) {
-            const total = examState.setObj.questions.length;
-            if (targetIdx < 0) targetIdx = 0;
-            if (targetIdx >= total) targetIdx = total - 1;
-            renderQuestion(targetIdx);
-        }
-
-        function renderPalette() {
-            if (!examState) return;
-            const total = examState.setObj.questions.length;
-            let answeredCnt = 0, notAnsweredCnt = 0, notVisitedCnt = 0, markedCnt = 0;
-
-            const grid = document.getElementById("question-palette-grid");
-            grid.innerHTML = Array.from({ length: total }, (_, idx) => {
-                const hasAns = examState.answers[idx] !== null;
-                const isMarked = examState.marked[idx];
-                const isVisited = examState.visited[idx];
-
-                let cls = "palette-not-visited";
-                if (isMarked && hasAns) {
-                    cls = "palette-marked-answered";
-                    markedCnt++;
-                    answeredCnt++;
-                } else if (isMarked) {
-                    cls = "palette-marked";
-                    markedCnt++;
-                } else if (hasAns) {
-                    cls = "palette-answered";
-                    answeredCnt++;
-                } else if (isVisited) {
-                    cls = "palette-not-answered";
-                    notAnsweredCnt++;
-                } else {
-                    notVisitedCnt++;
-                }
-
-                const activeRing = examState.currentIndex === idx ? "ring-2 ring-amber-400 ring-offset-1" : "";
-                return `<button onclick="goToQuestion(${idx})" class="cbt-palette-btn ${cls} ${activeRing}">${idx + 1}</button>`;
-            }).join("");
-
-            document.getElementById("cnt-answered").textContent = answeredCnt;
-            document.getElementById("cnt-not-answered").textContent = notAnsweredCnt;
-            document.getElementById("cnt-not-visited").textContent = notVisitedCnt;
-            document.getElementById("cnt-marked").textContent = markedCnt;
-        }
-
-        function confirmSubmitExam() {
-            if (!examState) return;
-            const total = examState.setObj.questions.length;
-            const answered = examState.answers.filter(a => a !== null).length;
-            const ok = confirm(`क्या आप निश्चित रूप से यह टेस्ट सबमिट करना चाहते हैं?\n\nकुल प्रश्न: ${total}\nउत्तर दिए गए: ${answered}\nशेष / खाली: ${total - answered}`);
-            if (ok) finishAndScoreExam();
-        }
-
-        async function finishAndScoreExam() {
-            if (!examState) return;
-            if (examTimerInterval) clearInterval(examTimerInterval);
-
-            const { setObj, answers, secondsLeft } = examState;
-            const questions = setObj.questions;
-            const pos = Number(setObj.posMarks) || 1;
-            const neg = Number(setObj.negMarks) || 0;
-
-            let correct = 0, wrong = 0, unattempted = 0;
-            questions.forEach((q, idx) => {
-                const chosen = answers[idx];
-                if (!chosen) unattempted++;
-                else if (chosen === q.ans) correct++;
-                else wrong++;
+            draftQuestions.push({
+                q_hi: qHi,
+                q_en: qEn,
+                options: [
+                    { hi: aHi, en: aHi },
+                    { hi: bHi, en: bHi },
+                    { hi: cHi, en: cHi },
+                    { hi: dHi, en: dHi }
+                ],
+                ans,
+                exp
             });
 
-            const rawScore = (correct * pos) - (wrong * neg);
-            const netScore = Number(rawScore.toFixed(2));
-            const maxMarks = Number((questions.length * pos).toFixed(2));
-            const attemptedTotal = correct + wrong;
-            const accuracy = attemptedTotal > 0 ? Number(((correct / attemptedTotal) * 100).toFixed(1)) : 0;
+            document.getElementById("q-hi").value = "";
+            document.getElementById("q-en").value = "";
+            document.getElementById("opt-a-hi").value = "";
+            document.getElementById("opt-b-hi").value = "";
+            document.getElementById("opt-c-hi").value = "";
+            document.getElementById("opt-d-hi").value = "";
+            document.getElementById("q-exp").value = "";
 
-            const record = {
-                id: "res_" + Date.now(),
-                testId: setObj.id,
-                testTitle: setObj.title,
-                board: setObj.board,
-                subExam: setObj.subExam,
-                studentName: currentStudent.name,
-                studentMobile: currentStudent.mobile,
-                correct,
-                wrong,
-                unattempted,
-                netScore,
-                maxMarks,
-                accuracy,
-                timeTakenSec: Math.max(0, (Number(setObj.durationMin) || 90) * 60 - secondsLeft),
-                submittedAt: new Date().toISOString()
+            renderDraftQuestionsPreview();
+            showToast("प्रश्न Draft में जोड़ा गया!", "success");
+        }
+
+        function renderDraftQuestionsPreview() {
+            document.getElementById("draft-q-count").textContent = draftQuestions.length;
+            const box = document.getElementById("draft-questions-preview");
+            if (!draftQuestions.length) {
+                box.innerHTML = `<div class="p-4 text-center text-xs text-slate-500">अभी Draft में कोई प्रश्न नहीं है। ऊपर CSV से जोड़ें या एक-एक करके प्रश्न जोड़ें।</div>`;
+                return;
+            }
+            box.innerHTML = draftQuestions.map((q, idx) => `
+                <div class="p-3 flex items-start justify-between gap-3 bg-white">
+                    <div class="text-xs space-y-1 min-w-0">
+                        <div class="font-bold text-slate-900">Q${idx + 1}. ${formatBilingualText(q.q_hi, q.q_en, "BOTH")}</div>
+                        <div class="text-slate-600">A: ${q.options[0]?.hi || ""} | B: ${q.options[1]?.hi || ""} | C: ${q.options[2]?.hi || ""} | D: ${q.options[3]?.hi || ""}</div>
+                        <div class="text-[11px] font-bold text-emerald-700">Answer: ${q.ans} ${q.exp ? `• ${q.exp}` : ""}</div>
+                    </div>
+                    <div class="flex items-center gap-1.5 shrink-0">
+                        <button onclick="openEditDraftQuestion(${idx})" class="px-2.5 py-1 rounded bg-amber-100 hover:bg-amber-200 text-amber-950 text-xs font-bold" title="Edit Question">
+                            <i class="fa-solid fa-pen"></i> Edit
+                        </button>
+                        <button onclick="removeDraftQuestion(${idx})" class="text-rose-600 hover:text-rose-800 text-xs font-bold px-2 py-1" title="Remove">
+                            <i class="fa-solid fa-trash"></i>
+                        </button>
+                    </div>
+                </div>
+            `).join("");
+        }
+
+        function openEditDraftQuestion(idx) {
+            const q = draftQuestions[idx];
+            if (!q) return;
+            editingQuestionIdx = idx;
+            document.getElementById("edit-q-num").textContent = idx + 1;
+            document.getElementById("eq-hi").value = q.q_hi || "";
+            document.getElementById("eq-en").value = q.q_en || "";
+            document.getElementById("eq-oa-hi").value = q.options[0]?.hi || "";
+            document.getElementById("eq-oa-en").value = q.options[0]?.en || "";
+            document.getElementById("eq-ob-hi").value = q.options[1]?.hi || "";
+            document.getElementById("eq-ob-en").value = q.options[1]?.en || "";
+            document.getElementById("eq-oc-hi").value = q.options[2]?.hi || "";
+            document.getElementById("eq-oc-en").value = q.options[2]?.en || "";
+            document.getElementById("eq-od-hi").value = q.options[3]?.hi || "";
+            document.getElementById("eq-od-en").value = q.options[3]?.en || "";
+            document.getElementById("eq-ans").value = (q.ans || "A").toUpperCase();
+            document.getElementById("eq-exp").value = q.exp || "";
+            document.getElementById("edit-question-modal").classList.remove("hidden");
+        }
+
+        function saveEditedDraftQuestion() {
+            if (editingQuestionIdx === null || !draftQuestions[editingQuestionIdx]) return;
+            draftQuestions[editingQuestionIdx] = {
+                q_hi: document.getElementById("eq-hi").value.trim(),
+                q_en: document.getElementById("eq-en").value.trim(),
+                options: [
+                    { hi: document.getElementById("eq-oa-hi").value.trim(), en: document.getElementById("eq-oa-en").value.trim() },
+                    { hi: document.getElementById("eq-ob-hi").value.trim(), en: document.getElementById("eq-ob-en").value.trim() },
+                    { hi: document.getElementById("eq-oc-hi").value.trim(), en: document.getElementById("eq-oc-en").value.trim() },
+                    { hi: document.getElementById("eq-od-hi").value.trim(), en: document.getElementById("eq-od-en").value.trim() }
+                ],
+                ans: (document.getElementById("eq-ans").value || "A").toUpperCase(),
+                exp: document.getElementById("eq-exp").value.trim()
             };
+            editingQuestionIdx = null;
+            closeModal("edit-question-modal");
+            renderDraftQuestionsPreview();
+            showToast("प्रश्न अपडेट हो गया है!", "success");
+        }
 
-            allResults.unshift(record);
-            localStorage.setItem("savitri_test_results", JSON.stringify(allResults));
+        function removeDraftQuestion(idx) {
+            draftQuestions.splice(idx, 1);
+            renderDraftQuestionsPreview();
+        }
+
+        function clearDraftQuestions() {
+            draftQuestions = [];
+            renderDraftQuestionsPreview();
+        }
+
+        function resetCreateForm() {
+            editingSetId = null;
+            document.getElementById("create-form-heading").textContent = "नया टेस्ट सेट बनाएँ (Create New Test Set)";
+            document.getElementById("save-set-btn").innerHTML = `<i class="fa-solid fa-cloud-arrow-up"></i> Save & Publish Test Set`;
+            document.getElementById("adm-title").value = "";
+            document.getElementById("adm-csv-input").value = "";
+            draftQuestions = [];
+            renderLiveCSVPreview();
+            renderDraftQuestionsPreview();
+        }
+
+        function populateAdminFormDropdowns() {
+            const boardSel = document.getElementById("adm-board");
+            boardSel.innerHTML = Object.keys(EXAM_BOARD_CONFIG).map(b => `<option value="${b}">${b}</option>`).join("");
+            boardSel.value = selectedBoard;
+            populateAdminSubExams();
+
+            const typeSel = document.getElementById("adm-settype");
+            typeSel.innerHTML = SET_TYPES.filter(t => t !== "सभी (All)").map(t => `<option value="${t}">${t}</option>`).join("");
+        }
+
+        function populateAdminSubExams() {
+            const board = document.getElementById("adm-board").value;
+            const cfg = EXAM_BOARD_CONFIG[board] || EXAM_BOARD_CONFIG["Railway"];
+            const subSel = document.getElementById("adm-subexam");
+            subSel.innerHTML = cfg.subExams.map(s => `<option value="${s}">${s}</option>`).join("");
+        }
+
+        async function saveTestSetToCloud() {
+            const board = document.getElementById("adm-board").value;
+            const subExam = document.getElementById("adm-subexam").value;
+            const setType = document.getElementById("adm-settype").value;
+            const sourceType = document.getElementById("adm-source-type").value || "NEW";
+            const access = document.getElementById("adm-access").value;
+            const title = document.getElementById("adm-title").value.trim();
+            const durationMin = Number(document.getElementById("adm-duration").value) || 90;
+            const posMarks = Number(document.getElementById("adm-pos").value) || 1;
+            const negMarks = Number(document.getElementById("adm-neg").value);
+
+            if (!title) return showToast("कृपया Test Set Title लिखें।", "error");
+            if (!draftQuestions.length) return showToast("कृपया कम से कम 1 प्रश्न जोड़ें।", "error");
+
+            const setId = editingSetId || ("set_" + Date.now());
+            const setObj = normalizeSetObject({
+                id: setId,
+                board,
+                subExam,
+                setType,
+                sourceType,
+                access,
+                title,
+                durationMin,
+                posMarks,
+                negMarks: isNaN(negMarks) ? 0.33 : negMarks,
+                questions: draftQuestions
+            });
+
+            const idx = testSets.findIndex(s => s.id === setId);
+            if (idx >= 0) testSets[idx] = setObj;
+            else testSets.unshift(setObj);
+
+            testSets = mergeSetLists(testSets, []);
+            localStorage.setItem("savitri_test_sets", JSON.stringify(testSets));
 
             if (isCloudReady && db) {
                 try {
-                    await withCloudTimeout(db.collection("testResults").doc(record.id).set(record), 3000);
+                    await withCloudTimeout(db.collection("testSets").doc(setId).set(setObj, { merge: true }), 3500);
                 } catch (err) {
                     isCloudReady = false;
                     updateCloudBadge(false);
                 }
             }
 
-            const sameTestResults = allResults.filter(r => r.testId === setObj.id).sort((a, b) => b.netScore - a.netScore);
-            const rankIdx = sameTestResults.findIndex(r => r.id === record.id);
-            const rank = rankIdx >= 0 ? rankIdx + 1 : 1;
-
-            lastResultReport = {
-                record,
-                rank,
-                totalAttempts: sameTestResults.length,
-                questions,
-                userAnswers: [...answers]
-            };
-
-            examState = null;
-            showResultScreen(lastResultReport);
+            updateHeroStats();
+            renderBoardCards();
+            renderSetsGrid();
+            resetCreateForm();
+            showToast(`"${title}" (${setObj.questions.length} प्रश्न) प्रकाशित हो गया!`, "success");
         }
 
-        function showResultScreen(report) {
-            const { record, rank, totalAttempts, questions, userAnswers: uAns } = report;
-
-            document.getElementById("exam-view").classList.add("hidden");
-            document.getElementById("home-view").classList.add("hidden");
-            document.getElementById("student-panel-view").classList.add("hidden");
-            document.getElementById("admin-view").classList.add("hidden");
-            document.getElementById("main-navbar").classList.remove("hidden");
-            document.getElementById("result-view").classList.remove("hidden");
-
-            document.getElementById("res-test-title").textContent = record.testTitle;
-            document.getElementById("res-student-name").textContent = record.studentName;
-            document.getElementById("res-student-mobile").textContent = record.studentMobile;
-            document.getElementById("res-date").textContent = new Date(record.submittedAt).toLocaleString("hi-IN");
-
-            document.getElementById("res-net-score").textContent = record.netScore;
-            document.getElementById("res-max-marks").textContent = `out of ${record.maxMarks}`;
-            document.getElementById("res-rank").textContent = `#${rank}`;
-            document.getElementById("res-total-attempts").textContent = `of ${totalAttempts} attempt${totalAttempts > 1 ? "s" : ""}`;
-            document.getElementById("res-correct").textContent = record.correct;
-            document.getElementById("res-wrong").textContent = record.wrong;
-            document.getElementById("res-skipped").textContent = record.unattempted;
-            document.getElementById("res-accuracy").textContent = `${record.accuracy}%`;
-
-            document.getElementById("wa-target-mobile").value = record.studentMobile || "";
-            renderReviewList("ALL", questions, uAns);
+        function renderAdminSetsTable() {
+            const container = document.getElementById("admin-sets-table");
+            if (!testSets.length) {
+                container.innerHTML = `<div class="text-center py-6 text-xs text-slate-500">कोई सेट नहीं मिला।</div>`;
+                return;
+            }
+            container.innerHTML = `
+                <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                    <thead>
+                        <tr class="bg-slate-100 text-slate-700 border-b border-slate-200">
+                            <th class="p-3 font-bold">Title</th>
+                            <th class="p-3 font-bold">Board / Exam</th>
+                            <th class="p-3 font-bold">Category</th>
+                            <th class="p-3 font-bold">Type</th>
+                            <th class="p-3 font-bold">Qs</th>
+                            <th class="p-3 font-bold">Access</th>
+                            <th class="p-3 font-bold text-right">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100">
+                        ${testSets.map(s => `
+                            <tr class="hover:bg-slate-50">
+                                <td class="p-3 font-bold text-slate-900">${s.title}</td>
+                                <td class="p-3 text-slate-600">${s.board} • ${s.subExam}</td>
+                                <td class="p-3 font-bold text-orange-800">${s.sourceType === "PYQ" ? "PYQ" : "New Mock"}</td>
+                                <td class="p-3 text-slate-600">${s.setType}</td>
+                                <td class="p-3 font-bold">${s.questions ? s.questions.length : 0}</td>
+                                <td class="p-3"><span class="px-2 py-0.5 rounded text-[11px] font-extrabold ${s.access === 'PAID' ? 'bg-amber-100 text-amber-900' : 'bg-emerald-100 text-emerald-800'}">${s.access}</span></td>
+                                <td class="p-3 text-right whitespace-nowrap space-x-1.5">
+                                    <button onclick="openEditSetInAdmin('${s.id}')" class="px-2.5 py-1 rounded bg-blue-100 hover:bg-blue-200 text-blue-900 text-xs font-bold">Edit</button>
+                                    <button onclick="deleteTestSet('${s.id}')" class="px-2.5 py-1 rounded bg-rose-100 hover:bg-rose-200 text-rose-800 text-xs font-bold">Delete</button>
+                                </td>
+                            </tr>
+                        `).join("")}
+                    </tbody>
+                </table>
+            `;
         }
 
-        function filterReview(mode) {
-            if (!lastResultReport) return;
-            renderReviewList(mode, lastResultReport.questions, lastResultReport.userAnswers);
+        async function deleteTestSet(setId) {
+            if (!confirm("क्या आप इस टेस्ट सेट को हटाना चाहते हैं?")) return;
+            testSets = testSets.filter(s => s.id !== setId);
+            localStorage.setItem("savitri_test_sets", JSON.stringify(testSets));
+            if (isCloudReady && db) {
+                try {
+                    await withCloudTimeout(db.collection("testSets").doc(setId).delete(), 3000);
+                } catch (_) {}
+            }
+            updateHeroStats();
+            renderBoardCards();
+            renderSetsGrid();
+            renderAdminSetsTable();
+            showToast("सेट हटा दिया गया।", "info");
         }
 
-        function renderReviewList(mode, questions, uAns) {
-            const letters = ["A", "B", "C", "D"];
-            const container = document.getElementById("review-questions-list");
+        function renderAdminResultsTable() {
+            const q = (document.getElementById("admin-res-search")?.value || "").trim().toLowerCase();
+            const container = document.getElementById("admin-results-table");
 
-            const items = questions.map((q, idx) => {
-                const chosen = uAns[idx];
-                const status = !chosen ? "SKIPPED" : (chosen === q.ans ? "CORRECT" : "WRONG");
-                return { q, idx, chosen, status };
-            }).filter(item => mode === "ALL" || item.status === mode);
+            const filtered = allResults.filter(r =>
+                !q ||
+                (r.studentName || "").toLowerCase().includes(q) ||
+                (r.studentMobile || "").toLowerCase().includes(q) ||
+                (r.testTitle || "").toLowerCase().includes(q)
+            );
 
-            if (!items.length) {
-                container.innerHTML = `<div class="text-center py-6 text-xs text-slate-500 font-semibold">इस श्रेणी में कोई प्रश्न नहीं है।</div>`;
+            if (!filtered.length) {
+                container.innerHTML = `<div class="text-center py-6 text-xs text-slate-500">कोई रिजल्ट नहीं मिला।</div>`;
                 return;
             }
 
-            container.innerHTML = items.map(({ q, idx, chosen, status }) => {
-                const badge = status === "CORRECT"
-                    ? `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-emerald-100 text-emerald-800">Correct</span>`
-                    : status === "WRONG"
-                        ? `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-rose-100 text-rose-800">Wrong</span>`
-                        : `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-slate-200 text-slate-700">Skipped</span>`;
+            container.innerHTML = `
+                <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                    <thead>
+                        <tr class="bg-slate-100 text-slate-700 border-b border-slate-200">
+                            <th class="p-3 font-bold">Student</th>
+                            <th class="p-3 font-bold">Mobile</th>
+                            <th class="p-3 font-bold">Test Set</th>
+                            <th class="p-3 font-bold">Score</th>
+                            <th class="p-3 font-bold">Accuracy</th>
+                            <th class="p-3 font-bold">Date</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100">
+                        ${filtered.map(r => `
+                            <tr class="hover:bg-slate-50">
+                                <td class="p-3 font-bold text-slate-900">${r.studentName}</td>
+                                <td class="p-3 font-mono text-xs">${r.studentMobile}</td>
+                                <td class="p-3 text-slate-700">${r.testTitle}</td>
+                                <td class="p-3 font-extrabold text-blue-900">${r.netScore} / ${r.maxMarks}</td>
+                                <td class="p-3 font-bold text-emerald-700">${r.accuracy}%</td>
+                                <td class="p-3 text-xs text-slate-500">${new Date(r.submittedAt).toLocaleDateString("hi-IN")}</td>
+                            </tr>
+                        `).join("")}
+                    </tbody>
+                </table>
+            `;
+        }
 
+        function openStudentPanel() {
+            document.getElementById("home-view").classList.add("hidden");
+            document.getElementById("exam-view").classList.add("hidden");
+            document.getElementById("result-view").classList.add("hidden");
+            document.getElementById("admin-view").classList.add("hidden");
+            document.getElementById("main-navbar").classList.remove("hidden");
+            document.getElementById("student-panel-view").classList.remove("hidden");
+
+            document.getElementById("sp-name-input").value = currentStudent?.name || "";
+            document.getElementById("sp-mobile-input").value = currentStudent?.mobile || "";
+            document.getElementById("sp-share-url").value = getStudentShareUrl();
+
+            if (currentStudent?.mobile) {
+                document.getElementById("history-mobile-search").value = currentStudent.mobile;
+            }
+            loadStudentHistory();
+        }
+
+        function saveStudentProfileFromPanel() {
+            const name = document.getElementById("sp-name-input").value.trim();
+            const mobile = document.getElementById("sp-mobile-input").value.trim();
+            if (!name) return showToast("कृपया छात्र का पूरा नाम लिखें।", "error");
+            if (!/^\d{10}$/.test(mobile)) return showToast("कृपया 10 अंकों का सही मोबाइल नंबर लिखें।", "error");
+
+            currentStudent = { name, mobile };
+            localStorage.setItem("savitri_student", JSON.stringify(currentStudent));
+            document.getElementById("history-mobile-search").value = mobile;
+            updateStudentUI();
+            loadStudentHistory();
+            showToast("Student Profile सेव हो गई है!", "success");
+        }
+
+        function loadStudentHistory() {
+            const mobile = document.getElementById("history-mobile-search").value.trim();
+            const listEl = document.getElementById("student-history-list");
+
+            const matches = mobile
+                ? allResults.filter(r => r.studentMobile === mobile)
+                : allResults.slice(0, 15);
+
+            if (!matches.length) {
+                listEl.innerHTML = `<div class="text-center py-6 text-xs text-slate-500">इस नंबर के लिए कोई टेस्ट रिकॉर्ड नहीं मिला।</div>`;
+                return;
+            }
+
+            listEl.innerHTML = matches.map(r => {
+                const sameTest = allResults.filter(x => x.testId === r.testId).sort((a, b) => b.netScore - a.netScore);
+                const rank = sameTest.findIndex(x => x.id === r.id) + 1;
                 return `
-                    <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/60 space-y-2.5">
-                        <div class="flex items-start justify-between gap-2">
-                            <div class="font-bold text-xs sm:text-sm text-slate-900 whitespace-pre-line">Q${idx + 1}. ${formatBilingualText(q.q_hi, q.q_en, "BOTH")}</div>
-                            ${badge}
+                    <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50 flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                            <div class="font-bold text-xs sm:text-sm text-slate-900">${r.testTitle}</div>
+                            <div class="text-[11px] text-slate-500">${r.studentName} • ${new Date(r.submittedAt).toLocaleString("hi-IN")}</div>
                         </div>
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
-                            ${q.options.map((opt, oIdx) => {
-                                const l = letters[oIdx];
-                                const isRight = l === q.ans;
-                                const isUserPick = l === chosen;
-                                let rowCls = "bg-white border-slate-200 text-slate-700";
-                                if (isRight) rowCls = "bg-emerald-50 border-emerald-400 text-emerald-950 font-bold";
-                                else if (isUserPick) rowCls = "bg-rose-50 border-rose-400 text-rose-950 font-bold";
-                                return `<div class="p-2 rounded-lg border ${rowCls}"><strong>(${l})</strong> ${formatBilingualText(opt.hi, opt.en, "BOTH")}</div>`;
-                            }).join("")}
-                        </div>
-                        <div class="text-xs text-slate-700 bg-white p-2.5 rounded-lg border border-slate-200">
-                            <strong>Correct Answer:</strong> <span class="text-emerald-700 font-extrabold">${q.ans}</span>
-                            ${chosen ? ` • <strong>Your Answer:</strong> <span class="${chosen === q.ans ? 'text-emerald-700' : 'text-rose-700'} font-extrabold">${chosen}</span>` : ""}
-                            ${q.exp ? `<div class="mt-1 text-slate-600"><strong>Solution:</strong> ${q.exp}</div>` : ""}
+                        <div class="text-right">
+                            <div class="text-sm font-extrabold text-blue-900">Score: ${r.netScore}/${r.maxMarks}</div>
+                            <div class="text-[11px] font-bold text-amber-700">Rank #${rank} • Acc: ${r.accuracy}%</div>
                         </div>
                     </div>
                 `;
             }).join("");
         }
 
-        function buildWhatsAppQuestionPaperText() {
-            if (!lastResultReport) return "";
-            const { record, rank, totalAttempts, questions, userAnswers: uAns } = lastResultReport;
-            const letters = ["A", "B", "C", "D"];
-
-            let fullText = `*SAVITRI DIGITAL LIBRARY — CBT RESULT & QUESTION PAPER*\n`;
-            fullText += `📌 *Test:* ${record.testTitle}\n`;
-            fullText += `👤 *Student:* ${record.studentName} (${record.studentMobile})\n`;
-            fullText += `🏆 *Score:* ${record.netScore} / ${record.maxMarks} | *Rank:* #${rank} of ${totalAttempts}\n`;
-            fullText += `✅ Correct: ${record.correct} | ❌ Wrong: ${record.wrong} | ⚪ Skipped: ${record.unattempted} | 🎯 Accuracy: ${record.accuracy}%\n`;
-            fullText += `----------------------------------------\n`;
-            fullText += `*ALL QUESTIONS, YOUR ANSWERS & SOLUTIONS:*\n`;
-
-            for (let i = 0; i < questions.length; i++) {
-                const q = questions[i];
-                const chosen = uAns[i];
-                const statusIcon = !chosen ? "⚪ Skipped" : (chosen === q.ans ? "✅ Correct" : "❌ Wrong");
-                const qTitle = q.q_hi || q.q_en;
-                const optsLine = q.options.map((o, idx) => `(${letters[idx]}) ${o.hi || o.en}`).join("  ");
-
-                fullText += `\n*Q${i + 1}.* ${qTitle}\n`;
-                fullText += `${optsLine}\n`;
-                fullText += `Your Ans: *${chosen || "None"}* (${statusIcon}) | *Correct Ans: ${q.ans}*\n`;
-                if (q.exp) fullText += `💡 _${q.exp}_\n`;
+        function openPassModal() {
+            const box = document.getElementById("pass-status-box");
+            if (hasActivePass) {
+                box.innerHTML = `<span class="text-emerald-700 font-extrabold"><i class="fa-solid fa-circle-check mr-1"></i> आपका CBT Pass सक्रिय (Active) है। सभी Paid सेट अनलॉक हैं।</span>`;
+            } else {
+                box.innerHTML = `<span class="text-slate-700 font-semibold">Paid सेट अनलॉक करने के लिए Pass Code दर्ज करें। (Demo Code: <strong class="font-mono text-blue-900">SAVITRI2026</strong>)</span>`;
             }
-
-            return fullText;
+            document.getElementById("pass-modal").classList.remove("hidden");
         }
 
-        function buildCompactWhatsAppSummary() {
-            if (!lastResultReport) return "SAVITRI DIGITAL LIBRARY CBT Result";
-            const { record, rank, totalAttempts, questions } = lastResultReport;
-            return (
-                `*SAVITRI DIGITAL LIBRARY — CBT RESULT*\n` +
-                `📌 *Test:* ${record.testTitle} (${questions.length} Qs)\n` +
-                `👤 *Student:* ${record.studentName} (${record.studentMobile})\n` +
-                `🏆 *Score:* ${record.netScore} / ${record.maxMarks} | *Rank:* #${rank} of ${totalAttempts}\n` +
-                `✅ Correct: ${record.correct} | ❌ Wrong: ${record.wrong} | ⚪ Skipped: ${record.unattempted} | 🎯 Accuracy: ${record.accuracy}%\n\n` +
-                `📋 *Pura Question Paper + Solutions clipboard par copy kar diya gaya hai — neeche Paste karke bhej dein!*`
-            );
-        }
-
-        function sendFullPaperOnWhatsApp() {
-            const mobile = document.getElementById("wa-target-mobile").value.trim();
-            if (!/^\d{10}$/.test(mobile)) {
-                return showToast("कृपया 10 अंकों का सही WhatsApp नंबर दर्ज करें।", "error");
-            }
-
-            const fullText = buildWhatsAppQuestionPaperText();
-            if (fullText) copyTextToClipboard(fullText, false);
-
-            const summaryText = buildCompactWhatsAppSummary();
-            const waUrl = `https://wa.me/91${mobile}?text=${encodeURIComponent(summaryText)}`;
-            window.open(waUrl, "_blank");
-
-            showToast("WhatsApp खुल गया है! पूरा प्रश्न-पत्र Clipboard पर Copy हो गया है — chat में Paste करें।", "success");
-        }
-
-        function copyFullPaperText() {
-            const fullText = buildWhatsAppQuestionPaperText();
-            copyTextToClipboard(fullText, true);
-        }
-
-        function copyTextToClipboard(text, showMsg = true) {
-            const ta = document.createElement("textarea");
-            ta.value = text;
-            ta.style.position = "fixed";
-            ta.style.opacity = "0";
-            document.body.appendChild(ta);
-            ta.select();
-            try {
-                document.execCommand("copy");
-                if (showMsg) showToast("पूरा प्रश्न-पत्र व उत्तर कुंजी Copy हो गया है! WhatsApp में Paste करें।", "success");
-            } catch (e) {
-                if (showMsg) showToast("कॉपी करने में समस्या आई।", "error");
-            }
-            document.body.removeChild(ta);
-        }
-
-        function openAdminLoginModal() {
-            isAdminEntryUnlocked = true;
-            updateAdminUI();
-            if (isAdminLoggedIn) {
-                openAdminDashboard();
-                return;
-            }
-            document.getElementById("admin-login-modal").classList.remove("hidden");
-        }
-
-        function verifyAdminLogin() {
-            const id = document.getElementById("adm-id-input").value.trim();
-            const pass = document.getElementById("adm-pass-input").value.trim();
-            if (id === ADMIN_CREDENTIALS.id && pass === ADMIN_CREDENTIALS.pass) {
-                isAdminLoggedIn = true;
-                isAdminEntryUnlocked = true;
-                sessionStorage.setItem("savitri_admin_auth", "true");
-                closeModal("admin-login-modal");
-                updateAdminUI();
+        function activatePassCode() {
+            const code = document.getElementById("pass-code-input").value.trim().toUpperCase();
+            if (VALID_PASS_CODES.includes(code)) {
+                hasActivePass = true;
+                localStorage.setItem("savitri_pass_active", "true");
+                closeModal("pass-modal");
                 renderSetsGrid();
-                showToast("Admin Login सफल!", "success");
-                openAdminDashboard();
+                showToast("CBT Pass सक्रिय हो गया है!", "success");
             } else {
-                showToast("गलत Admin ID या Password!", "error");
+                showToast("अमान्य Pass Code! (Demo: SAVITRI2026)", "error");
             }
-        }
-
-        function logoutAdmin() {
-            isAdminLoggedIn = false;
-            sessionStorage.removeItem("savitri_admin_auth");
-            updateAdminUI();
-            renderSetsGrid();
-            goHome();
-            showToast("Admin Mode बंद कर दिया गया।", "info");
-        }
-
-        function updateAdminUI() {
-            const banner = document.getElementById("admin-active-banner");
-            const navBtn = document.getElementById("admin-nav-btn");
-            const navLabel = document.getElementById("admin-nav-label");
-
-            if (isAdminLoggedIn || isAdminEntryUnlocked) {
-                navBtn.classList.remove("hidden");
-            } else {
-                navBtn.classList.add("hidden");
-            }
-
-            if (isAdminLoggedIn) {
-                banner.classList.remove("hidden");
-                navLabel.textContent = "Admin Dashboard";
-            } else {
-                banner.classList.add("hidden");
-                navLabel.textContent = "Admin Panel";
-            }
-        }
-
-        function openAdminDashboard() {
-            if (!isAdminLoggedIn) return openAdminLoginModal();
-            document.getElementById("home-view").classList.add("hidden");
-            document.getElementById("student-panel-view").classList.add("hidden");
-            document.getElementById("result-view").classList.add("hidden");
-            document.getElementById("exam-view").classList.add("hidden");
-            document.getElementById("main-navbar").classList.remove("hidden");
-            document.getElementById("admin-view").classList.remove("hidden");
-
-            populateAdminFormDropdowns();
-            renderDraftQuestionsPreview();
-            switchAdminTab("create");
-        }
-
-        function openEditSetInAdmin(setId) {
-            if (!isAdminLoggedIn) return openAdminLoginModal();
-            const target = testSets.find(s => s.id === setId);
-            if (!target) return;
-
-            openAdminDashboard();
-            editingSetId = target.id;
-            document.getElementById("create-form-heading").textContent = `सेट एडिट करें: ${target.title}`;
-            document.getElementById("save-set-btn").innerHTML = `<i class="fa-solid fa-floppy-disk"></i> Update Test Set`;
-
-            document.getElementById("adm-board").value = target.board || "Railway";
-            populateAdminSubExams();
-            document.getElementById("adm-subexam").value = target.subExam || "RRB NTPC";
-            document.getElementById("adm-settype").value = target.setType || "Full Set";
-            document.getElementById("adm-source-type").value = target.sourceType || "NEW";
-            document.getElementById("adm-access").value = target.access || "FREE";
-            document.getElementById("adm-title").value = target.title || "";
-            document.getElementById("adm-duration").value = target.durationMin || 90;
-            document.getElementById("adm-pos").value = target.posMarks || 1;
-            document.getElementById("adm-neg").value = target.negMarks ?? 0.33;
-
-            draftQuestions = JSON.parse(JSON.stringify(target.questions || []));
-            renderDraftQuestionsPreview();
-            showToast(`"${target.title}" एडिट मोड में लोड हो गया है।`, "info");
-        }
-
-        function switchAdminTab(tab) {
-            ["create", "allsets", "manage", "results", "security"].forEach(t => {
-                document.getElementById(`admin-tab-${t}`).classList.toggle("hidden", t !== tab);
-                const btn = document.getElementById(`tab-btn-${t}`);
-                if (t === tab) {
-                    btn.className = "px-4 py-2 rounded-xl bg-amber-400 text-blue-950 font-extrabold text-xs sm:text-sm";
-                } else {
-                    btn.className = "px-4 py-2 rounded-xl bg-blue-800 hover:bg-blue-700 text-white font-bold text-xs sm:text-sm";
-                }
-            });
-
-            if (tab === "allsets") renderAdminAllSetsGrid();
-            if (tab === "manage") renderAdminSetsTable();
-            if (tab === "results") renderAdminResultsTable();
-            if (tab === "security") populateSecurityForm();
         }
 
         function renderAdminAllSetsGrid() {
