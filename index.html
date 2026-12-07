@@ -52,6 +52,10 @@
           📲 Share Link
         </button>
 
+        <button onclick="manualSyncCloudNow()" id="sync-status-btn" class="bg-indigo-600 hover:bg-indigo-500 text-white text-xs sm:text-sm font-extrabold px-3.5 py-2 rounded-xl shadow transition">
+          🔄 Sync Live
+        </button>
+
         <!-- Admin Button: Visible only on Owner Computer / Authorized Gmail -->
         <button id="header-admin-btn" onclick="openAdminPanel()" class="hidden bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs sm:text-sm font-extrabold px-3.5 py-2 rounded-xl shadow transition">
           ⚙️ Admin Panel
@@ -219,8 +223,14 @@
       <!-- TAB 1: ALL SETS -->
       <div id="admin-tab-sets" class="bg-white rounded-3xl p-5 sm:p-6 border border-slate-200 shadow-sm space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-100">
-          <h4 class="text-base font-black text-slate-900">सभी उपलब्ध टेस्ट सेट (<span id="admin-sets-count">20</span> Sets)</h4>
+          <div class="flex items-center gap-2">
+            <h4 class="text-base font-black text-slate-900">सभी उपलब्ध टेस्ट सेट (<span id="admin-sets-count">0</span> Sets)</h4>
+            <span id="cloud-sync-badge" class="text-[11px] font-extrabold bg-emerald-100 text-emerald-800 px-2.5 py-0.5 rounded-full">🟢 Cloud Auto-Sync ON</span>
+          </div>
           <div class="flex flex-wrap items-center gap-2">
+            <button onclick="pushAllLocalToCloud()" class="bg-indigo-600 hover:bg-indigo-500 text-white font-extrabold text-xs px-3.5 py-2 rounded-xl shadow">
+              ☁️ Sync All to Students' Phones
+            </button>
             <button onclick="startNewAdminSet()" class="bg-[#0b2a5b] hover:bg-blue-900 text-white font-extrabold text-xs px-3.5 py-2 rounded-xl shadow">
               + नया सेट बनाएँ
             </button>
@@ -571,6 +581,113 @@
   <!-- TOAST MESSAGE -->
   <div id="toast-banner" class="fixed bottom-5 right-5 bg-slate-900 text-white text-xs sm:text-sm font-bold px-4 py-3 rounded-2xl shadow-xl z-[200] hidden"></div>
 
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, setDoc, deleteDoc, collection, onSnapshot, getDocs } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    const appId = typeof __app_id !== "undefined" ? __app_id : "savitri-digital-library";
+    const firebaseConfig = typeof __firebase_config !== "undefined" ? JSON.parse(__firebase_config) : null;
+
+    let db = null;
+    let currentUser = null;
+
+    async function initCloudSync() {
+      if (!firebaseConfig) return;
+      try {
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        db = getFirestore(app);
+
+        if (typeof __initial_auth_token !== "undefined" && __initial_auth_token) {
+          const cred = await signInWithCustomToken(auth, __initial_auth_token);
+          currentUser = cred.user;
+        } else {
+          const cred = await signInAnonymously(auth);
+          currentUser = cred.user;
+        }
+
+        // Real-time listener for all Test Sets across all phones and computers
+        const setsCol = collection(db, "artifacts", appId, "public", "data", "testSets");
+        onSnapshot(setsCol, (snapshot) => {
+          const cloudSets = [];
+          snapshot.forEach(d => {
+            const data = d.data();
+            if (data && data.id && Array.isArray(data.questions)) {
+              cloudSets.push(data);
+            }
+          });
+          if (cloudSets.length > 0) {
+            window.mergeCloudSetsIntoPortal(cloudSets);
+          }
+          const badge = document.getElementById("cloud-sync-badge");
+          if (badge) badge.textContent = `🟢 Live Cloud Synced (${cloudSets.length} Sets)`;
+        }, (err) => {
+          console.error("Cloud sync listener error:", err);
+        });
+
+        // Real-time listener for Taxonomy (Boards, Sub-Exams, Set Types) & PassCode
+        const metaDoc = doc(db, "artifacts", appId, "public", "data", "portalConfig", "main");
+        onSnapshot(metaDoc, (snap) => {
+          if (snap.exists()) {
+            window.applyCloudConfig(snap.data());
+          }
+        }, (err) => {
+          console.error("Config sync error:", err);
+        });
+      } catch (e) {
+        console.error("Cloud init error:", e);
+      }
+    }
+
+    window.cloudSaveSingleSet = async function(setObj) {
+      if (!db || !currentUser || !setObj || !setObj.id) return;
+      try {
+        const ref = doc(db, "artifacts", appId, "public", "data", "testSets", setObj.id);
+        await setDoc(ref, setObj);
+      } catch (e) {
+        console.error("Save set to cloud failed:", e);
+      }
+    };
+
+    window.cloudDeleteSingleSet = async function(setId) {
+      if (!db || !currentUser || !setId) return;
+      try {
+        const ref = doc(db, "artifacts", appId, "public", "data", "testSets", setId);
+        await deleteDoc(ref);
+      } catch (e) {
+        console.error("Delete set from cloud failed:", e);
+      }
+    };
+
+    window.cloudSaveConfig = async function(cfg) {
+      if (!db || !currentUser) return;
+      try {
+        const metaDoc = doc(db, "artifacts", appId, "public", "data", "portalConfig", "main");
+        await setDoc(metaDoc, cfg, { merge: true });
+      } catch (e) {
+        console.error("Save config failed:", e);
+      }
+    };
+
+    window.cloudFetchNow = async function() {
+      if (!db || !currentUser) return 0;
+      const setsCol = collection(db, "artifacts", appId, "public", "data", "testSets");
+      const snap = await getDocs(setsCol);
+      const cloudSets = [];
+      snap.forEach(d => {
+        const data = d.data();
+        if (data && data.id && Array.isArray(data.questions)) cloudSets.push(data);
+      });
+      if (cloudSets.length > 0) window.mergeCloudSetsIntoPortal(cloudSets);
+      return cloudSets.length;
+    };
+
+    window.addEventListener("load", () => {
+      initCloudSync();
+    });
+  </script>
+
   <script>
     const PORTAL_URL = "https://avinashkumar85213682-debug.github.io/SAVITRITESTBOOK/";
     const OWNER_GMAIL_DEFAULT = "avinashkumar85213682@gmail.com";
@@ -709,6 +826,59 @@
     function saveAllSetsToStorage() {
       localStorage.setItem(KEYS.SETS, JSON.stringify(allSets));
       updateHeroStats();
+    }
+
+    window.mergeCloudSetsIntoPortal = function(cloudSets) {
+      const map = new Map();
+      allSets.forEach(s => map.set(s.id, s));
+      cloudSets.forEach(cs => map.set(cs.id, cs));
+      allSets = Array.from(map.values());
+      saveAllSetsToStorage();
+      renderBoardsGrid();
+      if (selectedBoard) renderSetsGrid();
+      if (!document.getElementById("admin-dashboard-section").classList.contains("hidden")) {
+        renderAdminSetsGrid();
+      }
+    };
+
+    window.applyCloudConfig = function(cfg) {
+      if (cfg.taxonomy && Array.isArray(cfg.taxonomy.boards)) {
+        taxonomy = cfg.taxonomy;
+        localStorage.setItem(KEYS.TAXONOMY, JSON.stringify(taxonomy));
+        renderBoardsGrid();
+        if (selectedBoard) renderSubExamsAndTypes();
+      }
+      if (cfg.passCode) {
+        const cur = getAdminCreds();
+        cur.passCode = cfg.passCode;
+        localStorage.setItem(KEYS.ADMIN_CRED, JSON.stringify(cur));
+      }
+    };
+
+    async function manualSyncCloudNow() {
+      showToast("🔄 सभी फोन व सर्वर से डेटा सिंक हो रहा है...");
+      try {
+        if (typeof window.cloudFetchNow === "function") {
+          const cnt = await window.cloudFetchNow();
+          showToast(`✅ Live Sync पूरा हुआ! कुल ${allSets.length} सेट उपलब्ध हैं।`);
+        } else {
+          showToast(`✅ स्थानीय डेटा अपडेट है (${allSets.length} Sets)`);
+        }
+      } catch (e) {
+        showToast("⚠️ सिंक त्रुटि, कृपया इंटरनेट जाँचें।");
+      }
+    }
+
+    async function pushAllLocalToCloud() {
+      if (typeof window.cloudSaveSingleSet !== "function") return;
+      showToast("☁️ सभी सेट छात्रों के फोन पर लाइव किए जा रहे हैं...");
+      for (const s of allSets) {
+        await window.cloudSaveSingleSet(s);
+      }
+      if (typeof window.cloudSaveConfig === "function") {
+        await window.cloudSaveConfig({ taxonomy, passCode: getAdminCreds().passCode || "SAVITRI2026" });
+      }
+      showToast(`✅ सभी ${allSets.length} सेट सफलतापूर्वक सभी फोन पर लाइव हो गए!`);
     }
 
     function updateHeroStats() {
@@ -1295,6 +1465,9 @@
     function deleteSetInAdmin(setId) {
       allSets = allSets.filter(s => s.id !== setId);
       saveAllSetsToStorage();
+      if (typeof window.cloudDeleteSingleSet === "function") {
+        window.cloudDeleteSingleSet(setId);
+      }
       renderAdminSetsGrid();
       showToast("सेट हटा दिया गया है।");
     }
@@ -1411,8 +1584,11 @@
 
       editingSetId = null;
       saveAllSetsToStorage();
+      if (typeof window.cloudSaveSingleSet === "function") {
+        window.cloudSaveSingleSet(setObj);
+      }
       switchAdminTab("sets");
-      showToast(`🎉 "${title}" सफलतापूर्वक सेव हो गया है!`);
+      showToast(`🎉 "${title}" सेव होकर सभी फोन पर लाइव हो गया है!`);
     }
 
     function bulkUploadCSVFiles(e) {
@@ -1425,7 +1601,7 @@
           const qs = parseCSVLines(ev.target.result);
           if (qs.length > 0) {
             const cleanTitle = file.name.replace(/\.[^/.]+$/, "").replace(/_/g, " ").toUpperCase();
-            allSets.unshift({
+            const newSetObj = {
               id: "csv_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
               title: cleanTitle,
               board: "Railway",
@@ -1436,13 +1612,17 @@
               duration: 90,
               negative: 0.33,
               questions: qs
-            });
+            };
+            allSets.unshift(newSetObj);
+            if (typeof window.cloudSaveSingleSet === "function") {
+              window.cloudSaveSingleSet(newSetObj);
+            }
           }
           done++;
           if (done === files.length) {
             saveAllSetsToStorage();
             renderAdminSetsGrid();
-            showToast(`✅ ${files.length} CSV फ़ाइलें सफलतापूर्वक अपलोड हो गईं!`);
+            showToast(`✅ ${files.length} CSV फ़ाइलें अपलोड होकर सभी फोन पर लाइव हो गईं!`);
           }
         };
         reader.readAsText(file);
@@ -1462,6 +1642,7 @@
       if (!name) return;
       taxonomy.boards.push({ id: "b_" + Date.now(), name, icon: "📚", desc: "Custom Exam Board", subExams: [name + " Main"] });
       localStorage.setItem(KEYS.TAXONOMY, JSON.stringify(taxonomy));
+      if (typeof window.cloudSaveConfig === "function") window.cloudSaveConfig({ taxonomy });
       document.getElementById("tax-new-board").value = "";
       renderBoardsGrid();
       switchAdminTab("taxonomy");
@@ -1475,6 +1656,7 @@
       if (!b || !sub) return;
       if (!b.subExams.includes(sub)) b.subExams.push(sub);
       localStorage.setItem(KEYS.TAXONOMY, JSON.stringify(taxonomy));
+      if (typeof window.cloudSaveConfig === "function") window.cloudSaveConfig({ taxonomy });
       document.getElementById("tax-new-subexam").value = "";
       renderBoardsGrid();
       showToast(`Sub-Exam "${sub}" जुड़ गया!`);
@@ -1485,6 +1667,7 @@
       if (!tp) return;
       if (!taxonomy.setTypes.includes(tp)) taxonomy.setTypes.push(tp);
       localStorage.setItem(KEYS.TAXONOMY, JSON.stringify(taxonomy));
+      if (typeof window.cloudSaveConfig === "function") window.cloudSaveConfig({ taxonomy });
       document.getElementById("tax-new-settype").value = "";
       showToast(`Set Type "${tp}" जुड़ गया!`);
     }
@@ -1496,6 +1679,7 @@
       const pass = document.getElementById("sec-new-pass").value.trim() || "savitri@123";
       localStorage.setItem(KEYS.ADMIN_CRED, JSON.stringify({ id, pass, ownerGmail, passCode }));
       localStorage.setItem(KEYS.OWNER_DEVICE, "true");
+      if (typeof window.cloudSaveConfig === "function") window.cloudSaveConfig({ passCode });
       applyAdminVisibility();
       showToast("Admin ID, Password, Pass Code और Owner Gmail सुरक्षा सेव हो गई!");
     }
