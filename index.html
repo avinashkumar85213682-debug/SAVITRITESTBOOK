@@ -3,552 +3,378 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SAVITRI DIGITAL LIBRARY — CBT Exam Portal</title>
+  <title>Savitri Digital Library — CBT Exam & Set Portal</title>
+  <!-- Load Tailwind CSS for responsive styling -->
   <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Load Inter font family -->
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <style>
     body {
       font-family: 'Inter', sans-serif;
       background-color: #f8fafc;
       color: #0f172a;
-      overflow-x: hidden;
     }
     .code-box {
-      background-color: #090d16;
+      background-color: #0b1120;
       color: #e2e8f0;
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     }
-    .toast-anim {
-      animation: slideUp 0.25s ease-out;
+    .toast-enter {
+      animation: toastFade 0.25s ease-out;
     }
-    @keyframes slideUp {
-      from { opacity: 0; transform: translateY(12px); }
+    @keyframes toastFade {
+      from { opacity: 0; transform: translateY(10px); }
       to { opacity: 1; transform: translateY(0); }
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col">
+<body class="min-h-screen flex flex-col bg-slate-50 text-slate-900">
 
-  <!-- Toast Notification -->
-  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+  <!-- Toast Message Banner (replaces browser alert) -->
+  <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm"></div>
 
   <!-- Top Navigation Header -->
-  <header class="bg-[#0b2a5b] text-white shadow-lg sticky top-0 z-30">
+  <header class="bg-gradient-to-r from-blue-950 via-blue-900 to-indigo-950 text-white shadow-lg sticky top-0 z-30">
     <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-2">
-      <button onclick="goHome()" class="flex items-center gap-2.5 text-left focus:outline-none">
-        <div class="w-10 h-10 rounded-xl bg-amber-400 text-[#0b2a5b] font-black flex items-center justify-center text-lg shadow">
+      <!-- Brand Identity -->
+      <div class="flex items-center gap-2.5 cursor-pointer" onclick="showView('home')">
+        <div class="w-10 h-10 rounded-xl bg-amber-400 text-slate-950 font-black flex items-center justify-center text-sm shadow">
           SDL
         </div>
         <div>
-          <div class="text-sm sm:text-base font-extrabold tracking-tight leading-tight">
-            SAVITRI DIGITAL LIBRARY <span class="text-[10px] bg-amber-400 text-[#0b2a5b] px-1.5 py-0.5 rounded font-black ml-1">CBT</span>
+          <div class="flex items-center gap-1.5">
+            <span class="font-extrabold tracking-tight text-sm sm:text-base">SAVITRI DIGITAL LIBRARY</span>
+            <span class="text-[10px] font-extrabold bg-amber-400 text-slate-950 px-1.5 py-0.5 rounded-md">CBT</span>
           </div>
-          <div class="text-[11px] text-blue-200 hidden sm:block">
-            Railway • SSC • Banking • State Exam • UPSC (Bilingual)
-          </div>
+          <p class="text-[11px] text-blue-200 hidden sm:block">Railway • SSC • Banking • State Exam • UPSC</p>
         </div>
-      </button>
+      </div>
 
-      <div class="flex flex-wrap items-center gap-2">
-        <span id="sync-status-pill" class="text-[11px] font-bold bg-emerald-500/20 text-emerald-200 border border-emerald-400/30 px-2.5 py-1.5 rounded-xl">
-          ● Sync Ready
+      <!-- Status & Action Controls -->
+      <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+        <span id="sync-status-pill" class="text-[11px] font-bold bg-amber-500/20 text-amber-200 border border-amber-400/30 px-2.5 py-1.5 rounded-xl">
+          ● Local + Link Sync
         </span>
-        <button onclick="copyLiveSyncLink()" class="text-xs font-bold bg-indigo-600 hover:bg-indigo-700 text-white px-3 py-2 rounded-xl transition shadow">
-          🔗 Copy Live Sync Link
+        <span id="active-student-badge" class="hidden text-[11px] font-bold bg-emerald-500/20 text-emerald-200 border border-emerald-400/40 px-2.5 py-1.5 rounded-xl"></span>
+
+        <button onclick="showView('home')" class="text-xs font-bold bg-white/10 hover:bg-white/20 px-3 py-1.5 rounded-xl transition">
+          🏠 Home
         </button>
-        <button onclick="openStudentModal()" class="text-xs font-bold bg-emerald-500 hover:bg-emerald-600 text-white px-3 py-2 rounded-xl transition shadow">
-          🎓 Student Panel
+        <button onclick="openStudentLoginModal()" class="text-xs font-extrabold bg-emerald-500 hover:bg-emerald-600 text-slate-950 px-3 py-1.5 rounded-xl transition">
+          🎓 Student Login
         </button>
-        <button onclick="sharePortalLink()" class="text-xs font-bold bg-sky-500 hover:bg-sky-600 text-white px-3 py-2 rounded-xl transition shadow">
-          📤 Share Link
+        <button onclick="openAdminPanel()" class="text-xs font-extrabold bg-amber-400 hover:bg-amber-500 text-slate-950 px-3 py-1.5 rounded-xl transition">
+          🛠️ Admin Panel
         </button>
-        <button id="header-admin-btn" onclick="openAdminModal()" class="text-xs font-bold bg-amber-400 hover:bg-amber-500 text-[#0b2a5b] px-3 py-2 rounded-xl transition shadow">
-          ⚙️ Admin Panel
-        </button>
-        <button id="header-logout-btn" onclick="logoutCurrentUser()" class="hidden text-xs font-bold bg-rose-600 hover:bg-rose-700 text-white px-3 py-2 rounded-xl transition shadow">
-          🚪 Logout
+        <button id="logout-btn" onclick="logoutStudent()" class="hidden text-xs font-bold bg-rose-600 hover:bg-rose-700 text-white px-3 py-1.5 rounded-xl transition">
+          Logout
         </button>
       </div>
     </div>
   </header>
 
-  <!-- Hero Banner -->
-  <section id="hero-section" class="bg-gradient-to-r from-[#0b2a5b] via-[#123b7a] to-[#0b2a5b] text-white py-6 sm:py-8 px-4 border-b border-blue-900">
-    <div class="max-w-7xl mx-auto">
-      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5">
-        <div class="space-y-2 max-w-2xl">
-          <div class="inline-flex items-center gap-2 text-xs font-bold bg-white/10 border border-white/20 px-3 py-1 rounded-full text-amber-300">
-            <span>✓ All-India CBT Pattern</span>
-            <span>•</span>
-            <span id="current-user-label">Guest / Student</span>
-          </div>
-          <h1 class="text-xl sm:text-3xl font-black tracking-tight">
+  <!-- Hero Summary Strip -->
+  <section class="bg-blue-950 text-white border-b border-blue-900">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-5">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div>
+          <span class="inline-block text-[11px] font-extrabold bg-blue-800/80 text-blue-200 px-2.5 py-1 rounded-lg mb-1.5">
+            All India CBT Pattern • Bharti (8204820808)
+          </span>
+          <h1 class="text-lg sm:text-2xl font-black tracking-tight">
             अपना Exam Board चुनें और असली CBT परीक्षा दें
           </h1>
-          <p class="text-xs sm:text-sm text-blue-100">
-            पहले नीचे अपना <strong>Exam Board</strong> चुनें → फिर <strong>Sub-Exam</strong> → फिर <strong>Set Type</strong> (Full Set, Half Set, Math, GS, Current Affairs) चुनें। छात्रों को सेट भेजने के लिए <strong>Copy Live Sync Link</strong> दबाएँ।
+          <p class="text-xs sm:text-sm text-blue-200 mt-0.5">
+            सेट हमेशा <strong class="text-amber-300">Number-Wise (#1 सबसे ऊपर)</strong> क्रम में दिखते हैं।
           </p>
-          <div class="flex flex-wrap items-center gap-2 pt-1">
-            <button onclick="openStudentModal()" class="text-xs font-extrabold bg-emerald-500 hover:bg-emerald-600 text-white px-4 py-2.5 rounded-xl shadow transition">
-              📊 My Rank & Results
-            </button>
-            <button onclick="copyLiveSyncLink()" class="text-xs font-extrabold bg-indigo-500 hover:bg-indigo-600 text-white px-4 py-2.5 rounded-xl shadow transition">
-              🔗 Copy Live Sync Link (With Sets)
-            </button>
-            <button onclick="openPassCodeModal()" class="text-xs font-extrabold bg-amber-400 hover:bg-amber-500 text-[#0b2a5b] px-4 py-2.5 rounded-xl shadow transition">
-              🔑 Pass Code (Paid Sets)
-            </button>
-          </div>
         </div>
 
-        <div class="grid grid-cols-3 gap-2.5 sm:gap-4 text-center">
-          <div class="bg-white/10 border border-white/15 rounded-2xl px-3 sm:px-5 py-3">
-            <div id="stat-total-sets" class="text-xl sm:text-2xl font-black text-amber-300">0</div>
-            <div class="text-[11px] text-blue-100 font-semibold">Total Sets</div>
-          </div>
-          <div class="bg-white/10 border border-white/15 rounded-2xl px-3 sm:px-5 py-3">
-            <div id="stat-total-questions" class="text-xl sm:text-2xl font-black text-emerald-300">0</div>
-            <div class="text-[11px] text-blue-100 font-semibold">Questions</div>
-          </div>
-          <div class="bg-white/10 border border-white/15 rounded-2xl px-3 sm:px-5 py-3">
-            <div class="text-xl sm:text-2xl font-black text-rose-300">1/3</div>
-            <div class="text-[11px] text-blue-100 font-semibold">Negative</div>
-          </div>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="openModal('passcode-modal')" class="text-xs font-extrabold bg-amber-400 hover:bg-amber-500 text-slate-950 px-3.5 py-2 rounded-xl shadow transition">
+            🔑 Pass Code (Paid Sets)
+          </button>
+          <button onclick="openSyncLinkModal()" class="text-xs font-extrabold bg-indigo-500 hover:bg-indigo-600 text-white px-3.5 py-2 rounded-xl shadow transition">
+            🔗 Live Sync Link
+          </button>
+        </div>
+      </div>
+
+      <!-- KPI Counters -->
+      <div class="grid grid-cols-3 gap-2.5 sm:gap-4 mt-5">
+        <div class="bg-blue-900/70 border border-blue-800 rounded-2xl p-3 text-center">
+          <div id="stat-total-sets" class="text-xl sm:text-2xl font-black text-amber-300">0</div>
+          <div class="text-[11px] sm:text-xs text-blue-200 font-semibold">Total Sets</div>
+        </div>
+        <div class="bg-blue-900/70 border border-blue-800 rounded-2xl p-3 text-center">
+          <div id="stat-total-questions" class="text-xl sm:text-2xl font-black text-emerald-300">0</div>
+          <div class="text-[11px] sm:text-xs text-blue-200 font-semibold">Total Questions</div>
+        </div>
+        <div class="bg-blue-900/70 border border-blue-800 rounded-2xl p-3 text-center">
+          <div class="text-xl sm:text-2xl font-black text-rose-300">1/3</div>
+          <div class="text-[11px] sm:text-xs text-blue-200 font-semibold">Negative Marking</div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Main Content Container -->
+  <!-- Main Content Area -->
   <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-6 space-y-6">
 
-    <!-- HOME DISCOVERY VIEW -->
-    <div id="discovery-view" class="space-y-6">
-
-      <!-- Step 1: Exam Boards (Shown on Homepage) -->
-      <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 shadow-sm">
-        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+    <!-- VIEW 1: HOME / EXAM BOARDS & NUMBER-WISE SETS -->
+    <div id="view-home" class="space-y-6">
+      <!-- Step 1: Boards -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <span class="text-[11px] font-black uppercase tracking-wider text-blue-700 bg-blue-50 px-2.5 py-1 rounded-lg">Step 1</span>
-            <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 mt-1">Exam Board चुनें</h2>
+            <span class="text-[11px] font-extrabold uppercase tracking-wider text-blue-700">Step 1</span>
+            <h2 class="text-base sm:text-lg font-black text-slate-900">Exam Board चुनें</h2>
           </div>
-          <button onclick="openAddStructureModal('board')" class="text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-800 px-3 py-2 rounded-xl border border-slate-300 transition">
+          <button onclick="openStructureModal('board')" class="text-xs font-extrabold bg-slate-100 hover:bg-slate-200 text-slate-800 px-3 py-1.5 rounded-xl transition">
             + नया Board जोड़ें
           </button>
         </div>
-        <div id="boards-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4"></div>
+
+        <div id="boards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
       </div>
 
-      <!-- Step 2, 3 & Sets List (Shown after clicking a Board) -->
-      <div id="board-drilldown-section" class="hidden space-y-6">
-        <div class="flex flex-wrap items-center justify-between gap-2 bg-blue-50 border border-blue-200 rounded-2xl px-4 py-3">
-          <div class="flex items-center gap-2 text-sm font-extrabold text-[#0b2a5b]">
-            <span>Selected Board:</span>
-            <span id="active-board-title" class="bg-[#0b2a5b] text-amber-300 px-3 py-1 rounded-xl text-xs font-black"></span>
-          </div>
-          <button onclick="resetToBoardsOnly()" class="text-xs font-extrabold bg-white hover:bg-slate-100 text-[#0b2a5b] border border-blue-300 px-3 py-1.5 rounded-xl transition">
-            ← सभी Exam Boards पर वापस जाएँ
-          </button>
-        </div>
-
-        <!-- Step 2: Sub-Exams -->
-        <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 shadow-sm">
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-            <div>
-              <span class="text-[11px] font-black uppercase tracking-wider text-indigo-700 bg-indigo-50 px-2.5 py-1 rounded-lg">Step 2</span>
-              <h3 class="text-base sm:text-lg font-extrabold text-slate-900 mt-1">Sub-Exam चुनें</h3>
-            </div>
-            <button onclick="openAddStructureModal('subexam')" class="text-xs font-bold bg-indigo-50 hover:bg-indigo-100 text-indigo-900 px-3 py-2 rounded-xl border border-indigo-200 transition">
-              + नया Sub-Exam जोड़ें
-            </button>
-          </div>
-          <div id="subexams-bar" class="flex flex-wrap gap-2"></div>
-        </div>
-
-        <!-- Step 3: Set Types -->
-        <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 shadow-sm">
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-            <div>
-              <span class="text-[11px] font-black uppercase tracking-wider text-purple-700 bg-purple-50 px-2.5 py-1 rounded-lg">Step 3</span>
-              <h3 class="text-base sm:text-lg font-extrabold text-slate-900 mt-1">Set Type चुनें</h3>
-            </div>
-            <button onclick="openAddStructureModal('type')" class="text-xs font-bold bg-purple-50 hover:bg-purple-100 text-purple-900 px-3 py-2 rounded-xl border border-purple-200 transition">
-              + नया Type जोड़ें
-            </button>
-          </div>
-          <div id="settypes-bar" class="flex flex-wrap gap-2"></div>
-        </div>
-
-        <!-- Available Test Sets (Number-Wise: #1 on Top) -->
-        <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 shadow-sm">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
-            <div>
-              <h3 class="text-base sm:text-lg font-extrabold text-slate-900">
-                उपलब्ध टेस्ट सेट (<span id="filtered-sets-count">0</span>) — <span class="text-xs font-bold text-blue-700">#1 सबसे ऊपर</span>
-              </h3>
-            </div>
-            <div class="flex flex-wrap items-center gap-2">
-              <select id="filter-category" onchange="renderSetsGrid()" class="text-xs font-bold border border-slate-300 rounded-xl px-3 py-2 bg-slate-50">
-                <option value="ALL">सभी (PYQ + Mock)</option>
-                <option value="PYQ">Previous Year (PYQ)</option>
-                <option value="Mock">Practice Mock</option>
-              </select>
-              <select id="filter-access" onchange="renderSetsGrid()" class="text-xs font-bold border border-slate-300 rounded-xl px-3 py-2 bg-slate-50">
-                <option value="ALL">सभी (Free + Paid)</option>
-                <option value="FREE">Free Demo</option>
-                <option value="PAID">Paid Sets</option>
-              </select>
-            </div>
-          </div>
-          <div id="sets-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
-        </div>
-      </div>
-    </div>
-
-    <!-- CBT TEST RUNNER VIEW -->
-    <div id="test-view" class="hidden space-y-5">
-      <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-wrap items-center justify-between gap-3 sticky top-16 z-20">
-        <div>
-          <div id="test-meta-badge" class="text-[11px] font-extrabold text-blue-800 bg-blue-50 px-2.5 py-0.5 rounded-lg inline-block"></div>
-          <h2 id="test-set-title" class="text-base sm:text-xl font-black text-slate-900 mt-1"></h2>
-        </div>
-        <div class="flex items-center gap-2 sm:gap-3">
-          <button onclick="toggleTestLanguage()" class="text-xs font-extrabold bg-slate-100 hover:bg-slate-200 text-slate-800 px-3 py-2 rounded-xl border border-slate-300">
-            🌐 <span id="lang-toggle-label">HI + EN</span>
-          </button>
-          <div class="bg-rose-50 border border-rose-200 text-rose-700 font-black text-sm px-3.5 py-2 rounded-xl">
-            ⏱ <span id="test-timer">90:00</span>
-          </div>
-          <button onclick="submitCurrentTest()" class="text-xs font-extrabold bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2.5 rounded-xl shadow">
-            ✓ Submit Test
-          </button>
-        </div>
-      </div>
-
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-        <div class="lg:col-span-8 bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 shadow-sm space-y-5">
-          <div class="flex items-center justify-between border-b border-slate-100 pb-3">
-            <span id="q-number-label" class="text-sm font-black text-[#0b2a5b]">Question 1</span>
-            <span id="q-marks-label" class="text-xs font-bold text-slate-500">+1 / -0.33</span>
-          </div>
-
-          <div id="q-text-hi" class="text-base sm:text-lg font-bold text-slate-900 leading-relaxed"></div>
-          <div id="q-text-en" class="text-sm font-medium text-slate-600 leading-relaxed"></div>
-
-          <div id="q-options-list" class="space-y-2.5 pt-1"></div>
-
-          <div class="flex flex-wrap items-center justify-between gap-2 pt-4 border-t border-slate-100">
-            <div class="flex items-center gap-2">
-              <button onclick="prevQuestion()" class="text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-800 px-3.5 py-2 rounded-xl">
-                ← Previous
-              </button>
-              <button onclick="nextQuestion()" class="text-xs font-bold bg-[#0b2a5b] hover:bg-blue-900 text-white px-3.5 py-2 rounded-xl">
-                Next →
-              </button>
-            </div>
-            <div class="flex items-center gap-2">
-              <button onclick="toggleMarkReview()" class="text-xs font-bold bg-amber-100 hover:bg-amber-200 text-amber-900 px-3 py-2 rounded-xl">
-                ★ Mark Review
-              </button>
-              <button onclick="clearCurrentResponse()" class="text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 px-3 py-2 rounded-xl">
-                Clear
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <div class="lg:col-span-4 bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm h-fit space-y-4">
-          <h3 class="text-sm font-black text-slate-900">Question Palette</h3>
-          <div id="question-palette" class="grid grid-cols-5 sm:grid-cols-8 lg:grid-cols-5 gap-2"></div>
-          <div class="text-[11px] text-slate-600 space-y-1 pt-2 border-t border-slate-100">
-            <div class="flex items-center gap-2"><span class="w-3.5 h-3.5 rounded bg-emerald-500 inline-block"></span> Answered</div>
-            <div class="flex items-center gap-2"><span class="w-3.5 h-3.5 rounded bg-amber-400 inline-block"></span> Marked for Review</div>
-            <div class="flex items-center gap-2"><span class="w-3.5 h-3.5 rounded bg-slate-200 inline-block"></span> Not Answered</div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- RESULT & RANK ANALYSIS VIEW -->
-    <div id="result-view" class="hidden space-y-6">
-      <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-7 shadow-sm space-y-6">
-        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
+      <!-- Step 2 & 3: Sub-Exams, Set Types & Number-Wise Sets List -->
+      <div id="drilldown-panel" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-6 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
           <div>
-            <span class="text-xs font-black bg-emerald-100 text-emerald-800 px-3 py-1 rounded-full">Test Submitted</span>
-            <h2 id="res-set-title" class="text-xl sm:text-2xl font-black text-slate-900 mt-2"></h2>
+            <span class="text-[11px] font-extrabold uppercase tracking-wider text-indigo-700">Step 2 & 3 • Number-Wise (#1 Top)</span>
+            <h2 id="drilldown-title" class="text-base sm:text-lg font-black text-slate-900">सभी उपलब्ध टेस्ट सेट (क्रमवार #1 सबसे ऊपर)</h2>
           </div>
           <div class="flex flex-wrap gap-2">
-            <button onclick="shareTestPaperWhatsApp()" class="text-xs font-extrabold bg-emerald-600 hover:bg-emerald-700 text-white px-3.5 py-2.5 rounded-xl shadow">
-              📱 Share Test Paper
+            <button id="btn-add-subexam" onclick="openStructureModal('subexam')" class="hidden text-xs font-bold bg-indigo-50 hover:bg-indigo-100 text-indigo-800 px-3 py-1.5 rounded-xl">
+              + Sub-Exam
             </button>
-            <button onclick="printTestPaper()" class="text-xs font-extrabold bg-slate-800 hover:bg-slate-900 text-white px-3.5 py-2.5 rounded-xl shadow">
-              🖨 Save / Print Paper
+            <button onclick="openStructureModal('settype')" class="text-xs font-bold bg-purple-50 hover:bg-purple-100 text-purple-800 px-3 py-1.5 rounded-xl">
+              + Set Type
             </button>
-            <button onclick="goHome()" class="text-xs font-extrabold bg-[#0b2a5b] hover:bg-blue-900 text-white px-3.5 py-2.5 rounded-xl">
-              🏠 Home
+            <button id="btn-clear-filter" onclick="clearBoardFilter()" class="hidden text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 px-3 py-1.5 rounded-xl">
+              सभी सेट देखें
             </button>
           </div>
         </div>
 
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-          <div class="p-4 rounded-2xl bg-blue-50 border border-blue-200">
-            <div class="text-xs font-bold text-blue-800">Net Score</div>
-            <div id="res-score" class="text-2xl font-black text-[#0b2a5b] mt-1">0</div>
-          </div>
-          <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200">
-            <div class="text-xs font-bold text-amber-900">Rank Analysis</div>
-            <div id="res-rank" class="text-lg sm:text-xl font-black text-amber-950 mt-1">#1</div>
-            <div id="res-percentile" class="text-[11px] font-bold text-amber-800 mt-0.5"></div>
-          </div>
-          <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200">
-            <div class="text-xs font-bold text-emerald-800">Correct / Wrong</div>
-            <div id="res-cw" class="text-xl font-black text-emerald-900 mt-1">0 / 0</div>
-          </div>
-          <div class="p-4 rounded-2xl bg-slate-100 border border-slate-200">
-            <div class="text-xs font-bold text-slate-700">Accuracy</div>
-            <div id="res-accuracy" class="text-xl font-black text-slate-900 mt-1">0%</div>
-          </div>
-        </div>
+        <!-- Sub-Exam Pills -->
+        <div id="subexam-pills" class="flex flex-wrap gap-2"></div>
 
-        <div class="space-y-3">
-          <h3 class="text-base font-extrabold text-slate-900">Question-wise Solutions & Answer Key</h3>
-          <div id="res-solutions-list" class="space-y-3"></div>
-        </div>
+        <!-- Set Type Pills -->
+        <div id="settype-pills" class="flex flex-wrap gap-2"></div>
+
+        <!-- Sets Container -->
+        <div id="sets-list-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
       </div>
     </div>
 
-    <!-- ADMIN PANEL VIEW -->
-    <div id="admin-view" class="hidden space-y-6">
-      <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 shadow-sm space-y-5">
-        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
+    <!-- VIEW 2: CBT EXAM INTERFACE -->
+    <div id="view-cbt" class="hidden space-y-4">
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-6 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3">
           <div>
-            <span class="text-[11px] font-black bg-amber-100 text-amber-900 px-2.5 py-1 rounded-lg">ADMIN DASHBOARD</span>
-            <h2 class="text-lg sm:text-xl font-black text-slate-900 mt-1">Set Builder, CSV Manager & Student Sync Link</h2>
+            <div id="cbt-set-title" class="text-base sm:text-xl font-black text-slate-900">Test Title</div>
+            <div id="cbt-set-meta" class="text-xs text-slate-500 font-semibold mt-0.5">Meta</div>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="cbt-timer" class="text-xs sm:text-sm font-black bg-amber-100 text-amber-900 px-3 py-1.5 rounded-xl">
+              ⏱️ 90:00
+            </span>
+            <button onclick="toggleLangMode()" class="text-xs font-extrabold bg-blue-100 hover:bg-blue-200 text-blue-900 px-3 py-1.5 rounded-xl">
+              🌐 HI / EN
+            </button>
+            <button onclick="submitCbtExam()" class="text-xs font-extrabold bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-1.5 rounded-xl shadow">
+              ✓ Submit Test
+            </button>
+          </div>
+        </div>
+
+        <!-- Question Card -->
+        <div id="cbt-question-box" class="space-y-4"></div>
+
+        <!-- Question Navigation Buttons -->
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-slate-100">
+          <div class="flex gap-2">
+            <button onclick="prevQuestion()" class="text-xs font-extrabold bg-slate-200 hover:bg-slate-300 text-slate-800 px-4 py-2 rounded-xl">
+              ← पिछला प्रश्न
+            </button>
+            <button onclick="nextQuestion()" class="text-xs font-extrabold bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-xl">
+              अगला प्रश्न →
+            </button>
+          </div>
+          <button onclick="toggleMarkReview()" class="text-xs font-extrabold bg-amber-100 hover:bg-amber-200 text-amber-900 px-3.5 py-2 rounded-xl">
+            🔖 Mark for Review
+          </button>
+        </div>
+
+        <!-- Question Palette -->
+        <div id="cbt-palette" class="flex flex-wrap gap-1.5 pt-2"></div>
+      </div>
+    </div>
+
+    <!-- VIEW 3: RESULT & ANALYSIS -->
+    <div id="view-result" class="hidden space-y-4">
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-6 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+          <h2 class="text-lg sm:text-xl font-black text-slate-900">📊 परीक्षा परिणाम व विश्लेषण (Result Summary)</h2>
+          <button onclick="showView('home')" class="text-xs font-extrabold bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-xl">
+            ← Home पर लौटें
+          </button>
+        </div>
+        <div id="result-summary-cards" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
+        <div id="result-review-list" class="space-y-3"></div>
+      </div>
+    </div>
+
+    <!-- VIEW 4: ADMIN PANEL -->
+    <div id="view-admin" class="hidden space-y-6">
+      <!-- Set Builder & CSV Uploader -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-6 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+          <div>
+            <h2 class="text-base sm:text-xl font-black text-slate-900">🛠️ Admin Set Builder & CSV Uploader</h2>
+            <p class="text-xs text-slate-500">जो भी सेट जोड़ें या अपलोड करें, वह Set Number के अनुसार (#1 सबसे ऊपर) व्यवस्थित होगा।</p>
           </div>
           <div class="flex flex-wrap gap-2">
             <button onclick="resetSetBuilderForm()" class="text-xs font-extrabold bg-blue-600 hover:bg-blue-700 text-white px-3.5 py-2 rounded-xl">
               + नया सेट बनाएँ
             </button>
-            <button onclick="copyLiveSyncLink()" class="text-xs font-extrabold bg-indigo-600 hover:bg-indigo-700 text-white px-3.5 py-2 rounded-xl">
-              🔗 Copy Live Sync Link
+            <button onclick="openFirebaseConfigModal()" class="text-xs font-extrabold bg-amber-500 hover:bg-amber-600 text-slate-950 px-3.5 py-2 rounded-xl">
+              🔥 Firebase Config
             </button>
-            <button onclick="downloadStandalonePortalHTML()" class="text-xs font-extrabold bg-purple-600 hover:bg-purple-700 text-white px-3.5 py-2 rounded-xl">
-              📥 Download Portal HTML (With Sets)
+            <button onclick="syncAllToFirebaseNow()" class="text-xs font-extrabold bg-teal-600 hover:bg-teal-700 text-white px-3.5 py-2 rounded-xl">
+              ☁️ Sync Cloud Now
             </button>
-            <label class="text-xs font-extrabold bg-emerald-600 hover:bg-emerald-700 text-white px-3.5 py-2 rounded-xl cursor-pointer">
-              📤 Upload .CSV Files
-              <input type="file" accept=".csv,.txt" multiple onchange="handleCSVFileUpload(event)" class="hidden" />
-            </label>
-            <button onclick="exportAllSetsJSON()" class="text-xs font-extrabold bg-slate-800 hover:bg-slate-900 text-white px-3.5 py-2 rounded-xl">
-              💾 JSON Backup
-            </button>
-            <button onclick="goHome()" class="text-xs font-extrabold bg-slate-100 hover:bg-slate-200 text-slate-800 px-3.5 py-2 rounded-xl">
-              ← Home
+            <button onclick="openSyncLinkModal()" class="text-xs font-extrabold bg-indigo-600 hover:bg-indigo-700 text-white px-3.5 py-2 rounded-xl">
+              🔗 Live Sync Link
             </button>
           </div>
         </div>
 
-        <!-- Split-Screen Set Builder -->
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-          <div class="lg:col-span-6 space-y-3">
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-              <div>
-                <label class="block text-[11px] font-bold text-slate-700 mb-1">Set Number (#1 Top)</label>
-                <input id="form-set-number" type="number" min="1" value="1" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-xs font-extrabold" />
-              </div>
-              <div>
-                <label class="block text-[11px] font-bold text-slate-700 mb-1">Exam Board</label>
-                <select id="form-set-board" onchange="populateAdminSubExams()" class="w-full border border-slate-300 rounded-xl px-2.5 py-2 text-xs font-bold"></select>
-              </div>
-              <div>
-                <label class="block text-[11px] font-bold text-slate-700 mb-1">Sub-Exam</label>
-                <select id="form-set-subexam" class="w-full border border-slate-300 rounded-xl px-2.5 py-2 text-xs font-bold"></select>
-              </div>
-            </div>
+        <input type="hidden" id="admin-editing-id" value="" />
 
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-              <div>
-                <label class="block text-[11px] font-bold text-slate-700 mb-1">Set Type</label>
-                <select id="form-set-type" class="w-full border border-slate-300 rounded-xl px-2.5 py-2 text-xs font-bold"></select>
-              </div>
-              <div>
-                <label class="block text-[11px] font-bold text-slate-700 mb-1">Category</label>
-                <select id="form-set-category" class="w-full border border-slate-300 rounded-xl px-2.5 py-2 text-xs font-bold">
-                  <option value="PYQ">PYQ</option>
-                  <option value="Mock">Mock</option>
-                </select>
-              </div>
-              <div>
-                <label class="block text-[11px] font-bold text-slate-700 mb-1">Access Type</label>
-                <select id="form-set-access" class="w-full border border-slate-300 rounded-xl px-2.5 py-2 text-xs font-bold">
-                  <option value="FREE">FREE DEMO</option>
-                  <option value="PAID">PAID (Pass Required)</option>
-                </select>
-              </div>
-            </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Set Number (#1 Top)</label>
+            <input id="admin-set-number" type="number" min="1" value="1" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm font-bold" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Exam Board</label>
+            <select id="admin-set-board" onchange="populateAdminSubExams()" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm font-semibold"></select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Sub-Exam</label>
+            <select id="admin-set-subexam" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm font-semibold"></select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Set Type</label>
+            <select id="admin-set-type" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm font-semibold"></select>
+          </div>
+        </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-              <div class="sm:col-span-1">
-                <label class="block text-[11px] font-bold text-slate-700 mb-1">Set Title *</label>
-                <input id="form-set-title" type="text" placeholder="Set 01 - RRB NTPC 2025" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-xs font-bold" />
-              </div>
-              <div>
-                <label class="block text-[11px] font-bold text-slate-700 mb-1">Time (Min)</label>
-                <input id="form-set-duration" type="number" value="90" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-xs font-bold" />
-              </div>
-              <div>
-                <label class="block text-[11px] font-bold text-slate-700 mb-1">Negative</label>
-                <input id="form-set-neg" type="number" step="0.01" value="0.33" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-xs font-bold" />
-              </div>
-            </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-bold text-slate-700 mb-1">Set Title</label>
+            <input id="admin-set-title" type="text" placeholder="उदा. RRB NTPC CBT-1 Set #1" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Access / Passcode (Optional)</label>
+            <input id="admin-set-passcode" type="text" placeholder="Free या Code जैसे 1234" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm" />
+          </div>
+        </div>
 
-            <div>
-              <div class="flex items-center justify-between mb-1">
-                <label class="text-xs font-extrabold text-slate-800">CSV Code Editor</label>
-                <button onclick="insertSampleCSV()" class="text-[11px] font-bold text-blue-700 hover:underline">Sample CSV भरें</button>
-              </div>
-              <textarea id="form-csv-input" rows="12" oninput="updateLiveCSVPreview()" placeholder='Question_HI,Question_EN,OptA_HI,OptA_EN,OptB_HI,OptB_EN,OptC_HI,OptC_EN,OptD_HI,OptD_EN,Answer,Explanation' class="w-full code-box rounded-2xl p-3.5 text-xs leading-relaxed border border-slate-700 focus:outline-none"></textarea>
-            </div>
+        <!-- CSV File Upload Input -->
+        <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-50 border border-dashed border-slate-300 rounded-xl p-3">
+          <div class="text-xs text-slate-600">
+            <strong>.CSV फ़ाइल अपलोड करें</strong> या नीचे सीधे CSV टेक्स्ट पेस्ट करें।
+          </div>
+          <input type="file" id="admin-csv-file" accept=".csv,text/csv" onchange="handleCsvFileUpload(event)" class="text-xs" />
+        </div>
 
-            <button onclick="saveSetFromBuilder()" class="w-full bg-[#0b2a5b] hover:bg-blue-900 text-white font-extrabold text-sm py-3 rounded-xl shadow">
-              ✓ Save Set
+        <!-- CSV Paste Box -->
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">
+            Questions CSV (Question_HI,Question_EN,OptA_HI,OptA_EN,OptB_HI,OptB_EN,OptC_HI,OptC_EN,OptD_HI,OptD_EN,Answer,Explanation)
+          </label>
+          <textarea id="admin-csv-input" rows="6" placeholder='"भारत की राजधानी क्या है?",What is the capital of India?,,मुंबई,Mumbai,,नई दिल्ली,New Delhi,,कोलकाता,Kolkata,,चेन्नई,Chennai,,C,"भारत की राजधानी नई दिल्ली है।"' class="w-full code-box rounded-xl p-3 text-xs border border-slate-700"></textarea>
+        </div>
+
+        <div class="flex items-center justify-end gap-2">
+          <button onclick="resetSetBuilderForm()" class="text-xs font-bold bg-slate-200 hover:bg-slate-300 text-slate-800 px-4 py-2.5 rounded-xl">
+            Clear Form
+          </button>
+          <button onclick="saveSetFromBuilder()" class="text-xs font-extrabold bg-emerald-600 hover:bg-emerald-700 text-white px-5 py-2.5 rounded-xl shadow">
+            💾 Save / Update Set
+          </button>
+        </div>
+      </div>
+
+      <!-- Existing Sets Management Grid (Number-Wise #1 Top) -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-6 space-y-4">
+        <div class="flex items-center justify-between">
+          <h3 class="text-base sm:text-lg font-black text-slate-900">📚 Saved Test Sets (Number-Wise: #1 सबसे ऊपर)</h3>
+          <span id="admin-sets-count" class="text-xs font-extrabold bg-blue-100 text-blue-900 px-2.5 py-1 rounded-lg">0 Sets</span>
+        </div>
+        <div id="admin-sets-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+      </div>
+
+      <!-- Student Login & Payment Tracker -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-6 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+          <div>
+            <h3 class="text-base sm:text-lg font-black text-slate-900">👥 Logged-in Students & Payments</h3>
+            <p class="text-xs text-slate-500">यहाँ छात्रों की लॉगिन जानकारी और भुगतान (₹) का पूरा रिकॉर्ड दिखता है।</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="openManualPaymentModal()" class="text-xs font-extrabold bg-emerald-600 hover:bg-emerald-700 text-white px-3.5 py-2 rounded-xl">
+              + पेमेंट दर्ज करें
+            </button>
+            <button onclick="exportStudentsAndPaymentsCsv()" class="text-xs font-extrabold bg-slate-800 hover:bg-slate-900 text-white px-3.5 py-2 rounded-xl">
+              📄 Export CSV
             </button>
           </div>
-
-          <div class="lg:col-span-6 bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-3 max-h-[620px] overflow-y-auto">
-            <div class="flex items-center justify-between">
-              <h3 class="text-sm font-black text-slate-900">Live Question Preview</h3>
-              <span id="preview-q-count" class="text-xs font-extrabold bg-emerald-100 text-emerald-800 px-2.5 py-0.5 rounded-full">0 Questions</span>
-            </div>
-            <div id="live-question-preview" class="space-y-3"></div>
-          </div>
         </div>
 
-        <!-- Existing Sets List in Admin -->
-        <div class="pt-4 border-t border-slate-200 space-y-3">
-          <h3 class="text-base font-extrabold text-slate-900">Saved Test Sets (<span id="admin-sets-count">0</span>)</h3>
-          <div id="admin-sets-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3"></div>
-        </div>
-
-        <!-- Logged-in Students & Payment Records (Admin View) -->
-        <div class="pt-5 border-t border-slate-200 space-y-4">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <h3 class="text-base font-extrabold text-slate-900">👥 Logged-in Students & Payments</h3>
-              <p class="text-xs text-slate-500">यहाँ लॉगिन करने वाले छात्रों की सूची और उनके द्वारा किए गए भुगतान (₹) दिखेंगे।</p>
-            </div>
-            <div class="flex flex-wrap items-center gap-2">
-              <span class="text-xs font-black bg-emerald-100 text-emerald-900 px-3 py-1.5 rounded-xl">
-                Students: <span id="admin-students-count">0</span>
-              </span>
-              <span class="text-xs font-black bg-amber-100 text-amber-950 px-3 py-1.5 rounded-xl">
-                Total Payment: ₹<span id="admin-total-payment">0</span>
-              </span>
-              <button onclick="openManualPaymentModal()" class="text-xs font-extrabold bg-[#0b2a5b] hover:bg-blue-900 text-white px-3 py-1.5 rounded-xl">
-                + पेमेंट दर्ज करें
-              </button>
-              <button onclick="exportStudentsPaymentsCSV()" class="text-xs font-extrabold bg-slate-800 hover:bg-slate-900 text-white px-3 py-1.5 rounded-xl">
-                📄 Export CSV
-              </button>
-            </div>
-          </div>
-
-          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-            <div class="rounded-2xl border border-slate-200 bg-slate-50 p-4 space-y-2.5">
-              <div class="text-xs font-black text-[#0b2a5b]">📋 Logged-in Students List</div>
-              <div id="admin-students-list" class="space-y-2 max-h-72 overflow-y-auto text-xs"></div>
-            </div>
-
-            <div class="rounded-2xl border border-slate-200 bg-slate-50 p-4 space-y-2.5">
-              <div class="text-xs font-black text-emerald-900">💳 Student Payments History</div>
-              <div id="admin-payments-list" class="space-y-2 max-h-72 overflow-y-auto text-xs"></div>
-            </div>
-          </div>
-        </div>
+        <div id="admin-students-payments-body" class="grid grid-cols-1 lg:grid-cols-2 gap-4"></div>
       </div>
     </div>
   </main>
 
-  <!-- Manual Payment Entry Modal -->
-  <div id="payment-entry-modal" class="hidden fixed inset-0 z-50 bg-slate-950/70 flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl space-y-3">
-      <div class="flex items-center justify-between">
-        <h3 class="text-base font-black text-slate-900">💳 छात्र का पेमेंट दर्ज करें</h3>
-        <button onclick="closeModal('payment-entry-modal')" class="text-slate-500 font-black">✕</button>
-      </div>
-      <div>
-        <label class="block text-xs font-bold text-slate-700 mb-1">छात्र का नाम *</label>
-        <input id="pay-student-name" type="text" placeholder="उदा. अमन कुमार" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-xs font-bold" />
-      </div>
-      <div>
-        <label class="block text-xs font-bold text-slate-700 mb-1">मोबाइल / ईमेल *</label>
-        <input id="pay-student-contact" type="text" placeholder="9876543210" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-xs font-bold" />
-      </div>
-      <div>
-        <label class="block text-xs font-bold text-slate-700 mb-1">राशि (₹ में) *</label>
-        <input id="pay-amount-input" type="number" min="1" placeholder="उदा. 199" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-xs font-bold" />
-      </div>
-      <div>
-        <label class="block text-xs font-bold text-slate-700 mb-1">विवरण / Pass / Set</label>
-        <input id="pay-note-input" type="text" placeholder="Pass Code / Paid Set" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-xs font-bold" />
-      </div>
-      <button onclick="saveManualPaymentRecord()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold py-2.5 rounded-xl text-xs shadow">
-        ✓ Save Payment
-      </button>
-    </div>
-  </div>
-
   <!-- Student Login Modal -->
   <div id="student-login-modal" class="hidden fixed inset-0 z-50 bg-slate-950/70 flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4">
-      <h3 class="text-lg font-black text-slate-900">Student Login / Registration</h3>
-      <p class="text-xs text-slate-600">अपना नाम और मोबाइल/ईमेल दर्ज करके पोर्टल में प्रवेश करें।</p>
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <h3 class="text-base font-black text-slate-900">🎓 Student Login</h3>
+        <button onclick="closeModal('student-login-modal')" class="text-slate-500 font-black">✕</button>
+      </div>
       <div class="space-y-3">
         <div>
-          <label class="block text-xs font-bold text-slate-700 mb-1">पूरा नाम *</label>
-          <input id="login-name" type="text" placeholder="उदा. राहुल कुमार" class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm font-semibold" />
+          <label class="block text-xs font-bold text-slate-700 mb-1">Student Name (पूरा नाम)</label>
+          <input id="student-name-input" type="text" placeholder="अपना नाम लिखें" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm" />
         </div>
         <div>
-          <label class="block text-xs font-bold text-slate-700 mb-1">मोबाइल नंबर या ईमेल *</label>
-          <input id="login-contact" type="text" placeholder="9876543210 या student@gmail.com" class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm font-semibold" />
+          <label class="block text-xs font-bold text-slate-700 mb-1">Mobile / Roll / Email</label>
+          <input id="student-contact-input" type="text" placeholder="मोबाइल नंबर या रोल नंबर" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm" />
         </div>
-        <button onclick="submitStudentLogin()" class="w-full bg-[#0b2a5b] hover:bg-blue-900 text-white font-extrabold py-2.5 rounded-xl text-sm shadow">
-          Continue to Portal →
-        </button>
       </div>
-    </div>
-  </div>
-
-  <!-- Student Results Modal -->
-  <div id="student-panel-modal" class="hidden fixed inset-0 z-50 bg-slate-950/70 flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl space-y-4 max-h-[85vh] overflow-y-auto">
-      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
-        <h3 class="text-lg font-black text-slate-900">🎓 Student Panel & Results</h3>
-        <button onclick="closeModal('student-panel-modal')" class="text-slate-500 hover:text-slate-900 font-black text-lg">✕</button>
-      </div>
-      <div id="student-profile-summary" class="p-3.5 rounded-xl bg-blue-50 border border-blue-200 text-xs font-bold text-blue-950"></div>
-      <div id="student-attempts-list" class="space-y-2.5"></div>
-      <div class="flex items-center justify-between pt-2">
-        <button onclick="logoutCurrentUser()" class="text-xs font-extrabold bg-rose-600 hover:bg-rose-700 text-white px-4 py-2 rounded-xl">
-          🚪 Logout
-        </button>
-        <button onclick="closeModal('student-panel-modal')" class="text-xs font-extrabold bg-slate-200 hover:bg-slate-300 text-slate-800 px-4 py-2 rounded-xl">
-          Close
-        </button>
-      </div>
+      <button onclick="loginStudentFromModal()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold py-2.5 rounded-xl text-sm shadow">
+        ✓ Login & Continue
+      </button>
     </div>
   </div>
 
   <!-- Admin Passcode Modal -->
   <div id="admin-auth-modal" class="hidden fixed inset-0 z-50 bg-slate-950/70 flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl space-y-4">
-      <div class="flex items-center justify-between">
-        <h3 class="text-base font-black text-slate-900">Admin Access</h3>
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <h3 class="text-base font-black text-slate-900">🔐 Admin Passcode</h3>
         <button onclick="closeModal('admin-auth-modal')" class="text-slate-500 font-black">✕</button>
       </div>
-      <p class="text-xs text-slate-600">एडमिन पासवर्ड दर्ज करें (Default: <code class="font-bold">admin123</code>)।</p>
-      <input id="admin-pass-input" type="password" placeholder="Admin Password" class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm font-bold" />
-      <button onclick="verifyAdminAccess()" class="w-full bg-amber-400 hover:bg-amber-500 text-[#0b2a5b] font-extrabold py-2.5 rounded-xl text-sm">
+      <div>
+        <label class="block text-xs font-bold text-slate-700 mb-1">Admin PIN / Passcode (Default: 2026)</label>
+        <input id="admin-pin-input" type="password" placeholder="2026" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm" />
+      </div>
+      <button onclick="verifyAdminPin()" class="w-full bg-blue-900 hover:bg-blue-950 text-white font-extrabold py-2.5 rounded-xl text-sm">
         Unlock Admin Panel
       </button>
     </div>
@@ -557,19 +383,117 @@
   <!-- Paid Set Pass Code Modal -->
   <div id="passcode-modal" class="hidden fixed inset-0 z-50 bg-slate-950/70 flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl space-y-4">
-      <div class="flex items-center justify-between">
-        <h3 class="text-base font-black text-slate-900">🔑 Paid Sets Pass Code</h3>
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <h3 class="text-base font-black text-slate-900">🔑 Unlock Paid Sets</h3>
         <button onclick="closeModal('passcode-modal')" class="text-slate-500 font-black">✕</button>
       </div>
-      <p class="text-xs text-slate-600">Paid सेट खोलने के लिए Pass Code दर्ज करें (Default: <code class="font-bold">SAVITRI2026</code>) या भुगतान राशि (₹) दर्ज करें।</p>
-      <input id="paid-passcode-input" type="text" placeholder="SAVITRI2026" class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm font-bold uppercase" />
-      <input id="paid-amount-input" type="number" min="0" placeholder="भुगतान राशि ₹ (वैकल्पिक, उदा. 199)" class="w-full border border-slate-300 rounded-xl px-3.5 py-2 text-xs font-bold" />
+      <div class="space-y-3">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Student Name</label>
+          <input id="unlock-student-name" type="text" placeholder="आपका नाम" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Pass Code</label>
+          <input id="paid-passcode-input" type="text" placeholder="Pass Code दर्ज करें" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Payment Amount (₹)</label>
+          <input id="paid-amount-input" type="number" min="0" value="49" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm" />
+        </div>
+      </div>
       <button onclick="unlockPaidSets()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold py-2.5 rounded-xl text-sm">
-        Unlock Paid Sets
+        Unlock & Record Payment
       </button>
     </div>
   </div>
-          <div class="flex items-center justify-end gap-2">
+
+  <!-- Structure Modal (Board / Sub-Exam / Set Type) -->
+  <div id="structure-modal" class="hidden fixed inset-0 z-50 bg-slate-950/70 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <h3 id="structure-modal-title" class="text-base font-black text-slate-900">Add Structure</h3>
+        <button onclick="closeModal('structure-modal')" class="text-slate-500 font-black">✕</button>
+      </div>
+      <div class="space-y-3">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Name</label>
+          <input id="structure-name-input" type="text" placeholder="नाम लिखें" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm" />
+        </div>
+        <div id="structure-subtitle-wrap">
+          <label class="block text-xs font-bold text-slate-700 mb-1">Subtitle / Exams</label>
+          <input id="structure-subtitle-input" type="text" placeholder="उदा. State PCS, Police, TET" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm" />
+        </div>
+      </div>
+      <button onclick="saveStructureItem()" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-extrabold py-2.5 rounded-xl text-sm">
+        ✓ Save
+      </button>
+    </div>
+  </div>
+
+  <!-- Manual Payment Modal -->
+  <div id="manual-payment-modal" class="hidden fixed inset-0 z-50 bg-slate-950/70 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <h3 class="text-base font-black text-slate-900">💳 Manual Payment Record</h3>
+        <button onclick="closeModal('manual-payment-modal')" class="text-slate-500 font-black">✕</button>
+      </div>
+      <div class="space-y-3">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Student Name</label>
+          <input id="manual-pay-name" type="text" placeholder="छात्र का नाम" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Amount (₹)</label>
+          <input id="manual-pay-amount" type="number" min="1" value="99" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Note / Set</label>
+          <input id="manual-pay-note" type="text" placeholder="उदा. Set #1-#5 Pass" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm" />
+        </div>
+      </div>
+      <button onclick="saveManualPaymentRecord()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold py-2.5 rounded-xl text-sm">
+        ✓ Save Payment
+      </button>
+    </div>
+  </div>
+
+  <!-- Firebase Config Modal -->
+  <div id="firebase-config-modal" class="hidden fixed inset-0 z-50 bg-slate-950/75 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <div>
+          <h3 class="text-base font-black text-slate-900">🔥 Firebase Cloud Configuration</h3>
+          <p class="text-[11px] text-slate-500">अपना Firebase Web Config JSON पेस्ट करें ताकि सभी फ़ोनों में सेट, लॉगिन और पेमेंट लाइव सिंक हों।</p>
+        </div>
+        <button onclick="closeModal('firebase-config-modal')" class="text-slate-500 font-black">✕</button>
+      </div>
+      <div>
+        <label class="block text-xs font-bold text-slate-700 mb-1">Firebase Config JSON (apiKey, authDomain, projectId...)</label>
+        <textarea id="firebase-config-input" rows="6" placeholder='{"apiKey":"...","authDomain":"...","projectId":"...","appId":"..."}' class="w-full code-box rounded-xl p-3 text-xs border border-slate-700"></textarea>
+      </div>
+      <div class="flex items-center justify-between gap-2">
+        <button onclick="clearFirebaseConfig()" class="text-xs font-extrabold bg-rose-100 hover:bg-rose-200 text-rose-800 px-3.5 py-2 rounded-xl">
+          Reset Config
+        </button>
+        <button onclick="saveFirebaseConfigFromModal()" class="bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold px-4 py-2 rounded-xl text-xs shadow">
+          ✓ Save & Connect Firebase
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Shareable Sync Link Modal -->
+  <div id="sync-link-modal" class="hidden fixed inset-0 z-50 bg-slate-950/70 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <div>
+          <h3 class="text-base font-black text-slate-900">🔗 Shareable Live Sync Link</h3>
+          <p class="text-[11px] text-slate-500">यह लिंक छात्रों के फ़ोन पर खोलने से आपके सेट अपने आप लोड हो जाते हैं।</p>
+        </div>
+        <button onclick="closeModal('sync-link-modal')" class="text-slate-500 font-black">✕</button>
+      </div>
+      <textarea id="sync-link-box" rows="4" readonly class="w-full code-box rounded-xl p-3 text-xs border border-slate-700"></textarea>
+      <div class="flex items-center justify-end gap-2">
         <button onclick="copySyncBoxText()" class="bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold px-4 py-2 rounded-xl text-xs">
           📋 Copy Link
         </button>
@@ -580,78 +504,262 @@
     </div>
   </div>
 
+  <!-- Firebase Module Sync -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, getDoc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    const CUSTOM_FB_KEY = "savitri_cbt_firebase_config_v1";
+    let fbDb = null;
+    let fbAuth = null;
+    let fbUser = null;
+    const fbAppId = typeof __app_id !== "undefined" && __app_id ? __app_id : "savitri-digital-library";
+    let unsubPortalDoc = null;
+    let isApplyingCloudUpdate = false;
+
+    function resolveFirebaseConfig() {
+      try {
+        const savedRaw = localStorage.getItem(CUSTOM_FB_KEY);
+        if (savedRaw) {
+          const parsed = JSON.parse(savedRaw);
+          if (parsed && parsed.apiKey && parsed.projectId) return parsed;
+        }
+      } catch (e) {}
+      try {
+        if (typeof __firebase_config !== "undefined" && __firebase_config) {
+          const envCfg = typeof __firebase_config === "string" ? JSON.parse(__firebase_config) : __firebase_config;
+          if (envCfg && envCfg.apiKey && envCfg.projectId) return envCfg;
+        }
+      } catch (e) {}
+      return null;
+    }
+
+    function setSyncPillStatus(text, isLive = false) {
+      const pill = document.getElementById("sync-status-pill");
+      if (!pill) return;
+      pill.textContent = text;
+      pill.className = isLive
+        ? "text-[11px] font-bold bg-emerald-500/25 text-emerald-200 border border-emerald-400/40 px-2.5 py-1.5 rounded-xl"
+        : "text-[11px] font-bold bg-amber-500/20 text-amber-200 border border-amber-400/30 px-2.5 py-1.5 rounded-xl";
+    }
+
+    function getPortalStateDocRef() {
+      if (!fbDb || !fbUser) return null;
+      return doc(fbDb, "artifacts", fbAppId, "public", "data", "portal_state", "main");
+    }
+
+    async function pushPortalStateToCloud(silent = true) {
+      if (isApplyingCloudUpdate) return;
+      const docRef = getPortalStateDocRef();
+      if (!docRef) return;
+      try {
+        await setDoc(docRef, {
+          sets: window.allSets || [],
+          struct: window.structureData || {},
+          students: window.studentsList || [],
+          payments: window.paymentsList || [],
+          updatedAt: Date.now()
+        }, { merge: true });
+        if (!silent && typeof window.showToast === "function") {
+          window.showToast("Firebase Cloud में डेटा सिंक हो गया!", "success");
+        }
+      } catch (err) {
+        if (!silent && typeof window.showToast === "function") {
+          window.showToast("Firebase Sync में त्रुटि आई — Rules/Config जांचें", "error");
+        }
+      }
+    }
+
+    function subscribeToPortalCloudDoc() {
+      if (unsubPortalDoc) {
+        try { unsubPortalDoc(); } catch (e) {}
+        unsubPortalDoc = null;
+      }
+      const docRef = getPortalStateDocRef();
+      if (!docRef) return;
+
+      unsubPortalDoc = onSnapshot(
+        docRef,
+        (snap) => {
+          if (!snap.exists()) return;
+          const data = snap.data() || {};
+          isApplyingCloudUpdate = true;
+          try {
+            let changed = false;
+            if (Array.isArray(data.sets) && data.sets.length) {
+              window.saveSets(data.sets, true);
+              changed = true;
+            }
+            if (data.struct && Array.isArray(data.struct.boards) && data.struct.boards.length) {
+              window.structureData = {
+                boards: data.struct.boards,
+                subExams: data.struct.subExams || window.structureData.subExams,
+                setTypes: Array.isArray(data.struct.setTypes) && data.struct.setTypes.length ? data.struct.setTypes : window.structureData.setTypes
+              };
+              window.saveStructure(true);
+              changed = true;
+            }
+            if (Array.isArray(data.students) && data.students.length) {
+              window.studentsList = data.students;
+              localStorage.setItem(window.STORAGE_KEYS.STUDENTS, JSON.stringify(window.studentsList));
+              changed = true;
+            }
+            if (Array.isArray(data.payments) && data.payments.length) {
+              window.paymentsList = data.payments;
+              localStorage.setItem(window.STORAGE_KEYS.PAYMENTS, JSON.stringify(window.paymentsList));
+              changed = true;
+            }
+            if (changed && typeof window.refreshAllUI === "function") {
+              window.refreshAllUI();
+            }
+          } finally {
+            isApplyingCloudUpdate = false;
+          }
+        },
+        () => {
+          setSyncPillStatus("● Local Mode", false);
+        }
+      );
+    }
+
+    async function initFirebaseSync() {
+      const cfg = resolveFirebaseConfig();
+      if (!cfg) {
+        setSyncPillStatus("● Local + Link Sync", false);
+        return;
+      }
+      try {
+        setSyncPillStatus("● Connecting...", false);
+        const app = initializeApp(cfg, "savitri_firebase_app_" + (cfg.projectId || "default"));
+        fbAuth = getAuth(app);
+        fbDb = getFirestore(app);
+
+        if (typeof __initial_auth_token !== "undefined" && __initial_auth_token) {
+          const cred = await signInWithCustomToken(fbAuth, __initial_auth_token);
+          fbUser = cred.user;
+        } else {
+          const cred = await signInAnonymously(fbAuth);
+          fbUser = cred.user;
+        }
+
+        if (!fbUser) {
+          setSyncPillStatus("● Auth Pending", false);
+          return;
+        }
+
+        setSyncPillStatus("● Firebase Live", true);
+        const docRef = getPortalStateDocRef();
+        const existingSnap = await getDoc(docRef);
+        if (existingSnap.exists()) {
+          const cloudData = existingSnap.data() || {};
+          const hasCloudSets = Array.isArray(cloudData.sets) && cloudData.sets.length > 0;
+          const hasLocalSets = Array.isArray(window.allSets) && window.allSets.length > 0;
+          if (!hasCloudSets && hasLocalSets) {
+            await pushPortalStateToCloud(true);
+          }
+        } else if (Array.isArray(window.allSets) && window.allSets.length > 0) {
+          await pushPortalStateToCloud(true);
+        }
+
+        subscribeToPortalCloudDoc();
+      } catch (err) {
+        setSyncPillStatus("● Local Fallback", false);
+      }
+    }
+
+    window.openFirebaseConfigModal = function () {
+      const raw = localStorage.getItem(CUSTOM_FB_KEY) || "";
+      const ta = document.getElementById("firebase-config-input");
+      if (ta) {
+        try {
+          ta.value = raw ? JSON.stringify(JSON.parse(raw), null, 2) : "";
+        } catch (e) {
+          ta.value = raw;
+        }
+      }
+      window.openModal("firebase-config-modal");
+    };
+
+    window.saveFirebaseConfigFromModal = async function () {
+      const ta = document.getElementById("firebase-config-input");
+      const text = (ta?.value || "").trim();
+      if (!text) {
+        window.showToast("कृपया Firebase Config JSON पेस्ट करें", "error");
+        return;
+      }
+      try {
+        const parsed = JSON.parse(text);
+        if (!parsed.apiKey || !parsed.projectId) {
+          window.showToast("Config में apiKey और projectId होना ज़रूरी है", "error");
+          return;
+        }
+        localStorage.setItem(CUSTOM_FB_KEY, JSON.stringify(parsed));
+        window.closeModal("firebase-config-modal");
+        await initFirebaseSync();
+        await pushPortalStateToCloud(false);
+      } catch (e) {
+        window.showToast("अमान्य JSON फ़ॉर्मेट — कृपया सही JSON पेस्ट करें", "error");
+      }
+    };
+
+    window.clearFirebaseConfig = function () {
+      localStorage.removeItem(CUSTOM_FB_KEY);
+      const ta = document.getElementById("firebase-config-input");
+      if (ta) ta.value = "";
+      setSyncPillStatus("● Local + Link Sync", false);
+      window.showToast("Firebase Config रीसेट हो गया");
+    };
+
+    window.syncAllToFirebaseNow = async function () {
+      if (!fbUser) await initFirebaseSync();
+      if (!fbUser) {
+        window.showToast("पहले Firebase Config में अपनी Firebase keys जोड़ें", "error");
+        return;
+      }
+      await pushPortalStateToCloud(false);
+    };
+
+    window.notifyCloudChange = function () {
+      pushPortalStateToCloud(true);
+    };
+
+    initFirebaseSync();
+  </script>
+
+  <!-- Core Application Logic -->
   <script>
     const STORAGE_KEYS = {
       SETS: "savitri_cbt_sets_v1",
-      SETS_BACKUP: "savitri_cbt_sets_v1_safe_backup",
-      SETS_AUTOSNAP: "savitri_cbt_sets_v1_autosnap",
-      USER: "savitri_cbt_user_v1",
-      STUDENTS: "savitri_cbt_students_log_v1",
-      PAYMENTS: "savitri_cbt_payments_log_v1",
-      ATTEMPTS: "savitri_cbt_attempts_v1",
+      SETS_AUTOSNAP: "savitri_cbt_sets_autosnap_v1",
+      SETS_BACKUP: "savitri_cbt_sets_backup_v1",
       STRUCT: "savitri_cbt_struct_v1",
-      PAID_UNLOCKED: "savitri_cbt_paid_unlocked_v1"
+      STUDENTS: "savitri_cbt_students_v1",
+      PAYMENTS: "savitri_cbt_payments_v1",
+      ATTEMPTS: "savitri_cbt_attempts_v1",
+      SESSION_USER: "savitri_cbt_session_user_v1",
+      UNLOCKED_PAID: "savitri_cbt_unlocked_paid_v1"
     };
 
-    const OWNER_GMAIL = "avinashkumar85213682@gmail.com";
-    const ADMIN_SECRET = "admin123";
-    const DEFAULT_PAID_CODE = "SAVITRI2026";
-    // Embedded pack for standalone exports (populated when downloading portal HTML with sets)
-    const EMBEDDED_PORTAL_PACK = null;
-
-    // यदि किसी नए फ़ोन/ब्राउज़र पर बिना #sync के पेज खुले तो कम से कम 1 डिफ़ॉल्ट सेट दिखाने के लिए
-    const STARTER_FALLBACK_SETS = [
-      {
-        id: "starter_set_1",
-        setOrder: 1,
-        title: "Set 01 - RRB NTPC CBT-1 Sample",
-        board: "Railway",
-        subExam: "RRB NTPC",
-        setType: "Full Set",
-        category: "PYQ",
-        access: "FREE",
-        duration: 90,
-        negative: 0.33,
-        questions: [
-          {
-            q_hi: "भारत में पहली यात्री रेलगाड़ी किस वर्ष चली थी?",
-            q_en: "In which year did the first passenger train run in India?",
-            optA_hi: "1853",
-            optA_en: "1853",
-            optB_hi: "1857",
-            optB_en: "1857",
-            optC_hi: "1861",
-            optC_en: "1861",
-            optD_hi: "1882",
-            optD_en: "1882",
-            ans: "A",
-            exp: "16 अप्रैल 1853 को मुंबई से ठाणे के बीच पहली यात्री ट्रेन चली थी।"
-          }
-        ]
-      }
-    ];
-
-    // Default structure for Exam Boards, Sub-Exams, and Set Types
     const DEFAULT_STRUCTURE = {
       boards: [
-        { id: "Railway", name: "Railway", icon: "🚆", desc: "NTPC, Group D, ALP, RPF, JE" },
-        { id: "SSC", name: "SSC", icon: "🏛️", desc: "CGL, CHSL, MTS, GD, CPO" },
-        { id: "Banking", name: "Banking", icon: "🏦", desc: "IBPS PO/Clerk, SBI, RBI" },
-        { id: "State Exam", name: "State Exam", icon: "📍", desc: "Bihar, UP, MP, Rajasthan" },
-        { id: "UPSC", name: "UPSC", icon: "⚖️", desc: "CSE Prelims, CDS, NDA, CAPF" }
+        { id: "railway", name: "Railway", subtitle: "NTPC, Group D, ALP, RPF, JE", icon: "🚆" },
+        { id: "ssc", name: "SSC", subtitle: "CGL, CHSL, MTS, GD, CPO", icon: "🏛️" },
+        { id: "banking", name: "Banking", subtitle: "IBPS PO/Clerk, SBI, RBI", icon: "🏦" },
+        { id: "state", name: "State Exam", subtitle: "Bihar, UP, MP, Rajasthan", icon: "📍" },
+        { id: "upsc", name: "UPSC", subtitle: "CSE Prelims, CDS, NDA, CAPF", icon: "⚖️" }
       ],
       subExams: {
-        "Railway": ["RRB NTPC", "RRB Group D", "RRB ALP", "RPF SI/Constable"],
-        "SSC": ["SSC CGL", "SSC CHSL", "SSC MTS", "SSC GD"],
-        "Banking": ["IBPS PO", "IBPS Clerk", "SBI PO", "SBI Clerk"],
-        "State Exam": ["Bihar Police / SI", "UPSSSC", "MPPSC / Patwari", "RAS / REET"],
-        "UPSC": ["UPSC CSE", "CDS", "NDA", "CAPF"]
+        railway: ["RRB NTPC CBT-1", "RRB Group D", "RRB ALP", "RRB RPF"],
+        ssc: ["SSC CGL", "SSC CHSL", "SSC MTS", "SSC GD"],
+        banking: ["IBPS PO", "IBPS Clerk", "SBI PO", "RBI Assistant"],
+        state: ["BSSC / Bihar SI", "UPSSSC / UP Police", "MPPSC / MP Police", "RPSC / REET"],
+        upsc: ["UPSC CSE Prelims", "CDS", "NDA", "CAPF"]
       },
-      setTypes: ["Full Set", "Half Set", "Math", "GS", "Current Affairs"]
+      setTypes: ["Full Test", "Topic Test", "Previous Year", "Live Mock"]
     };
 
-    // Safe JSON parser helper
-    function safeParseJSON(raw, fallback) {
+    function safeJsonParse(raw, fallback) {
       if (!raw) return fallback;
       try {
         const parsed = JSON.parse(raw);
@@ -661,26 +769,24 @@
       }
     }
 
-    // Toast notification helper
     function showToast(message, type = "info") {
       const container = document.getElementById("toast-container");
       if (!container) return;
-      const toast = document.createElement("div");
-      const palette =
+      const el = document.createElement("div");
+      const colorClass =
         type === "error"
-          ? "bg-rose-600 text-white border-rose-500"
+          ? "bg-rose-600 text-white"
           : type === "success"
-          ? "bg-emerald-600 text-white border-emerald-500"
-          : "bg-slate-900 text-white border-slate-700";
-      toast.className = `toast-anim border px-4 py-2.5 rounded-xl shadow-xl text-xs font-extrabold pointer-events-auto ${palette}`;
-      toast.textContent = message;
-      container.appendChild(toast);
+          ? "bg-emerald-600 text-white"
+          : "bg-slate-900 text-white";
+      el.className = `toast-enter px-4 py-2.5 rounded-xl shadow-lg text-xs font-extrabold ${colorClass}`;
+      el.textContent = message;
+      container.appendChild(el);
       setTimeout(() => {
-        toast.remove();
+        el.remove();
       }, 3200);
     }
 
-    // Modal open/close helpers
     function openModal(id) {
       const el = document.getElementById(id);
       if (el) el.classList.remove("hidden");
@@ -691,61 +797,34 @@
       if (el) el.classList.add("hidden");
     }
 
-    // Set ordering helpers (#1 at top)
-    function extractSetOrder(setObjOrTitle) {
-      if (setObjOrTitle && typeof setObjOrTitle === "object") {
-        const num = Number(setObjOrTitle.setOrder);
-        if (!Number.isNaN(num) && num > 0) return num;
-        return extractSetOrder(setObjOrTitle.title || "");
-      }
-      const match = String(setObjOrTitle || "").match(/(?:set\s*#?|#)\s*0*(\d+)/i);
-      if (match && match[1]) {
-        const n = parseInt(match[1], 10);
-        if (!Number.isNaN(n) && n > 0) return n;
-      }
-      return 999999;
-    }
-
-    function sortNumberWise(list) {
-      return [...(list || [])].sort((a, b) => {
-        const oa = extractSetOrder(a);
-        const ob = extractSetOrder(b);
-        if (oa !== ob) return oa - ob;
-        return String(a.title || "").localeCompare(String(b.title || ""), "hi");
+    // Sort strictly number-wise so #1 appears at the very top
+    function sortNumberWise(setsArr) {
+      if (!Array.isArray(setsArr)) return [];
+      return [...setsArr].sort((a, b) => {
+        const numA = Number(a?.setNumber ?? a?.order ?? 999999);
+        const numB = Number(b?.setNumber ?? b?.order ?? 999999);
+        if (numA !== numB) return numA - numB;
+        return String(a?.id || "").localeCompare(String(b?.id || ""));
       });
     }
 
-    // Global application state
-    let structureData = loadStructure();
-    let currentUser = safeParseJSON(localStorage.getItem(STORAGE_KEYS.USER), null);
-    let adminAuthorized = Boolean(currentUser && currentUser.contact && currentUser.contact.toLowerCase() === OWNER_GMAIL);
-    let studentsList = safeParseJSON(localStorage.getItem(STORAGE_KEYS.STUDENTS), []);
-    let paymentsList = safeParseJSON(localStorage.getItem(STORAGE_KEYS.PAYMENTS), []);
-    let attemptsList = safeParseJSON(localStorage.getItem(STORAGE_KEYS.ATTEMPTS), []);
-    if (!Array.isArray(studentsList)) studentsList = [];
-    if (!Array.isArray(paymentsList)) paymentsList = [];
-    if (!Array.isArray(attemptsList)) attemptsList = [];
-
-    let selectedBoard = null;
-    let selectedSubExam = null;
-    let selectedSetType = null;
-    let editingSetId = null;
-    let activeTest = null;
-    let currentQIndex = 0;
-    let userAnswers = {};
-    let markedReview = {};
-    let testSecondsLeft = 90 * 60;
-    let testTimerId = null;
-    let langMode = "BOTH";
-    let pendingStructureKind = null;
+    function loadSets() {
+      const primary = safeJsonParse(localStorage.getItem(STORAGE_KEYS.SETS), null);
+      if (Array.isArray(primary) && primary.length > 0) return sortNumberWise(primary);
+      const autosnap = safeJsonParse(localStorage.getItem(STORAGE_KEYS.SETS_AUTOSNAP), null);
+      if (Array.isArray(autosnap) && autosnap.length > 0) return sortNumberWise(autosnap);
+      const backup = safeJsonParse(localStorage.getItem(STORAGE_KEYS.SETS_BACKUP), null);
+      if (Array.isArray(backup) && backup.length > 0) return sortNumberWise(backup);
+      return [];
+    }
 
     function loadStructure() {
-      const saved = safeParseJSON(localStorage.getItem(STORAGE_KEYS.STRUCT), null);
-      if (saved && Array.isArray(saved.boards) && saved.boards.length) {
+      const saved = safeJsonParse(localStorage.getItem(STORAGE_KEYS.STRUCT), null);
+      if (saved && Array.isArray(saved.boards) && saved.boards.length > 0) {
         return {
           boards: saved.boards,
-          subExams: saved.subExams || { ...DEFAULT_STRUCTURE.subExams },
-          setTypes: Array.isArray(saved.setTypes) && saved.setTypes.length ? saved.setTypes : [...DEFAULT_STRUCTURE.setTypes]
+          subExams: saved.subExams && typeof saved.subExams === "object" ? saved.subExams : { ...DEFAULT_STRUCTURE.subExams },
+          setTypes: Array.isArray(saved.setTypes) && saved.setTypes.length > 0 ? saved.setTypes : [...DEFAULT_STRUCTURE.setTypes]
         };
       }
       return {
@@ -755,17 +834,101 @@
       };
     }
 
-    function saveStructure() {
+    function saveStructure(skipCloud = false) {
       try {
         localStorage.setItem(STORAGE_KEYS.STRUCT, JSON.stringify(structureData));
       } catch (e) {}
+      window.structureData = structureData;
+      if (!skipCloud && typeof window.notifyCloudChange === "function") {
+        window.notifyCloudChange();
+      }
     }
 
-    let allSets = loadSets();
+    function syncHashWithCurrentSets() {
+      try {
+        const payload = {
+          sets: allSets,
+          struct: structureData,
+          students: studentsList,
+          payments: paymentsList
+        };
+        const jsonStr = JSON.stringify(payload);
+        if (jsonStr.length < 180000) {
+          const encoded = btoa(unescape(encodeURIComponent(jsonStr)));
+          if (location.hash !== "#sync=" + encoded) {
+            history.replaceState(null, "", "#sync=" + encoded);
+          }
+        }
+      } catch (e) {}
+    }
 
-    function saveSets(nextSets) {
+    function importFromSyncHash() {
+      try {
+        const h = location.hash || "";
+        if (!h.startsWith("#sync=")) return false;
+        const encoded = h.slice(6);
+        if (!encoded) return false;
+        const decodedStr = decodeURIComponent(escape(atob(encoded)));
+        const payload = JSON.parse(decodedStr);
+        let imported = false;
+        if (Array.isArray(payload.sets) && payload.sets.length > 0) {
+          allSets = sortNumberWise(payload.sets);
+          localStorage.setItem(STORAGE_KEYS.SETS, JSON.stringify(allSets));
+          localStorage.setItem(STORAGE_KEYS.SETS_AUTOSNAP, JSON.stringify(allSets));
+          localStorage.setItem(STORAGE_KEYS.SETS_BACKUP, JSON.stringify(allSets));
+          imported = true;
+        }
+        if (payload.struct && Array.isArray(payload.struct.boards) && payload.struct.boards.length > 0) {
+          structureData = {
+            boards: payload.struct.boards,
+            subExams: payload.struct.subExams || structureData.subExams,
+            setTypes: Array.isArray(payload.struct.setTypes) && payload.struct.setTypes.length > 0 ? payload.struct.setTypes : structureData.setTypes
+          };
+          saveStructure(true);
+          imported = true;
+        }
+        if (Array.isArray(payload.students) && payload.students.length > 0) {
+          studentsList = payload.students;
+          localStorage.setItem(STORAGE_KEYS.STUDENTS, JSON.stringify(studentsList));
+        }
+        if (Array.isArray(payload.payments) && payload.payments.length > 0) {
+          paymentsList = payload.payments;
+          localStorage.setItem(STORAGE_KEYS.PAYMENTS, JSON.stringify(paymentsList));
+        }
+        return imported;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    // Global State
+    let structureData = loadStructure();
+    let studentsList = safeJsonParse(localStorage.getItem(STORAGE_KEYS.STUDENTS), []);
+    let paymentsList = safeJsonParse(localStorage.getItem(STORAGE_KEYS.PAYMENTS), []);
+    let attemptsList = safeJsonParse(localStorage.getItem(STORAGE_KEYS.ATTEMPTS), []);
+    let allSets = loadSets();
+    let currentUser = safeJsonParse(localStorage.getItem(STORAGE_KEYS.SESSION_USER), null);
+    let paidUnlocked = safeJsonParse(localStorage.getItem(STORAGE_KEYS.UNLOCKED_PAID), false);
+    let adminAuthorized = false;
+
+    let selectedBoard = null;
+    let selectedSubExam = "ALL";
+    let selectedSetType = "ALL";
+    let pendingStructureKind = "board";
+
+    // CBT Exam State
+    let activeTest = null;
+    let currentQIndex = 0;
+    let userAnswers = {};
+    let markedReview = {};
+    let testSecondsLeft = 5400;
+    let testTimerId = null;
+    let langMode = "HI";
+
+    function saveSets(nextSets, skipCloud = false) {
       if (!Array.isArray(nextSets)) return;
       allSets = sortNumberWise(nextSets);
+      window.allSets = allSets;
       try {
         const serialized = JSON.stringify(allSets);
         localStorage.setItem(STORAGE_KEYS.SETS, serialized);
@@ -773,990 +936,421 @@
         localStorage.setItem(STORAGE_KEYS.SETS_BACKUP, serialized);
       } catch (e) {}
       syncHashWithCurrentSets();
-    }
-
-    function buildShareableSyncURL() {
-      try {
-        const payload = {
-          sets: allSets || [],
-          struct: structureData
-        };
-        const jsonStr = JSON.stringify(payload);
-        const bytes = new TextEncoder().encode(jsonStr);
-        let binStr = "";
-        for (let i = 0; i < bytes.length; i++) {
-          binStr += String.fromCharCode(bytes[i]);
-        }
-        const encoded = encodeURIComponent(btoa(binStr));
-        const base = window.location.href.split("#")[0];
-        // Keep hash reasonably sized for mobile browsers
-        if (encoded.length < 180000) {
-          return `${base}#sync=${encoded}`;
-        }
-        return base;
-      } catch (e) {
-        return window.location.href.split("#")[0];
-      }
-    }
-
-    function syncHashWithCurrentSets() {
-      try {
-        const shareUrl = buildShareableSyncURL();
-        const hashIdx = shareUrl.indexOf("#");
-        if (hashIdx >= 0) {
-          window.history.replaceState(null, "", shareUrl.slice(hashIdx));
-        }
-      } catch (e) {}
-    }
-
-    function importSetsFromURLIfPresent() {
-      try {
-        const hash = window.location.hash || "";
-        const match = hash.match(/#sync=([^&]+)/);
-        if (!match || !match[1]) return false;
-        const binStr = atob(decodeURIComponent(match[1]));
-        const bytes = new Uint8Array(binStr.length);
-        for (let i = 0; i < binStr.length; i++) {
-          bytes[i] = binStr.charCodeAt(i);
-        }
-        const jsonStr = new TextDecoder().decode(bytes);
-        const parsed = JSON.parse(jsonStr);
-        if (parsed && Array.isArray(parsed.sets) && parsed.sets.length) {
-          if (parsed.struct && Array.isArray(parsed.struct.boards) && parsed.struct.boards.length) {
-            structureData = {
-              boards: parsed.struct.boards,
-              subExams: parsed.struct.subExams || structureData.subExams,
-              setTypes: Array.isArray(parsed.struct.setTypes) && parsed.struct.setTypes.length ? parsed.struct.setTypes : structureData.setTypes
-            };
-            saveStructure();
-          }
-          saveSets(parsed.sets);
-          return true;
-        }
-      } catch (e) {}
-      return false;
-    }
-
-    function updateUserUI() {
-      const labelEl = document.getElementById("current-user-label");
-      const logoutBtn = document.getElementById("header-logout-btn");
-      if (currentUser && currentUser.name) {
-        if (labelEl) labelEl.textContent = `${currentUser.name} (${currentUser.contact})`;
-        if (logoutBtn) logoutBtn.classList.remove("hidden");
-      } else {
-        if (labelEl) labelEl.textContent = "Guest / Student";
-        if (logoutBtn) logoutBtn.classList.add("hidden");
+      if (!skipCloud && typeof window.notifyCloudChange === "function") {
+        window.notifyCloudChange();
       }
     }
 
     function recordStudentLogin(userObj) {
-      if (!userObj || !userObj.contact) return;
-      const nowStr = new Date().toLocaleString("hi-IN");
-      const idx = studentsList.findIndex(
-        s => String(s.contact || "").toLowerCase() === String(userObj.contact || "").toLowerCase()
+      if (!userObj || !userObj.name) return;
+      const nowStr = new Date().toLocaleString("en-IN");
+      const existingIdx = studentsList.findIndex(
+        (s) => s.name.toLowerCase() === userObj.name.toLowerCase() && (s.contact || "") === (userObj.contact || "")
       );
-      if (idx >= 0) {
-        studentsList[idx] = {
-          ...studentsList[idx],
-          name: userObj.name || studentsList[idx].name,
-          loginCount: (Number(studentsList[idx].loginCount) || 1) + 1,
-          lastLoginAt: nowStr
-        };
+      if (existingIdx >= 0) {
+        studentsList[existingIdx].lastLogin = nowStr;
+        studentsList[existingIdx].loginCount = (studentsList[existingIdx].loginCount || 1) + 1;
       } else {
-        studentsList.push({
-          name: userObj.name || "Student",
-          contact: userObj.contact,
+        studentsList.unshift({
+          id: "stu_" + Date.now(),
+          name: userObj.name,
+          contact: userObj.contact || "-",
+          loginTime: nowStr,
+          lastLogin: nowStr,
           loginCount: 1,
-          firstLoginAt: nowStr,
-          lastLoginAt: nowStr
+          totalPaid: 0
         });
       }
-      try {
-        localStorage.setItem(STORAGE_KEYS.STUDENTS, JSON.stringify(studentsList));
-      } catch (e) {}
+      localStorage.setItem(STORAGE_KEYS.STUDENTS, JSON.stringify(studentsList));
+      window.studentsList = studentsList;
+      if (typeof window.notifyCloudChange === "function") window.notifyCloudChange();
     }
 
-    function getStudentPaidTotal(contact) {
-      if (!contact) return 0;
-      return paymentsList
-        .filter(p => String(p.contact || "").toLowerCase() === String(contact || "").toLowerCase())
-        .reduce((sum, p) => sum + (Number(p.amount) || 0), 0);
-    }
-
-    function recordStudentPayment(amount, note = "") {
-      const amt = Number(amount) || 0;
-      if (amt <= 0) return;
-      const stuName = (currentUser && currentUser.name) || "Student";
-      const stuContact = (currentUser && currentUser.contact) || "Guest";
-      paymentsList.push({
+    function recordStudentPayment(studentName, amount, note = "") {
+      const numericAmt = Number(amount) || 0;
+      if (numericAmt <= 0) return;
+      const cleanName = (studentName || currentUser?.name || "Student").trim();
+      const nowStr = new Date().toLocaleString("en-IN");
+      paymentsList.unshift({
         id: "pay_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
-        studentName: stuName,
-        contact: stuContact,
-        amount: amt,
-        note: note || "Paid Set Unlock",
-        paidAt: new Date().toLocaleString("hi-IN")
+        studentName: cleanName,
+        amount: numericAmt,
+        note: note || "Paid Set Pass",
+        paidAt: nowStr
       });
-      try {
-        localStorage.setItem(STORAGE_KEYS.PAYMENTS, JSON.stringify(paymentsList));
-      } catch (e) {}
-    }
+      localStorage.setItem(STORAGE_KEYS.PAYMENTS, JSON.stringify(paymentsList));
+      window.paymentsList = paymentsList;
 
-    function openManualPaymentModal() {
-      document.getElementById("pay-student-name").value = (currentUser && currentUser.name) || "";
-      document.getElementById("pay-student-contact").value = (currentUser && currentUser.contact) || "";
-      document.getElementById("pay-amount-input").value = "";
-      document.getElementById("pay-note-input").value = "";
-      openModal("payment-entry-modal");
-    }
-
-    function saveManualPaymentRecord() {
-      const name = (document.getElementById("pay-student-name").value || "").trim();
-      const contact = (document.getElementById("pay-student-contact").value || "").trim();
-      const amount = Number(document.getElementById("pay-amount-input").value || 0);
-      const note = (document.getElementById("pay-note-input").value || "").trim();
-
-      if (!name || !contact || amount <= 0) {
-        showToast("कृपया छात्र का नाम, संपर्क और वैध राशि (₹) दर्ज करें", "error");
-        return;
+      const stu = studentsList.find((s) => s.name.toLowerCase() === cleanName.toLowerCase());
+      if (stu) {
+        stu.totalPaid = (Number(stu.totalPaid) || 0) + numericAmt;
+      } else {
+        studentsList.unshift({
+          id: "stu_" + Date.now(),
+          name: cleanName,
+          contact: "-",
+          loginTime: nowStr,
+          lastLogin: nowStr,
+          loginCount: 1,
+          totalPaid: numericAmt
+        });
       }
+      localStorage.setItem(STORAGE_KEYS.STUDENTS, JSON.stringify(studentsList));
+      window.studentsList = studentsList;
+      if (typeof window.notifyCloudChange === "function") window.notifyCloudChange();
+    }
 
-      paymentsList.push({
-        id: "pay_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
-        studentName: name,
-        contact,
-        amount,
-        note: note || "Manual Entry",
-        paidAt: new Date().toLocaleString("hi-IN")
+    function showView(viewName) {
+      ["home", "cbt", "result", "admin"].forEach((v) => {
+        const el = document.getElementById("view-" + v);
+        if (el) el.classList.toggle("hidden", v !== viewName);
       });
-      try {
-        localStorage.setItem(STORAGE_KEYS.PAYMENTS, JSON.stringify(paymentsList));
-      } catch (e) {}
-      closeModal("payment-entry-modal");
-      renderAdminStudentsAndPayments();
-      showToast(`₹${amount} का पेमेंट (${name}) दर्ज हो गया!`, "success");
+      if (viewName === "home") {
+        refreshAllUI();
+      } else if (viewName === "admin") {
+        populateAdminDropdowns();
+        renderAdminSetsGrid();
+        renderAdminStudentsAndPayments();
+      }
     }
 
-    function renderAdminStudentsAndPayments() {
-      const stuCountEl = document.getElementById("admin-students-count");
-      const totPayEl = document.getElementById("admin-total-payment");
-      const stuListEl = document.getElementById("admin-students-list");
-      const payListEl = document.getElementById("admin-payments-list");
+    function updateHeroStats() {
+      const sorted = sortNumberWise(allSets);
+      const totalSets = sorted.length;
+      const totalQs = sorted.reduce((acc, s) => acc + (Array.isArray(s.questions) ? s.questions.length : 0), 0);
+      const setsEl = document.getElementById("stat-total-sets");
+      const qsEl = document.getElementById("stat-total-questions");
+      if (setsEl) setsEl.textContent = String(totalSets);
+      if (qsEl) qsEl.textContent = String(totalQs);
+    }
 
-      const totalPayment = paymentsList.reduce((acc, p) => acc + (Number(p.amount) || 0), 0);
-      if (stuCountEl) stuCountEl.textContent = studentsList.length;
-      if (totPayEl) totPayEl.textContent = totalPayment;
-
-      if (stuListEl) {
-        if (!studentsList.length) {
-          stuListEl.innerHTML = `<div class="text-slate-500 text-center py-4">अभी तक किसी छात्र ने लॉगिन नहीं किया है।</div>`;
-        } else {
-          stuListEl.innerHTML = studentsList
-            .slice()
-            .reverse()
-            .map(st => {
-              const paidAmt = getStudentPaidTotal(st.contact);
-              return `
-                <div class="p-3 rounded-xl bg-white border border-slate-200 flex items-center justify-between gap-2">
-                  <div>
-                    <div class="font-extrabold text-slate-900">${st.name || "Student"}</div>
-                    <div class="text-[11px] text-slate-500">${st.contact} • Logins: ${st.loginCount || 1}</div>
-                    <div class="text-[10px] text-slate-400">${st.lastLoginAt || ""}</div>
-                  </div>
-                  <div class="text-right">
-                    <span class="inline-block text-[11px] font-black bg-emerald-100 text-emerald-900 px-2.5 py-1 rounded-lg">
-                      Paid: ₹${paidAmt}
-                    </span>
-                  </div>
-                </div>
-              `;
-            })
-            .join("");
-        }
+    function updateStudentHeaderUI() {
+      const badge = document.getElementById("active-student-badge");
+      const logoutBtn = document.getElementById("logout-btn");
+      if (currentUser && currentUser.name) {
+        badge.textContent = `👤 ${currentUser.name}`;
+        badge.classList.remove("hidden");
+        logoutBtn.classList.remove("hidden");
+      } else {
+        badge.classList.add("hidden");
+        logoutBtn.classList.add("hidden");
       }
+    }
 
-      if (payListEl) {
-        if (!paymentsList.length) {
-          payListEl.innerHTML = `<div class="text-slate-500 text-center py-4">अभी तक कोई भुगतान दर्ज नहीं है।</div>`;
-        } else {
-          payListEl.innerHTML = paymentsList
-            .slice()
-            .reverse()
-            .map(p => `
-              <div class="p-3 rounded-xl bg-white border border-slate-200 flex items-center justify-between gap-2">
-                <div>
-                  <div class="font-extrabold text-slate-900">${p.studentName || "Student"} <span class="text-slate-500 font-semibold">(${p.contact})</span></div>
-                  <div class="text-[11px] text-slate-500">${p.note || "Paid Set"} • ${p.paidAt || ""}</div>
-                </div>
-                <div class="text-sm font-black text-emerald-700">+₹${Number(p.amount) || 0}</div>
+    function renderBoardsGrid() {
+      const grid = document.getElementById("boards-grid");
+      if (!grid) return;
+      const sorted = sortNumberWise(allSets);
+      grid.innerHTML = structureData.boards
+        .map((board) => {
+          const count = sorted.filter(
+            (s) => String(s.board || "").toLowerCase() === board.id.toLowerCase() || String(s.board || "").toLowerCase() === board.name.toLowerCase()
+          ).length;
+          const isSelected = selectedBoard === board.id;
+          return `
+            <button onclick="selectBoard('${board.id}')" class="text-left p-4 rounded-2xl border transition ${
+              isSelected
+                ? "border-blue-600 bg-blue-50/80 ring-2 ring-blue-500/30"
+                : "border-slate-200 hover:border-blue-400 bg-white"
+            }">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-2xl">${board.icon || "📘"}</span>
+                <span class="text-xs font-extrabold px-2.5 py-1 rounded-lg ${
+                  count > 0 ? "bg-blue-100 text-blue-900" : "bg-slate-100 text-slate-600"
+                }">${count} Sets</span>
               </div>
-            `)
-            .join("");
-        }
+              <div class="font-black text-slate-900 text-base mt-2">${board.name}</div>
+              <div class="text-xs text-slate-500 mt-0.5">${board.subtitle || ""}</div>
+            </button>
+          `;
+        })
+        .join("");
+    }
+
+    function selectBoard(boardId) {
+      selectedBoard = boardId;
+      selectedSubExam = "ALL";
+      selectedSetType = "ALL";
+      renderBoardDrilldown();
+    }
+
+    function clearBoardFilter() {
+      selectedBoard = null;
+      selectedSubExam = "ALL";
+      selectedSetType = "ALL";
+      renderBoardDrilldown();
+    }
+
+    function renderBoardDrilldown() {
+      renderBoardsGrid();
+      const titleEl = document.getElementById("drilldown-title");
+      const subExamWrap = document.getElementById("subexam-pills");
+      const setTypeWrap = document.getElementById("settype-pills");
+      const listGrid = document.getElementById("sets-list-grid");
+      const btnSub = document.getElementById("btn-add-subexam");
+      const btnClear = document.getElementById("btn-clear-filter");
+
+      const boardObj = structureData.boards.find((b) => b.id === selectedBoard);
+      if (boardObj) {
+        titleEl.textContent = `${boardObj.icon || "📘"} ${boardObj.name} — टेस्ट सेट (#1 सबसे ऊपर)`;
+        btnSub.classList.remove("hidden");
+        btnClear.classList.remove("hidden");
+        const subs = structureData.subExams[boardObj.id] || [];
+        subExamWrap.innerHTML = ["ALL", ...subs]
+          .map((sub) => {
+            const active = selectedSubExam === sub;
+            return `<button onclick="filterSubExam('${sub.replace(/'/g, "\\'")}')" class="text-xs font-extrabold px-3 py-1.5 rounded-xl border ${
+              active ? "bg-indigo-600 text-white border-indigo-600" : "bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100"
+            }">${sub === "ALL" ? "All Sub-Exams" : sub}</button>`;
+          })
+          .join("");
+      } else {
+        titleEl.textContent = "सभी उपलब्ध टेस्ट सेट (क्रमवार #1 सबसे ऊपर)";
+        btnSub.classList.add("hidden");
+        btnClear.classList.add("hidden");
+        subExamWrap.innerHTML = "";
       }
-    }
 
-    function exportStudentsPaymentsCSV() {
-      const rows = ["Type,Student_Name,Contact,Amount_INR,Details,Timestamp"];
-      studentsList.forEach(st => {
-        const paid = getStudentPaidTotal(st.contact);
-        rows.push(["Student Login", st.name, st.contact, paid, `Logins: ${st.loginCount || 1}`, st.lastLoginAt || ""].map(v => `"${String(v || "").replace(/"/g, '""')}"`).join(","));
-      });
-      paymentsList.forEach(p => {
-        rows.push(["Payment", p.studentName, p.contact, p.amount, p.note || "", p.paidAt || ""].map(v => `"${String(v || "").replace(/"/g, '""')}"`).join(","));
-      });
-      const blob = new Blob([rows.join("\n")], { type: "text/csv;charset=utf-8;" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = "savitri_students_payments.csv";
-      a.click();
-      URL.revokeObjectURL(url);
-      showToast("Students & Payments CSV डाउनलोड हो गई!", "success");
-    }
+      setTypeWrap.innerHTML = ["ALL", ...(structureData.setTypes || [])]
+        .map((t) => {
+          const active = selectedSetType === t;
+          return `<button onclick="filterSetType('${t.replace(/'/g, "\\'")}')" class="text-xs font-bold px-3 py-1 rounded-xl border ${
+            active ? "bg-purple-600 text-white border-purple-600" : "bg-white text-slate-600 border-slate-200 hover:bg-slate-50"
+          }">${t === "ALL" ? "All Types" : t}</button>`;
+        })
+        .join("");
 
-    function openAdminModal() {
-      if (adminAuthorized) {
-        showAdminView();
+      const sorted = sortNumberWise(allSets);
+      const filtered = sorted.filter((s) => {
+        if (boardObj) {
+          const matchBoard =
+            String(s.board || "").toLowerCase() === boardObj.id.toLowerCase() ||
+            String(s.board || "").toLowerCase() === boardObj.name.toLowerCase();
+          if (!matchBoard) return false;
+        }
+        if (selectedSubExam !== "ALL" && String(s.subExam || "") !== selectedSubExam) return false;
+        if (selectedSetType !== "ALL" && String(s.setType || "") !== selectedSetType) return false;
+        return true;
+      });
+
+      if (!filtered.length) {
+        listGrid.innerHTML = `
+          <div class="col-span-full text-center py-8 bg-slate-50 rounded-2xl border border-slate-200">
+            <p class="text-sm font-bold text-slate-700">इस फ़िल्टर में अभी कोई सेट नहीं है।</p>
+            <p class="text-xs text-slate-500 mt-1">Admin Panel से CSV या फॉर्म के ज़रिए नया सेट जोड़ें।</p>
+          </div>
+        `;
         return;
       }
-      document.getElementById("admin-pass-input").value = "";
-      openModal("admin-auth-modal");
+
+      listGrid.innerHTML = filtered
+        .map((setObj) => {
+          const num = Number(setObj.setNumber ?? setObj.order ?? 1);
+          const qCount = Array.isArray(setObj.questions) ? setObj.questions.length : 0;
+          const isLocked = Boolean(setObj.passcode && String(setObj.passcode).trim() !== "" && !paidUnlocked);
+          return `
+            <div class="border border-slate-200 hover:border-blue-400 rounded-2xl p-4 bg-white shadow-sm flex flex-col justify-between gap-3 transition">
+              <div>
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-xs font-black bg-blue-900 text-amber-300 px-2.5 py-1 rounded-lg">
+                    SET #${num}
+                  </span>
+                  <span class="text-[11px] font-bold px-2 py-0.5 rounded-md ${
+                    isLocked ? "bg-amber-100 text-amber-900" : "bg-emerald-100 text-emerald-900"
+                  }">${isLocked ? "🔒 Paid Set" : "✅ Ready"}</span>
+                </div>
+                <h3 class="font-extrabold text-slate-900 text-base mt-2">${setObj.title || `Set #${num}`}</h3>
+                <p class="text-xs text-slate-500 mt-0.5">
+                  ${setObj.board || "General"} • ${setObj.subExam || "CBT"} • ${setObj.setType || "Full Test"} • <strong>${qCount} Questions</strong>
+                </p>
+              </div>
+              <div class="flex items-center justify-between gap-2 pt-2 border-t border-slate-100">
+                <button onclick="startSetExam('${setObj.id}')" class="w-full bg-blue-600 hover:bg-blue-700 text-white text-xs font-extrabold py-2.5 rounded-xl shadow transition">
+                  ▶ Start CBT Test
+                </button>
+              </div>
+            </div>
+          `;
+        })
+        .join("");
     }
 
-    function verifyAdminAccess() {
-      const pass = (document.getElementById("admin-pass-input").value || "").trim();
-      if (pass === ADMIN_SECRET || pass.toLowerCase() === OWNER_GMAIL) {
-        adminAuthorized = true;
-        closeModal("admin-auth-modal");
-        showAdminView();
-        showToast("Admin Panel अनलॉक हो गया!", "success");
-      } else {
-        showToast("गलत Admin Password! (Default: admin123)", "error");
-      }
+    function filterSubExam(sub) {
+      selectedSubExam = sub;
+      renderBoardDrilldown();
     }
 
-    function populateAdminFormDropdowns() {
-      const bSel = document.getElementById("form-set-board");
-      const tSel = document.getElementById("form-set-type");
-      if (bSel) {
-        bSel.innerHTML = structureData.boards.map(b => `<option value="${b.id}">${b.name}</option>`).join("");
-        if (selectedBoard && structureData.boards.some(b => b.id === selectedBoard)) {
-          bSel.value = selectedBoard;
-        }
-      }
-      populateAdminSubExams();
-      if (tSel) {
-        tSel.innerHTML = structureData.setTypes.map(t => `<option value="${t}">${t}</option>`).join("");
-        if (selectedSetType && structureData.setTypes.includes(selectedSetType)) {
-          tSel.value = selectedSetType;
-        }
-      }
+    function filterSetType(type) {
+      selectedSetType = type;
+      renderBoardDrilldown();
     }
 
-    function sharePortalLink() {
-      const url = buildShareableSyncURL();
-      if (navigator.share) {
-        navigator.share({
-          title: "SAVITRI DIGITAL LIBRARY — CBT Exam Portal",
-          text: "अपना Mock Test / CBT सेट यहाँ खोलें:",
-          url
-        }).catch(() => copyLiveSyncLink());
-      } else {
-        copyLiveSyncLink();
+    // Student Login & Logout
+    function openStudentLoginModal() {
+      if (currentUser?.name) {
+        document.getElementById("student-name-input").value = currentUser.name;
+        document.getElementById("student-contact-input").value = currentUser.contact || "";
       }
+      openModal("student-login-modal");
     }
 
-    function downloadStandalonePortalHTML() {
-      try {
-        const packObj = {
-          sets: allSets || [],
-          struct: structureData
-        };
-        const packedJson = JSON.stringify(packObj).replace(/<\/script/gi, "<\\/script");
-        let htmlContent = document.documentElement.outerHTML;
-        htmlContent = htmlContent.replace(
-          /const EMBEDDED_PORTAL_PACK = [\s\S]*?;/,
-          `const EMBEDDED_PORTAL_PACK = ${packedJson};`
-        );
-        const blob = new Blob(["<!DOCTYPE html>\n" + htmlContent], { type: "text/html;charset=utf-8;" });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement("a");
-        a.href = url;
-        a.download = "index.html";
-        a.click();
-        URL.revokeObjectURL(url);
-        showToast("सभी सेट सहित index.html डाउनलोड हो गया!", "success");
-      } catch (e) {
-        showToast("HTML डाउनलोड करने में त्रुटि आई", "error");
-      }
-    }
-
-    function copyLiveSyncLink() {
-      const link = buildShareableSyncURL();
-      const boxEl = document.getElementById("sync-link-box");
-      if (boxEl) {
-        boxEl.value = link;
-        openModal("sync-link-modal");
-      }
-      const ta = document.createElement("textarea");
-      ta.value = link;
-      document.body.appendChild(ta);
-      ta.select();
-      try {
-        document.execCommand("copy");
-        showToast(
-          allSets.length
-            ? `Live Sync Link कॉपी हो गया (${allSets.length} सेट शामिल)!`
-            : "Portal Link कॉपी हो गया है!",
-          "success"
-        );
-      } catch (err) {
-        showToast("नीचे बॉक्स से लिंक कॉपी करें");
-      }
-      ta.remove();
-    }
-
-    function copySyncBoxText() {
-      const boxEl = document.getElementById("sync-link-box");
-      if (!boxEl) return;
-      boxEl.focus();
-      boxEl.select();
-      try {
-        document.execCommand("copy");
-        showToast("लिंक कॉपी हो गया!", "success");
-      } catch (err) {
-        showToast("लिंक सिलेक्ट किया गया है, कॉपी करें");
-      }
-    }
-
-    function submitStudentLogin() {
-      const name = (document.getElementById("login-name").value || "").trim();
-      const contact = (document.getElementById("login-contact").value || "").trim();
-      if (!name || !contact) {
-        showToast("कृपया नाम और मोबाइल/ईमेल दर्ज करें", "error");
+    function loginStudentFromModal() {
+      const name = (document.getElementById("student-name-input")?.value || "").trim();
+      const contact = (document.getElementById("student-contact-input")?.value || "").trim();
+      if (!name) {
+        showToast("कृपया अपना नाम दर्ज करें", "error");
         return;
       }
-      currentUser = { name, contact, loggedInAt: Date.now() };
-      localStorage.setItem(STORAGE_KEYS.USER, JSON.stringify(currentUser));
+      currentUser = { name, contact };
+      localStorage.setItem(STORAGE_KEYS.SESSION_USER, JSON.stringify(currentUser));
       recordStudentLogin(currentUser);
-      if (contact.toLowerCase() === OWNER_GMAIL) {
-        adminAuthorized = true;
-      }
-      updateUserUI();
+      updateStudentHeaderUI();
       renderAdminStudentsAndPayments();
       closeModal("student-login-modal");
       showToast(`स्वागत है, ${name}!`, "success");
     }
 
-    function logoutCurrentUser() {
+    function logoutStudent() {
       currentUser = null;
-      adminAuthorized = false;
-      localStorage.removeItem(STORAGE_KEYS.USER);
-      updateUserUI();
-      goHome();
-      showToast("आप सफलतापूर्वक Logout हो गए हैं");
+      localStorage.removeItem(STORAGE_KEYS.SESSION_USER);
+      updateStudentHeaderUI();
+      showToast("Logged out");
     }
 
-    function openStudentModal() {
-      if (!currentUser) {
-        openModal("student-login-modal");
-        return;
-      }
-      document.getElementById("student-profile-summary").innerHTML =
-        `नाम: <strong>${currentUser.name}</strong> • संपर्क: <strong>${currentUser.contact}</strong> • कुल दिए गए टेस्ट: <strong>${attemptsList.length}</strong>`;
-
-      const listEl = document.getElementById("student-attempts-list");
-      if (!attemptsList.length) {
-        listEl.innerHTML = `<div class="text-xs text-slate-500 text-center py-4">अभी तक कोई टेस्ट सबमिट नहीं हुआ है।</div>`;
-      } else {
-        listEl.innerHTML = attemptsList.slice().reverse().map(a => `
-          <div class="p-3 rounded-xl border border-slate-200 bg-slate-50 flex items-center justify-between gap-2 text-xs">
-            <div>
-              <div class="font-extrabold text-slate-900">${a.setTitle}</div>
-              <div class="text-slate-500">Correct: ${a.correct} | Wrong: ${a.wrong} | Accuracy: ${a.accuracy}%</div>
-            </div>
-            <div class="text-right">
-              <div class="font-black text-[#0b2a5b] text-sm">${a.score} Marks</div>
-              <div class="text-[11px] font-bold text-amber-800">${a.rankLabel}</div>
-            </div>
-          </div>
-        `).join("");
-      }
-      openModal("student-panel-modal");
-    }
-
-    function loadSets() {
-      try {
-        const keysToCheck = [STORAGE_KEYS.SETS, STORAGE_KEYS.SETS_AUTOSNAP, STORAGE_KEYS.SETS_BACKUP];
-        for (let i = 0; i < keysToCheck.length; i++) {
-          const raw = localStorage.getItem(keysToCheck[i]);
-          if (!raw) continue;
-          const arr = JSON.parse(raw);
-          if (Array.isArray(arr)) {
-            const sorted = sortNumberWise(arr);
-            try {
-              localStorage.setItem(STORAGE_KEYS.SETS, JSON.stringify(sorted));
-              localStorage.setItem(STORAGE_KEYS.SETS_AUTOSNAP, JSON.stringify(sorted));
-            } catch (syncErr) {}
-            return sorted;
-          }
-        }
-        if (EMBEDDED_PORTAL_PACK && Array.isArray(EMBEDDED_PORTAL_PACK.sets)) {
-          return sortNumberWise(EMBEDDED_PORTAL_PACK.sets);
-        }
-        return [];
-      } catch (err) {
-        return [];
-      }
-    }
-
-    function showAdminView() {
-      document.getElementById("discovery-view").classList.add("hidden");
-      document.getElementById("test-view").classList.add("hidden");
-      document.getElementById("result-view").classList.add("hidden");
-      document.getElementById("admin-view").classList.remove("hidden");
-      populateAdminFormDropdowns();
-      if (!editingSetId) {
-        resetSetBuilderForm();
-      }
-      renderAdminSetsGrid();
-      renderAdminStudentsAndPayments();
-      updateLiveCSVPreview();
-    }
-
-    function goHome() {
-      if (testTimerId) clearInterval(testTimerId);
-      document.getElementById("admin-view").classList.add("hidden");
-      document.getElementById("test-view").classList.add("hidden");
-      document.getElementById("result-view").classList.add("hidden");
-      document.getElementById("discovery-view").classList.remove("hidden");
-      updateHeroStats();
-      renderBoardsGrid();
-      if (selectedBoard) {
-        renderBoardDrilldown();
-      }
-    }
-
-    function resetToBoardsOnly() {
-      selectedBoard = null;
-      selectedSubExam = null;
-      selectedSetType = null;
-      document.getElementById("board-drilldown-section").classList.add("hidden");
-      renderBoardsGrid();
-    }
-
-    function updateHeroStats() {
-      const totalQ = (allSets || []).reduce((sum, s) => sum + (Array.isArray(s.questions) ? s.questions.length : 0), 0);
-      document.getElementById("stat-total-sets").textContent = (allSets || []).length;
-      document.getElementById("stat-total-questions").textContent = totalQ;
-    }
-
-    function renderBoardsGrid() {
-      const grid = document.getElementById("boards-grid");
-      grid.innerHTML = structureData.boards.map(b => {
-        const count = (allSets || []).filter(s => s.board === b.id).length;
-        const active = selectedBoard === b.id;
-        return `
-          <button onclick="selectExamBoard('${b.id}')" class="text-left rounded-2xl border p-4 transition ${
-            active
-              ? "bg-[#0b2a5b] text-white border-[#0b2a5b] shadow-md"
-              : "bg-slate-50 hover:bg-blue-50/70 text-slate-900 border-slate-200"
-          }">
-            <div class="flex items-center justify-between mb-2">
-              <span class="text-2xl">${b.icon || "📘"}</span>
-              <span class="text-[11px] font-black px-2 py-0.5 rounded-full ${
-                active ? "bg-amber-400 text-[#0b2a5b]" : "bg-blue-100 text-blue-900"
-              }">${count} Sets</span>
-            </div>
-            <div class="font-black text-sm sm:text-base">${b.name}</div>
-            <div class="text-[11px] mt-1 ${active ? "text-blue-100" : "text-slate-500"}">${b.desc || ""}</div>
-          </button>
-        `;
-      }).join("");
-    }
-
-    function selectExamBoard(boardId) {
-      selectedBoard = boardId;
-      const subs = structureData.subExams[boardId] || ["General"];
-      selectedSubExam = subs[0];
-      selectedSetType = structureData.setTypes[0] || "Full Set";
-      renderBoardsGrid();
-      renderBoardDrilldown();
-    }
-
-    function renderBoardDrilldown() {
-      if (!selectedBoard) return;
-      document.getElementById("board-drilldown-section").classList.remove("hidden");
-      document.getElementById("active-board-title").textContent = selectedBoard;
-
-      const subs = structureData.subExams[selectedBoard] || ["General"];
-      if (!subs.includes(selectedSubExam)) selectedSubExam = subs[0];
-
-      document.getElementById("subexams-bar").innerHTML = subs.map(sub => {
-        const isSel = selectedSubExam === sub;
-        const cnt = (allSets || []).filter(s => s.board === selectedBoard && s.subExam === sub).length;
-        return `
-          <button onclick="selectSubExam('${sub.replace(/'/g, "\\'")}')" class="text-xs font-extrabold px-3.5 py-2 rounded-xl border transition ${
-            isSel
-              ? "bg-[#0b2a5b] text-white border-[#0b2a5b]"
-              : "bg-slate-50 hover:bg-blue-50 text-slate-800 border-slate-200"
-          }">
-            ${sub} <span class="ml-1 opacity-75">(${cnt})</span>
-          </button>
-        `;
-      }).join("");
-
-      if (!structureData.setTypes.includes(selectedSetType)) {
-        selectedSetType = structureData.setTypes[0] || "Full Set";
-      }
-
-      document.getElementById("settypes-bar").innerHTML = structureData.setTypes.map(t => {
-        const isSel = selectedSetType === t;
-        return `
-          <button onclick="selectSetType('${t.replace(/'/g, "\\'")}')" class="text-xs font-extrabold px-3.5 py-2 rounded-xl border transition ${
-            isSel
-              ? "bg-indigo-700 text-white border-indigo-700"
-              : "bg-slate-50 hover:bg-indigo-50 text-slate-800 border-slate-200"
-          }">
-            ${t}
-          </button>
-        `;
-      }).join("");
-
-      renderSetsGrid();
-    }
-
-    function selectSubExam(sub) {
-      selectedSubExam = sub;
-      renderBoardDrilldown();
-    }
-
-    function selectSetType(type) {
-      selectedSetType = type;
-      renderBoardDrilldown();
-    }
-
-    function isPaidUnlocked() {
-      return localStorage.getItem(STORAGE_KEYS.PAID_UNLOCKED) === "true";
-    }
-
-    function openPassCodeModal() {
-      document.getElementById("paid-passcode-input").value = "";
-      if (document.getElementById("paid-amount-input")) {
-        document.getElementById("paid-amount-input").value = "";
-      }
-      openModal("passcode-modal");
-    }
-
+    // Paid Passcode Unlock & Payment Recording
     function unlockPaidSets() {
-      const code = (document.getElementById("paid-passcode-input").value || "").trim().toUpperCase();
-      const paidAmtInput = Number(document.getElementById("paid-amount-input")?.value || 0);
-      if (code === DEFAULT_PAID_CODE || code === "ADMIN123") {
-        localStorage.setItem(STORAGE_KEYS.PAID_UNLOCKED, "true");
-        if (paidAmtInput > 0) {
-          recordStudentPayment(paidAmtInput, `Pass Unlock (${code})`);
-          renderAdminStudentsAndPayments();
-        }
-        closeModal("passcode-modal");
-        renderSetsGrid();
-        showToast("सभी Paid Sets अनलॉक हो गए हैं!", "success");
-      } else {
-        showToast("गलत Pass Code! (Default: SAVITRI2026)", "error");
-      }
-    }
-
-    function renderSetsGrid() {
-      const catFilter = document.getElementById("filter-category")?.value || "ALL";
-      const accFilter = document.getElementById("filter-access")?.value || "ALL";
-      const unlocked = isPaidUnlocked();
-
-      // पहले चुने गए Board/Sub-Exam/SetType से मेल खाते सेट खोजें; यदि वहाँ 0 मिलें तो बोर्ड या सभी जोड़े गए सेट भी दिखाएँ ताकि यूज़र का जोड़ा सेट कभी न छुपे
-      const strictMatching = (allSets || []).filter(s => {
-        if (selectedBoard && s.board !== selectedBoard) return false;
-        if (selectedSubExam && s.subExam !== selectedSubExam) return false;
-        if (selectedSetType && s.setType !== selectedSetType) return false;
-        if (catFilter !== "ALL" && s.category !== catFilter) return false;
-        if (accFilter !== "ALL" && (s.access || "FREE") !== accFilter) return false;
-        return true;
-      });
-
-      const boardMatching = selectedBoard
-        ? (allSets || []).filter(s => {
-            if (s.board !== selectedBoard) return false;
-            if (catFilter !== "ALL" && s.category !== catFilter) return false;
-            if (accFilter !== "ALL" && (s.access || "FREE") !== accFilter) return false;
-            return true;
-          })
-        : [];
-
-      const matching = sortNumberWise(
-        strictMatching.length ? strictMatching : (boardMatching.length ? boardMatching : (allSets || []))
-      );
-
-      document.getElementById("filtered-sets-count").textContent = matching.length;
-      const grid = document.getElementById("sets-grid");
-
-      if (!matching.length) {
-        grid.innerHTML = `
-          <div class="col-span-full text-center py-8 bg-slate-50 rounded-2xl border border-dashed border-slate-300 text-xs sm:text-sm text-slate-600">
-            इस चयन के अंतर्गत अभी कोई सेट नहीं है। <strong>Admin Panel</strong> से नया सेट जोड़ें या CSV अपलोड करें।
-          </div>
-        `;
+      const code = (document.getElementById("paid-passcode-input")?.value || "").trim();
+      const stuName = (document.getElementById("unlock-student-name")?.value || currentUser?.name || "Student").trim();
+      const amt = Number(document.getElementById("paid-amount-input")?.value || 0);
+      if (!code) {
+        showToast("कृपया Pass Code दर्ज करें", "error");
         return;
       }
-
-      grid.innerHTML = matching.map(s => {
-        const setNo = extractSetOrder(s);
-        const noLabel = setNo < 999999 ? `#${setNo}` : "SET";
-        const isPaid = (s.access || "FREE") === "PAID";
-        const locked = isPaid && !unlocked;
-        const qCount = Array.isArray(s.questions) ? s.questions.length : 0;
-
-        return `
-          <div class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm hover:shadow-md transition flex flex-col justify-between gap-4">
-            <div>
-              <div class="flex flex-wrap items-center justify-between gap-1.5 mb-2">
-                <span class="text-xs font-black bg-[#0b2a5b] text-amber-300 px-2.5 py-0.5 rounded-lg">${noLabel}</span>
-                <span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full ${
-                  isPaid
-                    ? (locked ? "bg-amber-100 text-amber-900" : "bg-emerald-100 text-emerald-900")
-                    : "bg-sky-100 text-sky-900"
-                }">${isPaid ? (locked ? "🔒 PAID" : "🔓 PAID") : "FREE"}</span>
-              </div>
-              <h4 class="font-extrabold text-sm sm:text-base text-slate-900">${s.title}</h4>
-              <p class="text-[11px] text-slate-500 mt-1">${s.board} • ${s.subExam} • ${s.setType}</p>
-            </div>
-
-            <div class="flex items-center justify-between pt-3 border-t border-slate-100 text-xs font-bold text-slate-700">
-              <span>${qCount} Qs • ${s.duration || 90} Min</span>
-              ${
-                locked
-                  ? `<button onclick="openPassCodeModal()" class="bg-amber-400 hover:bg-amber-500 text-[#0b2a5b] font-black px-3.5 py-2 rounded-xl">🔑 Unlock</button>`
-                  : `<button onclick="startTestById('${s.id}')" class="bg-emerald-600 hover:bg-emerald-700 text-white font-black px-3.5 py-2 rounded-xl shadow">Start CBT →</button>`
-              }
-            </div>
-          </div>
-        `;
-      }).join("");
+      paidUnlocked = true;
+      localStorage.setItem(STORAGE_KEYS.UNLOCKED_PAID, JSON.stringify(true));
+      if (amt > 0) {
+        recordStudentPayment(stuName, amt, `Passcode: ${code}`);
+      }
+      closeModal("passcode-modal");
+      renderBoardDrilldown();
+      renderAdminStudentsAndPayments();
+      showToast("Paid Sets अनलॉक हो गए!", "success");
     }
 
-    function openAddStructureModal(kind) {
+    // Structure Modal Actions
+    function openStructureModal(kind) {
       pendingStructureKind = kind;
-      const titles = {
-        board: "+ नया Exam Board जोड़ें",
-        subexam: `+ नया Sub-Exam जोड़ें (${selectedBoard || "Board"})`,
-        type: "+ नया Set Type जोड़ें"
-      };
-      document.getElementById("structure-modal-title").textContent = titles[kind] || "+ नया जोड़ें";
-      document.getElementById("structure-new-name").value = "";
+      const titleEl = document.getElementById("structure-modal-title");
+      const subWrap = document.getElementById("structure-subtitle-wrap");
+      document.getElementById("structure-name-input").value = "";
+      document.getElementById("structure-subtitle-input").value = "";
+      if (kind === "board") {
+        titleEl.textContent = "+ नया Exam Board जोड़ें";
+        subWrap.classList.remove("hidden");
+      } else if (kind === "subexam") {
+        titleEl.textContent = "+ नया Sub-Exam जोड़ें";
+        subWrap.classList.add("hidden");
+      } else {
+        titleEl.textContent = "+ नया Set Type जोड़ें";
+        subWrap.classList.add("hidden");
+      }
       openModal("structure-modal");
     }
 
-    function saveNewStructureItem() {
-      const name = (document.getElementById("structure-new-name").value || "").trim();
+    function saveStructureItem() {
+      const name = (document.getElementById("structure-name-input")?.value || "").trim();
+      const subtitle = (document.getElementById("structure-subtitle-input")?.value || "").trim();
       if (!name) {
         showToast("कृपया नाम लिखें", "error");
         return;
       }
       if (pendingStructureKind === "board") {
-        if (!structureData.boards.some(b => b.id.toLowerCase() === name.toLowerCase())) {
-          structureData.boards.push({ id: name, name, icon: "📘", desc: "Custom Exam Board" });
-          structureData.subExams[name] = ["General Exam"];
+        const id = name.toLowerCase().replace(/[^a-z0-9]+/g, "_") || "board_" + Date.now();
+        if (!structureData.boards.some((b) => b.id === id)) {
+          structureData.boards.push({ id, name, subtitle: subtitle || "Exam Series", icon: "📘" });
+          structureData.subExams[id] = structureData.subExams[id] || ["General Test"];
         }
-        selectedBoard = name;
-        selectedSubExam = structureData.subExams[name][0];
-      } else if (pendingStructureKind === "subexam") {
-        const b = selectedBoard || structureData.boards[0].id;
-        if (!structureData.subExams[b]) structureData.subExams[b] = [];
-        if (!structureData.subExams[b].includes(name)) {
-          structureData.subExams[b].push(name);
-        }
-        selectedSubExam = name;
-      } else if (pendingStructureKind === "type") {
-        if (!structureData.setTypes.includes(name)) {
-          structureData.setTypes.push(name);
-        }
-        selectedSetType = name;
+      } else if (pendingStructureKind === "subexam" && selectedBoard) {
+        const arr = structureData.subExams[selectedBoard] || [];
+        if (!arr.includes(name)) arr.push(name);
+        structureData.subExams[selectedBoard] = arr;
+      } else if (pendingStructureKind === "settype") {
+        if (!structureData.setTypes.includes(name)) structureData.setTypes.push(name);
       }
       saveStructure();
+      populateAdminDropdowns();
+      renderBoardDrilldown();
       closeModal("structure-modal");
-      renderBoardsGrid();
-      if (selectedBoard) renderBoardDrilldown();
-      showToast(`"${name}" जुड़ गया`, "success");
+      showToast("Structure सेव हो गया!", "success");
     }
 
-    function startTestById(setId) {
-      const setObj = (allSets || []).find(s => s.id === setId);
-      if (!setObj || !Array.isArray(setObj.questions) || !setObj.questions.length) {
-        showToast("इस सेट में प्रश्न नहीं हैं", "error");
-        return;
-      }
-      if ((setObj.access || "FREE") === "PAID" && !isPaidUnlocked()) {
-        openPassCodeModal();
-        return;
-      }
-
-      activeTest = setObj;
-      currentQIndex = 0;
-      userAnswers = {};
-      markedReview = {};
-      testSecondsLeft = (Number(setObj.duration) || 90) * 60;
-
-      document.getElementById("discovery-view").classList.add("hidden");
-      document.getElementById("admin-view").classList.add("hidden");
-      document.getElementById("result-view").classList.add("hidden");
-      document.getElementById("test-view").classList.remove("hidden");
-
-      document.getElementById("test-set-title").textContent = setObj.title;
-      document.getElementById("test-meta-badge").textContent = `${setObj.board} • ${setObj.subExam} • ${setObj.setType}`;
-
-      if (testTimerId) clearInterval(testTimerId);
-      updateTimerText();
-      testTimerId = setInterval(() => {
-        testSecondsLeft--;
-        updateTimerText();
-        if (testSecondsLeft <= 0) {
-          clearInterval(testTimerId);
-          submitCurrentTest();
-        }
-      }, 1000);
-
-      renderQuestionView();
-      renderPalette();
-    }
-
-    function updateTimerText() {
-      const mins = Math.max(0, Math.floor(testSecondsLeft / 60));
-      const secs = Math.max(0, testSecondsLeft % 60);
-      document.getElementById("test-timer").textContent =
-        `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
-    }
-
-    function toggleTestLanguage() {
-      langMode = langMode === "BOTH" ? "HI" : langMode === "HI" ? "EN" : "BOTH";
-      document.getElementById("lang-toggle-label").textContent =
-        langMode === "BOTH" ? "HI + EN" : langMode === "HI" ? "हिंदी" : "English";
-      renderQuestionView();
-    }
-
-    function renderQuestionView() {
-      const qs = activeTest.questions;
-      const q = qs[currentQIndex];
-      const negVal = Number(activeTest.negative ?? 0.33);
-
-      document.getElementById("q-number-label").textContent = `Question ${currentQIndex + 1} of ${qs.length}`;
-      document.getElementById("q-marks-label").textContent = `+1 / -${negVal}`;
-
-      const hiEl = document.getElementById("q-text-hi");
-      const enEl = document.getElementById("q-text-en");
-
-      hiEl.textContent = q.q_hi || q.q_en || "";
-      enEl.textContent = q.q_en || "";
-
-      hiEl.classList.toggle("hidden", langMode === "EN" && Boolean(q.q_en));
-      enEl.classList.toggle("hidden", langMode === "HI" || !q.q_en);
-
-      const opts = [
-        { key: "A", hi: q.optA_hi, en: q.optA_en },
-        { key: "B", hi: q.optB_hi, en: q.optB_en },
-        { key: "C", hi: q.optC_hi, en: q.optC_en },
-        { key: "D", hi: q.optD_hi, en: q.optD_en }
-      ];
-
-      const chosen = userAnswers[currentQIndex];
-      document.getElementById("q-options-list").innerHTML = opts.map(o => {
-        const active = chosen === o.key;
-        const primary = langMode === "EN" && o.en ? o.en : (o.hi || o.en || "");
-        const secondary = langMode === "BOTH" && o.hi && o.en && o.hi !== o.en ? o.en : "";
-        return `
-          <button onclick="selectAnswer('${o.key}')" class="w-full text-left p-3.5 rounded-xl border transition flex items-start gap-3 ${
-            active
-              ? "bg-blue-50 border-[#0b2a5b] ring-2 ring-blue-200"
-              : "bg-white hover:bg-slate-50 border-slate-200"
-          }">
-            <span class="w-6 h-6 rounded-lg font-black text-xs flex items-center justify-center shrink-0 ${
-              active ? "bg-[#0b2a5b] text-white" : "bg-slate-100 text-slate-800"
-            }">${o.key}</span>
-            <div>
-              <div class="text-sm font-bold text-slate-900">${primary}</div>
-              ${secondary ? `<div class="text-xs text-slate-500 mt-0.5">${secondary}</div>` : ""}
-            </div>
-          </button>
-        `;
-      }).join("");
-    }
-
-    function selectAnswer(optKey) {
-      userAnswers[currentQIndex] = optKey;
-      renderQuestionView();
-      renderPalette();
-    }
-
-    function clearCurrentResponse() {
-      delete userAnswers[currentQIndex];
-      renderQuestionView();
-      renderPalette();
-    }
-
-    function toggleMarkReview() {
-      markedReview[currentQIndex] = !markedReview[currentQIndex];
-      renderPalette();
-    }
-
-    function prevQuestion() {
-      if (currentQIndex > 0) {
-        currentQIndex--;
-        renderQuestionView();
-        renderPalette();
+    // Admin Panel & Set Builder
+    function openAdminPanel() {
+      if (adminAuthorized) {
+        showView("admin");
+      } else {
+        document.getElementById("admin-pin-input").value = "";
+        openModal("admin-auth-modal");
       }
     }
 
-    function nextQuestion() {
-      if (currentQIndex < activeTest.questions.length - 1) {
-        currentQIndex++;
-        renderQuestionView();
-        renderPalette();
+    function verifyAdminPin() {
+      const pin = (document.getElementById("admin-pin-input")?.value || "").trim();
+      if (pin === "2026" || pin === "1234") {
+        adminAuthorized = true;
+        closeModal("admin-auth-modal");
+        showView("admin");
+        showToast("Admin Panel खुल गया", "success");
+      } else {
+        showToast("गलत PIN (Default PIN: 2026)", "error");
       }
     }
 
-    function renderPalette() {
-      const qs = activeTest.questions;
-      document.getElementById("question-palette").innerHTML = qs.map((_, idx) => {
-        let cls = "bg-slate-200 text-slate-800";
-        if (markedReview[idx]) cls = "bg-amber-400 text-slate-950";
-        else if (userAnswers[idx]) cls = "bg-emerald-500 text-white";
-        const ring = idx === currentQIndex ? "ring-2 ring-[#0b2a5b] ring-offset-1" : "";
-        return `
-          <button onclick="jumpQuestion(${idx})" class="h-8 rounded-lg text-xs font-black ${cls} ${ring}">
-            ${idx + 1}
-          </button>
-        `;
-      }).join("");
+    function populateAdminDropdowns() {
+      const boardSel = document.getElementById("admin-set-board");
+      const typeSel = document.getElementById("admin-set-type");
+      if (!boardSel || !typeSel) return;
+
+      boardSel.innerHTML = structureData.boards
+        .map((b) => `<option value="${b.id}">${b.name}</option>`)
+        .join("");
+
+      typeSel.innerHTML = (structureData.setTypes || ["Full Test"])
+        .map((t) => `<option value="${t}">${t}</option>`)
+        .join("");
+
+      populateAdminSubExams();
     }
 
-    function jumpQuestion(idx) {
-      currentQIndex = idx;
-      renderQuestionView();
-      renderPalette();
+    function populateAdminSubExams() {
+      const boardSel = document.getElementById("admin-set-board");
+      const subSel = document.getElementById("admin-set-subexam");
+      if (!boardSel || !subSel) return;
+      const bId = boardSel.value;
+      const subs = structureData.subExams[bId] || ["General Test"];
+      subSel.innerHTML = subs.map((s) => `<option value="${s}">${s}</option>`).join("");
     }
 
-    function submitCurrentTest() {
-      if (!activeTest) return;
-      if (testTimerId) clearInterval(testTimerId);
-
-      const qs = activeTest.questions;
-      const negVal = Number(activeTest.negative ?? 0.33);
-      let correct = 0;
-      let wrong = 0;
-
-      qs.forEach((q, idx) => {
-        const ans = userAnswers[idx];
-        if (!ans) return;
-        const rightOpt = String(q.ans || "A").trim().toUpperCase();
-        if (ans === rightOpt) correct++;
-        else wrong++;
-      });
-
-      const rawScore = correct - (wrong * negVal);
-      const score = Number(rawScore.toFixed(2));
-      const attempted = correct + wrong;
-      const accuracy = attempted > 0 ? Math.round((correct / attempted) * 100) : 0;
-      const pct = qs.length > 0 ? Math.max(1, Math.min(99.9, Number(((Math.max(0, score) / qs.length) * 100 + 45).toFixed(1)))) : 50;
-      const estRank = Math.max(1, Math.round(1250 - (pct * 11)));
-
-      const attemptRecord = {
-        setId: activeTest.id,
-        setTitle: activeTest.title,
-        studentName: currentUser ? currentUser.name : "Student",
-        score,
-        correct,
-        wrong,
-        accuracy,
-        percentile: pct,
-        rankLabel: `AIR ~${estRank}`,
-        date: new Date().toLocaleDateString("hi-IN")
-      };
-
-      attemptsList.push(attemptRecord);
-      try {
-        localStorage.setItem(STORAGE_KEYS.ATTEMPTS, JSON.stringify(attemptsList));
-      } catch (err) {}
-
-      document.getElementById("test-view").classList.add("hidden");
-      document.getElementById("result-view").classList.remove("hidden");
-
-      document.getElementById("res-set-title").textContent = activeTest.title;
-      document.getElementById("res-score").textContent = score;
-      document.getElementById("res-rank").textContent = `AIR ~${estRank}`;
-      document.getElementById("res-percentile").textContent = `${pct} Percentile`;
-      document.getElementById("res-cw").textContent = `${correct} / ${wrong}`;
-      document.getElementById("res-accuracy").textContent = `${accuracy}%`;
-
-      document.getElementById("res-solutions-list").innerHTML = qs.map((q, idx) => {
-        const rightOpt = String(q.ans || "A").trim().toUpperCase();
-        const chosen = userAnswers[idx] || "Not Attempted";
-        const isRight = chosen === rightOpt;
-        const optMap = { A: q.optA_hi || q.optA_en, B: q.optB_hi || q.optB_en, C: q.optC_hi || q.optC_en, D: q.optD_hi || q.optD_en };
-        return `
-          <div class="p-4 rounded-2xl border ${isRight ? "border-emerald-200 bg-emerald-50/40" : "border-slate-200 bg-slate-50"} space-y-1.5">
-            <div class="flex items-center justify-between text-xs font-extrabold">
-              <span>Q.${idx + 1} • Correct: <span class="text-emerald-700">${rightOpt}</span></span>
-              <span class="${chosen === "Not Attempted" ? "text-slate-500" : isRight ? "text-emerald-700" : "text-rose-600"}">Your Ans: ${chosen}</span>
-            </div>
-            <div class="text-sm font-bold text-slate-900">${q.q_hi || q.q_en}</div>
-            <div class="text-xs font-bold text-emerald-800">✓ ${optMap[rightOpt] || rightOpt}</div>
-            ${q.exp ? `<div class="text-xs text-slate-600 pt-1 border-t border-slate-200/70"><strong>व्याख्या:</strong> ${q.exp}</div>` : ""}
-          </div>
-        `;
-      }).join("");
+    function getNextSetNumber() {
+      if (!Array.isArray(allSets) || !allSets.length) return 1;
+      const maxNum = allSets.reduce((max, s) => Math.max(max, Number(s.setNumber ?? s.order ?? 0)), 0);
+      return maxNum + 1;
     }
 
-    function buildTestPaperSummaryText() {
-      if (!activeTest) return "";
-      const lines = [`📘 ${activeTest.title} (${activeTest.board} - ${activeTest.subExam})`, ""];
-      activeTest.questions.forEach((q, idx) => {
-        const a = q.optA_hi || q.optA_en || "";
-        const b = q.optB_hi || q.optB_en || "";
-        const c = q.optC_hi || q.optC_en || "";
-        const d = q.optD_hi || q.optD_en || "";
-        lines.push(`Q${idx + 1}. ${q.q_hi || q.q_en}`);
-        lines.push(`A) ${a} | B) ${b} | C) ${c} | D) ${d}`);
-        lines.push(`Ans: ${q.ans || "A"}`);
-        lines.push("");
-      });
-      return lines.join("\n");
+    function resetSetBuilderForm() {
+      document.getElementById("admin-editing-id").value = "";
+      document.getElementById("admin-set-number").value = String(getNextSetNumber());
+      document.getElementById("admin-set-title").value = "";
+      document.getElementById("admin-set-passcode").value = "";
+      document.getElementById("admin-csv-input").value = "";
+      const fileEl = document.getElementById("admin-csv-file");
+      if (fileEl) fileEl.value = "";
+      populateAdminDropdowns();
     }
 
-    function shareTestPaperWhatsApp() {
-      const txt = buildTestPaperSummaryText();
-      if (!txt) return;
-      const url = `https://wa.me/?text=${encodeURIComponent(txt.slice(0, 3500))}`;
-      window.open(url, "_blank", "noopener,noreferrer");
-    }
-
-    function printTestPaper() {
-      if (!activeTest) return;
-      const win = window.open("", "_blank");
-      if (!win) {
-        showToast("Popup blocked — कृपया अनुमति दें", "error");
-        return;
-      }
-      const rows = activeTest.questions.map((q, idx) => `
-        <div style="margin-bottom:14px;padding:10px;border:1px solid #cbd5e1;border-radius:8px;">
-          <div><strong>Q.${idx + 1}</strong> ${q.q_hi || q.q_en}</div>
-          <div>A) ${q.optA_hi || q.optA_en} &nbsp; B) ${q.optB_hi || q.optB_en}</div>
-          <div>C) ${q.optC_hi || q.optC_en} &nbsp; D) ${q.optD_hi || q.optD_en}</div>
-          <div style="color:#047857;font-weight:bold;margin-top:4px;">Answer: ${q.ans}</div>
-        </div>
-      `).join("");
-      win.document.write(`<html><head><title>${activeTest.title}</title></head><body style="font-family:sans-serif;padding:20px;"><h2>${activeTest.title}</h2>${rows}</body></html>`);
-      win.document.close();
-      win.print();
-    }
-
-    /* ==================== CSV PARSER & ADMIN BUILDER ==================== */
-    function splitCSVRow(line) {
-      const cells = [];
+    // CSV Parser supporting quoted commas & newlines
+    function parseCsvLine(line) {
+      const result = [];
       let cur = "";
       let inQuotes = false;
       for (let i = 0; i < line.length; i++) {
@@ -1769,364 +1363,548 @@
             inQuotes = !inQuotes;
           }
         } else if (ch === "," && !inQuotes) {
-          cells.push(cur.trim());
+          result.push(cur.trim());
           cur = "";
         } else {
           cur += ch;
         }
       }
-      cells.push(cur.trim());
-      return cells;
+      result.push(cur.trim());
+      return result;
     }
 
-    function parseCSVLines(rawText) {
-      const text = String(rawText || "").replace(/\r\n/g, "\n").trim();
-      if (!text) return [];
-      const lines = text.split("\n").map(l => l.trim()).filter(Boolean);
-      const questions = [];
+    function parseQuestionsFromCsvText(csvText) {
+      const raw = (csvText || "").trim();
+      if (!raw) return [];
+      const lines = raw.split(/\r?\n/).filter((l) => l.trim().length > 0);
+      if (!lines.length) return [];
 
-      lines.forEach((line, idx) => {
-        const cols = splitCSVRow(line);
-        const firstLower = (cols[0] || "").toLowerCase();
-        if (idx === 0 && (firstLower.includes("question_hi") || firstLower === "question")) {
-          return;
-        }
-        if (cols.length < 5) return;
+      const rows = [];
+      let startIdx = 0;
+      const firstLower = lines[0].toLowerCase();
+      if (firstLower.includes("question_hi") || firstLower.startsWith("question,")) {
+        startIdx = 1;
+      }
 
-        let q_hi = cols[0] || "";
-        let q_en = cols[1] || "";
-        let optA_hi = cols[2] || "";
-        let optA_en = cols[3] || "";
-        let optB_hi = cols[4] || "";
-        let optB_en = cols[5] || "";
-        let optC_hi = cols[6] || "";
-        let optC_en = cols[7] || "";
-        let optD_hi = cols[8] || "";
-        let optD_en = cols[9] || "";
-        let ans = (cols[10] || "A").replace(/ans\s*:?\s*/i, "").trim().toUpperCase();
-        let exp = cols[11] || "";
+      for (let i = startIdx; i < lines.length; i++) {
+        const cols = parseCsvLine(lines[i]);
+        if (!cols.length || !cols[0]) continue;
+        // Supports 12-col bilingual format (Q_HI, Q_EN, A_HI, A_EN, B_HI, B_EN, C_HI, C_EN, D_HI, D_EN, Ans, Exp)
+        // or simple format fallback
+        const qHi = cols[0] || "";
+        const qEn = cols[1] || cols[0] || "";
+        const optA_HI = cols[2] || "";
+        const optA_EN = cols[3] || cols[2] || "";
+        const optB_HI = cols[4] || "";
+        const optB_EN = cols[5] || cols[4] || "";
+        const optC_HI = cols[6] || "";
+        const optC_EN = cols[7] || cols[6] || "";
+        const optD_HI = cols[8] || "";
+        const optD_EN = cols[9] || cols[8] || "";
+        const ansRaw = (cols[10] || "A").trim().toUpperCase();
+        const ans = ["A", "B", "C", "D"].includes(ansRaw) ? ansRaw : "A";
+        const exp = cols[11] || "";
 
-        if (cols.length === 13 && !optA_en && !optB_en && !optC_en && !optD_en) {
-          optA_hi = cols[2] || "";
-          optB_hi = cols[4] || "";
-          optC_hi = cols[6] || "";
-          optD_hi = cols[8] || "";
-          ans = (cols[10] || cols[11] || "A").trim().toUpperCase();
-          exp = cols[12] || cols[11] || "";
-        }
-
-        if (!["A", "B", "C", "D"].includes(ans)) ans = "A";
-        if (!q_hi && !q_en) return;
-
-        questions.push({
-          q_hi,
-          q_en,
-          optA_hi,
-          optA_en,
-          optB_hi,
-          optB_en,
-          optC_hi,
-          optC_en,
-          optD_hi,
-          optD_en,
-          ans,
-          exp
+        rows.push({
+          qHi,
+          qEn,
+          options: {
+            A: { hi: optA_HI, en: optA_EN },
+            B: { hi: optB_HI, en: optB_EN },
+            C: { hi: optC_HI, en: optC_EN },
+            D: { hi: optD_HI, en: optD_EN }
+          },
+          answer: ans,
+          explanation: exp
         });
-      });
-
-      return questions;
+      }
+      return rows;
     }
 
-    function mergeUpdatedQuestions(existingQuestions, parsedQuestions) {
-      if (!Array.isArray(existingQuestions) || !existingQuestions.length) {
-        return parsedQuestions;
-      }
-      if (!Array.isArray(parsedQuestions) || !parsedQuestions.length) {
-        return existingQuestions;
-      }
-
-      // यदि एडिट में सभी प्रश्न दिए गए हैं, तो उन्हें रखें; यदि आंशिक/संशोधित प्रश्न दिए गए हैं, तो पुराने प्रश्नों को सुरक्षित रखते हुए अपडेट करें
-      const merged = existingQuestions.map(q => ({ ...q }));
-      parsedQuestions.forEach((pq, idx) => {
-        if (idx < merged.length) {
-          merged[idx] = {
-            ...merged[idx],
-            ...pq,
-            q_hi: pq.q_hi || merged[idx].q_hi,
-            q_en: pq.q_en || merged[idx].q_en,
-            optA_hi: pq.optA_hi || merged[idx].optA_hi,
-            optA_en: pq.optA_en || merged[idx].optA_en,
-            optB_hi: pq.optB_hi || merged[idx].optB_hi,
-            optB_en: pq.optB_en || merged[idx].optB_en,
-            optC_hi: pq.optC_hi || merged[idx].optC_hi,
-            optC_en: pq.optC_en || merged[idx].optC_en,
-            optD_hi: pq.optD_hi || merged[idx].optD_hi,
-            optD_en: pq.optD_en || merged[idx].optD_en,
-            ans: pq.ans || merged[idx].ans,
-            exp: pq.exp !== undefined && pq.exp !== "" ? pq.exp : merged[idx].exp
-          };
-        } else {
-          merged.push(pq);
+    function handleCsvFileUpload(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        const content = String(e.target?.result || "");
+        document.getElementById("admin-csv-input").value = content;
+        const titleInput = document.getElementById("admin-set-title");
+        if (titleInput && !titleInput.value.trim()) {
+          titleInput.value = file.name.replace(/\.csv$/i, "");
         }
-      });
-
-      return parsedQuestions.length >= existingQuestions.length ? parsedQuestions : merged;
-    }
-
-    function populateAdminSubExams() {
-      const boardVal = document.getElementById("form-set-board").value;
-      const subs = structureData.subExams[boardVal] || ["General"];
-      const sSel = document.getElementById("form-set-subexam");
-      sSel.innerHTML = subs.map(s => `<option value="${s}">${s}</option>`).join("");
-      if (selectedSubExam && subs.includes(selectedSubExam)) sSel.value = selectedSubExam;
-    }
-
-    function resetSetBuilderForm() {
-      editingSetId = null;
-      const nextNum = (allSets || []).length + 1;
-      document.getElementById("form-set-number").value = nextNum;
-      document.getElementById("form-set-title").value = `Set ${String(nextNum).padStart(2, "0")} - ${document.getElementById("form-set-subexam").value || "Test"}`;
-      document.getElementById("form-set-duration").value = 90;
-      document.getElementById("form-set-neg").value = 0.33;
-      document.getElementById("form-csv-input").value = "";
-      updateLiveCSVPreview();
-    }
-
-    function insertSampleCSV() {
-      const sample = [
-        'Question_HI,Question_EN,OptA_HI,OptA_EN,OptB_HI,OptB_EN,OptC_HI,OptC_EN,OptD_HI,OptD_EN,Answer,Explanation',
-        '"भारत में पहली यात्री रेलगाड़ी किस वर्ष चली थी?","In which year did the first passenger train run in India?","1853","1853","1857","1857","1861","1861","1882","1882","A","16 अप्रैल 1853 को मुंबई से ठाणे के बीच पहली ट्रेन चली थी।"'
-      ].join("\n");
-      document.getElementById("form-csv-input").value = sample;
-      updateLiveCSVPreview();
-    }
-
-    function updateLiveCSVPreview() {
-      const raw = document.getElementById("form-csv-input").value || "";
-      const qs = parseCSVLines(raw);
-      document.getElementById("preview-q-count").textContent = `${qs.length} Questions`;
-
-      const container = document.getElementById("live-question-preview");
-      if (!qs.length) {
-        container.innerHTML = `<div class="text-xs text-slate-500 text-center py-8">बाएँ बॉक्स में CSV कोड पेस्ट करते ही यहाँ प्रश्न प्रीव्यू दिखेगा।</div>`;
-        return;
-      }
-
-      container.innerHTML = qs.map((q, idx) => `
-        <div class="p-3.5 rounded-xl bg-white border border-slate-200 space-y-2">
-          <div class="flex items-center justify-between text-[11px] font-black">
-            <span class="text-[#0b2a5b]">Q.${idx + 1}</span>
-            <span class="bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded">Ans: ${q.ans}</span>
-          </div>
-          <div class="text-xs sm:text-sm font-bold text-slate-900">${q.q_hi || q.q_en}</div>
-          ${q.q_en && q.q_hi ? `<div class="text-xs text-slate-500">${q.q_en}</div>` : ""}
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-xs">
-            <div class="p-2 rounded-lg border ${q.ans === "A" ? "bg-emerald-50 border-emerald-400 font-bold" : "border-slate-200"}">A) ${q.optA_hi || q.optA_en}</div>
-            <div class="p-2 rounded-lg border ${q.ans === "B" ? "bg-emerald-50 border-emerald-400 font-bold" : "border-slate-200"}">B) ${q.optB_hi || q.optB_en}</div>
-            <div class="p-2 rounded-lg border ${q.ans === "C" ? "bg-emerald-50 border-emerald-400 font-bold" : "border-slate-200"}">C) ${q.optC_hi || q.optC_en}</div>
-            <div class="p-2 rounded-lg border ${q.ans === "D" ? "bg-emerald-50 border-emerald-400 font-bold" : "border-slate-200"}">D) ${q.optD_hi || q.optD_en}</div>
-          </div>
-          ${q.exp ? `<div class="text-[11px] text-slate-600 bg-slate-50 p-2 rounded-lg"><strong>व्याख्या:</strong> ${q.exp}</div>` : ""}
-        </div>
-      `).join("");
+        showToast("CSV फ़ाइल लोड हो गई", "success");
+      };
+      reader.readAsText(file);
     }
 
     function saveSetFromBuilder() {
-      const title = (document.getElementById("form-set-title").value || "").trim();
-      const rawCSV = document.getElementById("form-csv-input").value || "";
-      const parsedQuestions = parseCSVLines(rawCSV);
+      const editId = (document.getElementById("admin-editing-id")?.value || "").trim();
+      const setNum = Math.max(1, Number(document.getElementById("admin-set-number")?.value) || getNextSetNumber());
+      const board = document.getElementById("admin-set-board")?.value || "railway";
+      const subExam = document.getElementById("admin-set-subexam")?.value || "General Test";
+      const setType = document.getElementById("admin-set-type")?.value || "Full Test";
+      const title = (document.getElementById("admin-set-title")?.value || "").trim() || `Set #${setNum} — ${subExam}`;
+      const passcode = (document.getElementById("admin-set-passcode")?.value || "").trim();
+      const csvText = (document.getElementById("admin-csv-input")?.value || "").trim();
 
-      if (!title) {
-        showToast("कृपया Set Title लिखें", "error");
+      const parsedQuestions = parseQuestionsFromCsvText(csvText);
+      const existingIdx = editId ? allSets.findIndex((s) => s.id === editId) : -1;
+      const existingSet = existingIdx >= 0 ? allSets[existingIdx] : null;
+
+      // Preserve existing questions if updating without editing CSV box
+      const finalQuestions =
+        parsedQuestions.length > 0
+          ? parsedQuestions
+          : existingSet && Array.isArray(existingSet.questions)
+          ? existingSet.questions
+          : [];
+
+      if (!finalQuestions.length) {
+        showToast("कृपया कम से कम 1 प्रश्न CSV में दर्ज करें या अपलोड करें", "error");
         return;
       }
 
-      const nextList = [...(allSets || [])];
-      const existingIdx = editingSetId ? nextList.findIndex(s => s.id === editingSetId) : -1;
-      const existingSet = existingIdx >= 0 ? nextList[existingIdx] : null;
-
-      let finalQuestions = parsedQuestions;
-      if (existingSet) {
-        finalQuestions = mergeUpdatedQuestions(existingSet.questions || [], parsedQuestions);
-      }
-
-      if (!finalQuestions || !finalQuestions.length) {
-        showToast("कम से कम 1 वैध प्रश्न (CSV) दर्ज करें", "error");
-        return;
-      }
-
-      const numInput = parseInt(document.getElementById("form-set-number").value, 10);
-      const setOrder = (!Number.isNaN(numInput) && numInput > 0)
-        ? numInput
-        : (existingSet ? extractSetOrder(existingSet) : extractSetOrder(title));
-
-      const newObj = {
-        id: existingSet ? existingSet.id : ("set_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6)),
-        setOrder,
+      const updatedSetObj = {
+        id: existingSet ? existingSet.id : "set_" + Date.now() + "_" + setNum,
+        setNumber: setNum,
+        order: setNum,
+        board,
+        subExam,
+        setType,
         title,
-        board: document.getElementById("form-set-board").value || (existingSet && existingSet.board) || "Railway",
-        subExam: document.getElementById("form-set-subexam").value || (existingSet && existingSet.subExam) || "RRB NTPC",
-        setType: document.getElementById("form-set-type").value || (existingSet && existingSet.setType) || "Full Set",
-        category: document.getElementById("form-set-category").value || (existingSet && existingSet.category) || "PYQ",
-        access: document.getElementById("form-set-access").value || (existingSet && existingSet.access) || "FREE",
-        duration: Number(document.getElementById("form-set-duration").value || (existingSet && existingSet.duration) || 90),
-        negative: Number(document.getElementById("form-set-neg").value || (existingSet && existingSet.negative) || 0.33),
-        questions: finalQuestions
+        passcode,
+        questions: finalQuestions,
+        updatedAt: Date.now()
       };
 
-      try {
-        localStorage.setItem(STORAGE_KEYS.SETS + "_safe_backup", JSON.stringify(allSets || []));
-      } catch (err) {}
-
-      if (existingIdx >= 0) nextList[existingIdx] = newObj;
-      else nextList.push(newObj);
-
-      saveSets(nextList);
-      editingSetId = null;
-      resetSetBuilderForm();
-      renderAdminSetsGrid();
-      updateHeroStats();
-      showToast(
-        existingSet
-          ? `"${title}" सुरक्षित रूप से अपडेट हो गया (${finalQuestions.length} प्रश्न सुरक्षित)!`
-          : `"${title}" सेव हो गया (${finalQuestions.length} प्रश्न)!`,
-        "success"
-      );
-    }
-
-    function handleCSVFileUpload(event) {
-      const files = event.target.files;
-      if (!files || !files.length) return;
-
-      Array.from(files).forEach(file => {
-        const reader = new FileReader();
-        reader.onload = (e) => {
-          const qs = parseCSVLines(e.target.result || "");
-          if (!qs.length) {
-            showToast(`"${file.name}" में प्रश्न नहीं मिले`, "error");
-            return;
-          }
-          const cleanTitle = file.name.replace(/\.[^/.]+$/, "").replace(/_/g, " ").toUpperCase();
-          const parsedOrder = extractSetOrder(cleanTitle);
-          const setOrder = parsedOrder < 999999 ? parsedOrder : ((allSets || []).length + 1);
-
-          const nextList = [...(allSets || []), {
-            id: "csv_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
-            setOrder,
-            title: cleanTitle,
-            board: document.getElementById("form-set-board")?.value || selectedBoard || "Railway",
-            subExam: document.getElementById("form-set-subexam")?.value || selectedSubExam || "RRB NTPC",
-            setType: document.getElementById("form-set-type")?.value || selectedSetType || "Full Set",
-            category: document.getElementById("form-set-category")?.value || "PYQ",
-            access: document.getElementById("form-set-access")?.value || "FREE",
-            duration: Number(document.getElementById("form-set-duration")?.value || 90),
-            negative: Number(document.getElementById("form-set-neg")?.value || 0.33),
-            questions: qs
-          }];
-          saveSets(nextList);
-          renderAdminSetsGrid();
-          updateHeroStats();
-          showToast(`"${cleanTitle}" (${qs.length} प्रश्न) जुड़ गया!`, "success");
-        };
-        reader.readAsText(file);
-      });
-      event.target.value = "";
-    }
-
-    function renderAdminSetsGrid() {
-      const list = allSets || [];
-      document.getElementById("admin-sets-count").textContent = list.length;
-      const grid = document.getElementById("admin-sets-grid");
-      if (!list.length) {
-        grid.innerHTML = `<div class="col-span-full text-xs text-slate-500 py-4">अभी कोई सेट सेव नहीं है।</div>`;
-        return;
+      const nextList = [...allSets];
+      if (existingIdx >= 0) {
+        nextList[existingIdx] = updatedSetObj;
+      } else {
+        nextList.push(updatedSetObj);
       }
 
-      grid.innerHTML = list.map(s => {
-        const setNo = extractSetOrder(s);
-        const noLabel = setNo < 999999 ? `#${setNo}` : "SET";
-        return `
-          <div class="p-3.5 rounded-2xl border border-slate-200 bg-slate-50 flex flex-col justify-between gap-3">
-            <div>
-              <div class="flex items-center justify-between gap-1 text-[11px] font-black mb-1">
-                <span class="bg-[#0b2a5b] text-amber-300 px-2 py-0.5 rounded">${noLabel}</span>
-                <span class="text-slate-500">${(s.questions || []).length} Qs • ${s.access || "FREE"}</span>
-              </div>
-              <div class="font-extrabold text-sm text-slate-900">${s.title}</div>
-              <div class="text-[11px] text-slate-500">${s.board} • ${s.subExam} • ${s.setType}</div>
-            </div>
-            <div class="flex items-center gap-2">
-              <button onclick="editSetById('${s.id}')" class="flex-1 text-xs font-extrabold bg-blue-600 hover:bg-blue-700 text-white py-1.5 rounded-lg">
-                Edit
-              </button>
-              <button onclick="deleteSetById('${s.id}')" class="text-xs font-extrabold bg-rose-600 hover:bg-rose-700 text-white px-3 py-1.5 rounded-lg">
-                Delete
-              </button>
-            </div>
-          </div>
-        `;
-      }).join("");
+      saveSets(nextList);
+      refreshAllUI();
+      resetSetBuilderForm();
+      showToast(`Set #${setNum} सुरक्षित व क्रमवार (#1 Top) अपडेट हो गया!`, "success");
     }
 
-    function editSetById(setId) {
-      const s = (allSets || []).find(item => item.id === setId);
-      if (!s) return;
-      editingSetId = s.id;
-      populateAdminFormDropdowns();
-      document.getElementById("form-set-number").value = extractSetOrder(s) < 999999 ? extractSetOrder(s) : 1;
-      document.getElementById("form-set-board").value = s.board || "Railway";
+    function editSetInBuilder(setId) {
+      const target = allSets.find((s) => s.id === setId);
+      if (!target) return;
+      populateAdminDropdowns();
+      document.getElementById("admin-editing-id").value = target.id;
+      document.getElementById("admin-set-number").value = String(target.setNumber ?? target.order ?? 1);
+      document.getElementById("admin-set-board").value = target.board || "railway";
       populateAdminSubExams();
-      document.getElementById("form-set-subexam").value = s.subExam || "RRB NTPC";
-      document.getElementById("form-set-type").value = s.setType || "Full Set";
-      document.getElementById("form-set-category").value = s.category || "PYQ";
-      document.getElementById("form-set-access").value = s.access || "FREE";
-      document.getElementById("form-set-title").value = s.title || "";
-      document.getElementById("form-set-duration").value = s.duration || 90;
-      document.getElementById("form-set-neg").value = s.negative ?? 0.33;
+      document.getElementById("admin-set-subexam").value = target.subExam || "General Test";
+      document.getElementById("admin-set-type").value = target.setType || "Full Test";
+      document.getElementById("admin-set-title").value = target.title || "";
+      document.getElementById("admin-set-passcode").value = target.passcode || "";
 
-      const header = "Question_HI,Question_EN,OptA_HI,OptA_EN,OptB_HI,OptB_EN,OptC_HI,OptC_EN,OptD_HI,OptD_EN,Answer,Explanation";
-      const q = (v) => `"${String(v || "").replace(/"/g, '""')}"`;
-      const rows = (s.questions || []).map(item =>
-        [q(item.q_hi), q(item.q_en), q(item.optA_hi), q(item.optA_en), q(item.optB_hi), q(item.optB_en), q(item.optC_hi), q(item.optC_en), q(item.optD_hi), q(item.optD_en), q(item.ans || "A"), q(item.exp || "")].join(",")
-      );
-      document.getElementById("form-csv-input").value = [header, ...rows].join("\n");
-      updateLiveCSVPreview();
-      showToast(`"${s.title}" Edit मोड में खुल गया है`);
+      const csvLines = [
+        "Question_HI,Question_EN,OptA_HI,OptA_EN,OptB_HI,OptB_EN,OptC_HI,OptC_EN,OptD_HI,OptD_EN,Answer,Explanation"
+      ];
+      (target.questions || []).forEach((q) => {
+        const esc = (v) => `"${String(v || "").replace(/"/g, '""')}"`;
+        csvLines.push(
+          [
+            esc(q.qHi),
+            esc(q.qEn),
+            esc(q.options?.A?.hi),
+            esc(q.options?.A?.en),
+            esc(q.options?.B?.hi),
+            esc(q.options?.B?.en),
+            esc(q.options?.C?.hi),
+            esc(q.options?.C?.en),
+            esc(q.options?.D?.hi),
+            esc(q.options?.D?.en),
+            esc(q.answer || "A"),
+            esc(q.explanation || "")
+          ].join(",")
+        );
+      });
+      document.getElementById("admin-csv-input").value = csvLines.join("\n");
+      showView("admin");
+      showToast(`Set #${target.setNumber ?? 1} एडिट मोड में खुला`, "info");
     }
 
     function deleteSetById(setId) {
-      const filtered = (allSets || []).filter(item => item.id !== setId);
+      const filtered = allSets.filter((s) => s.id !== setId);
       saveSets(filtered);
-      renderAdminSetsGrid();
-      updateHeroStats();
-      showToast("सेट हटा दिया गया है");
+      refreshAllUI();
+      showToast("सेट हटा दिया गया", "info");
     }
 
-    function exportAllSetsJSON() {
-      const blob = new Blob([JSON.stringify(allSets || [], null, 2)], { type: "application/json" });
+    function renderAdminSetsGrid() {
+      const grid = document.getElementById("admin-sets-grid");
+      const countBadge = document.getElementById("admin-sets-count");
+      const sorted = sortNumberWise(allSets);
+      if (countBadge) countBadge.textContent = `${sorted.length} Sets`;
+      if (!grid) return;
+
+      if (!sorted.length) {
+        grid.innerHTML = `<p class="text-xs text-slate-500 col-span-full py-4">अभी कोई सेट सेव नहीं है।</p>`;
+        return;
+      }
+
+      grid.innerHTML = sorted
+        .map((s) => {
+          const num = Number(s.setNumber ?? s.order ?? 1);
+          const qLen = Array.isArray(s.questions) ? s.questions.length : 0;
+          return `
+            <div class="border border-slate-200 rounded-2xl p-3.5 bg-slate-50/70 flex items-start justify-between gap-3">
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="text-xs font-black bg-blue-900 text-amber-300 px-2 py-0.5 rounded-md">#${num}</span>
+                  <span class="text-xs font-bold text-slate-600">${s.board || ""} • ${s.subExam || ""}</span>
+                </div>
+                <div class="font-extrabold text-slate-900 text-sm mt-1">${s.title || `Set #${num}`}</div>
+                <div class="text-[11px] text-slate-500 mt-0.5">${qLen} Questions ${s.passcode ? `• 🔒 Code: ${s.passcode}` : "• Free"}</div>
+              </div>
+              <div class="flex flex-col gap-1.5 shrink-0">
+                <button onclick="editSetInBuilder('${s.id}')" class="text-[11px] font-extrabold bg-amber-400 hover:bg-amber-500 text-slate-950 px-2.5 py-1 rounded-lg">
+                  ✏️ Edit
+                </button>
+                <button onclick="deleteSetById('${s.id}')" class="text-[11px] font-extrabold bg-rose-600 hover:bg-rose-700 text-white px-2.5 py-1 rounded-lg">
+                  🗑️ Delete
+                </button>
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+    }
+
+    // Students & Payments Admin Rendering
+    function openManualPaymentModal() {
+      document.getElementById("manual-pay-name").value = "";
+      document.getElementById("manual-pay-amount").value = "99";
+      document.getElementById("manual-pay-note").value = "";
+      openModal("manual-payment-modal");
+    }
+
+    function saveManualPaymentRecord() {
+      const name = (document.getElementById("manual-pay-name")?.value || "").trim();
+      const amount = Number(document.getElementById("manual-pay-amount")?.value || 0);
+      const note = (document.getElementById("manual-pay-note")?.value || "").trim();
+      if (!name || amount <= 0) {
+        showToast("कृपया छात्र का नाम और सही राशि (₹) दर्ज करें", "error");
+        return;
+      }
+      recordStudentPayment(name, amount, note || "Manual Entry");
+      closeModal("manual-payment-modal");
+      renderAdminStudentsAndPayments();
+      showToast(`₹${amount} पेमेंट दर्ज हो गया`, "success");
+    }
+
+    function renderAdminStudentsAndPayments() {
+      const container = document.getElementById("admin-students-payments-body");
+      if (!container) return;
+
+      const totalRevenue = paymentsList.reduce((sum, p) => sum + (Number(p.amount) || 0), 0);
+
+      const studentsHtml = studentsList.length
+        ? studentsList
+            .map(
+              (st) => `
+              <div class="border border-slate-200 rounded-xl p-3 bg-white flex items-center justify-between gap-2">
+                <div>
+                  <div class="font-extrabold text-sm text-slate-900">${st.name}</div>
+                  <div class="text-[11px] text-slate-500">${st.contact || "-"} • Login: ${st.lastLogin || st.loginTime || "-"}</div>
+                </div>
+                <span class="text-xs font-black bg-emerald-100 text-emerald-900 px-2.5 py-1 rounded-lg">
+                  ₹${Number(st.totalPaid) || 0}
+                </span>
+              </div>
+            `
+            )
+            .join("")
+        : `<p class="text-xs text-slate-500">अभी तक किसी छात्र ने लॉगिन नहीं किया है।</p>`;
+
+      const paymentsHtml = paymentsList.length
+        ? paymentsList
+            .map(
+              (pay) => `
+              <div class="border border-slate-200 rounded-xl p-3 bg-white flex items-center justify-between gap-2">
+                <div>
+                  <div class="font-extrabold text-sm text-slate-900">${pay.studentName}</div>
+                  <div class="text-[11px] text-slate-500">${pay.note || "Set Pass"} • ${pay.paidAt || ""}</div>
+                </div>
+                <span class="text-xs font-black bg-blue-100 text-blue-900 px-2.5 py-1 rounded-lg">
+                  +₹${Number(pay.amount) || 0}
+                </span>
+              </div>
+            `
+            )
+            .join("")
+        : `<p class="text-xs text-slate-500">अभी तक कोई पेमेंट दर्ज नहीं हुआ है।</p>`;
+
+      container.innerHTML = `
+        <div class="space-y-2.5 bg-slate-50 p-4 rounded-2xl border border-slate-200">
+          <div class="flex items-center justify-between">
+            <h4 class="text-sm font-black text-slate-900">🎓 Logged-in Students (${studentsList.length})</h4>
+          </div>
+          <div class="space-y-2 max-h-72 overflow-y-auto">${studentsHtml}</div>
+        </div>
+        <div class="space-y-2.5 bg-slate-50 p-4 rounded-2xl border border-slate-200">
+          <div class="flex items-center justify-between">
+            <h4 class="text-sm font-black text-slate-900">💰 Payments Received</h4>
+            <span class="text-xs font-black bg-amber-300 text-slate-950 px-2.5 py-1 rounded-lg">Total: ₹${totalRevenue}</span>
+          </div>
+          <div class="space-y-2 max-h-72 overflow-y-auto">${paymentsHtml}</div>
+        </div>
+      `;
+    }
+
+    function exportStudentsAndPaymentsCsv() {
+      const rows = ["Type,Student_Name,Contact_Or_Note,Amount_INR,Timestamp"];
+      studentsList.forEach((s) => {
+        rows.push(`Student,"${String(s.name || "").replace(/"/g, '""')}","${String(s.contact || "").replace(/"/g, '""')}",${Number(s.totalPaid) || 0},"${s.lastLogin || ""}"`);
+      });
+      paymentsList.forEach((p) => {
+        rows.push(`Payment,"${String(p.studentName || "").replace(/"/g, '""')}","${String(p.note || "").replace(/"/g, '""')}",${Number(p.amount) || 0},"${p.paidAt || ""}"`);
+      });
+      const blob = new Blob([rows.join("\n")], { type: "text/csv;charset=utf-8;" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = "savitri_cbt_sets_backup.json";
+      a.download = "savitri_students_payments.csv";
       a.click();
       URL.revokeObjectURL(url);
-      showToast("JSON Backup डाउनलोड हो गया है", "success");
+      showToast("CSV डाउनलोड हो गया", "success");
     }
 
-    const importedFromUrl = importSetsFromURLIfPresent();
-    if (!importedFromUrl && allSets && allSets.length) {
+    // Live Sync Link Modal
+    function openSyncLinkModal() {
       syncHashWithCurrentSets();
+      const box = document.getElementById("sync-link-box");
+      if (box) box.value = location.href;
+      openModal("sync-link-modal");
     }
-    if (currentUser) {
-      recordStudentLogin(currentUser);
+
+    function copySyncBoxText() {
+      const box = document.getElementById("sync-link-box");
+      if (!box) return;
+      box.select();
+      try {
+        document.execCommand("copy");
+        showToast("Live Sync Link कॉपी हो गया!", "success");
+      } catch (e) {
+        showToast("लिंक सिलेक्ट है, कृपया कॉपी करें", "info");
+      }
     }
-    updateUserUI();
-    updateHeroStats();
-    renderBoardsGrid();
-    renderAdminStudentsAndPayments();
-    if (importedFromUrl && allSets.length) {
-      showToast(`${allSets.length} सेट सफलतापूर्वक सिंक हो गए हैं!`, "success");
+
+    // CBT Exam Engine
+    function startSetExam(setId) {
+      const found = allSets.find((s) => s.id === setId);
+      if (!found || !Array.isArray(found.questions) || !found.questions.length) {
+        showToast("इस सेट में प्रश्न उपलब्ध नहीं हैं", "error");
+        return;
+      }
+      if (found.passcode && String(found.passcode).trim() !== "" && !paidUnlocked) {
+        openModal("passcode-modal");
+        return;
+      }
+
+      activeTest = found;
+      currentQIndex = 0;
+      userAnswers = {};
+      markedReview = {};
+      testSecondsLeft = Math.max(600, found.questions.length * 54);
+
+      document.getElementById("cbt-set-title").textContent = `SET #${found.setNumber ?? 1} — ${found.title}`;
+      document.getElementById("cbt-set-meta").textContent = `${found.board || ""} • ${found.subExam || ""} • ${found.questions.length} Questions`;
+
+      showView("cbt");
+      renderCurrentQuestion();
+      startTimer();
     }
+
+    function startTimer() {
+      if (testTimerId) clearInterval(testTimerId);
+      updateTimerLabel();
+      testTimerId = setInterval(() => {
+        testSecondsLeft--;
+        updateTimerLabel();
+        if (testSecondsLeft <= 0) {
+          clearInterval(testTimerId);
+          submitCbtExam();
+        }
+      }, 1000);
+    }
+
+    function updateTimerLabel() {
+      const el = document.getElementById("cbt-timer");
+      if (!el) return;
+      const mins = Math.floor(Math.max(0, testSecondsLeft) / 60);
+      const secs = Math.max(0, testSecondsLeft) % 60;
+      el.textContent = `⏱️ ${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+    }
+
+    function toggleLangMode() {
+      langMode = langMode === "HI" ? "EN" : "HI";
+      renderCurrentQuestion();
+    }
+
+    function renderCurrentQuestion() {
+      if (!activeTest) return;
+      const qs = activeTest.questions;
+      const q = qs[currentQIndex];
+      const box = document.getElementById("cbt-question-box");
+      const qText = langMode === "HI" ? (q.qHi || q.qEn) : (q.qEn || q.qHi);
+      const chosen = userAnswers[currentQIndex] || null;
+
+      const optsHtml = ["A", "B", "C", "D"]
+        .map((key) => {
+          const optObj = q.options?.[key] || {};
+          const labelText = langMode === "HI" ? (optObj.hi || optObj.en) : (optObj.en || optObj.hi);
+          const isSelected = chosen === key;
+          return `
+            <button onclick="selectAnswer('${key}')" class="w-full text-left p-3.5 rounded-xl border transition flex items-start gap-3 ${
+              isSelected
+                ? "border-blue-600 bg-blue-50 ring-2 ring-blue-500/25 font-extrabold text-blue-950"
+                : "border-slate-200 hover:border-blue-400 bg-white text-slate-800 font-semibold"
+            }">
+              <span class="w-6 h-6 rounded-lg flex items-center justify-center text-xs font-black shrink-0 ${
+                isSelected ? "bg-blue-600 text-white" : "bg-slate-100 text-slate-700"
+              }">${key}</span>
+              <span class="text-sm">${labelText || "-"}</span>
+            </button>
+          `;
+        })
+        .join("");
+
+      box.innerHTML = `
+        <div class="flex items-center justify-between text-xs font-extrabold text-slate-500">
+          <span>Question ${currentQIndex + 1} of ${qs.length}</span>
+          <span>${markedReview[currentQIndex] ? "🔖 Marked for Review" : ""}</span>
+        </div>
+        <div class="text-base sm:text-lg font-extrabold text-slate-900 leading-relaxed">${qText}</div>
+        <div class="space-y-2.5">${optsHtml}</div>
+      `;
+
+      const palette = document.getElementById("cbt-palette");
+      palette.innerHTML = qs
+        .map((_, idx) => {
+          let cls = "bg-slate-100 text-slate-700 border-slate-200";
+          if (idx === currentQIndex) cls = "bg-blue-600 text-white border-blue-600";
+          else if (markedReview[idx]) cls = "bg-amber-300 text-slate-950 border-amber-400";
+          else if (userAnswers[idx]) cls = "bg-emerald-500 text-white border-emerald-500";
+          return `<button onclick="jumpQuestion(${idx})" class="w-8 h-8 rounded-lg border text-xs font-black ${cls}">${idx + 1}</button>`;
+        })
+        .join("");
+    }
+
+    function selectAnswer(optKey) {
+      userAnswers[currentQIndex] = optKey;
+      renderCurrentQuestion();
+    }
+
+    function prevQuestion() {
+      if (!activeTest) return;
+      if (currentQIndex > 0) {
+        currentQIndex--;
+        renderCurrentQuestion();
+      }
+    }
+
+    function nextQuestion() {
+      if (!activeTest) return;
+      if (currentQIndex < activeTest.questions.length - 1) {
+        currentQIndex++;
+        renderCurrentQuestion();
+      }
+    }
+
+    function jumpQuestion(idx) {
+      currentQIndex = idx;
+      renderCurrentQuestion();
+    }
+
+    function toggleMarkReview() {
+      markedReview[currentQIndex] = !markedReview[currentQIndex];
+      renderCurrentQuestion();
+    }
+
+    function submitCbtExam() {
+      if (!activeTest) return;
+      if (testTimerId) clearInterval(testTimerId);
+
+      let correct = 0;
+      let wrong = 0;
+      let unattempted = 0;
+
+      const reviewCards = activeTest.questions.map((q, idx) => {
+        const userAns = userAnswers[idx] || null;
+        const rightAns = (q.answer || "A").toUpperCase();
+        let statusBadge = `<span class="text-xs font-extrabold bg-slate-200 text-slate-700 px-2 py-0.5 rounded">Unattempted</span>`;
+        if (!userAns) {
+          unattempted++;
+        } else if (userAns === rightAns) {
+          correct++;
+          statusBadge = `<span class="text-xs font-extrabold bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded">✓ Correct (+1)</span>`;
+        } else {
+          wrong++;
+          statusBadge = `<span class="text-xs font-extrabold bg-rose-100 text-rose-800 px-2 py-0.5 rounded">✕ Wrong (-1/3)</span>`;
+        }
+
+        const qLabel = langMode === "HI" ? (q.qHi || q.qEn) : (q.qEn || q.qHi);
+        return `
+          <div class="border border-slate-200 rounded-xl p-3.5 bg-slate-50/70 space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-black text-slate-700">Q.${idx + 1}</span>
+              ${statusBadge}
+            </div>
+            <div class="text-sm font-bold text-slate-900">${qLabel}</div>
+            <div class="text-xs text-slate-600">Your Answer: <strong>${userAns || "None"}</strong> • Correct Answer: <strong class="text-emerald-700">${rightAns}</strong></div>
+            ${q.explanation ? `<div class="text-xs text-blue-900 bg-blue-50 p-2 rounded-lg mt-1">${q.explanation}</div>` : ""}
+          </div>
+        `;
+      });
+
+      const rawScore = correct * 1 - wrong * (1 / 3);
+      const finalScore = Number(rawScore.toFixed(2));
+
+      document.getElementById("result-summary-cards").innerHTML = `
+        <div class="p-3.5 rounded-2xl bg-blue-50 border border-blue-200 text-center">
+          <div class="text-xl font-black text-blue-900">${finalScore}</div>
+          <div class="text-xs font-bold text-blue-700">Net Score</div>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200 text-center">
+          <div class="text-xl font-black text-emerald-800">${correct}</div>
+          <div class="text-xs font-bold text-emerald-700">Correct</div>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-rose-50 border border-rose-200 text-center">
+          <div class="text-xl font-black text-rose-800">${wrong}</div>
+          <div class="text-xs font-bold text-rose-700">Wrong</div>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-slate-100 border border-slate-200 text-center">
+          <div class="text-xl font-black text-slate-800">${unattempted}</div>
+          <div class="text-xs font-bold text-slate-600">Skipped</div>
+        </div>
+      `;
+
+      document.getElementById("result-review-list").innerHTML = reviewCards.join("");
+      showView("result");
+    }
+
+    function refreshAllUI() {
+      updateHeroStats();
+      updateStudentHeaderUI();
+      renderBoardDrilldown();
+      renderAdminSetsGrid();
+      renderAdminStudentsAndPayments();
+    }
+
+    // Initialize Portal on Page Load
+    window.addEventListener("DOMContentLoaded", () => {
+      importFromSyncHash();
+      allSets = sortNumberWise(allSets);
+      window.allSets = allSets;
+      refreshAllUI();
+    });
   </script>
 </body>
 </html>
