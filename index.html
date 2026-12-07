@@ -273,13 +273,13 @@
     </section>
 
     <!-- ==================== VIEW 4: ADMIN PANEL (5 CLEAN TABS) ==================== -->
-    <section id="view-admin" class="hidden space-y-5">
+    <section id="view-admin" class="hidden space-y-4">
       <!-- Admin Header & 5-Tab Bar -->
-      <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-4 sm:p-6 space-y-4">
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-3.5 sm:p-5 space-y-3">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div>
-            <span class="text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-brand-100 text-brand-800">Admin Studio</span>
-            <h2 class="text-xl font-extrabold text-slate-900 mt-1">Manage Mock Tests, Questions, Boards &amp; Pass Pricing</h2>
+            <span class="text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-brand-100 text-brand-800">Admin Studio</span>
+            <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 mt-0.5">Manage Mock Tests, Questions, Boards &amp; Pass Pricing</h2>
           </div>
           <button type="button" data-action="copy-share-link" class="self-start sm:self-center px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs shadow-2xs transition">
             🔗 Copy Share Link for Students
@@ -287,7 +287,7 @@
         </div>
 
         <!-- 5 Admin Tabs -->
-        <div class="flex items-center gap-1.5 overflow-x-auto pb-1 border-t border-slate-100 pt-3" id="admin-tabs-bar">
+        <div class="flex items-center gap-1.5 overflow-x-auto pb-1 border-t border-slate-100 pt-2.5" id="admin-tabs-bar">
           <button type="button" data-action="admin-tab" data-tab="create" id="admin-tab-btn-create" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-extrabold bg-brand-600 text-white whitespace-nowrap transition">
             <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>
             <span>1. Create &amp; Bulk Upload Test</span>
@@ -307,53 +307,38 @@
         </div>
       </div>
 
-      <!-- TAB 1: CREATE & BULK UPLOAD TEST (LEFT = DETAILS + PASTE, RIGHT = COLORFUL LIVE PREVIEW) -->
-      <div id="admin-panel-create" class="bg-white rounded-2xl border border-slate-200 shadow-xs p-4 sm:p-6">
-        <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-stretch">
+      <!-- TAB 1: CREATE & BULK UPLOAD TEST (FIXED ONE-PAGE SPLIT VIEW: LEFT = DETAILS + PASTE, RIGHT = FULL-HEIGHT COLORFUL PREVIEW) -->
+      <div id="admin-panel-create" class="bg-white rounded-2xl border border-slate-200 shadow-xs p-3 sm:p-4">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-4 md:h-[calc(100vh-12rem)] md:min-h-[540px] md:max-h-[820px]">
 
-          <!-- LEFT COLUMN (6 COLS): ALL TEST DETAILS + COPY-PASTE / CSV / SINGLE INPUT -->
-          <div class="md:col-span-6 space-y-4 flex flex-col">
-            <!-- Test Metadata Card -->
-            <div class="bg-gradient-to-br from-slate-50 to-indigo-50/40 rounded-2xl border border-slate-200 p-4 space-y-3">
-              <div class="flex items-center gap-2 pb-1 border-b border-slate-200/80">
-                <span class="w-6 h-6 rounded-lg bg-brand-600 text-white text-xs font-extrabold flex items-center justify-center">1</span>
-                <h3 class="text-xs sm:text-sm font-extrabold text-slate-900 uppercase tracking-wide">Exam &amp; Set Details</h3>
+          <!-- LEFT COLUMN (5 COLS): CLEAN EXAM DETAILS + INTERNAL SCROLL PASTE BOX -->
+          <div class="md:col-span-5 flex flex-col gap-3 md:h-full md:overflow-hidden">
+            <!-- Exam & Set Details Card -->
+            <div class="bg-gradient-to-br from-slate-50 to-indigo-50/40 rounded-2xl border border-slate-200 p-3 space-y-2.5 shrink-0">
+              <div>
+                <label class="block text-[11px] font-bold text-slate-700 mb-0.5">Test Title *</label>
+                <input id="adm-title" type="text" placeholder="e.g. RRB NTPC CBT-1 Full Mock Test #05" class="w-full px-3 py-1.5 rounded-xl border border-slate-300 bg-white text-xs font-semibold focus:ring-2 focus:ring-brand-500 focus:outline-none" />
               </div>
 
-              <div>
-                <label class="block text-xs font-bold text-slate-700 mb-1">Test Title *</label>
-                <input id="adm-title" type="text" placeholder="e.g. RRB NTPC CBT-1 Full Mock Test #05" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm focus:ring-2 focus:ring-brand-500 focus:outline-none" />
-      <!-- TAB 1: CREATE & BULK UPLOAD TEST (FIXED ONE-PAGE SPLIT VIEW: LEFT = DETAILS + PASTE, RIGHT = COLORFUL LIVE PREVIEW) -->
-      <div id="admin-panel-create" class="bg-white rounded-2xl border border-slate-200 shadow-xs p-3 sm:p-4">
-        <div class="grid grid-cols-1 md:grid-cols-12 gap-4 md:h-[calc(100vh-11.5rem)] md:min-h-[540px] md:max-h-[760px]">
-
-          <!-- LEFT COLUMN (6 COLS): COMPACT DETAILS + INTERNAL SCROLL PASTE BOX -->
-          <div class="md:col-span-6 flex flex-col gap-3 md:h-full md:overflow-hidden">
-            <!-- Compact Test Metadata Card -->
-            <div class="bg-gradient-to-br from-slate-50 to-indigo-50/40 rounded-2xl border border-slate-200 p-3 space-y-2 shrink-0">
-              <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 items-end">
-                <div class="sm:col-span-6">
-                  <label class="block text-[11px] font-bold text-slate-700 mb-0.5">Test Title *</label>
-                  <input id="adm-title" type="text" placeholder="e.g. RRB NTPC CBT-1 Mock #05" class="w-full px-2.5 py-1.5 rounded-xl border border-slate-300 bg-white text-xs focus:ring-2 focus:ring-brand-500 focus:outline-none" />
-                </div>
-                <div class="sm:col-span-3">
+              <div class="grid grid-cols-2 gap-2">
+                <div>
                   <label class="block text-[11px] font-bold text-slate-700 mb-0.5">Board *</label>
                   <div class="flex gap-1">
-                    <select id="adm-board" class="w-full px-2 py-1.5 rounded-xl border border-slate-300 text-xs bg-white"></select>
-                    <button type="button" data-action="quick-new-board" class="px-1.5 py-1.5 rounded-xl bg-brand-50 hover:bg-brand-100 text-brand-700 border border-brand-200 font-extrabold text-[10px] shrink-0">+B</button>
+                    <select id="adm-board" class="w-full px-2.5 py-1.5 rounded-xl border border-slate-300 text-xs font-semibold bg-white"></select>
+                    <button type="button" data-action="quick-new-board" class="px-2 py-1.5 rounded-xl bg-brand-50 hover:bg-brand-100 text-brand-700 border border-brand-200 font-extrabold text-[10px] shrink-0" title="Add Board">+Board</button>
                   </div>
                 </div>
-                <div class="sm:col-span-3">
+                <div>
                   <label class="block text-[11px] font-bold text-slate-700 mb-0.5">Sub-Exam *</label>
                   <div class="flex gap-1">
-                    <select id="adm-subexam" class="w-full px-2 py-1.5 rounded-xl border border-slate-300 text-xs bg-white"></select>
-                    <button type="button" data-action="quick-new-subexam" class="px-1.5 py-1.5 rounded-xl bg-brand-50 hover:bg-brand-100 text-brand-700 border border-brand-200 font-extrabold text-[10px] shrink-0">+S</button>
+                    <select id="adm-subexam" class="w-full px-2.5 py-1.5 rounded-xl border border-slate-300 text-xs font-semibold bg-white"></select>
+                    <button type="button" data-action="quick-new-subexam" class="px-2 py-1.5 rounded-xl bg-brand-50 hover:bg-brand-100 text-brand-700 border border-brand-200 font-extrabold text-[10px] shrink-0" title="Add Sub-Exam">+Sub</button>
                   </div>
                 </div>
               </div>
 
-              <div class="grid grid-cols-2 sm:grid-cols-6 gap-2">
-                <div class="col-span-1 sm:col-span-2">
+              <div class="grid grid-cols-3 sm:grid-cols-6 gap-1.5">
+                <div class="col-span-2">
                   <label class="block text-[10px] font-bold text-slate-600 mb-0.5">Category</label>
                   <select id="adm-category" class="w-full px-2 py-1.5 rounded-xl border border-slate-300 text-xs bg-white">
                     <option value="Full Set">Full Set</option>
@@ -367,14 +352,14 @@
                 </div>
                 <div>
                   <label class="block text-[10px] font-bold text-slate-600 mb-0.5">Type</label>
-                  <select id="adm-settype" class="w-full px-2 py-1.5 rounded-xl border border-slate-300 text-xs bg-white">
+                  <select id="adm-settype" class="w-full px-1.5 py-1.5 rounded-xl border border-slate-300 text-xs bg-white">
                     <option value="Mock Test">Mock</option>
                     <option value="Previous Year">PYQ</option>
                   </select>
                 </div>
                 <div>
                   <label class="block text-[10px] font-bold text-slate-600 mb-0.5">Access</label>
-                  <select id="adm-access" class="w-full px-2 py-1.5 rounded-xl border border-slate-300 text-xs bg-white">
+                  <select id="adm-access" class="w-full px-1.5 py-1.5 rounded-xl border border-slate-300 text-xs bg-white">
                     <option value="free">Free</option>
                     <option value="pass">Pass</option>
                   </select>
@@ -382,13 +367,13 @@
                 <div>
                   <label class="block text-[10px] font-bold text-slate-600 mb-0.5">Mins / +M</label>
                   <div class="flex gap-1">
-                    <input id="adm-mins" type="number" min="1" max="240" value="30" title="Minutes" class="w-1/2 px-1.5 py-1.5 rounded-xl border border-slate-300 bg-white text-xs" />
-                    <input id="adm-pos" type="number" step="0.5" min="0.5" value="1" title="+Marks" class="w-1/2 px-1.5 py-1.5 rounded-xl border border-slate-300 bg-white text-xs" />
+                    <input id="adm-mins" type="number" min="1" max="240" value="30" title="Minutes" class="w-1/2 px-1 py-1.5 rounded-xl border border-slate-300 bg-white text-xs text-center" />
+                    <input id="adm-pos" type="number" step="0.5" min="0.5" value="1" title="+Marks" class="w-1/2 px-1 py-1.5 rounded-xl border border-slate-300 bg-white text-xs text-center" />
                   </div>
                 </div>
                 <div>
                   <label class="block text-[10px] font-bold text-slate-600 mb-0.5">-Neg</label>
-                  <input id="adm-neg" type="number" step="0.01" min="0" value="0.33" class="w-full px-2 py-1.5 rounded-xl border border-slate-300 bg-white text-xs" />
+                  <input id="adm-neg" type="number" step="0.01" min="0" value="0.33" class="w-full px-1.5 py-1.5 rounded-xl border border-slate-300 bg-white text-xs text-center" />
                 </div>
               </div>
             </div>
@@ -429,7 +414,7 @@
                 <textarea
                   id="adm-paste-box"
                   placeholder="Yahan Hindi + English CSV ya MCQs paste karein — page scroll nahi hoga, sirf is box aur right preview ke andar scroll hoga..."
-                  class="w-full flex-1 min-h-[180px] p-2.5 rounded-xl border border-slate-300 font-hindi text-xs overflow-y-auto resize-none focus:ring-2 focus:ring-brand-500 focus:outline-none"
+                  class="w-full flex-1 min-h-[160px] p-2.5 rounded-xl border border-slate-300 font-hindi text-xs overflow-y-auto resize-none focus:ring-2 focus:ring-brand-500 focus:outline-none"
                 ></textarea>
                 <div class="flex items-center justify-between gap-2 shrink-0">
                   <span id="paste-feedback-text" class="text-[11px] font-semibold text-slate-600 truncate">Hindi + English dono ek saath load honge.</span>
@@ -489,10 +474,10 @@
             </div>
           </div>
 
-          <!-- RIGHT COLUMN (6 COLS): COLORFUL BILINGUAL LIVE PREVIEW (INTERNAL SCROLL ONLY) -->
-          <div class="md:col-span-6 rounded-2xl border-2 border-indigo-200 bg-gradient-to-b from-indigo-50/60 via-white to-teal-50/40 shadow-sm overflow-hidden flex flex-col md:h-full">
+          <!-- RIGHT COLUMN (7 COLS): WIDE FULL-HEIGHT COLORFUL BILINGUAL LIVE PREVIEW -->
+          <div class="md:col-span-7 rounded-2xl border-2 border-indigo-200 bg-gradient-to-b from-indigo-50/60 via-white to-teal-50/40 shadow-sm overflow-hidden flex flex-col md:h-full">
             <!-- Colorful Gradient Preview Header -->
-            <div class="bg-gradient-to-r from-brand-900 via-indigo-800 to-brand-700 text-white px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2 shrink-0">
+            <div class="bg-gradient-to-r from-brand-900 via-indigo-800 to-brand-700 text-white px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 shrink-0">
               <div class="flex items-center gap-2">
                 <span class="w-7 h-7 rounded-xl bg-white/15 flex items-center justify-center text-sm">✨</span>
                 <div>
@@ -503,13 +488,13 @@
                 </div>
               </div>
               <div class="flex items-center gap-1.5">
-                <input id="staged-filter-input" type="text" placeholder="🔍 Search..." class="w-28 sm:w-32 px-2.5 py-1 rounded-xl border border-white/25 bg-white/15 text-white placeholder-indigo-200 text-xs focus:outline-none focus:bg-white/25" />
-                <button type="button" data-action="clear-staged" class="px-2 py-1 rounded-xl bg-rose-500/90 hover:bg-rose-500 text-white text-[11px] font-extrabold">Clear</button>
+                <input id="staged-filter-input" type="text" placeholder="🔍 Search..." class="w-28 sm:w-40 px-2.5 py-1 rounded-xl border border-white/25 bg-white/15 text-white placeholder-indigo-200 text-xs focus:outline-none focus:bg-white/25" />
+                <button type="button" data-action="clear-staged" class="px-2.5 py-1 rounded-xl bg-rose-500/90 hover:bg-rose-500 text-white text-[11px] font-extrabold">Clear</button>
               </div>
             </div>
 
             <!-- Scrollable Colorful Cards Container (Only this list scrolls!) -->
-            <div id="staged-questions-list" class="p-3 overflow-y-auto space-y-2.5 flex-1 min-h-[260px]">
+            <div id="staged-questions-list" class="p-3.5 overflow-y-auto space-y-2.5 flex-1 min-h-[280px]">
               <div class="h-full flex flex-col items-center justify-center text-center p-6">
                 <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-brand-500 to-indigo-600 text-white flex items-center justify-center text-xl shadow-md mb-2.5">👀</div>
                 <p class="text-sm font-extrabold text-slate-800">Hindi + English Live Preview Ready!</p>
@@ -518,8 +503,8 @@
             </div>
 
             <!-- Sticky Colorful Publish Footer inside Right Panel -->
-            <div class="px-3.5 py-2.5 bg-white border-t border-indigo-100 flex items-center justify-between gap-2 shrink-0">
-              <div id="publish-ready-label" class="text-[11px] font-extrabold text-indigo-950 bg-indigo-50 px-2.5 py-1 rounded-xl border border-indigo-100">0 question(s) ready</div>
+            <div class="px-4 py-2.5 bg-white border-t border-indigo-100 flex items-center justify-between gap-2 shrink-0">
+              <div id="publish-ready-label" class="text-[11px] font-extrabold text-indigo-950 bg-indigo-50 px-3 py-1 rounded-xl border border-indigo-100">0 question(s) ready</div>
               <button type="button" data-action="publish-new-test" class="inline-flex items-center justify-center gap-1.5 px-5 py-2 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-extrabold text-xs shadow-md transition">
                 <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>
                 <span>Publish Test Now</span>
@@ -2461,7 +2446,6 @@
             var ansMatch = chunk.match(/(?:^|\n|\s+)(?:Ans(?:wer)?|Correct|सही\s*उत्तर|उत्तर)\s*[:\-=।]\s*\(?([A-Da-d1-4क-घअ-द])\)?/i);
             var expMatch = chunk.match(/(?:^|\n|\|\s*)(?:Exp(?:lanation)?|Sol(?:ution)?|व्याख्या|हल)\s*[:\-=।]\s*([\s\S]+)$/i);
 
-            // Clean body before Answer / Explanation so numbers or letters inside explanation never break options
             var body = chunk;
             if (ansMatch && typeof ansMatch.index === 'number') {
               body = chunk.slice(0, ansMatch.index);
@@ -2469,7 +2453,6 @@
               body = chunk.slice(0, expMatch.index);
             }
 
-            // Match options at start of line OR separated by spaces: (a)/(b)/(c)/(d), (A)/(B)/(C)/(D), a)/b)/c)/d), A./B./C./D., (क)/(ख)/(ग)/(घ)
             var optRegex = /(?:^|\n|\s+)(?:\(([A-Da-dक-घअ-द])\)|([A-Da-dक-घअ-द])[.)])\s+/g;
             var matches = [];
             var m;
@@ -2481,7 +2464,6 @@
               }
             }
 
-            // Pick a clean A -> B -> C -> D sequence
             var picked = [];
             for (var k = 0; k < matches.length; k++) {
               if (matches[k].slot === picked.length) {
@@ -2532,7 +2514,6 @@
 
           for (var mIdx = start; mIdx < matrix.length; mIdx++) {
             var c = matrix[mIdx].map(function (v) { return v.trim(); });
-            // Format A: 11 or 12 columns -> Question_HI, Question_EN, OptA_HI, OptA_EN, OptB_HI, OptB_EN, OptC_HI, OptC_EN, OptD_HI, OptD_EN, Answer, [Explanation]
             if (isHiEnPairs || c.length >= 11) {
               var qHi = c[0] || '';
               var qEn = c[1] || qHi;
@@ -2559,7 +2540,6 @@
                 errors++;
               }
             } else if (c.length >= 7) {
-              // Format B: 7-9 columns -> Section, Question_EN, [Question_HI], OptA, OptB, OptC, OptD, Answer, [Explanation]
               var biling = c.length >= 9;
               var sec2 = c[0] || 'GS / GK';
               var en2 = c[1] || '';
@@ -2771,7 +2751,7 @@
               '</div>' +
               '<div class="flex gap-1 shrink-0">' +
                 '<button type="button" data-action="edit-pub-q" data-id="' + idx + '" class="px-2.5 py-1 rounded-lg bg-brand-50 hover:bg-brand-100 text-brand-700 font-extrabold">✏️ Edit</button>' +
-                '<button type="button" data-action="del-pub-q" data-id="' + idx + '" class="px-2 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 font-extrabold">🗑️</button>' +
+                '<button type="button" data-action="del-pub-q" data-id="' + idx + '" class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 font-extrabold">🗑️</button>' +
               '</div>' +
             '</div>'
           );
