@@ -550,6 +550,65 @@
             </select>
           </div>
         </div>
+        <div id="manage-tests-list" class="divide-y divide-slate-100"></div>
+      </div>
+
+      <!-- TAB 3: BOARDS & SUB-EXAMS MANAGER -->
+      <div id="admin-panel-boards" class="hidden bg-white rounded-2xl border border-slate-200 shadow-xs p-5 sm:p-6 space-y-6">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <!-- Add New Board -->
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+            <h3 class="text-sm font-extrabold text-slate-900">➕ Add New Exam Board</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              <input id="new-brd-name" type="text" placeholder="Board Name (e.g. Teaching)" class="sm:col-span-2 px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white" />
+              <input id="new-brd-icon" type="text" value="🎓" placeholder="Icon Emoji" class="px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white text-center" />
+            </div>
+            <div class="flex items-center justify-between gap-2">
+              <select id="new-brd-color" class="px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white flex-1">
+                <option value="from-blue-600 to-indigo-700">Royal Blue Theme</option>
+                <option value="from-emerald-600 to-teal-700">Emerald Green Theme</option>
+                <option value="from-amber-500 to-orange-600">Sunset Orange Theme</option>
+                <option value="from-purple-600 to-pink-700">Purple Rose Theme</option>
+              </select>
+              <button type="button" data-action="create-board" class="px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-extrabold text-xs">
+                Create Board
+              </button>
+            </div>
+          </div>
+
+          <!-- Add New Sub-Exam -->
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+            <h3 class="text-sm font-extrabold text-slate-900">➕ Add Sub-Exam Under Any Board</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <select id="new-sub-board" class="px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white font-bold"></select>
+              <input id="new-sub-name" type="text" placeholder="Sub-Exam (e.g. CTET, RRB Paramedical)" class="px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white" />
+            </div>
+            <div class="flex items-center justify-between gap-2">
+              <input id="new-sub-tag" type="text" placeholder="Short description (e.g. Paper 1 & 2)" class="px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white flex-1" />
+              <button type="button" data-action="create-subexam" class="px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-extrabold text-xs">
+                Add Sub-Exam
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div id="boards-manager-cards" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </div>
+
+      <!-- TAB 4: PASS PRICING SETTINGS -->
+      <div id="admin-panel-pricing" class="hidden bg-white rounded-2xl border border-slate-200 shadow-xs p-5 sm:p-6 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-100">
+          <div>
+            <h3 class="text-lg font-extrabold text-slate-900">Customize Student Pass Pricing (₹)</h3>
+            <p class="text-xs text-slate-500">1 Month, 3 Months, 6 Months aur 1 Year Pass ka price aur MRP set karein.</p>
+          </div>
+          <button type="button" data-action="save-pricing" class="self-start sm:self-center px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs shadow">
+            💾 Save Pass Prices
+          </button>
+        </div>
+        <div id="pricing-editor-rows" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+      </div>
+
       <!-- TAB 5: STUDENT PHONE SYNC & SHARE -->
       <div id="admin-panel-sync" class="hidden bg-white rounded-2xl border border-slate-200 shadow-xs p-5 sm:p-6 space-y-6">
         <div class="p-4 sm:p-5 rounded-2xl bg-slate-900 text-white space-y-3">
@@ -1593,49 +1652,6 @@
         }
       }
 
-      function saveState() {
-        try {
-          var seedMap = {};
-          SEED_TESTS.forEach(function (t) { seedMap[t.id] = true; });
-          // Save all modified seed tests or custom tests
-          var customTests = state.tests;
-          localStorage.setItem(STORAGE_KEY, JSON.stringify({
-            lang: state.lang,
-            activePass: state.activePass,
-            boards: state.boards,
-            passPlans: state.passPlans,
-            attempts: state.attempts.slice(0, 30),
-            customTests: customTests
-          }));
-        } catch (err) {
-          console.warn('Storage save fallback:', err);
-        }
-      }
-
-      function mergeTests(list) {
-        var map = {};
-        state.tests.forEach(function (t) { map[t.id] = t; });
-        list.forEach(function (t) {
-          if (t && t.id && Array.isArray(t.questions) && t.questions.length > 0) {
-            map[t.id] = t;
-          }
-        });
-        state.tests = Object.keys(map).map(function (k) { return map[k]; });
-      }
-
-      function generateShareUrl() {
-        var base = window.location.origin + window.location.pathname;
-        var payload = {
-          boards: state.boards,
-          passPlans: state.passPlans,
-          tests: state.tests
-        };
-        var bytes = new TextEncoder().encode(JSON.stringify(payload));
-        var bin = '';
-        for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
-        return base + '#pb=' + encodeURIComponent(btoa(bin));
-      }
-
       // ==================== 4. HELPERS & RENDER ROUTER ====================
       function esc(str) {
         return String(str == null ? '' : str)
@@ -2316,32 +2332,40 @@
 
       // ==================== 9. ADMIN PANEL (5 TABS + SMART BULK PARSER) ====================
       function renderAdmin() {
-        ['create', 'manage', 'boards', 'pricing', 'sync'].forEach(function (t) {
-          var btn = document.getElementById('admin-tab-btn-' + t);
-          var pnl = document.getElementById('admin-panel-' + t);
-          if (btn) {
-            btn.className = t === state.adminTab
-              ? 'px-3.5 py-2 rounded-xl text-xs font-extrabold bg-brand-600 text-white whitespace-nowrap transition'
-              : 'px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 whitespace-nowrap transition';
-          }
-          if (pnl) pnl.classList.toggle('hidden', t !== state.adminTab);
-        });
+        try {
+          ['create', 'manage', 'boards', 'pricing', 'sync'].forEach(function (t) {
+            var btn = document.getElementById('admin-tab-btn-' + t);
+            var pnl = document.getElementById('admin-panel-' + t);
+            if (btn) {
+              btn.className = t === state.adminTab
+                ? 'px-3.5 py-2 rounded-xl text-xs font-extrabold bg-brand-600 text-white whitespace-nowrap transition'
+                : 'px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 whitespace-nowrap transition';
+            }
+            if (pnl) pnl.classList.toggle('hidden', t !== state.adminTab);
+          });
 
-        populateAdminSelects();
-        if (state.adminTab === 'create') renderStagedQuestions();
-        else if (state.adminTab === 'manage') renderManageTests();
-        else if (state.adminTab === 'boards') renderBoardsManager();
-        else if (state.adminTab === 'pricing') renderPricingManager();
+          populateAdminSelects();
+          if (state.adminTab === 'create') renderStagedQuestions();
+          else if (state.adminTab === 'manage') renderManageTests();
+          else if (state.adminTab === 'boards') renderBoardsManager();
+          else if (state.adminTab === 'pricing') renderPricingManager();
+          else if (state.adminTab === 'sync') updateSyncIndicators();
+        } catch (err) {
+          console.error('Admin render error:', err);
+          toast('Admin view recovered from error.', 'warning');
+        }
       }
 
       function populateAdminSelects() {
         var bSel = document.getElementById('adm-board');
-        var curB = bSel.value || (state.boards[0] && state.boards[0].id);
-        bSel.innerHTML = state.boards.map(function (b) {
-          return '<option value="' + esc(b.id) + '">' + esc(b.name) + '</option>';
-        }).join('');
-        if (state.boards.some(function (b) { return b.id === curB; })) bSel.value = curB;
-        populateAdminSubExamSelect();
+        if (bSel && state.boards.length) {
+          var curB = bSel.value || state.boards[0].id;
+          bSel.innerHTML = state.boards.map(function (b) {
+            return '<option value="' + esc(b.id) + '">' + esc(b.name) + '</option>';
+          }).join('');
+          if (state.boards.some(function (b) { return b.id === curB; })) bSel.value = curB;
+          populateAdminSubExamSelect();
+        }
 
         var newSubBrd = document.getElementById('new-sub-board');
         if (newSubBrd) {
