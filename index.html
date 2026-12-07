@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="hi">
 <head>
@@ -205,7 +206,7 @@
         <button onclick="switchAdminTab('sets')" id="tab-btn-sets" class="bg-[#0b2a5b] text-white font-extrabold text-xs sm:text-sm px-4 py-2.5 rounded-xl shadow">
           📚 सभी सेट (Cards)
         </button>
-        <button onclick="switchAdminTab('create')" id="tab-btn-create" class="bg-white text-slate-800 border border-slate-300 font-extrabold text-xs sm:text-sm px-4 py-2.5 rounded-xl">
+        <button onclick="startNewAdminSet()" id="tab-btn-create" class="bg-white text-slate-800 border border-slate-300 font-extrabold text-xs sm:text-sm px-4 py-2.5 rounded-xl">
           ➕ नया सेट / प्रश्न जोड़ें (Split View)
         </button>
         <button onclick="switchAdminTab('taxonomy')" id="tab-btn-taxonomy" class="bg-white text-slate-800 border border-slate-300 font-extrabold text-xs sm:text-sm px-4 py-2.5 rounded-xl">
@@ -221,6 +222,9 @@
         <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-100">
           <h4 class="text-base font-black text-slate-900">सभी उपलब्ध टेस्ट सेट (<span id="admin-sets-count">20</span> Sets)</h4>
           <div class="flex flex-wrap items-center gap-2">
+            <button onclick="startNewAdminSet()" class="bg-[#0b2a5b] hover:bg-blue-900 text-white font-extrabold text-xs px-3.5 py-2 rounded-xl shadow">
+              + नया सेट बनाएँ
+            </button>
             <label class="cursor-pointer bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs px-3.5 py-2 rounded-xl shadow">
               📤 Upload .CSV Files
               <input type="file" accept=".csv,.txt" multiple onchange="bulkUploadCSVFiles(event)" class="hidden" />
@@ -240,7 +244,7 @@
             <span class="text-[11px] font-extrabold uppercase tracking-wider bg-blue-50 text-blue-800 px-2.5 py-1 rounded">Test Set Builder</span>
             <h3 id="admin-create-heading" class="text-lg font-black text-slate-900 mt-1">+ नया टेस्ट सेट बनाएँ (बाएँ CSV कोड डालें, दाएँ प्रश्न देखें)</h3>
           </div>
-          <button onclick="resetAdminSetForm()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold px-3.5 py-2 rounded-xl">Reset Form</button>
+          <button onclick="resetAdminSetForm()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold px-3.5 py-2 rounded-xl">Reset / New Set</button>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 bg-slate-50 p-4 rounded-2xl border border-slate-200">
@@ -292,7 +296,10 @@
           <div class="flex flex-col rounded-2xl border border-slate-300 overflow-hidden bg-slate-900">
             <div class="flex items-center justify-between px-4 py-2.5 bg-slate-800 border-b border-slate-700">
               <span class="text-xs font-extrabold text-amber-300">1. CSV / Question Code पेस्ट करें</span>
-              <button type="button" onclick="fillSampleCSVInForm()" class="text-xs font-bold bg-blue-600 hover:bg-blue-500 text-white px-2.5 py-1 rounded-lg">Sample CSV भरें</button>
+              <div class="flex items-center gap-1.5">
+                <button type="button" onclick="document.getElementById('form-csv-input').value=''; liveParseCSVPreview();" class="text-xs font-bold bg-slate-700 hover:bg-slate-600 text-white px-2.5 py-1 rounded-lg">Clear</button>
+                <button type="button" onclick="fillSampleCSVInForm()" class="text-xs font-bold bg-blue-600 hover:bg-blue-500 text-white px-2.5 py-1 rounded-lg">Sample CSV भरें</button>
+              </div>
             </div>
             <textarea id="form-csv-input" oninput="liveParseCSVPreview()" rows="16" placeholder="Question_HI,Question_EN,OptA_HI,OptA_EN,OptB_HI,OptB_EN,OptC_HI,OptC_EN,OptD_HI,OptD_EN,Answer,Explanation" class="w-full flex-1 bg-slate-950 text-emerald-300 font-mono text-xs p-4 focus:outline-none leading-relaxed"></textarea>
           </div>
@@ -590,7 +597,6 @@
       setTypes: ["Full Set", "Half Set", "Only Math", "Only Reasoning", "Only GS", "Current Affairs", "Chapterwise"]
     };
 
-    // Representative Bilingual Bank used to populate all 20 RRB NTPC Sets (100 Qs each)
     const QUESTION_SEED_BANK = [
       { q_hi: "सिंधु घाटी सभ्यता का कौन-सा स्थल अपने गोदीबाड़ा (Dockyard) के लिए प्रसिद्ध है?", q_en: "Which Indus Valley site is famous for its dockyard?", a_hi: "लोथल", a_en: "Lothal", b_hi: "कालीबंगन", b_en: "Kalibangan", c_hi: "धौलावीरा", c_en: "Dholavira", d_hi: "बनावली", d_en: "Banawali", ans: "A", exp: "गुजरात में भोगवा नदी के तट पर स्थित लोथल प्राचीन गोदीबाड़ा के लिए प्रसिद्ध है।" },
       { q_hi: "भारतीय संविधान के किस अनुच्छेद में मौलिक कर्तव्य शामिल हैं?", q_en: "Which article of the Indian Constitution contains Fundamental Duties?", a_hi: "अनुच्छेद 51A", a_en: "Article 51A", b_hi: "अनुच्छेद 31A", b_en: "Article 31A", c_hi: "अनुच्छेद 41A", c_en: "Article 41A", d_hi: "अनुच्छेद 61A", d_en: "Article 61A", ans: "A", exp: "42वें संशोधन 1976 द्वारा भाग IV-A के अनुच्छेद 51A में मौलिक कर्तव्य जोड़े गए।" },
@@ -1223,6 +1229,11 @@
       goHomeBoards();
     }
 
+    function startNewAdminSet() {
+      switchAdminTab("create");
+      resetAdminSetForm();
+    }
+
     function switchAdminTab(tab) {
       ["sets", "create", "taxonomy", "security"].forEach(t => {
         document.getElementById(`admin-tab-${t}`).classList.toggle("hidden", t !== tab);
@@ -1360,7 +1371,11 @@
       const out = [];
       for (const line of lines) {
         if (line.toLowerCase().startsWith("question_hi")) continue;
-        const cols = parseCSVRow(line);
+        let cols = parseCSVRow(line);
+        // Handle double-comma separator variant (,,) where empty column appears at index 2
+        if (cols.length >= 13 && cols[2] === "" && cols[4] === "" && cols[6] === "") {
+          cols = [cols[0], cols[1], cols[3], cols[4], cols[5], cols[6], cols[7], cols[8], cols[9], cols[10], cols[11], cols[12]];
+        }
         if (cols.length >= 11) {
           out.push({
             q_hi: cols[0] || "",
@@ -1441,6 +1456,7 @@
       if (idx >= 0) allSets[idx] = setObj;
       else allSets.unshift(setObj);
 
+      editingSetId = null;
       saveAllSetsToStorage();
       switchAdminTab("sets");
       showToast(`🎉 "${title}" सफलतापूर्वक सेव हो गया है!`);
@@ -1531,7 +1547,6 @@
       showToast("Admin ID, Password, Pass Code और Owner Gmail सुरक्षा सेव हो गई!");
     }
 
-    // Secret shortcut Ctrl+Shift+A or URL hash #savitri-admin for owner unlock
     window.addEventListener("keydown", e => {
       if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === "a") {
         localStorage.setItem(KEYS.OWNER_DEVICE, "true");
@@ -1551,3 +1566,4 @@
   </script>
 </body>
 </html>
+```
