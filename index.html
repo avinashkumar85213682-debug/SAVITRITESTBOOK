@@ -332,6 +332,9 @@
             <button onclick="copyLiveSyncLink()" class="text-xs font-extrabold bg-indigo-600 hover:bg-indigo-700 text-white px-3.5 py-2 rounded-xl">
               🔗 Copy Live Sync Link
             </button>
+            <button onclick="downloadStandalonePortalHTML()" class="text-xs font-extrabold bg-purple-600 hover:bg-purple-700 text-white px-3.5 py-2 rounded-xl">
+              📥 Download Portal HTML (With Sets)
+            </button>
             <label class="text-xs font-extrabold bg-emerald-600 hover:bg-emerald-700 text-white px-3.5 py-2 rounded-xl cursor-pointer">
               📤 Upload .CSV Files
               <input type="file" accept=".csv,.txt" multiple onchange="handleCSVFileUpload(event)" class="hidden" />
@@ -596,6 +599,8 @@
     const OWNER_GMAIL = "avinashkumar85213682@gmail.com";
     const ADMIN_SECRET = "admin123";
     const DEFAULT_PAID_CODE = "SAVITRI2026";
+    // Embedded pack for standalone exports (populated when downloading portal HTML with sets)
+    const EMBEDDED_PORTAL_PACK = null;
 
     const DEFAULT_STRUCTURE = {
       boards: [
@@ -702,20 +707,82 @@
     function importSetsFromURLIfPresent() {
       const hash = window.location.hash || "";
       const match = hash.match(/sync=([A-Za-z0-9\-_]+)/);
-      if (!match) return false;
-      try {
-        const data = decodeSyncPayload(match[1]);
-        if (data && Array.isArray(data.s) && data.s.length) {
-          allSets = sortNumberWise(data.s);
+      if (match) {
+        try {
+          const data = decodeSyncPayload(match[1]);
+          if (data && Array.isArray(data.s) && data.s.length) {
+            allSets = sortNumberWise(data.s);
+            localStorage.setItem(STORAGE_KEYS.SETS, JSON.stringify(allSets));
+            localStorage.setItem(STORAGE_KEYS.SETS_AUTOSNAP, JSON.stringify(allSets));
+            localStorage.setItem(STORAGE_KEYS.SETS_BACKUP, JSON.stringify(allSets));
+          }
+          if (data && data.st && Array.isArray(data.st.boards)) {
+            structureData = data.st;
+            localStorage.setItem(STORAGE_KEYS.STRUCT, JSON.stringify(structureData));
+          }
+          if (Array.isArray(data && data.stu)) {
+            studentsList = data.stu;
+            localStorage.setItem(STORAGE_KEYS.STUDENTS, JSON.stringify(studentsList));
+          }
+          if (Array.isArray(data && data.pay)) {
+            paymentsList = data.pay;
+            localStorage.setItem(STORAGE_KEYS.PAYMENTS, JSON.stringify(paymentsList));
+          }
+          return true;
+        } catch (err) {}
+      }
+
+      // यदि फ़ाइल में EMBEDDED_PORTAL_PACK मौजूद है तो उसे भी लोड करें
+      if (EMBEDDED_PORTAL_PACK && Array.isArray(EMBEDDED_PORTAL_PACK.s) && EMBEDDED_PORTAL_PACK.s.length) {
+        try {
+          allSets = sortNumberWise(EMBEDDED_PORTAL_PACK.s);
           localStorage.setItem(STORAGE_KEYS.SETS, JSON.stringify(allSets));
+          localStorage.setItem(STORAGE_KEYS.SETS_AUTOSNAP, JSON.stringify(allSets));
+          if (EMBEDDED_PORTAL_PACK.st && Array.isArray(EMBEDDED_PORTAL_PACK.st.boards)) {
+            structureData = EMBEDDED_PORTAL_PACK.st;
+            localStorage.setItem(STORAGE_KEYS.STRUCT, JSON.stringify(structureData));
+          }
+          return true;
+        } catch (err) {}
+      }
+      return false;
+    }
+
+    function syncHashWithCurrentSets() {
+      try {
+        if (!allSets || !allSets.length) return;
+        const encoded = encodeSyncPayload(allSets, structureData);
+        if (encoded && encoded.length < 480000 && window.location.protocol !== "about:") {
+          const nextHash = `#sync=${encoded}`;
+          if (window.location.hash !== nextHash && typeof history !== "undefined" && history.replaceState) {
+            history.replaceState(null, "", nextHash);
+          }
         }
-        if (data && data.st && Array.isArray(data.st.boards)) {
-          structureData = data.st;
-          localStorage.setItem(STORAGE_KEYS.STRUCT, JSON.stringify(structureData));
-        }
-        return true;
+      } catch (err) {}
+    }
+
+    function downloadStandalonePortalHTML() {
+      try {
+        const packObj = {
+          s: allSets || [],
+          st: structureData || DEFAULT_STRUCTURE
+        };
+        const safeJson = JSON.stringify(packObj).replace(/<\/script>/gi, "<\\/script>");
+        let fullHtml = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+        fullHtml = fullHtml.replace(
+          /const EMBEDDED_PORTAL_PACK = null;/,
+          `const EMBEDDED_PORTAL_PACK = ${safeJson};`
+        );
+        const blob = new Blob([fullHtml], { type: "text/html;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "index.html";
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast(`index.html (${allSets.length} सेट सहित) डाउनलोड हो गया! इसे GitHub पर अपलोड करें।`, "success");
       } catch (err) {
-        return false;
+        showToast("HTML डाउनलोड करने में समस्या आई", "error");
       }
     }
 
@@ -842,6 +909,7 @@
         if (allSets.length > 0) {
           localStorage.setItem(STORAGE_KEYS.SETS_BACKUP, serialized);
         }
+        syncHashWithCurrentSets();
       } catch (err) {
         showToast("स्टोरेज में जगह कम है, JSON Backup सुरक्षित रखें", "error");
       }
@@ -2025,6 +2093,9 @@
     }
 
     const importedFromUrl = importSetsFromURLIfPresent();
+    if (!importedFromUrl && allSets && allSets.length) {
+      syncHashWithCurrentSets();
+    }
     if (currentUser) {
       recordStudentLogin(currentUser);
     }
