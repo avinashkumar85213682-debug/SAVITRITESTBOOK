@@ -239,6 +239,9 @@
             <button onclick="resetSetBuilderForm()" class="text-xs font-extrabold bg-blue-600 hover:bg-blue-700 text-white px-3.5 py-2 rounded-xl">
               + नया सेट बनाएँ
             </button>
+            <button onclick="downloadHtmlWithEmbeddedSets()" class="text-xs font-extrabold bg-emerald-600 hover:bg-emerald-700 text-white px-3.5 py-2 rounded-xl shadow">
+              📥 Download HTML (With Sets)
+            </button>
             <button onclick="openFirebaseConfigModal()" class="text-xs font-extrabold bg-amber-500 hover:bg-amber-600 text-slate-950 px-3.5 py-2 rounded-xl">
               🔥 Firebase Config
             </button>
@@ -853,11 +856,15 @@
           payments: paymentsList
         };
         const jsonStr = JSON.stringify(payload);
-        if (jsonStr.length < 180000) {
-          const encoded = btoa(unescape(encodeURIComponent(jsonStr)));
-          if (location.hash !== "#sync=" + encoded) {
-            history.replaceState(null, "", "#sync=" + encoded);
-          }
+        // Safe base64 encoding for Unicode Hindi/English text
+        const bytes = new TextEncoder().encode(jsonStr);
+        let binStr = "";
+        for (let i = 0; i < bytes.length; i++) {
+          binStr += String.fromCharCode(bytes[i]);
+        }
+        const encoded = btoa(binStr);
+        if (encoded.length < 450000 && location.hash !== "#sync=" + encoded) {
+          history.replaceState(null, "", "#sync=" + encoded);
         }
       } catch (e) {}
     }
@@ -868,11 +875,17 @@
         if (!h.startsWith("#sync=")) return false;
         const encoded = h.slice(6);
         if (!encoded) return false;
-        const decodedStr = decodeURIComponent(escape(atob(encoded)));
+        const binStr = atob(encoded);
+        const bytes = new Uint8Array(binStr.length);
+        for (let i = 0; i < binStr.length; i++) {
+          bytes[i] = binStr.charCodeAt(i);
+        }
+        const decodedStr = new TextDecoder().decode(bytes);
         const payload = JSON.parse(decodedStr);
         let imported = false;
         if (Array.isArray(payload.sets) && payload.sets.length > 0) {
           allSets = sortNumberWise(payload.sets);
+          window.allSets = allSets;
           localStorage.setItem(STORAGE_KEYS.SETS, JSON.stringify(allSets));
           localStorage.setItem(STORAGE_KEYS.SETS_AUTOSNAP, JSON.stringify(allSets));
           localStorage.setItem(STORAGE_KEYS.SETS_BACKUP, JSON.stringify(allSets));
@@ -884,18 +897,76 @@
             subExams: payload.struct.subExams || structureData.subExams,
             setTypes: Array.isArray(payload.struct.setTypes) && payload.struct.setTypes.length > 0 ? payload.struct.setTypes : structureData.setTypes
           };
+          window.structureData = structureData;
           saveStructure(true);
           imported = true;
         }
         if (Array.isArray(payload.students) && payload.students.length > 0) {
           studentsList = payload.students;
+          window.studentsList = studentsList;
           localStorage.setItem(STORAGE_KEYS.STUDENTS, JSON.stringify(studentsList));
         }
         if (Array.isArray(payload.payments) && payload.payments.length > 0) {
           paymentsList = payload.payments;
+          window.paymentsList = paymentsList;
           localStorage.setItem(STORAGE_KEYS.PAYMENTS, JSON.stringify(paymentsList));
         }
         return imported;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    // Export a standalone HTML file that has all currently added sets & structure preloaded
+    function downloadHtmlWithEmbeddedSets() {
+      try {
+        const embeddedPayload = JSON.stringify({
+          sets: sortNumberWise(allSets),
+          struct: structureData
+        }).replace(/</g, "\\u003c");
+
+        let fullHtml = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+        const seedScript = `\n<script id="embedded-portal-seed">window.__EMBEDDED_PORTAL_DATA__ = ${embeddedPayload};<\/script>\n</body>`;
+        fullHtml = fullHtml.replace(/<script id="embedded-portal-seed">[\s\S]*?<\/script>\s*/g, "");
+        fullHtml = fullHtml.replace(/<\/body>\s*$/i, seedScript);
+
+        const blob = new Blob([fullHtml], { type: "text/html;charset=utf-8;" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "index.html";
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast("सभी सेट्स सहित index.html डाउनलोड हो गई — इसे GitHub पर अपलोड करें!", "success");
+      } catch (e) {
+        showToast("HTML एक्सपोर्ट में त्रुटि आई", "error");
+      }
+    }
+
+    function applyEmbeddedSeedIfEmpty() {
+      try {
+        const seed = window.__EMBEDDED_PORTAL_DATA__;
+        if (!seed || typeof seed !== "object") return false;
+        let applied = false;
+        if (Array.isArray(seed.sets) && seed.sets.length > 0 && (!Array.isArray(allSets) || allSets.length === 0)) {
+          allSets = sortNumberWise(seed.sets);
+          window.allSets = allSets;
+          localStorage.setItem(STORAGE_KEYS.SETS, JSON.stringify(allSets));
+          localStorage.setItem(STORAGE_KEYS.SETS_AUTOSNAP, JSON.stringify(allSets));
+          localStorage.setItem(STORAGE_KEYS.SETS_BACKUP, JSON.stringify(allSets));
+          applied = true;
+        }
+        if (seed.struct && Array.isArray(seed.struct.boards) && seed.struct.boards.length > 0) {
+          structureData = {
+            boards: seed.struct.boards,
+            subExams: seed.struct.subExams || structureData.subExams,
+            setTypes: Array.isArray(seed.struct.setTypes) && seed.struct.setTypes.length > 0 ? seed.struct.setTypes : structureData.setTypes
+          };
+          window.structureData = structureData;
+          localStorage.setItem(STORAGE_KEYS.STRUCT, JSON.stringify(structureData));
+          applied = true;
+        }
+        return applied;
       } catch (e) {
         return false;
       }
@@ -1901,6 +1972,7 @@
     // Initialize Portal on Page Load
     window.addEventListener("DOMContentLoaded", () => {
       importFromSyncHash();
+      applyEmbeddedSeedIfEmpty();
       allSets = sortNumberWise(allSets);
       window.allSets = allSets;
       refreshAllUI();
