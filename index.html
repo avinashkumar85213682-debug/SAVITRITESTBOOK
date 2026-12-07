@@ -51,8 +51,11 @@
 
       <div class="flex flex-wrap items-center gap-2">
         <span id="sync-status-pill" class="text-[11px] font-bold bg-emerald-500/20 text-emerald-200 border border-emerald-400/30 px-2.5 py-1.5 rounded-xl">
-          ● Live Ready
+          ● Sync Ready
         </span>
+        <button onclick="copyLiveSyncLink()" class="text-xs font-bold bg-indigo-600 hover:bg-indigo-700 text-white px-3 py-2 rounded-xl transition shadow">
+          🔗 Copy Live Sync Link
+        </button>
         <button onclick="openStudentModal()" class="text-xs font-bold bg-emerald-500 hover:bg-emerald-600 text-white px-3 py-2 rounded-xl transition shadow">
           🎓 Student Panel
         </button>
@@ -83,14 +86,14 @@
             अपना Exam Board चुनें और असली CBT परीक्षा दें
           </h1>
           <p class="text-xs sm:text-sm text-blue-100">
-            पहले नीचे अपना <strong>Exam Board</strong> चुनें → फिर <strong>Sub-Exam</strong> → फिर <strong>Set Type</strong> (Full Set, Half Set, Math, GS, Current Affairs) चुनें।
+            पहले नीचे अपना <strong>Exam Board</strong> चुनें → फिर <strong>Sub-Exam</strong> → फिर <strong>Set Type</strong> (Full Set, Half Set, Math, GS, Current Affairs) चुनें। छात्रों को सेट भेजने के लिए <strong>Copy Live Sync Link</strong> दबाएँ।
           </p>
           <div class="flex flex-wrap items-center gap-2 pt-1">
             <button onclick="openStudentModal()" class="text-xs font-extrabold bg-emerald-500 hover:bg-emerald-600 text-white px-4 py-2.5 rounded-xl shadow transition">
               📊 My Rank & Results
             </button>
-            <button onclick="copyPortalLink()" class="text-xs font-extrabold bg-white/15 hover:bg-white/25 text-white border border-white/25 px-4 py-2.5 rounded-xl transition">
-              🔗 Copy Website Link
+            <button onclick="copyLiveSyncLink()" class="text-xs font-extrabold bg-indigo-500 hover:bg-indigo-600 text-white px-4 py-2.5 rounded-xl shadow transition">
+              🔗 Copy Live Sync Link (With Sets)
             </button>
             <button onclick="openPassCodeModal()" class="text-xs font-extrabold bg-amber-400 hover:bg-amber-500 text-[#0b2a5b] px-4 py-2.5 rounded-xl shadow transition">
               🔑 Pass Code (Paid Sets)
@@ -314,17 +317,20 @@
       </div>
     </div>
 
-    <!-- ADMIN PANEL VIEW (Restricted to Authorized Admin) -->
+    <!-- ADMIN PANEL VIEW -->
     <div id="admin-view" class="hidden space-y-6">
       <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 shadow-sm space-y-5">
         <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
           <div>
             <span class="text-[11px] font-black bg-amber-100 text-amber-900 px-2.5 py-1 rounded-lg">ADMIN DASHBOARD</span>
-            <h2 class="text-lg sm:text-xl font-black text-slate-900 mt-1">Set Builder & CSV Manager</h2>
+            <h2 class="text-lg sm:text-xl font-black text-slate-900 mt-1">Set Builder, CSV Manager & Student Sync Link</h2>
           </div>
           <div class="flex flex-wrap gap-2">
             <button onclick="resetSetBuilderForm()" class="text-xs font-extrabold bg-blue-600 hover:bg-blue-700 text-white px-3.5 py-2 rounded-xl">
               + नया सेट बनाएँ
+            </button>
+            <button onclick="copyLiveSyncLink()" class="text-xs font-extrabold bg-indigo-600 hover:bg-indigo-700 text-white px-3.5 py-2 rounded-xl">
+              🔗 Copy Live Sync Link
             </button>
             <label class="text-xs font-extrabold bg-emerald-600 hover:bg-emerald-700 text-white px-3.5 py-2 rounded-xl cursor-pointer">
               📤 Upload .CSV Files
@@ -402,7 +408,7 @@
             </div>
 
             <button onclick="saveSetFromBuilder()" class="w-full bg-[#0b2a5b] hover:bg-blue-900 text-white font-extrabold text-sm py-3 rounded-xl shadow">
-              ✓ Save & Publish Set
+              ✓ Save Set
             </button>
           </div>
 
@@ -420,9 +426,74 @@
           <h3 class="text-base font-extrabold text-slate-900">Saved Test Sets (<span id="admin-sets-count">0</span>)</h3>
           <div id="admin-sets-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3"></div>
         </div>
+
+        <!-- Logged-in Students & Payment Records (Admin View) -->
+        <div class="pt-5 border-t border-slate-200 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-base font-extrabold text-slate-900">👥 Logged-in Students & Payments</h3>
+              <p class="text-xs text-slate-500">यहाँ लॉगिन करने वाले छात्रों की सूची और उनके द्वारा किए गए भुगतान (₹) दिखेंगे।</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-xs font-black bg-emerald-100 text-emerald-900 px-3 py-1.5 rounded-xl">
+                Students: <span id="admin-students-count">0</span>
+              </span>
+              <span class="text-xs font-black bg-amber-100 text-amber-950 px-3 py-1.5 rounded-xl">
+                Total Payment: ₹<span id="admin-total-payment">0</span>
+              </span>
+              <button onclick="openManualPaymentModal()" class="text-xs font-extrabold bg-[#0b2a5b] hover:bg-blue-900 text-white px-3 py-1.5 rounded-xl">
+                + पेमेंट दर्ज करें
+              </button>
+              <button onclick="exportStudentsPaymentsCSV()" class="text-xs font-extrabold bg-slate-800 hover:bg-slate-900 text-white px-3 py-1.5 rounded-xl">
+                📄 Export CSV
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            <div class="rounded-2xl border border-slate-200 bg-slate-50 p-4 space-y-2.5">
+              <div class="text-xs font-black text-[#0b2a5b]">📋 Logged-in Students List</div>
+              <div id="admin-students-list" class="space-y-2 max-h-72 overflow-y-auto text-xs"></div>
+            </div>
+
+            <div class="rounded-2xl border border-slate-200 bg-slate-50 p-4 space-y-2.5">
+              <div class="text-xs font-black text-emerald-900">💳 Student Payments History</div>
+              <div id="admin-payments-list" class="space-y-2 max-h-72 overflow-y-auto text-xs"></div>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </main>
+
+  <!-- Manual Payment Entry Modal -->
+  <div id="payment-entry-modal" class="hidden fixed inset-0 z-50 bg-slate-950/70 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl space-y-3">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-black text-slate-900">💳 छात्र का पेमेंट दर्ज करें</h3>
+        <button onclick="closeModal('payment-entry-modal')" class="text-slate-500 font-black">✕</button>
+      </div>
+      <div>
+        <label class="block text-xs font-bold text-slate-700 mb-1">छात्र का नाम *</label>
+        <input id="pay-student-name" type="text" placeholder="उदा. अमन कुमार" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-xs font-bold" />
+      </div>
+      <div>
+        <label class="block text-xs font-bold text-slate-700 mb-1">मोबाइल / ईमेल *</label>
+        <input id="pay-student-contact" type="text" placeholder="9876543210" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-xs font-bold" />
+      </div>
+      <div>
+        <label class="block text-xs font-bold text-slate-700 mb-1">राशि (₹ में) *</label>
+        <input id="pay-amount-input" type="number" min="1" placeholder="उदा. 199" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-xs font-bold" />
+      </div>
+      <div>
+        <label class="block text-xs font-bold text-slate-700 mb-1">विवरण / Pass / Set</label>
+        <input id="pay-note-input" type="text" placeholder="Pass Code / Paid Set" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-xs font-bold" />
+      </div>
+      <button onclick="saveManualPaymentRecord()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold py-2.5 rounded-xl text-xs shadow">
+        ✓ Save Payment
+      </button>
+    </div>
+  </div>
 
   <!-- Student Login Modal -->
   <div id="student-login-modal" class="hidden fixed inset-0 z-50 bg-slate-950/70 flex items-center justify-center p-4">
@@ -486,9 +557,9 @@
       <div class="flex items-center justify-between">
         <h3 class="text-base font-black text-slate-900">🔑 Paid Sets Pass Code</h3>
         <button onclick="closeModal('passcode-modal')" class="text-slate-500 font-black">✕</button>
-      </div>
-      <p class="text-xs text-slate-600">Paid सेट खोलने के लिए Pass Code दर्ज करें (Default: <code class="font-bold">SAVITRI2026</code>)।</p>
+      <p class="text-xs text-slate-600">Paid सेट खोलने के लिए Pass Code दर्ज करें (Default: <code class="font-bold">SAVITRI2026</code>) या भुगतान राशि (₹) दर्ज करें।</p>
       <input id="paid-passcode-input" type="text" placeholder="SAVITRI2026" class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm font-bold uppercase" />
+      <input id="paid-amount-input" type="number" min="0" placeholder="भुगतान राशि ₹ (वैकल्पिक, उदा. 199)" class="w-full border border-slate-300 rounded-xl px-3.5 py-2 text-xs font-bold" />
       <button onclick="unlockPaidSets()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold py-2.5 rounded-xl text-sm">
         Unlock Paid Sets
       </button>
@@ -512,7 +583,11 @@
   <script>
     const STORAGE_KEYS = {
       SETS: "savitri_cbt_sets_v1",
+      SETS_BACKUP: "savitri_cbt_sets_v1_safe_backup",
+      SETS_AUTOSNAP: "savitri_cbt_sets_v1_autosnap",
       USER: "savitri_cbt_user_v1",
+      STUDENTS: "savitri_cbt_students_log_v1",
+      PAYMENTS: "savitri_cbt_payments_log_v1",
       ATTEMPTS: "savitri_cbt_attempts_v1",
       STRUCT: "savitri_cbt_struct_v1",
       PAID_UNLOCKED: "savitri_cbt_paid_unlocked_v1"
@@ -543,6 +618,8 @@
     let structureData = loadStructure();
     let allSets = loadSets();
     let currentUser = loadUser();
+    let studentsList = loadStudents();
+    let paymentsList = loadPayments();
     let attemptsList = loadAttempts();
 
     let selectedBoard = null;
@@ -561,6 +638,126 @@
     let pendingStructureKind = "board";
     let adminAuthorized = false;
 
+    /* ==================== TOAST NOTIFICATION ==================== */
+    function showToast(message, type = "info") {
+      try {
+        let container = document.getElementById("toast-container");
+        if (!container) {
+          container = document.createElement("div");
+          container.id = "toast-container";
+          container.className = "fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none";
+          document.body.appendChild(container);
+        }
+
+        const toast = document.createElement("div");
+        const colorClass =
+          type === "error"
+            ? "bg-rose-600 text-white border-rose-700"
+            : type === "success"
+            ? "bg-emerald-600 text-white border-emerald-700"
+            : "bg-slate-900 text-white border-slate-700";
+
+        toast.className = `toast-anim pointer-events-auto text-xs sm:text-sm font-bold px-4 py-3 rounded-2xl shadow-xl border ${colorClass} max-w-sm`;
+        toast.textContent = String(message || "");
+        container.appendChild(toast);
+
+        setTimeout(() => {
+          toast.style.opacity = "0";
+          toast.style.transition = "opacity 0.2s ease";
+          setTimeout(() => toast.remove(), 220);
+        }, 3200);
+      } catch (err) {
+        // Fallback if DOM is unavailable
+      }
+    }
+
+    /* ==================== LIVE LINK SYNC (#sync=...) ==================== */
+    function encodeSyncPayload(setsArr, structObj) {
+      const payload = {
+        s: setsArr || [],
+        st: structObj || DEFAULT_STRUCTURE
+      };
+      const jsonStr = JSON.stringify(payload);
+      const bytes = new TextEncoder().encode(jsonStr);
+      let bin = "";
+      for (let i = 0; i < bytes.length; i++) {
+        bin += String.fromCharCode(bytes[i]);
+      }
+      return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+    }
+
+    function decodeSyncPayload(encodedStr) {
+      if (!encodedStr) return null;
+      let b64 = encodedStr.replace(/-/g, "+").replace(/_/g, "/");
+      while (b64.length % 4) b64 += "=";
+      const bin = atob(b64);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) {
+        bytes[i] = bin.charCodeAt(i);
+      }
+      const jsonStr = new TextDecoder().decode(bytes);
+      return JSON.parse(jsonStr);
+    }
+
+    function importSetsFromURLIfPresent() {
+      const hash = window.location.hash || "";
+      const match = hash.match(/sync=([A-Za-z0-9\-_]+)/);
+      if (!match) return false;
+      try {
+        const data = decodeSyncPayload(match[1]);
+        if (data && Array.isArray(data.s) && data.s.length) {
+          allSets = sortNumberWise(data.s);
+          localStorage.setItem(STORAGE_KEYS.SETS, JSON.stringify(allSets));
+        }
+        if (data && data.st && Array.isArray(data.st.boards)) {
+          structureData = data.st;
+          localStorage.setItem(STORAGE_KEYS.STRUCT, JSON.stringify(structureData));
+        }
+        return true;
+      } catch (err) {
+        return false;
+      }
+    }
+
+    function buildShareableSyncURL() {
+      const base = window.location.href.split("#")[0];
+      if (!allSets || !allSets.length) return base;
+      try {
+        const encoded = encodeSyncPayload(allSets, structureData);
+        if (encoded.length < 480000) {
+          return `${base}#sync=${encoded}`;
+        }
+      } catch (err) {}
+      return base;
+    }
+
+    function copyLiveSyncLink() {
+      const link = buildShareableSyncURL();
+      const ta = document.createElement("textarea");
+      ta.value = link;
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast(
+          allSets.length
+            ? `Live Sync Link कॉपी हो गया (${allSets.length} सेट शामिल)! अब किसी भी छात्र के फ़ोन पर भेजें।`
+            : "Portal Link कॉपी हो गया है!",
+          "success"
+        );
+      } catch (err) {
+        showToast(link);
+      }
+      ta.remove();
+    }
+
+    function sharePortalLink() {
+      const link = buildShareableSyncURL();
+      const msg = `नमस्ते! SAVITRI DIGITAL LIBRARY CBT Portal (${allSets.length} Sets) पर परीक्षा दें:\n${link}`;
+      window.open(`https://wa.me/?text=${encodeURIComponent(msg.slice(0, 3800))}`, "_blank", "noopener,noreferrer");
+    }
+
+    /* ==================== STORAGE & SORTING ==================== */
     function loadStructure() {
       try {
         const raw = localStorage.getItem(STORAGE_KEYS.STRUCT);
@@ -611,23 +808,43 @@
 
     function loadSets() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEYS.SETS);
-        if (!raw) return [];
-        const arr = JSON.parse(raw);
-        return Array.isArray(arr) ? sortNumberWise(arr) : [];
+        const keysToCheck = [STORAGE_KEYS.SETS, STORAGE_KEYS.SETS_AUTOSNAP, STORAGE_KEYS.SETS_BACKUP];
+        for (let i = 0; i < keysToCheck.length; i++) {
+          const raw = localStorage.getItem(keysToCheck[i]);
+          if (!raw) continue;
+          const arr = JSON.parse(raw);
+          if (Array.isArray(arr) && arr.length > 0) {
+            const sorted = sortNumberWise(arr);
+            // मुख्य और बैकअप दोनों जगह सिंक रखें ताकि कोई सेट गुम न हो
+            try {
+              localStorage.setItem(STORAGE_KEYS.SETS, JSON.stringify(sorted));
+              localStorage.setItem(STORAGE_KEYS.SETS_AUTOSNAP, JSON.stringify(sorted));
+            } catch (syncErr) {}
+            return sorted;
+          }
+        }
+        return [];
       } catch (err) {
         return [];
       }
     }
 
     function saveSets(list) {
+      if (!Array.isArray(list)) return;
       allSets = sortNumberWise(list).map((item, index) => ({
         ...item,
         setOrder: (typeof item.setOrder === "number" && item.setOrder > 0) ? item.setOrder : (index + 1)
       }));
       try {
-        localStorage.setItem(STORAGE_KEYS.SETS, JSON.stringify(allSets));
-      } catch (err) {}
+        const serialized = JSON.stringify(allSets);
+        localStorage.setItem(STORAGE_KEYS.SETS, serialized);
+        localStorage.setItem(STORAGE_KEYS.SETS_AUTOSNAP, serialized);
+        if (allSets.length > 0) {
+          localStorage.setItem(STORAGE_KEYS.SETS_BACKUP, serialized);
+        }
+      } catch (err) {
+        showToast("स्टोरेज में जगह कम है, JSON Backup सुरक्षित रखें", "error");
+      }
     }
 
     function loadUser() {
@@ -648,14 +865,168 @@
       }
     }
 
-    function showToast(msg, type = "info") {
-      const container = document.getElementById("toast-container");
-      const div = document.createElement("div");
-      const bg = type === "error" ? "bg-rose-600" : type === "success" ? "bg-emerald-600" : "bg-[#0b2a5b]";
-      div.className = `toast-anim ${bg} text-white text-xs font-bold px-4 py-3 rounded-xl shadow-lg pointer-events-auto`;
-      div.textContent = msg;
-      container.appendChild(div);
-      setTimeout(() => div.remove(), 2800);
+    function loadStudents() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEYS.STUDENTS);
+        return raw ? JSON.parse(raw) : [];
+      } catch (err) {
+        return [];
+      }
+    }
+
+    function loadPayments() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEYS.PAYMENTS);
+        return raw ? JSON.parse(raw) : [];
+      } catch (err) {
+        return [];
+      }
+    }
+
+    function recordStudentLogin(userObj) {
+      if (!userObj || !userObj.contact) return;
+      const key = String(userObj.contact).trim().toLowerCase();
+      const nowStr = new Date().toLocaleString("hi-IN");
+      const idx = studentsList.findIndex(st => String(st.contact || "").trim().toLowerCase() === key);
+      if (idx >= 0) {
+        studentsList[idx] = {
+          ...studentsList[idx],
+          name: userObj.name || studentsList[idx].name,
+          lastLoginAt: nowStr,
+          loginCount: (Number(studentsList[idx].loginCount) || 1) + 1
+        };
+      } else {
+        studentsList.push({
+          id: "stu_" + Date.now() + "_" + Math.random().toString(36).slice(2, 5),
+          name: userObj.name,
+          contact: userObj.contact,
+          firstLoginAt: nowStr,
+          lastLoginAt: nowStr,
+          loginCount: 1
+        });
+      }
+      try {
+        localStorage.setItem(STORAGE_KEYS.STUDENTS, JSON.stringify(studentsList));
+      } catch (err) {}
+    }
+
+    function recordStudentPayment(amountVal, noteText, studentInfo) {
+      const amt = Number(amountVal);
+      if (Number.isNaN(amt) || amt <= 0) return;
+      const stu = studentInfo || currentUser || { name: "Guest Student", contact: "N/A" };
+      paymentsList.push({
+        id: "pay_" + Date.now() + "_" + Math.random().toString(36).slice(2, 5),
+        studentName: stu.name || "Student",
+        contact: stu.contact || "N/A",
+        amount: amt,
+        note: noteText || "Paid Set / Pass",
+        paidAt: new Date().toLocaleString("hi-IN")
+      });
+      try {
+        localStorage.setItem(STORAGE_KEYS.PAYMENTS, JSON.stringify(paymentsList));
+      } catch (err) {}
+    }
+
+    function getStudentPaidTotal(contactVal) {
+      if (!contactVal) return 0;
+      const key = String(contactVal).trim().toLowerCase();
+      return paymentsList
+        .filter(p => String(p.contact || "").trim().toLowerCase() === key)
+        .reduce((sum, p) => sum + (Number(p.amount) || 0), 0);
+    }
+
+    function renderAdminStudentsAndPayments() {
+      const stuCountEl = document.getElementById("admin-students-count");
+      const totalPayEl = document.getElementById("admin-total-payment");
+      const stuListEl = document.getElementById("admin-students-list");
+      const payListEl = document.getElementById("admin-payments-list");
+      if (!stuCountEl || !totalPayEl || !stuListEl || !payListEl) return;
+
+      const totalPaymentSum = paymentsList.reduce((sum, p) => sum + (Number(p.amount) || 0), 0);
+      stuCountEl.textContent = studentsList.length;
+      totalPayEl.textContent = totalPaymentSum;
+
+      if (!studentsList.length) {
+        stuListEl.innerHTML = `<div class="text-slate-500 py-4 text-center">अभी तक किसी छात्र ने Login नहीं किया है।</div>`;
+      } else {
+        stuListEl.innerHTML = studentsList.slice().reverse().map(st => {
+          const paidAmt = getStudentPaidTotal(st.contact);
+          return `
+            <div class="p-2.5 rounded-xl bg-white border border-slate-200 flex items-center justify-between gap-2">
+              <div>
+                <div class="font-extrabold text-slate-900">${st.name}</div>
+                <div class="text-[11px] text-slate-500">${st.contact} • Logins: ${st.loginCount || 1}</div>
+                <div class="text-[10px] text-slate-400">Last Login: ${st.lastLoginAt || "-"}</div>
+              </div>
+              <div class="text-right">
+                <div class="font-black text-emerald-700">₹${paidAmt}</div>
+                <div class="text-[10px] text-slate-500">Paid</div>
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      if (!paymentsList.length) {
+        payListEl.innerHTML = `<div class="text-slate-500 py-4 text-center">अभी तक कोई Payment दर्ज नहीं हुआ है।</div>`;
+      } else {
+        payListEl.innerHTML = paymentsList.slice().reverse().map(p => `
+          <div class="p-2.5 rounded-xl bg-white border border-slate-200 flex items-center justify-between gap-2">
+            <div>
+              <div class="font-extrabold text-slate-900">${p.studentName} <span class="text-slate-500 font-semibold">(${p.contact})</span></div>
+              <div class="text-[11px] text-slate-500">${p.note || "Paid Set"} • ${p.paidAt || ""}</div>
+            </div>
+            <div class="font-black text-emerald-700 text-sm">+₹${Number(p.amount) || 0}</div>
+          </div>
+        `).join("");
+      }
+    }
+
+    function openManualPaymentModal() {
+      document.getElementById("pay-student-name").value = currentUser ? currentUser.name : "";
+      document.getElementById("pay-student-contact").value = currentUser ? currentUser.contact : "";
+      document.getElementById("pay-amount-input").value = "";
+      document.getElementById("pay-note-input").value = "Manual / UPI Payment";
+      openModal("payment-entry-modal");
+    }
+
+    function saveManualPaymentRecord() {
+      const name = (document.getElementById("pay-student-name").value || "").trim();
+      const contact = (document.getElementById("pay-student-contact").value || "").trim();
+      const amount = Number(document.getElementById("pay-amount-input").value || 0);
+      const note = (document.getElementById("pay-note-input").value || "Payment").trim();
+
+      if (!name || !contact || !amount || amount <= 0) {
+        showToast("कृपया छात्र का नाम, संपर्क और सही राशि (₹) दर्ज करें", "error");
+        return;
+      }
+
+      recordStudentLogin({ name, contact });
+      recordStudentPayment(amount, note, { name, contact });
+      closeModal("payment-entry-modal");
+      renderAdminStudentsAndPayments();
+      showToast(`₹${amount} पेमेंट (${name}) दर्ज हो गया है`, "success");
+    }
+
+    function exportStudentsPaymentsCSV() {
+      const rows = [
+        ["Type", "Student Name", "Contact", "Amount_INR", "Details", "Date_Time"].join(",")
+      ];
+      studentsList.forEach(st => {
+        const paid = getStudentPaidTotal(st.contact);
+        rows.push(["Student Login", st.name, st.contact, paid, `Logins: ${st.loginCount || 1}`, st.lastLoginAt || ""].map(v => `"${String(v || "").replace(/"/g, '""')}"`).join(","));
+      });
+      paymentsList.forEach(p => {
+        rows.push(["Payment", p.studentName, p.contact, p.amount, p.note || "", p.paidAt || ""].map(v => `"${String(v || "").replace(/"/g, '""')}"`).join(","));
+      });
+      const blob = new Blob([rows.join("\n")], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "savitri_students_payments.csv";
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("Students & Payments CSV डाउनलोड हो गई है", "success");
     }
 
     function openModal(id) {
@@ -695,10 +1066,12 @@
       }
       currentUser = { name, contact, loggedInAt: Date.now() };
       localStorage.setItem(STORAGE_KEYS.USER, JSON.stringify(currentUser));
+      recordStudentLogin(currentUser);
       if (contact.toLowerCase() === OWNER_GMAIL) {
         adminAuthorized = true;
       }
       updateUserUI();
+      renderAdminStudentsAndPayments();
       closeModal("student-login-modal");
       showToast(`स्वागत है, ${name}!`, "success");
     }
@@ -772,6 +1145,7 @@
         resetSetBuilderForm();
       }
       renderAdminSetsGrid();
+      renderAdminStudentsAndPayments();
       updateLiveCSVPreview();
     }
 
@@ -797,15 +1171,15 @@
     }
 
     function updateHeroStats() {
-      const totalQ = allSets.reduce((sum, s) => sum + (Array.isArray(s.questions) ? s.questions.length : 0), 0);
-      document.getElementById("stat-total-sets").textContent = allSets.length;
+      const totalQ = (allSets || []).reduce((sum, s) => sum + (Array.isArray(s.questions) ? s.questions.length : 0), 0);
+      document.getElementById("stat-total-sets").textContent = (allSets || []).length;
       document.getElementById("stat-total-questions").textContent = totalQ;
     }
 
     function renderBoardsGrid() {
       const grid = document.getElementById("boards-grid");
       grid.innerHTML = structureData.boards.map(b => {
-        const count = allSets.filter(s => s.board === b.id).length;
+        const count = (allSets || []).filter(s => s.board === b.id).length;
         const active = selectedBoard === b.id;
         return `
           <button onclick="selectExamBoard('${b.id}')" class="text-left rounded-2xl border p-4 transition ${
@@ -845,7 +1219,7 @@
 
       document.getElementById("subexams-bar").innerHTML = subs.map(sub => {
         const isSel = selectedSubExam === sub;
-        const cnt = allSets.filter(s => s.board === selectedBoard && s.subExam === sub).length;
+        const cnt = (allSets || []).filter(s => s.board === selectedBoard && s.subExam === sub).length;
         return `
           <button onclick="selectSubExam('${sub.replace(/'/g, "\\'")}')" class="text-xs font-extrabold px-3.5 py-2 rounded-xl border transition ${
             isSel
@@ -893,13 +1267,21 @@
 
     function openPassCodeModal() {
       document.getElementById("paid-passcode-input").value = "";
+      if (document.getElementById("paid-amount-input")) {
+        document.getElementById("paid-amount-input").value = "";
+      }
       openModal("passcode-modal");
     }
 
     function unlockPaidSets() {
       const code = (document.getElementById("paid-passcode-input").value || "").trim().toUpperCase();
+      const paidAmtInput = Number(document.getElementById("paid-amount-input")?.value || 0);
       if (code === DEFAULT_PAID_CODE || code === "ADMIN123") {
         localStorage.setItem(STORAGE_KEYS.PAID_UNLOCKED, "true");
+        if (paidAmtInput > 0) {
+          recordStudentPayment(paidAmtInput, `Pass Unlock (${code})`);
+          renderAdminStudentsAndPayments();
+        }
         closeModal("passcode-modal");
         renderSetsGrid();
         showToast("सभी Paid Sets अनलॉक हो गए हैं!", "success");
@@ -913,7 +1295,7 @@
       const accFilter = document.getElementById("filter-access")?.value || "ALL";
       const unlocked = isPaidUnlocked();
 
-      const matching = sortNumberWise(allSets.filter(s => {
+      const matching = sortNumberWise((allSets || []).filter(s => {
         if (selectedBoard && s.board !== selectedBoard) return false;
         if (selectedSubExam && s.subExam !== selectedSubExam) return false;
         if (selectedSetType && s.setType !== selectedSetType) return false;
@@ -1015,7 +1397,7 @@
     }
 
     function startTestById(setId) {
-      const setObj = allSets.find(s => s.id === setId);
+      const setObj = (allSets || []).find(s => s.id === setId);
       if (!setObj || !Array.isArray(setObj.questions) || !setObj.questions.length) {
         showToast("इस सेट में प्रश्न नहीं हैं", "error");
         return;
@@ -1283,31 +1665,6 @@
       win.print();
     }
 
-    function getPortalURL() {
-      return window.location.href;
-    }
-
-    function copyPortalLink() {
-      const link = getPortalURL();
-      const ta = document.createElement("textarea");
-      ta.value = link;
-      document.body.appendChild(ta);
-      ta.select();
-      try {
-        document.execCommand("copy");
-        showToast("Website Link कॉपी हो गया है!", "success");
-      } catch (err) {
-        showToast(link);
-      }
-      ta.remove();
-    }
-
-    function sharePortalLink() {
-      const link = getPortalURL();
-      const msg = `नमस्ते! SAVITRI DIGITAL LIBRARY CBT Portal पर परीक्षा दें:\n${link}`;
-      window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, "_blank", "noopener,noreferrer");
-    }
-
     /* ==================== CSV PARSER & ADMIN BUILDER ==================== */
     function splitCSVRow(line) {
       const cells = [];
@@ -1391,15 +1748,40 @@
       return questions;
     }
 
-    function populateAdminFormDropdowns() {
-      const bSel = document.getElementById("form-set-board");
-      bSel.innerHTML = structureData.boards.map(b => `<option value="${b.id}">${b.name}</option>`).join("");
-      if (selectedBoard) bSel.value = selectedBoard;
-      populateAdminSubExams();
+    function mergeUpdatedQuestions(existingQuestions, parsedQuestions) {
+      if (!Array.isArray(existingQuestions) || !existingQuestions.length) {
+        return parsedQuestions;
+      }
+      if (!Array.isArray(parsedQuestions) || !parsedQuestions.length) {
+        return existingQuestions;
+      }
 
-      const tSel = document.getElementById("form-set-type");
-      tSel.innerHTML = structureData.setTypes.map(t => `<option value="${t}">${t}</option>`).join("");
-      if (selectedSetType) tSel.value = selectedSetType;
+      // यदि एडिट में सभी प्रश्न दिए गए हैं, तो उन्हें रखें; यदि आंशिक/संशोधित प्रश्न दिए गए हैं, तो पुराने प्रश्नों को सुरक्षित रखते हुए अपडेट करें
+      const merged = existingQuestions.map(q => ({ ...q }));
+      parsedQuestions.forEach((pq, idx) => {
+        if (idx < merged.length) {
+          merged[idx] = {
+            ...merged[idx],
+            ...pq,
+            q_hi: pq.q_hi || merged[idx].q_hi,
+            q_en: pq.q_en || merged[idx].q_en,
+            optA_hi: pq.optA_hi || merged[idx].optA_hi,
+            optA_en: pq.optA_en || merged[idx].optA_en,
+            optB_hi: pq.optB_hi || merged[idx].optB_hi,
+            optB_en: pq.optB_en || merged[idx].optB_en,
+            optC_hi: pq.optC_hi || merged[idx].optC_hi,
+            optC_en: pq.optC_en || merged[idx].optC_en,
+            optD_hi: pq.optD_hi || merged[idx].optD_hi,
+            optD_en: pq.optD_en || merged[idx].optD_en,
+            ans: pq.ans || merged[idx].ans,
+            exp: pq.exp !== undefined && pq.exp !== "" ? pq.exp : merged[idx].exp
+          };
+        } else {
+          merged.push(pq);
+        }
+      });
+
+      return parsedQuestions.length >= existingQuestions.length ? parsedQuestions : merged;
     }
 
     function populateAdminSubExams() {
@@ -1412,7 +1794,7 @@
 
     function resetSetBuilderForm() {
       editingSetId = null;
-      const nextNum = allSets.length + 1;
+      const nextNum = (allSets || []).length + 1;
       document.getElementById("form-set-number").value = nextNum;
       document.getElementById("form-set-title").value = `Set ${String(nextNum).padStart(2, "0")} - ${document.getElementById("form-set-subexam").value || "Test"}`;
       document.getElementById("form-set-duration").value = 90;
@@ -1463,44 +1845,64 @@
     function saveSetFromBuilder() {
       const title = (document.getElementById("form-set-title").value || "").trim();
       const rawCSV = document.getElementById("form-csv-input").value || "";
-      const questions = parseCSVLines(rawCSV);
+      const parsedQuestions = parseCSVLines(rawCSV);
 
       if (!title) {
         showToast("कृपया Set Title लिखें", "error");
         return;
       }
-      if (!questions.length) {
+
+      const nextList = [...(allSets || [])];
+      const existingIdx = editingSetId ? nextList.findIndex(s => s.id === editingSetId) : -1;
+      const existingSet = existingIdx >= 0 ? nextList[existingIdx] : null;
+
+      let finalQuestions = parsedQuestions;
+      if (existingSet) {
+        finalQuestions = mergeUpdatedQuestions(existingSet.questions || [], parsedQuestions);
+      }
+
+      if (!finalQuestions || !finalQuestions.length) {
         showToast("कम से कम 1 वैध प्रश्न (CSV) दर्ज करें", "error");
         return;
       }
 
       const numInput = parseInt(document.getElementById("form-set-number").value, 10);
-      const setOrder = (!Number.isNaN(numInput) && numInput > 0) ? numInput : extractSetOrder(title);
+      const setOrder = (!Number.isNaN(numInput) && numInput > 0)
+        ? numInput
+        : (existingSet ? extractSetOrder(existingSet) : extractSetOrder(title));
 
       const newObj = {
-        id: editingSetId || ("set_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6)),
+        id: existingSet ? existingSet.id : ("set_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6)),
         setOrder,
         title,
-        board: document.getElementById("form-set-board").value,
-        subExam: document.getElementById("form-set-subexam").value,
-        setType: document.getElementById("form-set-type").value,
-        category: document.getElementById("form-set-category").value,
-        access: document.getElementById("form-set-access").value,
-        duration: Number(document.getElementById("form-set-duration").value || 90),
-        negative: Number(document.getElementById("form-set-neg").value || 0.33),
-        questions
+        board: document.getElementById("form-set-board").value || (existingSet && existingSet.board) || "Railway",
+        subExam: document.getElementById("form-set-subexam").value || (existingSet && existingSet.subExam) || "RRB NTPC",
+        setType: document.getElementById("form-set-type").value || (existingSet && existingSet.setType) || "Full Set",
+        category: document.getElementById("form-set-category").value || (existingSet && existingSet.category) || "PYQ",
+        access: document.getElementById("form-set-access").value || (existingSet && existingSet.access) || "FREE",
+        duration: Number(document.getElementById("form-set-duration").value || (existingSet && existingSet.duration) || 90),
+        negative: Number(document.getElementById("form-set-neg").value || (existingSet && existingSet.negative) || 0.33),
+        questions: finalQuestions
       };
 
-      const existingIdx = allSets.findIndex(s => s.id === newObj.id);
-      if (existingIdx >= 0) allSets[existingIdx] = newObj;
-      else allSets.push(newObj);
+      try {
+        localStorage.setItem(STORAGE_KEYS.SETS + "_safe_backup", JSON.stringify(allSets || []));
+      } catch (err) {}
 
-      saveSets(allSets);
+      if (existingIdx >= 0) nextList[existingIdx] = newObj;
+      else nextList.push(newObj);
+
+      saveSets(nextList);
       editingSetId = null;
       resetSetBuilderForm();
       renderAdminSetsGrid();
       updateHeroStats();
-      showToast(`"${title}" सेव हो गया (${questions.length} प्रश्न)!`, "success");
+      showToast(
+        existingSet
+          ? `"${title}" सुरक्षित रूप से अपडेट हो गया (${finalQuestions.length} प्रश्न सुरक्षित)!`
+          : `"${title}" सेव हो गया (${finalQuestions.length} प्रश्न)!`,
+        "success"
+      );
     }
 
     function handleCSVFileUpload(event) {
@@ -1517,9 +1919,9 @@
           }
           const cleanTitle = file.name.replace(/\.[^/.]+$/, "").replace(/_/g, " ").toUpperCase();
           const parsedOrder = extractSetOrder(cleanTitle);
-          const setOrder = parsedOrder < 999999 ? parsedOrder : (allSets.length + 1);
+          const setOrder = parsedOrder < 999999 ? parsedOrder : ((allSets || []).length + 1);
 
-          allSets.push({
+          const nextList = [...(allSets || []), {
             id: "csv_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
             setOrder,
             title: cleanTitle,
@@ -1531,8 +1933,8 @@
             duration: Number(document.getElementById("form-set-duration")?.value || 90),
             negative: Number(document.getElementById("form-set-neg")?.value || 0.33),
             questions: qs
-          });
-          saveSets(allSets);
+          }];
+          saveSets(nextList);
           renderAdminSetsGrid();
           updateHeroStats();
           showToast(`"${cleanTitle}" (${qs.length} प्रश्न) जुड़ गया!`, "success");
@@ -1543,14 +1945,15 @@
     }
 
     function renderAdminSetsGrid() {
-      document.getElementById("admin-sets-count").textContent = allSets.length;
+      const list = allSets || [];
+      document.getElementById("admin-sets-count").textContent = list.length;
       const grid = document.getElementById("admin-sets-grid");
-      if (!allSets.length) {
+      if (!list.length) {
         grid.innerHTML = `<div class="col-span-full text-xs text-slate-500 py-4">अभी कोई सेट सेव नहीं है।</div>`;
         return;
       }
 
-      grid.innerHTML = allSets.map(s => {
+      grid.innerHTML = list.map(s => {
         const setNo = extractSetOrder(s);
         const noLabel = setNo < 999999 ? `#${setNo}` : "SET";
         return `
@@ -1577,7 +1980,7 @@
     }
 
     function editSetById(setId) {
-      const s = allSets.find(item => item.id === setId);
+      const s = (allSets || []).find(item => item.id === setId);
       if (!s) return;
       editingSetId = s.id;
       populateAdminFormDropdowns();
@@ -1603,15 +2006,15 @@
     }
 
     function deleteSetById(setId) {
-      allSets = allSets.filter(item => item.id !== setId);
-      saveSets(allSets);
+      const filtered = (allSets || []).filter(item => item.id !== setId);
+      saveSets(filtered);
       renderAdminSetsGrid();
       updateHeroStats();
       showToast("सेट हटा दिया गया है");
     }
 
     function exportAllSetsJSON() {
-      const blob = new Blob([JSON.stringify(allSets, null, 2)], { type: "application/json" });
+      const blob = new Blob([JSON.stringify(allSets || [], null, 2)], { type: "application/json" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
@@ -1621,9 +2024,17 @@
       showToast("JSON Backup डाउनलोड हो गया है", "success");
     }
 
+    const importedFromUrl = importSetsFromURLIfPresent();
+    if (currentUser) {
+      recordStudentLogin(currentUser);
+    }
     updateUserUI();
     updateHeroStats();
     renderBoardsGrid();
+    renderAdminStudentsAndPayments();
+    if (importedFromUrl && allSets.length) {
+      showToast(`${allSets.length} सेट सफलतापूर्वक सिंक हो गए हैं!`, "success");
+    }
   </script>
 </body>
 </html>
