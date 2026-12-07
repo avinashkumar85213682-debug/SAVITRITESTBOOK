@@ -576,7 +576,7 @@
     const OWNER_GMAIL_DEFAULT = "avinashkumar85213682@gmail.com";
 
     const KEYS = {
-      SETS: "sdl_all_sets_v6",
+      SETS: "sdl_all_sets_clean_v7",
       TAXONOMY: "sdl_taxonomy_v6",
       STUDENT: "sdl_student_profile_v6",
       ATTEMPTS: "sdl_student_attempts_v6",
@@ -595,52 +595,6 @@
       ],
       setTypes: ["Full Set", "Half Set", "Only Math", "Only Reasoning", "Only GS", "Current Affairs", "Chapterwise"]
     };
-
-    const QUESTION_SEED_BANK = [
-      { q_hi: "सिंधु घाटी सभ्यता का कौन-सा स्थल अपने गोदीबाड़ा (Dockyard) के लिए प्रसिद्ध है?", q_en: "Which Indus Valley site is famous for its dockyard?", a_hi: "लोथल", a_en: "Lothal", b_hi: "कालीबंगन", b_en: "Kalibangan", c_hi: "धौलावीरा", c_en: "Dholavira", d_hi: "बनावली", d_en: "Banawali", ans: "A", exp: "गुजरात में भोगवा नदी के तट पर स्थित लोथल प्राचीन गोदीबाड़ा के लिए प्रसिद्ध है।" },
-      { q_hi: "भारतीय संविधान के किस अनुच्छेद में मौलिक कर्तव्य शामिल हैं?", q_en: "Which article of the Indian Constitution contains Fundamental Duties?", a_hi: "अनुच्छेद 51A", a_en: "Article 51A", b_hi: "अनुच्छेद 31A", b_en: "Article 31A", c_hi: "अनुच्छेद 41A", c_en: "Article 41A", d_hi: "अनुच्छेद 61A", d_en: "Article 61A", ans: "A", exp: "42वें संशोधन 1976 द्वारा भाग IV-A के अनुच्छेद 51A में मौलिक कर्तव्य जोड़े गए।" },
-      { q_hi: "यदि a + b = 9 और ab = 20 है, तो a³ + b³ का मान ज्ञात कीजिए।", q_en: "If a + b = 9 and ab = 20, find a³ + b³.", a_hi: "189", a_en: "189", b_hi: "209", b_en: "209", c_hi: "179", c_en: "179", d_hi: "199", d_en: "199", ans: "A", exp: "a³ + b³ = (a+b)³ - 3ab(a+b) = 729 - 540 = 189." },
-      { q_hi: "425 और 17 का मध्यानुपाती ज्ञात कीजिए।", q_en: "Find the mean proportional between 425 and 17.", a_hi: "75", a_en: "75", b_hi: "95", b_en: "95", c_hi: "85", c_en: "85", d_hi: "65", d_en: "65", ans: "C", exp: "√(425 × 17) = √7225 = 85." },
-      { q_hi: "विश्व के पहले कमर्शियल माइक्रोप्रोसेसर Intel 4004 को किस वर्ष लॉन्च किया गया था?", q_en: "In which year was Intel 4004 launched?", a_hi: "1985", a_en: "1985", b_hi: "1960", b_en: "1960", c_hi: "1971", c_en: "1971", d_hi: "1945", d_en: "1945", ans: "C", exp: "Intel 4004 वर्ष 1971 में जारी किया गया था।" },
-      { q_hi: "दो संख्याओं का HCF 6 और LCM 72 है। यदि एक संख्या 18 है, तो दूसरी संख्या ज्ञात कीजिए।", q_en: "HCF is 6 and LCM is 72. If one number is 18, find the other.", a_hi: "24", a_en: "24", b_hi: "36", b_en: "36", c_hi: "12", c_en: "12", d_hi: "48", d_en: "48", ans: "A", exp: "(6 × 72) / 18 = 24." },
-      { q_hi: "यदि tan θ = 5/12 है, तो (sin θ + cos θ) / (sin θ - cos θ) का मान ज्ञात कीजिए।", q_en: "If tan θ = 5/12, find (sin θ + cos θ) / (sin θ - cos θ).", a_hi: "-17/7", a_en: "-17/7", b_hi: "17/7", b_en: "17/7", c_hi: "-7/17", c_en: "-7/17", d_hi: "7/17", d_en: "7/17", ans: "A", exp: "(5/13 + 12/13) / (5/13 - 12/13) = -17/7." },
-      { q_hi: "अंडमान और निकोबार द्वीप द्वारा कवर किया गया कुल क्षेत्रफल लगभग कितना है?", q_en: "Approximate total area covered by Andaman and Nicobar Islands?", a_hi: "8,249 sq. kms", a_en: "8,249 sq. kms", b_hi: "7,567 sq. kms", b_en: "7,567 sq. kms", c_hi: "5,163 sq. kms", c_en: "5,163 sq. kms", d_hi: "6,249 sq. kms", d_en: "6,249 sq. kms", ans: "A", exp: "अंडमान और निकोबार द्वीपसमूह का क्षेत्रफल लगभग 8,249 वर्ग किमी है।" },
-      { q_hi: "1193 ईस्वी में निर्मित क़ुव्वत-उल-इस्लाम मस्जिद किस शासक द्वारा बनवाई गई थी?", q_en: "Quwwat-ul-Islam Mosque (1193 CE) was built by which ruler?", a_hi: "इल्तुतमिश", a_en: "Iltutmish", b_hi: "बलबन", b_en: "Balban", c_hi: "अलाउद्दीन खिलजी", c_en: "Alauddin Khalji", d_hi: "कुतुबुद्दीन ऐबक", d_en: "Qutb-ud-din Aibak", ans: "D", exp: "कुतुबुद्दीन ऐबक ने 1193 ईस्वी में दिल्ली में क़ुव्वत-उल-इस्लाम मस्जिद बनवाई।" },
-      { q_hi: "एक दुकानदार ₹250 में 50 पेन खरीदता है और ₹6 प्रति पेन बेचता है। लाभ प्रतिशत क्या है?", q_en: "Buys 50 pens for ₹250 and sells at ₹6 each. Profit %?", a_hi: "20%", a_en: "20%", b_hi: "25%", b_en: "25%", c_hi: "15%", c_en: "15%", d_hi: "10%", d_en: "10%", ans: "A", exp: "CP = ₹5, SP = ₹6 => लाभ = (1/5)×100 = 20%." }
-    ];
-
-    function buildDefault20Sets() {
-      const sets = [];
-      for (let i = 1; i <= 20; i++) {
-        const num = String(i).padStart(2, "0");
-        const qs = [];
-        for (let q = 0; q < 100; q++) {
-          const base = QUESTION_SEED_BANK[(q + i) % QUESTION_SEED_BANK.length];
-          qs.push({
-            q_hi: `(${num}.${q + 1}) ${base.q_hi}`,
-            q_en: `(${num}.${q + 1}) ${base.q_en}`,
-            a_hi: base.a_hi, a_en: base.a_en,
-            b_hi: base.b_hi, b_en: base.b_en,
-            c_hi: base.c_hi, c_en: base.c_en,
-            d_hi: base.d_hi, d_en: base.d_en,
-            ans: base.ans, exp: base.exp
-          });
-        }
-        sets.push({
-          id: `rrb_ntpc_pyq_set_${num}`,
-          title: `RRB NTPC CBT-1 FULL MOCK TEST-${i}`,
-          board: "Railway",
-          subExam: "RRB NTPC",
-          setType: "Full Set",
-          category: "PYQ",
-          access: i <= 15 ? "FREE" : "PAID",
-          duration: 90,
-          negative: 0.33,
-          questions: qs
-        });
-      }
-      return sets;
-    }
 
     let taxonomy = DEFAULT_TAXONOMY;
     let allSets = [];
@@ -730,23 +684,23 @@
     }
 
     function loadPortalData() {
+      // Remove legacy repeated 20-set storage key so old dummy sets never reappear
+      try { localStorage.removeItem("sdl_all_sets_v6"); } catch (e) {}
+
       try {
         const savedTax = JSON.parse(localStorage.getItem(KEYS.TAXONOMY) || "null");
         if (savedTax && Array.isArray(savedTax.boards)) taxonomy = savedTax;
       } catch (e) {}
 
-      const defaults = buildDefault20Sets();
       try {
         const savedSets = JSON.parse(localStorage.getItem(KEYS.SETS) || "null");
-        if (Array.isArray(savedSets) && savedSets.length > 0) {
-          const map = new Map(defaults.map(s => [s.id, s]));
-          savedSets.forEach(s => map.set(s.id, s));
-          allSets = Array.from(map.values());
+        if (Array.isArray(savedSets)) {
+          allSets = savedSets;
         } else {
-          allSets = defaults;
+          allSets = [];
         }
       } catch (e) {
-        allSets = defaults;
+        allSets = [];
       }
       updateHeroStats();
       renderBoardsGrid();
