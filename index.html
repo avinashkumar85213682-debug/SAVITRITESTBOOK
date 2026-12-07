@@ -81,6 +81,9 @@
           <span id="logged-student-badge" onclick="openStudentLoginModal()" class="cursor-pointer bg-blue-900/80 hover:bg-blue-800 border border-blue-700 text-blue-100 text-xs font-semibold px-3 py-2 rounded-lg flex items-center gap-1.5">
             <span>👤</span> <span id="header-student-name">Student Login</span>
           </span>
+          <button id="header-logout-btn" onclick="logoutStudent()" class="hidden bg-red-600/90 hover:bg-red-500 text-white text-xs font-bold px-3 py-2 rounded-lg shadow transition">
+            🚪 Logout
+          </button>
           <button onclick="openStudentPanel()" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-bold px-3.5 py-2 rounded-lg shadow transition">
             📊 Student Panel
           </button>
@@ -229,6 +232,9 @@
         <div class="flex items-center gap-2">
           <button onclick="openStudentLoginModal(true)" class="bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold px-3 py-2 rounded-lg">
             ✏️ Edit Profile
+          </button>
+          <button onclick="logoutStudent()" class="bg-red-600 hover:bg-red-500 text-white text-xs font-bold px-3 py-2 rounded-lg">
+            🚪 Logout
           </button>
           <button onclick="closeStudentPanel()" class="bg-red-50 hover:bg-red-100 text-red-700 text-sm font-extrabold px-3 py-1.5 rounded-lg">✕</button>
         </div>
@@ -826,7 +832,9 @@
 
       if (currentStudent && currentStudent.name && currentStudent.mobile) {
         document.getElementById("header-student-name").textContent = currentStudent.name;
+        document.getElementById("header-logout-btn").classList.remove("hidden");
       } else {
+        document.getElementById("header-logout-btn").classList.add("hidden");
         openStudentLoginModal(false);
       }
 
@@ -891,9 +899,23 @@
       currentStudent = { name, mobile, email };
       localStorage.setItem(KEYS.STUDENT, JSON.stringify(currentStudent));
       document.getElementById("header-student-name").textContent = name;
+      document.getElementById("header-logout-btn").classList.remove("hidden");
       applyAdminVisibility();
       closeStudentLoginModal();
       showToast(`स्वागत है, ${name}! अब आप कोई भी CBT टेस्ट दे सकते हैं।`);
+    }
+
+    function logoutStudent() {
+      currentStudent = null;
+      localStorage.removeItem(KEYS.STUDENT);
+      document.getElementById("header-student-name").textContent = "Student Login";
+      document.getElementById("header-logout-btn").classList.add("hidden");
+      closeStudentPanel();
+      document.getElementById("stu-login-name").value = "";
+      document.getElementById("stu-login-mobile").value = "";
+      document.getElementById("stu-login-email").value = "";
+      openStudentLoginModal(false);
+      showToast("सफलतापूर्वक Logout हो गया है।");
     }
 
     function getAllResults() {
