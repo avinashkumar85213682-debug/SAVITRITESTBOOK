@@ -323,28 +323,39 @@
               <div>
                 <label class="block text-xs font-bold text-slate-700 mb-1">Test Title *</label>
                 <input id="adm-title" type="text" placeholder="e.g. RRB NTPC CBT-1 Full Mock Test #05" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm focus:ring-2 focus:ring-brand-500 focus:outline-none" />
+      <!-- TAB 1: CREATE & BULK UPLOAD TEST (FIXED ONE-PAGE SPLIT VIEW: LEFT = DETAILS + PASTE, RIGHT = COLORFUL LIVE PREVIEW) -->
+      <div id="admin-panel-create" class="bg-white rounded-2xl border border-slate-200 shadow-xs p-3 sm:p-4">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-4 md:h-[calc(100vh-11.5rem)] md:min-h-[540px] md:max-h-[760px]">
+
+          <!-- LEFT COLUMN (6 COLS): COMPACT DETAILS + INTERNAL SCROLL PASTE BOX -->
+          <div class="md:col-span-6 flex flex-col gap-3 md:h-full md:overflow-hidden">
+            <!-- Compact Test Metadata Card -->
+            <div class="bg-gradient-to-br from-slate-50 to-indigo-50/40 rounded-2xl border border-slate-200 p-3 space-y-2 shrink-0">
+              <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 items-end">
+                <div class="sm:col-span-6">
+                  <label class="block text-[11px] font-bold text-slate-700 mb-0.5">Test Title *</label>
+                  <input id="adm-title" type="text" placeholder="e.g. RRB NTPC CBT-1 Mock #05" class="w-full px-2.5 py-1.5 rounded-xl border border-slate-300 bg-white text-xs focus:ring-2 focus:ring-brand-500 focus:outline-none" />
+                </div>
+                <div class="sm:col-span-3">
+                  <label class="block text-[11px] font-bold text-slate-700 mb-0.5">Board *</label>
+                  <div class="flex gap-1">
+                    <select id="adm-board" class="w-full px-2 py-1.5 rounded-xl border border-slate-300 text-xs bg-white"></select>
+                    <button type="button" data-action="quick-new-board" class="px-1.5 py-1.5 rounded-xl bg-brand-50 hover:bg-brand-100 text-brand-700 border border-brand-200 font-extrabold text-[10px] shrink-0">+B</button>
+                  </div>
+                </div>
+                <div class="sm:col-span-3">
+                  <label class="block text-[11px] font-bold text-slate-700 mb-0.5">Sub-Exam *</label>
+                  <div class="flex gap-1">
+                    <select id="adm-subexam" class="w-full px-2 py-1.5 rounded-xl border border-slate-300 text-xs bg-white"></select>
+                    <button type="button" data-action="quick-new-subexam" class="px-1.5 py-1.5 rounded-xl bg-brand-50 hover:bg-brand-100 text-brand-700 border border-brand-200 font-extrabold text-[10px] shrink-0">+S</button>
+                  </div>
+                </div>
               </div>
 
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div>
-                  <label class="block text-xs font-bold text-slate-700 mb-1">Board *</label>
-                  <div class="flex gap-1">
-                    <select id="adm-board" class="w-full px-2.5 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm bg-white"></select>
-                    <button type="button" data-action="quick-new-board" class="px-2 py-2 rounded-xl bg-brand-50 hover:bg-brand-100 text-brand-700 border border-brand-200 font-extrabold text-[11px] shrink-0">+Board</button>
-                  </div>
-                </div>
-
-                <div>
-                  <label class="block text-xs font-bold text-slate-700 mb-1">Sub-Exam *</label>
-                  <div class="flex gap-1">
-                    <select id="adm-subexam" class="w-full px-2.5 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm bg-white"></select>
-                    <button type="button" data-action="quick-new-subexam" class="px-2 py-2 rounded-xl bg-brand-50 hover:bg-brand-100 text-brand-700 border border-brand-200 font-extrabold text-[11px] shrink-0">+Sub</button>
-                  </div>
-                </div>
-
-                <div>
-                  <label class="block text-xs font-bold text-slate-700 mb-1">Category *</label>
-                  <select id="adm-category" class="w-full px-2.5 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm bg-white">
+              <div class="grid grid-cols-2 sm:grid-cols-6 gap-2">
+                <div class="col-span-1 sm:col-span-2">
+                  <label class="block text-[10px] font-bold text-slate-600 mb-0.5">Category</label>
+                  <select id="adm-category" class="w-full px-2 py-1.5 rounded-xl border border-slate-300 text-xs bg-white">
                     <option value="Full Set">Full Set</option>
                     <option value="Half Set">Half Set</option>
                     <option value="Math">Math</option>
@@ -354,86 +365,79 @@
                     <option value="English">English</option>
                   </select>
                 </div>
-
                 <div>
-                  <label class="block text-xs font-bold text-slate-700 mb-1">Set Type (PYQ / Mock) *</label>
-                  <select id="adm-settype" class="w-full px-2.5 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm bg-white">
-                    <option value="Mock Test">Mock Test</option>
-                    <option value="Previous Year">Previous Year</option>
+                  <label class="block text-[10px] font-bold text-slate-600 mb-0.5">Type</label>
+                  <select id="adm-settype" class="w-full px-2 py-1.5 rounded-xl border border-slate-300 text-xs bg-white">
+                    <option value="Mock Test">Mock</option>
+                    <option value="Previous Year">PYQ</option>
                   </select>
                 </div>
-
                 <div>
-                  <label class="block text-xs font-bold text-slate-700 mb-1">Access *</label>
-                  <select id="adm-access" class="w-full px-2.5 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm bg-white">
+                  <label class="block text-[10px] font-bold text-slate-600 mb-0.5">Access</label>
+                  <select id="adm-access" class="w-full px-2 py-1.5 rounded-xl border border-slate-300 text-xs bg-white">
                     <option value="free">Free</option>
-                    <option value="pass">Pass Only (Pro)</option>
+                    <option value="pass">Pass</option>
                   </select>
                 </div>
-
-                <div class="grid grid-cols-3 gap-1.5">
-                  <div>
-                    <label class="block text-[11px] font-bold text-slate-700 mb-1">Mins</label>
-                    <input id="adm-mins" type="number" min="1" max="240" value="30" class="w-full px-2 py-2 rounded-xl border border-slate-300 bg-white text-xs" />
+                <div>
+                  <label class="block text-[10px] font-bold text-slate-600 mb-0.5">Mins / +M</label>
+                  <div class="flex gap-1">
+                    <input id="adm-mins" type="number" min="1" max="240" value="30" title="Minutes" class="w-1/2 px-1.5 py-1.5 rounded-xl border border-slate-300 bg-white text-xs" />
+                    <input id="adm-pos" type="number" step="0.5" min="0.5" value="1" title="+Marks" class="w-1/2 px-1.5 py-1.5 rounded-xl border border-slate-300 bg-white text-xs" />
                   </div>
-                  <div>
-                    <label class="block text-[11px] font-bold text-slate-700 mb-1">+Marks</label>
-                    <input id="adm-pos" type="number" step="0.5" min="0.5" value="1" class="w-full px-2 py-2 rounded-xl border border-slate-300 bg-white text-xs" />
-                  </div>
-                  <div>
-                    <label class="block text-[11px] font-bold text-slate-700 mb-1">-Neg</label>
-                    <input id="adm-neg" type="number" step="0.01" min="0" value="0.33" class="w-full px-2 py-2 rounded-xl border border-slate-300 bg-white text-xs" />
-                  </div>
+                </div>
+                <div>
+                  <label class="block text-[10px] font-bold text-slate-600 mb-0.5">-Neg</label>
+                  <input id="adm-neg" type="number" step="0.01" min="0" value="0.33" class="w-full px-2 py-1.5 rounded-xl border border-slate-300 bg-white text-xs" />
                 </div>
               </div>
             </div>
 
-            <!-- Question Paste / Upload Box (Left Bottom) -->
-            <div class="bg-slate-50 border-2 border-dashed border-brand-300 rounded-2xl p-4 space-y-3 flex-1 flex flex-col">
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <div class="flex items-center gap-2">
-                  <span class="w-6 h-6 rounded-lg bg-brand-600 text-white text-xs font-extrabold flex items-center justify-center">2</span>
-                  <h3 class="text-xs sm:text-sm font-extrabold text-slate-900">Paste / Upload 100+ Questions</h3>
-                </div>
-                <div class="flex flex-wrap gap-1 bg-white p-1 rounded-xl border border-slate-200">
-                  <button type="button" data-action="input-mode" data-mode="paste" id="input-mode-btn-paste" class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-brand-600 text-white">
-                    📋 Copy-Paste
+            <!-- Question Paste / Upload Box (Internal Scroll Only) -->
+            <div class="bg-slate-50 border-2 border-dashed border-brand-300 rounded-2xl p-3 flex-1 min-h-0 flex flex-col gap-2">
+              <div class="flex flex-wrap items-center justify-between gap-1.5 shrink-0">
+                <span class="text-xs font-extrabold text-slate-900">📋 Paste Bilingual (Hindi + English) 100+ Qs</span>
+                <div class="flex flex-wrap gap-1 bg-white p-0.5 rounded-xl border border-slate-200">
+                  <button type="button" data-action="input-mode" data-mode="paste" id="input-mode-btn-paste" class="px-2 py-1 rounded-lg text-[11px] font-extrabold bg-brand-600 text-white">
+                    📋 Paste
                   </button>
-                  <button type="button" data-action="input-mode" data-mode="csv" id="input-mode-btn-csv" class="px-2.5 py-1 rounded-lg text-[11px] font-bold text-slate-700 hover:bg-slate-100">
+                  <button type="button" data-action="input-mode" data-mode="csv" id="input-mode-btn-csv" class="px-2 py-1 rounded-lg text-[11px] font-bold text-slate-700 hover:bg-slate-100">
                     📂 CSV
                   </button>
-                  <button type="button" data-action="input-mode" data-mode="single" id="input-mode-btn-single" class="px-2.5 py-1 rounded-lg text-[11px] font-bold text-slate-700 hover:bg-slate-100">
+                  <button type="button" data-action="input-mode" data-mode="single" id="input-mode-btn-single" class="px-2 py-1 rounded-lg text-[11px] font-bold text-slate-700 hover:bg-slate-100">
                     ✍️ Single Q
                   </button>
                 </div>
               </div>
 
               <!-- Method 1: Copy-Paste Bulk Box -->
-              <div id="input-box-paste" class="space-y-2.5 bg-white p-3.5 rounded-xl border border-slate-200 shadow-2xs flex-1 flex flex-col">
-                <div class="flex flex-wrap items-center justify-between gap-1.5">
-                  <span class="text-[11px] font-bold text-slate-600">Excel, CSV, ya Word/PDF MCQs paste karein:</span>
-                  <div class="flex flex-wrap gap-1.5">
-                    <button type="button" data-action="load-100-paste-demo" class="px-2.5 py-1 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-[11px]">
-                      ⚡ Load 100 Unique Qs
+              <div id="input-box-paste" class="bg-white p-2.5 rounded-xl border border-slate-200 shadow-2xs flex-1 min-h-0 flex flex-col gap-2">
+                <div class="flex flex-wrap items-center justify-between gap-1 shrink-0">
+                  <span class="text-[10px] font-bold text-slate-500">CSV, Excel/Sheets, ya Hindi/English MCQs paste karein:</span>
+                  <div class="flex flex-wrap gap-1">
+                    <button type="button" data-action="load-100-hindi-demo" class="px-2 py-0.5 rounded-lg bg-emerald-100 hover:bg-emerald-200 text-emerald-900 font-extrabold text-[10px] font-hindi">
+                      🇮🇳 100 Hindi
                     </button>
-                    <button type="button" data-action="clear-paste-area" class="px-2 py-1 rounded-lg border border-slate-200 hover:bg-slate-50 text-slate-600 font-bold text-[11px]">
+                    <button type="button" data-action="load-100-paste-demo" class="px-2 py-0.5 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-950 font-extrabold text-[10px]">
+                      🇬🇧 100 Eng
+                    </button>
+                    <button type="button" data-action="clear-paste-area" class="px-2 py-0.5 rounded-lg border border-slate-200 hover:bg-slate-50 text-slate-600 font-bold text-[10px]">
                       Clear
                     </button>
                   </div>
                 </div>
                 <textarea
                   id="adm-paste-box"
-                  rows="12"
-                  placeholder="Yahan 100+ questions paste karein (Right side me turant colorful preview aayega)...&#10;&#10;1. Where is the headquarters of Indian Railways?&#10;A) Mumbai&#10;B) New Delhi&#10;C) Kolkata&#10;D) Chennai&#10;Ans: B | Exp: Ministry of Railways is in New Delhi."
-                  class="w-full flex-1 p-3 rounded-xl border border-slate-300 font-mono text-xs focus:ring-2 focus:ring-brand-500 focus:outline-none"
+                  placeholder="Yahan Hindi + English CSV ya MCQs paste karein — page scroll nahi hoga, sirf is box aur right preview ke andar scroll hoga..."
+                  class="w-full flex-1 min-h-[180px] p-2.5 rounded-xl border border-slate-300 font-hindi text-xs overflow-y-auto resize-none focus:ring-2 focus:ring-brand-500 focus:outline-none"
                 ></textarea>
-                <div class="flex flex-wrap items-center justify-between gap-2">
-                  <span id="paste-feedback-text" class="text-[11px] font-semibold text-slate-500">Paste karte hi right side me preview dikhega.</span>
-                  <div class="flex flex-wrap gap-1.5">
-                    <button type="button" data-action="parse-paste" data-op="replace" class="px-3 py-1.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-extrabold text-xs">
+                <div class="flex items-center justify-between gap-2 shrink-0">
+                  <span id="paste-feedback-text" class="text-[11px] font-semibold text-slate-600 truncate">Hindi + English dono ek saath load honge.</span>
+                  <div class="flex gap-1.5 shrink-0">
+                    <button type="button" data-action="parse-paste" data-op="replace" class="px-2.5 py-1 rounded-lg bg-brand-600 hover:bg-brand-700 text-white font-extrabold text-[11px]">
                       ↻ Sync Preview
                     </button>
-                    <button type="button" data-action="parse-paste" data-op="add" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-900 text-white font-bold text-xs">
+                    <button type="button" data-action="parse-paste" data-op="add" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-900 text-white font-bold text-[11px]">
                       ➕ Append
                     </button>
                   </div>
@@ -441,9 +445,9 @@
               </div>
 
               <!-- Method 2: CSV Upload + Templates -->
-              <div id="input-box-csv" class="hidden space-y-3 bg-white p-4 rounded-xl border border-slate-200 shadow-2xs flex-1">
-                <p class="text-xs font-extrabold text-slate-800">Upload .CSV File</p>
-                <p class="text-xs text-slate-600">Columns: <code>section,question_en,question_hi,opt_a,opt_b,opt_c,opt_d,answer,explanation</code></p>
+              <div id="input-box-csv" class="hidden space-y-3 bg-white p-4 rounded-xl border border-slate-200 shadow-2xs flex-1 overflow-y-auto">
+                <p class="text-xs font-extrabold text-slate-800">Upload .CSV File (Bilingual Supported)</p>
+                <p class="text-[11px] text-slate-600">Supports <code>Question_HI,Question_EN,OptA_HI,OptA_EN,OptB_HI,OptB_EN,OptC_HI,OptC_EN,OptD_HI,OptD_EN,Answer,Explanation</code> or 9-col format.</p>
                 <div class="flex flex-wrap gap-2 pt-1">
                   <button type="button" data-action="dl-100-csv" class="px-3 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs">
                     ⬇ 100-Q CSV Sample
@@ -459,66 +463,65 @@
               </div>
 
               <!-- Method 3: Manual Single Question -->
-              <div id="input-box-single" class="hidden space-y-2.5 bg-white p-4 rounded-xl border border-slate-200 shadow-2xs flex-1">
+              <div id="input-box-single" class="hidden space-y-2 bg-white p-3 rounded-xl border border-slate-200 shadow-2xs flex-1 overflow-y-auto">
                 <div class="grid grid-cols-2 gap-2">
-                  <input id="sng-sec" type="text" value="GS / GK" placeholder="Section (Math, Reasoning, GS)" class="px-3 py-2 rounded-xl border border-slate-300 text-xs" />
-                  <select id="sng-ans" class="px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white font-bold">
+                  <input id="sng-sec" type="text" value="GS / GK" placeholder="Section (Math, Reasoning, GS)" class="px-2.5 py-1.5 rounded-xl border border-slate-300 text-xs" />
+                  <select id="sng-ans" class="px-2.5 py-1.5 rounded-xl border border-slate-300 text-xs bg-white font-bold">
                     <option value="0">Correct: Option A</option>
                     <option value="1">Correct: Option B</option>
                     <option value="2">Correct: Option C</option>
                     <option value="3">Correct: Option D</option>
                   </select>
                 </div>
-                <input id="sng-en" type="text" placeholder="Question in English *" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs" />
-                <input id="sng-hi" type="text" placeholder="प्रश्न हिन्दी में (Optional)" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-hindi" />
-                <div class="grid grid-cols-2 gap-2">
-                  <input id="sng-a" type="text" placeholder="Option A *" class="px-3 py-2 rounded-xl border border-slate-300 text-xs" />
-                  <input id="sng-b" type="text" placeholder="Option B *" class="px-3 py-2 rounded-xl border border-slate-300 text-xs" />
-                  <input id="sng-c" type="text" placeholder="Option C *" class="px-3 py-2 rounded-xl border border-slate-300 text-xs" />
-                  <input id="sng-d" type="text" placeholder="Option D *" class="px-3 py-2 rounded-xl border border-slate-300 text-xs" />
+                <input id="sng-hi" type="text" placeholder="प्रश्न हिन्दी में *" class="w-full px-2.5 py-1.5 rounded-xl border border-slate-300 text-xs font-hindi" />
+                <input id="sng-en" type="text" placeholder="Question in English *" class="w-full px-2.5 py-1.5 rounded-xl border border-slate-300 text-xs" />
+                <div class="grid grid-cols-2 gap-1.5">
+                  <input id="sng-a" type="text" placeholder="Option A *" class="px-2.5 py-1.5 rounded-xl border border-slate-300 text-xs" />
+                  <input id="sng-b" type="text" placeholder="Option B *" class="px-2.5 py-1.5 rounded-xl border border-slate-300 text-xs" />
+                  <input id="sng-c" type="text" placeholder="Option C *" class="px-2.5 py-1.5 rounded-xl border border-slate-300 text-xs" />
+                  <input id="sng-d" type="text" placeholder="Option D *" class="px-2.5 py-1.5 rounded-xl border border-slate-300 text-xs" />
                 </div>
-                <input id="sng-exp" type="text" placeholder="Explanation / Solution (Optional)" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs" />
-                <button type="button" data-action="add-single-q" class="w-full py-2.5 px-4 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-extrabold text-xs">
+                <input id="sng-exp" type="text" placeholder="Explanation / Solution (Optional)" class="w-full px-2.5 py-1.5 rounded-xl border border-slate-300 text-xs" />
+                <button type="button" data-action="add-single-q" class="w-full py-2 px-4 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-extrabold text-xs">
                   + Add Question to Preview
                 </button>
               </div>
             </div>
           </div>
 
-          <!-- RIGHT COLUMN (6 COLS): DEDICATED COLORFUL LIVE QUESTION PREVIEW -->
-          <div class="md:col-span-6 rounded-2xl border-2 border-indigo-200 bg-gradient-to-b from-indigo-50/60 via-white to-teal-50/40 shadow-sm overflow-hidden flex flex-col">
+          <!-- RIGHT COLUMN (6 COLS): COLORFUL BILINGUAL LIVE PREVIEW (INTERNAL SCROLL ONLY) -->
+          <div class="md:col-span-6 rounded-2xl border-2 border-indigo-200 bg-gradient-to-b from-indigo-50/60 via-white to-teal-50/40 shadow-sm overflow-hidden flex flex-col md:h-full">
             <!-- Colorful Gradient Preview Header -->
-            <div class="bg-gradient-to-r from-brand-900 via-indigo-800 to-brand-700 text-white p-4 flex flex-wrap items-center justify-between gap-2">
+            <div class="bg-gradient-to-r from-brand-900 via-indigo-800 to-brand-700 text-white px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2 shrink-0">
               <div class="flex items-center gap-2">
-                <span class="w-8 h-8 rounded-xl bg-white/15 flex items-center justify-center text-base">✨</span>
+                <span class="w-7 h-7 rounded-xl bg-white/15 flex items-center justify-center text-sm">✨</span>
                 <div>
                   <div class="flex items-center gap-2">
-                    <h3 class="text-sm sm:text-base font-extrabold">Live Question Preview</h3>
-                    <span id="staged-count-badges" class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-amber-400 text-slate-950 shadow-2xs">0 Questions</span>
+                    <h3 class="text-xs sm:text-sm font-extrabold">Live Preview (Hindi + English)</h3>
+                    <span id="staged-count-badges" class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-amber-400 text-slate-950 shadow-2xs">0 Qs</span>
                   </div>
-                  <p class="text-[11px] text-indigo-100">Har question, 4 options aur sahi answer yahan colorful cards me dikhega</p>
                 </div>
               </div>
               <div class="flex items-center gap-1.5">
-                <input id="staged-filter-input" type="text" placeholder="🔍 Search..." class="w-28 sm:w-36 px-2.5 py-1.5 rounded-xl border border-white/25 bg-white/15 text-white placeholder-indigo-200 text-xs focus:outline-none focus:bg-white/25" />
-                <button type="button" data-action="clear-staged" class="px-2.5 py-1.5 rounded-xl bg-rose-500/90 hover:bg-rose-500 text-white text-xs font-extrabold">Clear</button>
+                <input id="staged-filter-input" type="text" placeholder="🔍 Search..." class="w-28 sm:w-32 px-2.5 py-1 rounded-xl border border-white/25 bg-white/15 text-white placeholder-indigo-200 text-xs focus:outline-none focus:bg-white/25" />
+                <button type="button" data-action="clear-staged" class="px-2 py-1 rounded-xl bg-rose-500/90 hover:bg-rose-500 text-white text-[11px] font-extrabold">Clear</button>
               </div>
             </div>
 
-            <!-- Scrollable Colorful Cards Container -->
-            <div id="staged-questions-list" class="p-3.5 sm:p-4 h-[560px] overflow-y-auto space-y-3 flex-1">
+            <!-- Scrollable Colorful Cards Container (Only this list scrolls!) -->
+            <div id="staged-questions-list" class="p-3 overflow-y-auto space-y-2.5 flex-1 min-h-[260px]">
               <div class="h-full flex flex-col items-center justify-center text-center p-6">
-                <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-brand-500 to-indigo-600 text-white flex items-center justify-center text-2xl shadow-md mb-3">👀</div>
-                <p class="text-sm font-extrabold text-slate-800">Right Side Live Preview Ready Hai!</p>
-                <p class="text-xs text-slate-500 mt-1 max-w-xs">Left side me 100+ questions paste karein ya <strong>"Load 100 Unique Qs"</strong> dabayein — saare questions colorful cards me turant yahan dikhenge.</p>
+                <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-brand-500 to-indigo-600 text-white flex items-center justify-center text-xl shadow-md mb-2.5">👀</div>
+                <p class="text-sm font-extrabold text-slate-800">Hindi + English Live Preview Ready!</p>
+                <p class="text-xs text-slate-500 mt-1 max-w-xs">Left box me Hindi + English questions paste karein — dono bhashayein ek saath colorful cards me yahan dikhengi.</p>
               </div>
             </div>
 
             <!-- Sticky Colorful Publish Footer inside Right Panel -->
-            <div class="p-3.5 sm:p-4 bg-white border-t border-indigo-100 flex flex-col sm:flex-row items-center justify-between gap-2.5">
-              <div id="publish-ready-label" class="text-xs font-extrabold text-indigo-950 bg-indigo-50 px-3 py-1.5 rounded-xl border border-indigo-100">0 question(s) ready to publish</div>
-              <button type="button" data-action="publish-new-test" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-extrabold text-xs sm:text-sm shadow-md transition">
-                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>
+            <div class="px-3.5 py-2.5 bg-white border-t border-indigo-100 flex items-center justify-between gap-2 shrink-0">
+              <div id="publish-ready-label" class="text-[11px] font-extrabold text-indigo-950 bg-indigo-50 px-2.5 py-1 rounded-xl border border-indigo-100">0 question(s) ready</div>
+              <button type="button" data-action="publish-new-test" class="inline-flex items-center justify-center gap-1.5 px-5 py-2 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-extrabold text-xs shadow-md transition">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>
                 <span>Publish Test Now</span>
               </button>
             </div>
@@ -2310,7 +2313,7 @@
         }).join('');
       }
 
-      // ==================== 9. ADMIN PANEL (5 TABS + SMART BULK PARSER) ====================
+      // ==================== 9. ADMIN PANEL (5 TABS + HINDI & ENGLISH BULK PARSER) ====================
       function renderAdmin() {
         try {
           ['create', 'manage', 'boards', 'pricing', 'sync'].forEach(function (t) {
@@ -2376,11 +2379,11 @@
       }
 
       function mapAnsIdx(raw) {
-        var v = String(raw || '').trim().replace(/[().:\]]/g, '').toUpperCase();
-        if (v === 'A' || v === '1' || v === '0') return 0;
-        if (v === 'B' || v === '2') return 1;
-        if (v === 'C' || v === '3') return 2;
-        if (v === 'D' || v === '4') return 3;
+        var v = String(raw || '').trim().replace(/[().:\[\]\s]/g, '').toUpperCase();
+        if (v === 'A' || v === '1' || v === '0' || v === 'क' || v === 'अ') return 0;
+        if (v === 'B' || v === '2' || v === 'ख' || v === 'ब') return 1;
+        if (v === 'C' || v === '3' || v === 'ग' || v === 'स') return 2;
+        if (v === 'D' || v === '4' || v === 'घ' || v === 'द') return 3;
         return -1;
       }
 
@@ -2419,6 +2422,7 @@
         var valid = [];
         var errors = 0;
 
+        // 1. Excel / Google Sheets Tab-Separated (TSV)
         var lines = text.split('\n').filter(function (l) { return l.trim() !== ''; });
         var tabLines = lines.filter(function (l) { return l.indexOf('\t') !== -1; }).length;
         if (tabLines >= Math.max(1, Math.floor(lines.length * 0.5))) {
@@ -2446,46 +2450,116 @@
           return { valid: valid, errors: errors };
         }
 
-        var numRegex = /(?:^|\n)\s*(?:Q(?:uestion)?\s*\.?\s*)?\d+\s*[.)\-:]\s+/i;
-        if (numRegex.test('\n' + text)) {
-          var chunks = ('\n' + text).split(/\n\s*(?:Q(?:uestion)?\s*\.?\s*)?\d+\s*[.)\-:]\s+/i).filter(function (c) { return c.trim() !== ''; });
+        // 2. Numbered Hindi & English MCQs (Q1. / 1. / प्रश्न 1. / प्र. 1.) — splits ONLY at start of a line
+        var lineStartQ = /^[ \t]*(?:(?:Q(?:uestion)?|प्रश्न|प्र)\s*\.?\s*)?\d+\s*[.)\-:।]\s+/im;
+        if (lineStartQ.test(text)) {
+          var chunks = text
+            .split(/^[ \t]*(?:(?:Q(?:uestion)?|प्रश्न|प्र)\s*\.?\s*)?\d+\s*[.)\-:।]\s+/im)
+            .filter(function (c) { return c.trim() !== ''; });
+
           chunks.forEach(function (chunk) {
-            var parts = chunk.split(/(?:\n|\s+)(?:\(?[A-Da-d1-4]\)|[A-Da-d1-4][.)])\s+/);
-            var stem = (parts[0] || '').trim();
-            var oA = (parts[1] || '').trim();
-            var oB = (parts[2] || '').trim();
-            var oC = (parts[3] || '').trim();
-            var oDRaw = (parts[4] || '').trim();
+            var ansMatch = chunk.match(/(?:^|\n|\s+)(?:Ans(?:wer)?|Correct|सही\s*उत्तर|उत्तर)\s*[:\-=।]\s*\(?([A-Da-d1-4क-घअ-द])\)?/i);
+            var expMatch = chunk.match(/(?:^|\n|\|\s*)(?:Exp(?:lanation)?|Sol(?:ution)?|व्याख्या|हल)\s*[:\-=।]\s*([\s\S]+)$/i);
 
-            var ansMatch = chunk.match(/(?:Ans(?:wer)?|Correct|उत्तर)\s*[:\-=]\s*\(?([A-Da-d1-4])\)?/i);
-            var expMatch = chunk.match(/(?:\|\s*)?(?:Exp(?:lanation)?|Sol(?:ution)?|व्याख्या)\s*[:\-=]\s*([\s\S]+)$/i);
+            // Clean body before Answer / Explanation so numbers or letters inside explanation never break options
+            var body = chunk;
+            if (ansMatch && typeof ansMatch.index === 'number') {
+              body = chunk.slice(0, ansMatch.index);
+            } else if (expMatch && typeof expMatch.index === 'number') {
+              body = chunk.slice(0, expMatch.index);
+            }
 
-            var oD = oDRaw
-              .replace(/(?:\n|\s+)(?:Ans(?:wer)?|Correct|उत्तर)\s*[:\-=][\s\S]*$/i, '')
-              .replace(/(?:\|\s*)?(?:Exp(?:lanation)?|Sol(?:ution)?|व्याख्या)\s*[:\-=][\s\S]*$/i, '')
-              .trim();
+            // Match options at start of line OR separated by spaces: (a)/(b)/(c)/(d), (A)/(B)/(C)/(D), a)/b)/c)/d), A./B./C./D., (क)/(ख)/(ग)/(घ)
+            var optRegex = /(?:^|\n|\s+)(?:\(([A-Da-dक-घअ-द])\)|([A-Da-dक-घअ-द])[.)])\s+/g;
+            var matches = [];
+            var m;
+            while ((m = optRegex.exec(body)) !== null) {
+              var letter = (m[1] || m[2] || '').toUpperCase();
+              var slot = mapAnsIdx(letter);
+              if (slot >= 0) {
+                matches.push({ slot: slot, start: m.index, textStart: optRegex.lastIndex });
+              }
+            }
 
-            var ansIdx = ansMatch ? mapAnsIdx(ansMatch[1]) : -1;
-            var exp = expMatch ? expMatch[1].trim() : 'Verified answer.';
-            var stemLines = stem.split('\n');
-            var en = stemLines[0].trim();
-            var hi = (stemLines[1] || stemLines[0]).trim();
+            // Pick a clean A -> B -> C -> D sequence
+            var picked = [];
+            for (var k = 0; k < matches.length; k++) {
+              if (matches[k].slot === picked.length) {
+                picked.push(matches[k]);
+                if (picked.length === 4) break;
+              }
+            }
 
-            if (en && oA && oB && oC && oD && ansIdx >= 0) {
-              valid.push({ section: 'GS / GK', en: en, hi: hi, options: [oA, oB, oC, oD], correctIndex: ansIdx, exp: exp });
+            if (picked.length >= 2) {
+              var qStem = body.slice(0, picked[0].start).trim();
+              var opts = ['', '', '', ''];
+              for (var p = 0; p < picked.length; p++) {
+                var endPos = (p + 1 < picked.length) ? picked[p + 1].start : body.length;
+                opts[p] = body.slice(picked[p].textStart, endPos).trim();
+              }
+              var ansIdxNum = ansMatch ? mapAnsIdx(ansMatch[1]) : 0;
+              if (ansIdxNum < 0) ansIdxNum = 0;
+              var expStr = expMatch ? expMatch[1].trim() : 'Verified answer.';
+              if (qStem && opts[0] && opts[1]) {
+                valid.push({
+                  section: 'GS / GK',
+                  en: qStem,
+                  hi: qStem,
+                  options: opts,
+                  correctIndex: ansIdxNum,
+                  exp: expStr
+                });
+              } else {
+                errors++;
+              }
             } else {
               errors++;
             }
           });
-          return { valid: valid, errors: errors };
+
+          if (valid.length > 0) {
+            return { valid: valid, errors: errors };
+          }
         }
 
+        // 3. CSV format fallback (supports 12-col Bilingual Question_HI,Question_EN,OptA_HI,OptA_EN... AND 9-col Section,Question_EN,Question_HI...)
         var matrix = parseCsvRows(text);
         if (matrix.length) {
-          var start = matrix[0].join(',').toLowerCase().indexOf('question') !== -1 ? 1 : 0;
-          for (var m = start; m < matrix.length; m++) {
-            var c = matrix[m].map(function (v) { return v.trim(); });
-            if (c.length >= 7) {
+          var firstRowLow = matrix[0].join(',').toLowerCase();
+          var hasHeader = firstRowLow.indexOf('question') !== -1 || firstRowLow.indexOf('opt_a') !== -1 || firstRowLow.indexOf('opta') !== -1;
+          var isHiEnPairs = firstRowLow.indexOf('question_hi') !== -1 && firstRowLow.indexOf('opta_hi') !== -1;
+          var start = hasHeader ? 1 : 0;
+
+          for (var mIdx = start; mIdx < matrix.length; mIdx++) {
+            var c = matrix[mIdx].map(function (v) { return v.trim(); });
+            // Format A: 11 or 12 columns -> Question_HI, Question_EN, OptA_HI, OptA_EN, OptB_HI, OptB_EN, OptC_HI, OptC_EN, OptD_HI, OptD_EN, Answer, [Explanation]
+            if (isHiEnPairs || c.length >= 11) {
+              var qHi = c[0] || '';
+              var qEn = c[1] || qHi;
+              var combineOpt = function (h, e) {
+                if (h && e && h !== e) return h + ' / ' + e;
+                return h || e || '';
+              };
+              var oA = combineOpt(c[2], c[3]);
+              var oB = combineOpt(c[4], c[5]);
+              var oC = combineOpt(c[6], c[7]);
+              var oD = combineOpt(c[8], c[9]);
+              var aIdx12 = mapAnsIdx(c[10]);
+              var exp12 = c[11] || 'Verified answer.';
+              if ((qHi || qEn) && oA && oB && aIdx12 >= 0) {
+                valid.push({
+                  section: 'GS / GK',
+                  en: qEn || qHi,
+                  hi: qHi || qEn,
+                  options: [oA, oB, oC, oD],
+                  correctIndex: aIdx12,
+                  exp: exp12
+                });
+              } else {
+                errors++;
+              }
+            } else if (c.length >= 7) {
+              // Format B: 7-9 columns -> Section, Question_EN, [Question_HI], OptA, OptB, OptC, OptD, Answer, [Explanation]
               var biling = c.length >= 9;
               var sec2 = c[0] || 'GS / GK';
               var en2 = c[1] || '';
@@ -2494,8 +2568,8 @@
               var opts2 = [c[idxOff] || '', c[idxOff + 1] || '', c[idxOff + 2] || '', c[idxOff + 3] || ''];
               var aIdx2 = mapAnsIdx(c[idxOff + 4]);
               var exp2 = c[idxOff + 5] || 'Verified answer.';
-              if (en2 && opts2[0] && opts2[1] && aIdx2 >= 0) {
-                valid.push({ section: sec2, en: en2, hi: hi2, options: opts2, correctIndex: aIdx2, exp: exp2 });
+              if ((en2 || hi2) && opts2[0] && opts2[1] && aIdx2 >= 0) {
+                valid.push({ section: sec2, en: en2 || hi2, hi: hi2 || en2, options: opts2, correctIndex: aIdx2, exp: exp2 });
               } else {
                 errors++;
               }
@@ -2511,16 +2585,16 @@
         var lbl = document.getElementById('publish-ready-label');
         var badge = document.getElementById('staged-count-badges');
         var listEl = document.getElementById('staged-questions-list');
-        if (lbl) lbl.textContent = state.stagedQuestions.length + ' question(s) ready to publish';
-        if (badge) badge.textContent = state.stagedQuestions.length + ' Questions';
+        if (lbl) lbl.textContent = state.stagedQuestions.length + ' question(s) ready';
+        if (badge) badge.textContent = state.stagedQuestions.length + ' Qs';
         if (!listEl) return;
 
         if (!state.stagedQuestions.length) {
           listEl.innerHTML =
             '<div class="h-full flex flex-col items-center justify-center text-center p-6">' +
-              '<div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-brand-500 to-indigo-600 text-white flex items-center justify-center text-2xl shadow-md mb-3">👀</div>' +
-              '<p class="text-sm font-extrabold text-slate-800">Right Side Live Preview Ready Hai!</p>' +
-              '<p class="text-xs text-slate-500 mt-1 max-w-xs">Left side me 100+ questions paste karein ya <strong>"Load 100 Unique Qs"</strong> dabayein — saare questions colorful cards me turant yahan dikhenge.</p>' +
+              '<div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-brand-500 to-indigo-600 text-white flex items-center justify-center text-xl shadow-md mb-2.5">👀</div>' +
+              '<p class="text-sm font-extrabold text-slate-800">Hindi + English Live Preview Ready!</p>' +
+              '<p class="text-xs text-slate-500 mt-1 max-w-xs">Left box me Hindi + English questions paste karein — dono bhashayein ek saath colorful cards me yahan dikhengi.</p>' +
             '</div>';
           return;
         }
@@ -2540,35 +2614,39 @@
           if (filterQ && (q.en + ' ' + q.hi + ' ' + q.section + ' ' + (q.options || []).join(' ')).toLowerCase().indexOf(filterQ) === -1) return '';
           var secBadgeCls = secColors[q.section] || 'bg-indigo-100 text-indigo-800 border-indigo-200';
           var leftAccent = accentBorders[i % accentBorders.length];
+          var hasBothLangs = q.hi && q.en && q.hi.trim() !== q.en.trim();
 
           var optsPreview = (q.options || []).map(function (opt, oi) {
             var isRight = oi === q.correctIndex;
             return (
-              '<div class="px-2.5 py-1.5 rounded-xl text-[11px] flex items-center gap-1.5 border ' +
+              '<div class="px-2.5 py-1.5 rounded-xl text-[11px] flex items-center gap-1.5 border font-hindi ' +
                 (isRight
                   ? 'bg-gradient-to-r from-emerald-50 to-teal-50 border-emerald-400 text-emerald-950 font-extrabold shadow-2xs'
                   : 'bg-slate-50/80 border-slate-200 text-slate-700') + '">' +
                 '<span class="w-4 h-4 rounded-full text-[10px] font-extrabold flex items-center justify-center shrink-0 ' +
                   (isRight ? 'bg-emerald-600 text-white' : 'bg-slate-200 text-slate-700') + '">' + letters[oi] + '</span>' +
-                '<span class="truncate">' + esc(opt) + '</span>' +
-                (isRight ? '<span class="ml-auto text-[10px] text-emerald-700 font-extrabold">✓</span>' : '') +
+                '<span class="break-words leading-tight">' + esc(opt) + '</span>' +
+                (isRight ? '<span class="ml-auto text-[10px] text-emerald-700 font-extrabold shrink-0">✓</span>' : '') +
               '</div>'
             );
           }).join('');
 
           return (
-            '<div class="rounded-2xl bg-white border border-slate-200 border-l-4 ' + leftAccent + ' p-3.5 shadow-2xs hover:shadow-md transition space-y-2.5">' +
+            '<div class="rounded-2xl bg-white border border-slate-200 border-l-4 ' + leftAccent + ' p-3 shadow-2xs hover:shadow-md transition space-y-2">' +
               '<div class="flex items-start justify-between gap-2">' +
                 '<div class="flex items-center flex-wrap gap-1.5">' +
                   '<span class="px-2 py-0.5 rounded-lg bg-gradient-to-r from-brand-600 to-indigo-600 text-white font-extrabold text-[11px]">Q' + (i + 1) + '</span>' +
                   '<span class="px-2 py-0.5 rounded-lg border text-[10px] font-extrabold ' + secBadgeCls + '">' + esc(q.section || 'GS / GK') + '</span>' +
+                  (hasBothLangs ? '<span class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-900 font-extrabold text-[9px]">HI + EN</span>' : '') +
                 '</div>' +
                 '<div class="flex items-center gap-1 shrink-0">' +
-                  '<button type="button" data-action="edit-staged-q" data-id="' + i + '" class="px-2 py-1 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-extrabold text-[11px]" title="Edit Question">✏️ Edit</button>' +
-                  '<button type="button" data-action="del-staged-q" data-id="' + i + '" class="px-2 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 font-extrabold text-[11px]" title="Delete">🗑️</button>' +
+                  '<button type="button" data-action="edit-staged-q" data-id="' + i + '" class="px-2 py-0.5 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-extrabold text-[11px]" title="Edit Question">✏️ Edit</button>' +
+                  '<button type="button" data-action="del-staged-q" data-id="' + i + '" class="px-2 py-0.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 font-extrabold text-[11px]" title="Delete">🗑️</button>' +
                 '</div>' +
               '</div>' +
-              '<p class="text-xs sm:text-sm font-bold text-slate-900 leading-snug">' + esc(q.en) + '</p>' +
+              (hasBothLangs
+                ? '<div class="space-y-1"><p class="text-xs sm:text-sm font-bold text-slate-900 leading-snug font-hindi">' + esc(q.hi) + '</p><p class="text-xs font-semibold text-indigo-900/80 leading-snug">' + esc(q.en) + '</p></div>'
+                : '<p class="text-xs sm:text-sm font-bold text-slate-900 leading-snug font-hindi">' + esc(q.hi || q.en) + '</p>') +
               '<div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">' + optsPreview + '</div>' +
             '</div>'
           );
@@ -2688,8 +2766,8 @@
             '<div class="py-3 flex items-center justify-between gap-2 text-xs">' +
               '<div class="min-w-0 flex-1">' +
                 '<span class="font-extrabold text-brand-700">Q' + (idx + 1) + '.</span> ' +
-                '<span class="font-semibold text-slate-800">' + esc(q.en) + '</span>' +
-                '<div class="text-[11px] text-emerald-700 font-bold mt-0.5">Ans: ' + letters[q.correctIndex] + ' — ' + esc((q.options && q.options[q.correctIndex]) || '') + '</div>' +
+                '<span class="font-semibold text-slate-800 font-hindi">' + esc(q.en) + '</span>' +
+                '<div class="text-[11px] text-emerald-700 font-bold mt-0.5 font-hindi">Ans: ' + letters[q.correctIndex] + ' — ' + esc((q.options && q.options[q.correctIndex]) || '') + '</div>' +
               '</div>' +
               '<div class="flex gap-1 shrink-0">' +
                 '<button type="button" data-action="edit-pub-q" data-id="' + idx + '" class="px-2.5 py-1 rounded-lg bg-brand-50 hover:bg-brand-100 text-brand-700 font-extrabold">✏️ Edit</button>' +
@@ -2891,6 +2969,49 @@
               : 'px-2.5 py-1 rounded-lg text-[11px] font-bold text-slate-700 hover:bg-slate-100';
             document.getElementById('input-box-' + m).classList.toggle('hidden', m !== state.inputMode);
           });
+        } else if (act === 'load-100-hindi-demo') {
+          var hindiBank = [
+            ['निम्नलिखित में से कौन-सा देश यूरोपीय संघ का हिस्सा नहीं है?', 'ग्रीस', 'जर्मनी', 'हंगरी', 'अर्जेंटीना', 'd', 'अर्जेंटीना दक्षिण अमेरिका महाद्वीप में स्थित एक राष्ट्र है।'],
+            ['निम्नलिखित में से कौन-सा दुनिया का सबसे बड़ा ग्लेशियर है?', 'सियाचिन ग्लेशियर', 'लैम्बर्ट-फिशर ग्लेशियर', 'ग्रीनलैंड की बर्फ की चादर', 'पेरिटो मोरेनो ग्लेशियर', 'b', 'लैम्बर्ट-फिशर ग्लेशियर अंटार्कटिका में स्थित दुनिया का सबसे बड़ा ग्लेशियर है।'],
+            ['इनमें से कौन-सा एंड्रॉइड मोबाइल ऑपरेटिंग सिस्टम का संस्करण (version) नहीं है?', 'पाई', 'लॉलीपॉप', 'कैंडी बीन', 'मार्शमैलो', 'c', 'कैंडी बीन (Candy Bean) एंड्रॉइड का संस्करण नहीं है।'],
+            ['भारतीय रेलवे का मुख्यालय कहाँ स्थित है?', 'मुंबई', 'नई दिल्ली', 'कोलकाता', 'चेन्नई', 'b', 'भारतीय रेलवे का मुख्यालय नई दिल्ली में स्थित है।'],
+            ['स्वतंत्र भारत के प्रथम राष्ट्रपति कौन थे?', 'डॉ. भीमराव अंबेडकर', 'डॉ. राजेंद्र प्रसाद', 'पंडित जवाहरलाल नेहरू', 'सरदार वल्लभभाई पटेल', 'b', 'डॉ. राजेंद्र प्रसाद भारत के प्रथम राष्ट्रपति थे।'],
+            ['सूर्य के सबसे निकट कौन-सा ग्रह है?', 'शुक्र', 'पृथ्वी', 'बुध', 'मंगल', 'c', 'बुध (Mercury) सूर्य के सबसे निकट का ग्रह है।'],
+            ['साधारण नमक का रासायनिक सूत्र क्या है?', 'KCl', 'NaCl', 'CaCO3', 'Na2CO3', 'b', 'सोडियम क्लोराइड (NaCl) साधारण नमक है।'],
+            ['भारत की सबसे लंबी नदी कौन-सी है?', 'यमुना', 'ब्रह्मपुत्र', 'गंगा', 'गोदावरी', 'c', 'गंगा भारत में बहने वाली सबसे लंबी नदी (2525 किमी) है।'],
+            ['राष्ट्रगान "जन गण मन" की रचना किसने की थी?', 'बंकिमचंद्र चटर्जी', 'रवींद्रनाथ टैगोर', 'सरोजिनी नायडू', 'सुभाष चंद्र बोस', 'b', 'रवींद्रनाथ टैगोर ने राष्ट्रगान की रचना की।'],
+            ['भारत छोड़ो आंदोलन किस वर्ष शुरू हुआ था?', '1930', '1940', '1942', '1945', 'c', 'महात्मा गांधी ने 8 अगस्त 1942 को भारत छोड़ो आंदोलन शुरू किया।'],
+            ['बल (Force) का SI मात्रक क्या है?', 'जूल', 'पास्कल', 'न्यूटन', 'वाट', 'c', 'न्यूटन बल का SI मात्रक है।'],
+            ['मानव शरीर में रक्त को शुद्ध करने वाला अंग कौन-सा है?', 'हृदय', 'वृक्क (किडनी)', 'यकृत', 'अग्न्याशय', 'b', 'किडनी रक्त से अपशिष्ट पदार्थों को छानती है।'],
+            ['काजीरंगा राष्ट्रीय उद्यान किस राज्य में स्थित है?', 'पश्चिम बंगाल', 'असम', 'ओडिशा', 'मध्य प्रदेश', 'b', 'काजीरंगा राष्ट्रीय उद्यान असम में एक सींग वाले गैंडे के लिए प्रसिद्ध है।'],
+            ['भारतीय संविधान का कौन-सा अनुच्छेद अस्पृश्यता का उन्मूलन करता है?', 'अनुच्छेद 15', 'अनुच्छेद 17', 'अनुच्छेद 19', 'अनुच्छेद 21', 'b', 'अनुच्छेद 17 अस्पृश्यता का अंत करता है।'],
+            ['पेनिसिलिन की खोज किसने की थी?', 'लुई पाश्चर', 'अलेक्जेंडर फ्लेमिंग', 'रॉबर्ट कोच', 'एडवर्ड जेनर', 'b', 'अलेक्जेंडर फ्लेमिंग ने 1928 में पेनिसिलिन की खोज की।'],
+            ['विटामिन C की कमी से कौन-सा रोग होता है?', 'रतौंधी', 'बेरी-बेरी', 'स्कर्वी', 'रिकेट्स', 'c', 'विटामिन C की कमी से स्कर्वी रोग होता है।'],
+            ['भारतीय रिज़र्व बैंक (RBI) का मुख्यालय कहाँ है?', 'नई दिल्ली', 'मुंबई', 'कोलकाता', 'चेन्नई', 'b', 'RBI का मुख्यालय मुंबई में स्थित है।'],
+            ['किस नदी को "बिहार का शोक" कहा जाता है?', 'गंगा', 'कोसी', 'सोन', 'गंडक', 'b', 'कोसी नदी को बिहार का शोक कहा जाता है।'],
+            ['G20 शिखर सम्मेलन 2024 किस देश में आयोजित किया गया था?', 'भारत', 'ब्राज़ील', 'दक्षिण अफ्रीका', 'जापान', 'b', '2024 में ब्राज़ील के रियो डी जेनेरियो में G20 शिखर सम्मेलन आयोजित हुआ।'],
+            ['भारत के "मिसाइल मैन" के रूप में किसे जाना जाता है?', 'विक्रम साराभाई', 'होमी जहांगीर भाभा', 'डॉ. ए.पी.जे. अब्दुल कलाम', 'सतीश धवन', 'c', 'डॉ. ए.पी.जे. अब्दुल कलाम को भारत का मिसाइल मैन कहा जाता है।']
+          ];
+          var hiLines = [];
+          for (var hIdx = 0; hIdx < 100; hIdx++) {
+            var item = hindiBank[hIdx % hindiBank.length];
+            hiLines.push(
+              'Q' + (hIdx + 1) + '. ' + item[0] + '\n' +
+              '(a) ' + item[1] + '\n' +
+              '(b) ' + item[2] + '\n' +
+              '(c) ' + item[3] + '\n' +
+              '(d) ' + item[4] + '\n' +
+              'उत्तर: (' + item[5] + ')\n' +
+              'व्याख्या: ' + item[6]
+            );
+          }
+          var boxHi = document.getElementById('adm-paste-box');
+          boxHi.value = hiLines.join('\n\n');
+          var parsedHi = parseBulkQuestionsText(boxHi.value);
+          state.stagedQuestions = parsedHi.valid;
+          document.getElementById('paste-feedback-text').textContent = '✓ ' + parsedHi.valid.length + ' Hindi questions ek saath load ho gaye!';
+          renderStagedQuestions();
+          toast('🇮🇳 ' + parsedHi.valid.length + ' Hindi Questions ek saath load ho gaye!', 'success');
         } else if (act === 'load-100-paste-demo') {
           var uniqueBank = [
             ['GS / GK', 'Where is the headquarters of Indian Railways?', 'New Delhi', 'Mumbai', 'Kolkata', 'Chennai', 'B', 'Ministry of Railways is in New Delhi.'],
@@ -3291,7 +3412,7 @@
           var liveSyncPaste = function () {
             var txt = pasteBox.value.trim();
             if (!txt) {
-              document.getElementById('paste-feedback-text').textContent = 'Paste text to preview instantly on right.';
+              document.getElementById('paste-feedback-text').textContent = 'Paste karte hi right side me saare questions load honge.';
               return;
             }
             var res = parseBulkQuestionsText(txt);
@@ -3300,7 +3421,7 @@
               document.getElementById('paste-feedback-text').textContent = '✓ Live Preview updated: ' + res.valid.length + ' question(s)' + (res.errors ? ' (' + res.errors + ' skipped)' : '');
               renderStagedQuestions();
             } else {
-              document.getElementById('paste-feedback-text').textContent = 'Format check: Include Q1, Options A-D & Ans: B';
+              document.getElementById('paste-feedback-text').textContent = 'Format check: Q1, (a)-(d) options aur उत्तर: (d) dalein';
             }
           };
           pasteBox.addEventListener('paste', function () { setTimeout(liveSyncPaste, 30); });
