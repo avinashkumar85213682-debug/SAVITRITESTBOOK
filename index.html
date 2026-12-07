@@ -7,10 +7,7 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap"
-    rel="stylesheet"
-  />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script>
     tailwind.config = {
       theme: {
@@ -21,113 +18,80 @@
           },
           colors: {
             brand: {
-              50: '#f0fdfa',
-              100: '#ccfbf1',
-              500: '#00B5AD',
-              600: '#00968f',
-              700: '#0f766e',
-              900: '#0F172A',
-            },
-          },
-        },
-      },
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              500: '#4f46e5',
+              600: '#4338ca',
+              700: '#3730a3',
+              900: '#1e1b4b',
+            }
+          }
+        }
+      }
     };
   </script>
   <style>
-    body {
-      font-family: 'Inter', 'Noto Sans Devanagari', sans-serif;
-      background-color: #f8fafc;
-      color: #0f172a;
-      overflow-x: hidden;
-    }
+    /* Authentic TCS iON CBT Question Palette Shapes */
     .palette-btn {
       width: 38px;
-      height: 38px;
-      font-size: 0.82rem;
+      height: 36px;
+      font-size: 0.78rem;
       font-weight: 700;
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      transition: transform 0.12s ease;
       cursor: pointer;
-      transition: transform 0.1s ease;
+      user-select: none;
     }
-    .palette-btn:active {
-      transform: scale(0.93);
-    }
-    .state-not-visited {
-      background-color: #f1f5f9;
-      color: #334155;
-      border: 1px solid #cbd5e1;
-      border-radius: 8px;
-    }
-    .state-not-answered {
-      background-color: #ef4444;
-      color: #ffffff;
-      border: 1px solid #dc2626;
-      border-radius: 14px 14px 4px 4px;
-    }
-    .state-answered {
-      background-color: #16a34a;
-      color: #ffffff;
-      border: 1px solid #15803d;
-      border-radius: 4px 4px 14px 14px;
-    }
-    .state-review {
-      background-color: #7c3aed;
-      color: #ffffff;
-      border: 1px solid #6d28d9;
-      border-radius: 9999px;
-    }
-    .state-answered-review {
-      background-color: #7c3aed;
-      color: #ffffff;
-      border: 2px solid #16a34a;
-      border-radius: 9999px;
-      position: relative;
-    }
+    .palette-btn:hover { transform: scale(1.06); }
+    .state-not-visited { background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1; border-radius: 6px; }
+    .state-not-answered { background: #ef4444; color: #ffffff; border-radius: 6px 6px 16px 16px; }
+    .state-answered { background: #16a34a; color: #ffffff; border-radius: 16px 16px 6px 6px; }
+    .state-review { background: #7c3aed; color: #ffffff; border-radius: 9999px; }
+    .state-answered-review { background: #7c3aed; color: #ffffff; border-radius: 9999px; position: relative; }
     .state-answered-review::after {
       content: '✓';
       position: absolute;
-      bottom: -3px;
-      right: -3px;
-      width: 15px;
-      height: 15px;
-      background-color: #16a34a;
-      color: #ffffff;
+      bottom: -2px;
+      right: -2px;
+      width: 14px;
+      height: 14px;
       font-size: 9px;
+      background: #22c55e;
+      color: #fff;
       border-radius: 9999px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-weight: 800;
+      border: 1.5px solid #fff;
     }
-    .state-current {
-      box-shadow: 0 0 0 2.5px #0284c7;
-    }
+    .state-current { outline: 2.5px solid #2563eb; outline-offset: 2px; }
   </style>
 </head>
-<body class="min-h-screen flex flex-col pb-16 lg:pb-0">
+<body class="bg-slate-50 text-slate-900 font-sans antialiased min-h-screen flex flex-col selection:bg-brand-600 selection:text-white">
 
-  <!-- Toast Notification Stack -->
-  <div id="toast-container" class="fixed top-20 right-4 z-50 flex flex-col gap-2 max-w-sm w-full px-3 sm:px-0 pointer-events-none"></div>
+  <!-- Toast Container -->
+  <div id="toast-container" class="fixed top-4 right-4 z-50 flex flex-col gap-2 max-w-xs sm:max-w-sm pointer-events-none"></div>
 
-  <!-- Main Header Navbar (Hidden during Live CBT Exam) -->
-  <header id="main-header" class="sticky top-0 z-30 bg-white border-b border-slate-200 shadow-xs">
+  <!-- Top Navigation Bar -->
+  <header id="main-header" class="sticky top-0 z-30 bg-white border-b border-slate-200 shadow-2xs">
     <div class="max-w-7xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2">
+      <!-- Brand -->
       <button type="button" data-action="nav" data-target="home" class="flex items-center gap-2.5 text-left focus:outline-none">
-        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-brand-600 to-sky-500 flex items-center justify-center text-white font-extrabold text-lg shadow-xs">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-brand-600 to-indigo-800 text-white font-extrabold flex items-center justify-center shadow-xs text-lg">
           P
         </div>
         <div>
           <div class="flex items-center gap-1.5">
-            <span class="font-extrabold text-lg tracking-tight text-slate-900">Pariksha<span class="text-brand-600">Book</span></span>
-            <span class="hidden sm:inline-block text-[10px] font-extrabold uppercase tracking-wider bg-amber-100 text-amber-800 px-2 py-0.5 rounded-full">CBT Live</span>
+            <span class="font-extrabold text-base sm:text-lg tracking-tight text-slate-900">Pariksha<span class="text-brand-600">Book</span></span>
+            <span class="text-[10px] font-extrabold uppercase px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 border border-amber-300">CBT LIVE</span>
           </div>
-          <p class="text-[11px] text-slate-500 hidden sm:block leading-none mt-0.5">Sarkari Naukri Online CBT Platform</p>
+          <p class="text-[11px] text-slate-500 hidden sm:block">Sarkari Naukri Online CBT Platform</p>
         </div>
       </button>
 
-      <!-- Desktop Navigation -->
+      <!-- Desktop Nav -->
       <nav class="hidden lg:flex items-center gap-1 bg-slate-100 p-1 rounded-xl">
         <button type="button" data-action="nav" data-target="home" id="top-nav-home" class="px-4 py-1.5 rounded-lg text-sm font-bold bg-white text-brand-700 shadow-xs transition">
           🏠 Home &amp; Exams
@@ -143,75 +107,71 @@
         </button>
       </nav>
 
-      <!-- Right Actions -->
+      <!-- Right Actions: Sync Status, Language Toggle & Pass Status -->
       <div class="flex items-center gap-2">
-        <button type="button" data-action="manual-cloud-sync" id="sync-status-pill" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-[11px] font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 transition" title="Sync latest tests from cloud">
+        <button type="button" data-action="manual-cloud-sync" id="sync-status-pill" title="Cloud Sync Status" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-[11px] font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 transition">
           <span id="sync-status-dot" class="w-2 h-2 rounded-full bg-amber-500"></span>
-          <span id="sync-status-text">Local Mode</span>
-          <span class="text-[10px]">🔄</span>
+          <span id="sync-status-text" class="hidden sm:inline">Local Mode</span>
+          <span>🔄</span>
         </button>
-        <button type="button" data-action="toggle-lang" class="px-2.5 py-1.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-extrabold text-slate-700 transition">
+        <button type="button" data-action="toggle-lang" class="px-2.5 py-1.5 rounded-full text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 transition">
           🌐 <span id="global-lang-label">EN + HI</span>
         </button>
-        <button type="button" data-action="nav" data-target="pass" class="px-3 py-1.5 rounded-xl text-xs font-extrabold bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white shadow-xs transition flex items-center gap-1">
-          <span>🎟️</span>
-          <span id="header-pass-text">Pass</span>
+        <button type="button" data-action="nav" data-target="pass" id="header-pass-pill" class="px-3 py-1.5 rounded-full text-xs font-extrabold bg-gradient-to-r from-amber-500 to-orange-500 text-white shadow-2xs hover:opacity-95 transition">
+          🎟️ <span id="header-pass-text">Pass</span>
         </button>
       </div>
     </div>
   </header>
 
   <!-- Main Workspace -->
-  <main id="main-container" class="flex-1 w-full max-w-7xl mx-auto px-3 sm:px-6 py-5 sm:py-7">
+  <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-5 pb-24 lg:pb-10">
 
-    <!-- ==================== VIEW 1: HOME (4-LEVEL DRILL-DOWN) ==================== -->
+    <!-- ==================== VIEW 1: STUDENT 4-LEVEL EXAM HUB ==================== -->
     <section id="view-home" class="space-y-6">
-      <!-- Hero + Pass Banner -->
-      <div class="rounded-2xl bg-gradient-to-r from-brand-900 via-brand-700 to-sky-600 text-white p-5 sm:p-7 shadow-md">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
-          <div class="lg:col-span-8 space-y-2.5">
-            <div class="inline-flex items-center gap-2 bg-white/15 px-3 py-1 rounded-full text-xs font-bold">
-              <span>🇮🇳</span>
-              <span>Real TCS iON CBT Exam Interface • English &amp; हिन्दी</span>
-            </div>
-            <h1 class="text-2xl sm:text-3xl font-extrabold leading-tight">
-              Ghar Baithe Apne Phone Par Sarkari Naukri CBT Mock Test Dein
-            </h1>
-            <p class="text-xs sm:text-sm text-indigo-100 max-w-2xl">
-              Board chunein (Railway, SSC, Banking, State Exam, Defence, UPSC) → Sub-Exam → Full Set (Previous Year / Mock Test), Half Set, Math, Reasoning, GS ya Current Affairs test dein.
-            </p>
-            <div class="pt-1 flex flex-wrap items-center gap-2.5">
-              <button type="button" data-action="quick-demo-test" class="px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs sm:text-sm shadow transition">
-                ▶ Start Free CBT Demo Test
-              </button>
-              <button type="button" data-action="nav" data-target="pass" class="px-4 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 text-white font-bold text-xs sm:text-sm transition">
-                🎟️ View 1M / 3M / 6M / 1Y Pass
-              </button>
-            </div>
+      <!-- Hero & Pass Banner -->
+      <div class="rounded-2xl bg-gradient-to-r from-brand-900 via-brand-700 to-indigo-600 text-white p-5 sm:p-7 shadow-md flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+        <div class="space-y-2 max-w-2xl">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 text-xs font-bold">
+            <span>🇮🇳 All-India Sarkari Naukri CBT Portal</span>
+            <span>•</span>
+            <span class="font-hindi">घर बैठे मोबाइल से ऑनलाइन परीक्षा दें</span>
           </div>
+          <h1 class="text-2xl sm:text-3xl font-extrabold leading-tight">
+            Railway, SSC, Banking, State Exam, Defence &amp; UPSC Mock Tests
+          </h1>
+          <p class="text-xs sm:text-sm text-indigo-100">
+            Apna Exam Board chunein → Sub-Exam select karein → Full Set, Half Set, Math, Reasoning, Current Affairs ya GS test dein!
+          </p>
+          <div class="pt-2 flex flex-wrap items-center gap-2.5">
+            <button type="button" data-action="quick-demo-test" class="px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs sm:text-sm shadow transition">
+              ▶ Free Live CBT Demo
+            </button>
+            <button type="button" data-action="nav" data-target="pass" class="px-4 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-white font-bold text-xs sm:text-sm border border-white/25 transition">
+              🎟️ View Pass Plans (₹99 se shuru)
+            </button>
+          </div>
+        </div>
 
-          <!-- Student Status Card -->
-          <div class="lg:col-span-4 bg-white/10 backdrop-blur-xs border border-white/20 rounded-2xl p-4 space-y-3">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-bold uppercase tracking-wider text-indigo-200">Student Pass</span>
-              <span id="home-pass-badge" class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-rose-500 text-white">Free Tier</span>
+        <!-- Student Pass & Performance Summary Card -->
+        <div class="bg-white/10 backdrop-blur-xs border border-white/20 rounded-2xl p-4 sm:p-5 lg:w-80 shrink-0 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold uppercase tracking-wider text-indigo-200">Pass Status</span>
+            <span id="home-pass-badge" class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-rose-500 text-white">Free Tier</span>
+          </div>
+          <p id="home-pass-desc" class="text-xs text-indigo-100">Pass activate karke sabhi Pro Mock Tests &amp; Previous Year Papers unlock karein.</p>
+          <div class="grid grid-cols-3 gap-2 pt-2 border-t border-white/15 text-center">
+            <div>
+              <div id="stat-given-count" class="text-lg font-extrabold">0</div>
+              <div class="text-[10px] text-indigo-200">Tests Given</div>
             </div>
-            <p id="home-pass-desc" class="text-xs text-indigo-100">
-              Pass activate karke sabhi Pro Mock Tests &amp; Previous Year Papers unlock karein.
-            </p>
-            <div class="grid grid-cols-3 gap-2 pt-2 border-t border-white/15 text-center">
-              <div class="bg-black/15 rounded-xl p-2">
-                <div id="stat-given-count" class="text-base sm:text-lg font-extrabold">0</div>
-                <div class="text-[11px] text-indigo-100">Attempted</div>
-              </div>
-              <div class="bg-black/15 rounded-xl p-2">
-                <div id="stat-avg-acc" class="text-base sm:text-lg font-extrabold">0%</div>
-                <div class="text-[11px] text-indigo-100">Accuracy</div>
-              </div>
-              <div class="bg-black/15 rounded-xl p-2">
-                <div id="stat-total-tests" class="text-base sm:text-lg font-extrabold">0</div>
-                <div class="text-[11px] text-indigo-100">Total Sets</div>
-              </div>
+            <div>
+              <div id="stat-avg-acc" class="text-lg font-extrabold">0%</div>
+              <div class="text-[10px] text-indigo-200">Accuracy</div>
+            </div>
+            <div>
+              <div id="stat-total-tests" class="text-lg font-extrabold">0</div>
+              <div class="text-[10px] text-indigo-200">Live Sets</div>
             </div>
           </div>
         </div>
@@ -328,8 +288,9 @@
 
         <!-- 5 Admin Tabs -->
         <div class="flex items-center gap-1.5 overflow-x-auto pb-1 border-t border-slate-100 pt-3" id="admin-tabs-bar">
-          <button type="button" data-action="admin-tab" data-tab="create" id="admin-tab-btn-create" class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-brand-600 text-white whitespace-nowrap transition">
-            1. Create &amp; Bulk Upload Test
+          <button type="button" data-action="admin-tab" data-tab="create" id="admin-tab-btn-create" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-extrabold bg-brand-600 text-white whitespace-nowrap transition">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>
+            <span>1. Create &amp; Bulk Upload Test</span>
           </button>
           <button type="button" data-action="admin-tab" data-tab="manage" id="admin-tab-btn-manage" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 whitespace-nowrap transition">
             2. Manage &amp; Edit Published Tests
@@ -346,191 +307,223 @@
         </div>
       </div>
 
-      <!-- TAB 1: CREATE & BULK UPLOAD TEST -->
-      <div id="admin-panel-create" class="bg-white rounded-2xl border border-slate-200 shadow-xs p-5 sm:p-6 space-y-6">
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          <div class="sm:col-span-2">
-            <label class="block text-xs font-bold text-slate-700 mb-1">Test Title *</label>
-            <input id="adm-title" type="text" placeholder="e.g. RRB NTPC CBT-1 Full Mock Test #05" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-brand-500 focus:outline-none" />
-          </div>
+      <!-- TAB 1: CREATE & BULK UPLOAD TEST (LEFT = DETAILS + PASTE, RIGHT = COLORFUL LIVE PREVIEW) -->
+      <div id="admin-panel-create" class="bg-white rounded-2xl border border-slate-200 shadow-xs p-4 sm:p-6">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-stretch">
 
-          <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">Board *</label>
-            <div class="flex gap-1.5">
-              <select id="adm-board" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white"></select>
-              <button type="button" data-action="quick-new-board" class="px-2.5 py-2 rounded-xl bg-brand-50 hover:bg-brand-100 text-brand-700 border border-brand-200 font-extrabold text-xs shrink-0">+ Board</button>
+          <!-- LEFT COLUMN (6 COLS): ALL TEST DETAILS + COPY-PASTE / CSV / SINGLE INPUT -->
+          <div class="md:col-span-6 space-y-4 flex flex-col">
+            <!-- Test Metadata Card -->
+            <div class="bg-gradient-to-br from-slate-50 to-indigo-50/40 rounded-2xl border border-slate-200 p-4 space-y-3">
+              <div class="flex items-center gap-2 pb-1 border-b border-slate-200/80">
+                <span class="w-6 h-6 rounded-lg bg-brand-600 text-white text-xs font-extrabold flex items-center justify-center">1</span>
+                <h3 class="text-xs sm:text-sm font-extrabold text-slate-900 uppercase tracking-wide">Exam &amp; Set Details</h3>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Test Title *</label>
+                <input id="adm-title" type="text" placeholder="e.g. RRB NTPC CBT-1 Full Mock Test #05" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm focus:ring-2 focus:ring-brand-500 focus:outline-none" />
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">Board *</label>
+                  <div class="flex gap-1">
+                    <select id="adm-board" class="w-full px-2.5 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm bg-white"></select>
+                    <button type="button" data-action="quick-new-board" class="px-2 py-2 rounded-xl bg-brand-50 hover:bg-brand-100 text-brand-700 border border-brand-200 font-extrabold text-[11px] shrink-0">+Board</button>
+                  </div>
+                </div>
+
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">Sub-Exam *</label>
+                  <div class="flex gap-1">
+                    <select id="adm-subexam" class="w-full px-2.5 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm bg-white"></select>
+                    <button type="button" data-action="quick-new-subexam" class="px-2 py-2 rounded-xl bg-brand-50 hover:bg-brand-100 text-brand-700 border border-brand-200 font-extrabold text-[11px] shrink-0">+Sub</button>
+                  </div>
+                </div>
+
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">Category *</label>
+                  <select id="adm-category" class="w-full px-2.5 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm bg-white">
+                    <option value="Full Set">Full Set</option>
+                    <option value="Half Set">Half Set</option>
+                    <option value="Math">Math</option>
+                    <option value="Reasoning">Reasoning</option>
+                    <option value="GS / GK">GS / GK</option>
+                    <option value="Current Affairs">Current Affairs</option>
+                    <option value="English">English</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">Set Type (PYQ / Mock) *</label>
+                  <select id="adm-settype" class="w-full px-2.5 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm bg-white">
+                    <option value="Mock Test">Mock Test</option>
+                    <option value="Previous Year">Previous Year</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">Access *</label>
+                  <select id="adm-access" class="w-full px-2.5 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm bg-white">
+                    <option value="free">Free</option>
+                    <option value="pass">Pass Only (Pro)</option>
+                  </select>
+                </div>
+
+                <div class="grid grid-cols-3 gap-1.5">
+                  <div>
+                    <label class="block text-[11px] font-bold text-slate-700 mb-1">Mins</label>
+                    <input id="adm-mins" type="number" min="1" max="240" value="30" class="w-full px-2 py-2 rounded-xl border border-slate-300 bg-white text-xs" />
+                  </div>
+                  <div>
+                    <label class="block text-[11px] font-bold text-slate-700 mb-1">+Marks</label>
+                    <input id="adm-pos" type="number" step="0.5" min="0.5" value="1" class="w-full px-2 py-2 rounded-xl border border-slate-300 bg-white text-xs" />
+                  </div>
+                  <div>
+                    <label class="block text-[11px] font-bold text-slate-700 mb-1">-Neg</label>
+                    <input id="adm-neg" type="number" step="0.01" min="0" value="0.33" class="w-full px-2 py-2 rounded-xl border border-slate-300 bg-white text-xs" />
+                  </div>
+                </div>
+              </div>
             </div>
-          </div>
 
-          <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">Sub-Exam *</label>
-            <div class="flex gap-1.5">
-              <select id="adm-subexam" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white"></select>
-              <button type="button" data-action="quick-new-subexam" class="px-2.5 py-2 rounded-xl bg-brand-50 hover:bg-brand-100 text-brand-700 border border-brand-200 font-extrabold text-xs shrink-0">+ Sub</button>
-            </div>
-          </div>
+            <!-- Question Paste / Upload Box (Left Bottom) -->
+            <div class="bg-slate-50 border-2 border-dashed border-brand-300 rounded-2xl p-4 space-y-3 flex-1 flex flex-col">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  <span class="w-6 h-6 rounded-lg bg-brand-600 text-white text-xs font-extrabold flex items-center justify-center">2</span>
+                  <h3 class="text-xs sm:text-sm font-extrabold text-slate-900">Paste / Upload 100+ Questions</h3>
+                </div>
+                <div class="flex flex-wrap gap-1 bg-white p-1 rounded-xl border border-slate-200">
+                  <button type="button" data-action="input-mode" data-mode="paste" id="input-mode-btn-paste" class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-brand-600 text-white">
+                    📋 Copy-Paste
+                  </button>
+                  <button type="button" data-action="input-mode" data-mode="csv" id="input-mode-btn-csv" class="px-2.5 py-1 rounded-lg text-[11px] font-bold text-slate-700 hover:bg-slate-100">
+                    📂 CSV
+                  </button>
+                  <button type="button" data-action="input-mode" data-mode="single" id="input-mode-btn-single" class="px-2.5 py-1 rounded-lg text-[11px] font-bold text-slate-700 hover:bg-slate-100">
+                    ✍️ Single Q
+                  </button>
+                </div>
+              </div>
 
-          <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">Category *</label>
-            <select id="adm-category" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white">
-              <option value="Full Set">Full Set</option>
-              <option value="Half Set">Half Set</option>
-              <option value="Math">Math</option>
-              <option value="Reasoning">Reasoning</option>
-              <option value="GS / GK">GS / GK</option>
-              <option value="Current Affairs">Current Affairs</option>
-              <option value="English">English</option>
-            </select>
-          </div>
+              <!-- Method 1: Copy-Paste Bulk Box -->
+              <div id="input-box-paste" class="space-y-2.5 bg-white p-3.5 rounded-xl border border-slate-200 shadow-2xs flex-1 flex flex-col">
+                <div class="flex flex-wrap items-center justify-between gap-1.5">
+                  <span class="text-[11px] font-bold text-slate-600">Excel, CSV, ya Word/PDF MCQs paste karein:</span>
+                  <div class="flex flex-wrap gap-1.5">
+                    <button type="button" data-action="load-100-paste-demo" class="px-2.5 py-1 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-[11px]">
+                      ⚡ Load 100 Unique Qs
+                    </button>
+                    <button type="button" data-action="clear-paste-area" class="px-2 py-1 rounded-lg border border-slate-200 hover:bg-slate-50 text-slate-600 font-bold text-[11px]">
+                      Clear
+                    </button>
+                  </div>
+                </div>
+                <textarea
+                  id="adm-paste-box"
+                  rows="12"
+                  placeholder="Yahan 100+ questions paste karein (Right side me turant colorful preview aayega)...&#10;&#10;1. Where is the headquarters of Indian Railways?&#10;A) Mumbai&#10;B) New Delhi&#10;C) Kolkata&#10;D) Chennai&#10;Ans: B | Exp: Ministry of Railways is in New Delhi."
+                  class="w-full flex-1 p-3 rounded-xl border border-slate-300 font-mono text-xs focus:ring-2 focus:ring-brand-500 focus:outline-none"
+                ></textarea>
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span id="paste-feedback-text" class="text-[11px] font-semibold text-slate-500">Paste karte hi right side me preview dikhega.</span>
+                  <div class="flex flex-wrap gap-1.5">
+                    <button type="button" data-action="parse-paste" data-op="replace" class="px-3 py-1.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-extrabold text-xs">
+                      ↻ Sync Preview
+                    </button>
+                    <button type="button" data-action="parse-paste" data-op="add" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-900 text-white font-bold text-xs">
+                      ➕ Append
+                    </button>
+                  </div>
+                </div>
+              </div>
 
-          <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">Set Type (PYQ / Mock) *</label>
-            <select id="adm-settype" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white">
-              <option value="Mock Test">Mock Test</option>
-              <option value="Previous Year">Previous Year</option>
-            </select>
-          </div>
+              <!-- Method 2: CSV Upload + Templates -->
+              <div id="input-box-csv" class="hidden space-y-3 bg-white p-4 rounded-xl border border-slate-200 shadow-2xs flex-1">
+                <p class="text-xs font-extrabold text-slate-800">Upload .CSV File</p>
+                <p class="text-xs text-slate-600">Columns: <code>section,question_en,question_hi,opt_a,opt_b,opt_c,opt_d,answer,explanation</code></p>
+                <div class="flex flex-wrap gap-2 pt-1">
+                  <button type="button" data-action="dl-100-csv" class="px-3 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs">
+                    ⬇ 100-Q CSV Sample
+                  </button>
+                  <button type="button" data-action="dl-blank-csv" class="px-3 py-2 rounded-xl border border-slate-300 text-slate-800 font-bold text-xs">
+                    📄 Blank CSV Template
+                  </button>
+                  <label class="px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-xs cursor-pointer">
+                    📂 Select .CSV File
+                    <input id="adm-csv-file" type="file" accept=".csv,text/csv" class="hidden" />
+                  </label>
+                </div>
+              </div>
 
-          <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">Access *</label>
-            <select id="adm-access" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white">
-              <option value="free">Free</option>
-              <option value="pass">Pass Only (Pro)</option>
-            </select>
-          </div>
-
-          <div class="grid grid-cols-3 gap-2">
-            <div>
-              <label class="block text-[11px] font-bold text-slate-700 mb-1">Mins</label>
-              <input id="adm-mins" type="number" min="1" max="240" value="30" class="w-full px-2.5 py-2 rounded-xl border border-slate-300 text-sm" />
-            </div>
-            <div>
-              <label class="block text-[11px] font-bold text-slate-700 mb-1">+Marks</label>
-              <input id="adm-pos" type="number" step="0.5" min="0.5" value="1" class="w-full px-2.5 py-2 rounded-xl border border-slate-300 text-sm" />
-            </div>
-            <div>
-              <label class="block text-[11px] font-bold text-slate-700 mb-1">-Neg</label>
-              <input id="adm-neg" type="number" step="0.01" min="0" value="0.33" class="w-full px-2.5 py-2 rounded-xl border border-slate-300 text-sm" />
-            </div>
-          </div>
-        </div>
-
-        <!-- 3 Ways to Add 100+ Questions -->
-        <div class="bg-slate-50 border-2 border-dashed border-brand-300 rounded-2xl p-4 sm:p-5 space-y-4">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-            <div>
-              <h3 class="text-sm sm:text-base font-extrabold text-slate-900">Add 100+ Questions (Copy-Paste / CSV / Single)</h3>
-              <p class="text-xs text-slate-500">Excel, Google Sheets, CSV, ya Word/PDF numbered MCQs directly paste karein.</p>
-            </div>
-            <div class="flex flex-wrap gap-1.5 bg-white p-1 rounded-xl border border-slate-200">
-              <button type="button" data-action="input-mode" data-mode="paste" id="input-mode-btn-paste" class="px-3 py-1.5 rounded-lg text-xs font-extrabold bg-brand-600 text-white">
-                📋 Copy-Paste Bulk
-              </button>
-              <button type="button" data-action="input-mode" data-mode="csv" id="input-mode-btn-csv" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-700 hover:bg-slate-100">
-                📂 CSV Upload
-              </button>
-              <button type="button" data-action="input-mode" data-mode="single" id="input-mode-btn-single" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-700 hover:bg-slate-100">
-                ✍️ Single Q
-              </button>
-            </div>
-          </div>
-
-          <!-- Method 1: Copy-Paste Bulk Box -->
-          <div id="input-box-paste" class="space-y-3 bg-white p-4 rounded-xl border border-slate-200">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <span class="text-xs font-bold text-slate-700">Supports Excel/Sheets TSV, CSV, &amp; Numbered MCQs (<code>1. Question... A) ... B) ... C) ... D) ... Ans: B | Exp: ...</code>)</span>
-              <div class="flex flex-wrap gap-2">
-                <button type="button" data-action="load-100-paste-demo" class="px-3 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs">
-                  ⚡ Load 100 Sample Questions (Paste Demo)
-                </button>
-                <button type="button" data-action="clear-paste-area" class="px-2.5 py-1.5 rounded-xl border border-slate-200 text-slate-600 font-bold text-xs">
-                  Clear
+              <!-- Method 3: Manual Single Question -->
+              <div id="input-box-single" class="hidden space-y-2.5 bg-white p-4 rounded-xl border border-slate-200 shadow-2xs flex-1">
+                <div class="grid grid-cols-2 gap-2">
+                  <input id="sng-sec" type="text" value="GS / GK" placeholder="Section (Math, Reasoning, GS)" class="px-3 py-2 rounded-xl border border-slate-300 text-xs" />
+                  <select id="sng-ans" class="px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white font-bold">
+                    <option value="0">Correct: Option A</option>
+                    <option value="1">Correct: Option B</option>
+                    <option value="2">Correct: Option C</option>
+                    <option value="3">Correct: Option D</option>
+                  </select>
+                </div>
+                <input id="sng-en" type="text" placeholder="Question in English *" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs" />
+                <input id="sng-hi" type="text" placeholder="प्रश्न हिन्दी में (Optional)" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-hindi" />
+                <div class="grid grid-cols-2 gap-2">
+                  <input id="sng-a" type="text" placeholder="Option A *" class="px-3 py-2 rounded-xl border border-slate-300 text-xs" />
+                  <input id="sng-b" type="text" placeholder="Option B *" class="px-3 py-2 rounded-xl border border-slate-300 text-xs" />
+                  <input id="sng-c" type="text" placeholder="Option C *" class="px-3 py-2 rounded-xl border border-slate-300 text-xs" />
+                  <input id="sng-d" type="text" placeholder="Option D *" class="px-3 py-2 rounded-xl border border-slate-300 text-xs" />
+                </div>
+                <input id="sng-exp" type="text" placeholder="Explanation / Solution (Optional)" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs" />
+                <button type="button" data-action="add-single-q" class="w-full py-2.5 px-4 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-extrabold text-xs">
+                  + Add Question to Preview
                 </button>
               </div>
             </div>
-            <textarea
-              id="adm-paste-box"
-              rows="7"
-              placeholder="Paste 100+ questions here...&#10;&#10;Example Word/PDF format:&#10;1. Where is the headquarters of Indian Railways?&#10;A) Mumbai&#10;B) New Delhi&#10;C) Kolkata&#10;D) Chennai&#10;Ans: B | Exp: Ministry of Railways is headquartered in New Delhi.&#10;&#10;Or paste 100 rows copied directly from Excel / Google Sheets!"
-              class="w-full p-3 rounded-xl border border-slate-300 font-mono text-xs focus:ring-2 focus:ring-brand-500 focus:outline-none"
-            ></textarea>
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <span id="paste-feedback-text" class="text-xs font-semibold text-slate-500">Ready to parse pasted text.</span>
-              <div class="flex flex-wrap gap-2">
-                <button type="button" data-action="parse-paste" data-op="add" class="px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-extrabold text-xs">
-                  ➕ Parse &amp; Add to Set
-                </button>
-                <button type="button" data-action="parse-paste" data-op="replace" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white font-bold text-xs">
-                  ↻ Parse &amp; Replace Set
-                </button>
-              </div>
-            </div>
           </div>
 
-          <!-- Method 2: CSV Upload + Templates -->
-          <div id="input-box-csv" class="hidden space-y-3 bg-white p-4 rounded-xl border border-slate-200">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <p class="text-xs text-slate-600">Upload a <code>.csv</code> file with columns: <code>section,question_en,question_hi,opt_a,opt_b,opt_c,opt_d,answer,explanation</code></p>
-              <div class="flex flex-wrap gap-2 shrink-0">
-                <button type="button" data-action="dl-100-csv" class="px-3 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs">
-                  ⬇ 100-Q CSV Sample
-                </button>
-                <button type="button" data-action="dl-blank-csv" class="px-3 py-2 rounded-xl border border-slate-300 text-slate-800 font-bold text-xs">
-                  📄 Blank CSV Template
-                </button>
-                <label class="px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-xs cursor-pointer">
-                  📂 Select .CSV File
-                  <input id="adm-csv-file" type="file" accept=".csv,text/csv" class="hidden" />
-                </label>
-              </div>
-            </div>
-          </div>
-
-          <!-- Method 3: Manual Single Question -->
-          <div id="input-box-single" class="hidden space-y-3 bg-white p-4 rounded-xl border border-slate-200">
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-              <input id="sng-sec" type="text" value="GS / GK" placeholder="Section (Math, Reasoning, GS / GK)" class="px-3 py-2 rounded-xl border border-slate-300 text-xs" />
-              <select id="sng-ans" class="px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white font-bold">
-                <option value="0">Correct: Option A</option>
-                <option value="1">Correct: Option B</option>
-                <option value="2">Correct: Option C</option>
-                <option value="3">Correct: Option D</option>
-              </select>
-              <button type="button" data-action="add-single-q" class="py-2 px-4 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-extrabold text-xs">
-                + Add Question
-              </button>
-            </div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-              <input id="sng-en" type="text" placeholder="Question in English *" class="px-3 py-2 rounded-xl border border-slate-300 text-xs" />
-              <input id="sng-hi" type="text" placeholder="प्रश्न हिन्दी में (Optional)" class="px-3 py-2 rounded-xl border border-slate-300 text-xs font-hindi" />
-            </div>
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
-              <input id="sng-a" type="text" placeholder="Option A *" class="px-3 py-2 rounded-xl border border-slate-300 text-xs" />
-              <input id="sng-b" type="text" placeholder="Option B *" class="px-3 py-2 rounded-xl border border-slate-300 text-xs" />
-              <input id="sng-c" type="text" placeholder="Option C *" class="px-3 py-2 rounded-xl border border-slate-300 text-xs" />
-              <input id="sng-d" type="text" placeholder="Option D *" class="px-3 py-2 rounded-xl border border-slate-300 text-xs" />
-            </div>
-            <input id="sng-exp" type="text" placeholder="Explanation / Solution (Optional)" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs" />
-          </div>
-
-          <!-- Staged Questions Review List -->
-          <div id="staged-review-wrapper" class="hidden space-y-3 pt-2">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-              <div id="staged-count-badges" class="flex flex-wrap items-center gap-2 text-xs font-extrabold"></div>
+          <!-- RIGHT COLUMN (6 COLS): DEDICATED COLORFUL LIVE QUESTION PREVIEW -->
+          <div class="md:col-span-6 rounded-2xl border-2 border-indigo-200 bg-gradient-to-b from-indigo-50/60 via-white to-teal-50/40 shadow-sm overflow-hidden flex flex-col">
+            <!-- Colorful Gradient Preview Header -->
+            <div class="bg-gradient-to-r from-brand-900 via-indigo-800 to-brand-700 text-white p-4 flex flex-wrap items-center justify-between gap-2">
               <div class="flex items-center gap-2">
-                <input id="staged-filter-input" type="text" placeholder="Filter staged questions..." class="px-3 py-1.5 rounded-xl border border-slate-300 text-xs bg-white" />
-                <button type="button" data-action="clear-staged" class="text-xs font-bold text-rose-600 hover:underline whitespace-nowrap">Clear All</button>
+                <span class="w-8 h-8 rounded-xl bg-white/15 flex items-center justify-center text-base">✨</span>
+                <div>
+                  <div class="flex items-center gap-2">
+                    <h3 class="text-sm sm:text-base font-extrabold">Live Question Preview</h3>
+                    <span id="staged-count-badges" class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-amber-400 text-slate-950 shadow-2xs">0 Questions</span>
+                  </div>
+                  <p class="text-[11px] text-indigo-100">Har question, 4 options aur sahi answer yahan colorful cards me dikhega</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <input id="staged-filter-input" type="text" placeholder="🔍 Search..." class="w-28 sm:w-36 px-2.5 py-1.5 rounded-xl border border-white/25 bg-white/15 text-white placeholder-indigo-200 text-xs focus:outline-none focus:bg-white/25" />
+                <button type="button" data-action="clear-staged" class="px-2.5 py-1.5 rounded-xl bg-rose-500/90 hover:bg-rose-500 text-white text-xs font-extrabold">Clear</button>
               </div>
             </div>
-            <div class="max-h-72 overflow-y-auto rounded-xl border border-slate-200 bg-white divide-y divide-slate-100" id="staged-questions-list"></div>
-          </div>
-        </div>
 
-        <div class="flex flex-col sm:flex-row items-center justify-between gap-3 pt-2 border-t border-slate-100">
-          <div id="publish-ready-label" class="text-xs sm:text-sm font-bold text-slate-700">0 questions staged</div>
-          <button type="button" data-action="publish-new-test" class="w-full sm:w-auto px-7 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm shadow-md transition">
-            🚀 Publish Test Now
-          </button>
+            <!-- Scrollable Colorful Cards Container -->
+            <div id="staged-questions-list" class="p-3.5 sm:p-4 h-[560px] overflow-y-auto space-y-3 flex-1">
+              <div class="h-full flex flex-col items-center justify-center text-center p-6">
+                <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-brand-500 to-indigo-600 text-white flex items-center justify-center text-2xl shadow-md mb-3">👀</div>
+                <p class="text-sm font-extrabold text-slate-800">Right Side Live Preview Ready Hai!</p>
+                <p class="text-xs text-slate-500 mt-1 max-w-xs">Left side me 100+ questions paste karein ya <strong>"Load 100 Unique Qs"</strong> dabayein — saare questions colorful cards me turant yahan dikhenge.</p>
+              </div>
+            </div>
+
+            <!-- Sticky Colorful Publish Footer inside Right Panel -->
+            <div class="p-3.5 sm:p-4 bg-white border-t border-indigo-100 flex flex-col sm:flex-row items-center justify-between gap-2.5">
+              <div id="publish-ready-label" class="text-xs font-extrabold text-indigo-950 bg-indigo-50 px-3 py-1.5 rounded-xl border border-indigo-100">0 question(s) ready to publish</div>
+              <button type="button" data-action="publish-new-test" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-extrabold text-xs sm:text-sm shadow-md transition">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>
+                <span>Publish Test Now</span>
+              </button>
+            </div>
+          </div>
+
         </div>
       </div>
 
@@ -1504,12 +1497,10 @@
       }
 
       function loadState() {
-        // 1. Load baked catalog if this file was exported via "Download Updated index.html"
         if (BAKED_CATALOG && typeof BAKED_CATALOG === 'object') {
           applyCatalogPayload(BAKED_CATALOG);
         }
 
-        // 2. Load saved Cloud DB URL from localStorage or ?db= URL query param
         try {
           var savedDb = localStorage.getItem(CLOUD_URL_KEY) || '';
           if (savedDb) state.cloudDbUrl = normalizeDbUrl(savedDb);
@@ -1524,7 +1515,6 @@
           }
         } catch (_) {}
 
-        // 3. Load local browser state
         try {
           var raw = localStorage.getItem(STORAGE_KEY);
           if (raw) {
@@ -1542,7 +1532,6 @@
           console.warn('Storage load fallback:', err);
         }
 
-        // 4. Import from URL hash (#pb=...) if opened via serverless Share Link
         try {
           var hash = window.location.hash || '';
           var m = hash.match(/pb=([^&]+)/);
@@ -1564,7 +1553,6 @@
           console.warn('Hash import skipped:', err2);
         }
 
-        // 5. Auto-pull latest tests from Cloud DB on startup for every student phone
         if (state.cloudDbUrl) {
           pullCatalogFromCloud(true);
         }
@@ -1605,11 +1593,9 @@
 
       function generateShareUrl() {
         var base = window.location.origin + window.location.pathname;
-        // If Cloud DB is connected, generate a super-clean short link that works with unlimited 100-Q sets!
         if (state.cloudDbUrl) {
           return base + '?db=' + encodeURIComponent(state.cloudDbUrl);
         }
-        // Fallback: embed catalog in hash for smaller sets
         var payload = {
           boards: state.boards,
           passPlans: state.passPlans,
@@ -1744,7 +1730,6 @@
         }
         state.view = target;
 
-        // Hide main navbar and mobile bottom nav during live CBT mode
         var hideChrome = target === 'cbt';
         document.getElementById('main-header').classList.toggle('hidden', hideChrome);
         document.getElementById('mobile-bottom-nav').classList.toggle('hidden', hideChrome);
@@ -1826,7 +1811,6 @@
         l2.classList.toggle('hidden', d.level !== 2);
         l3.classList.toggle('hidden', d.level !== 3);
 
-        // Level 1: Boards
         if (d.level === 1) {
           document.getElementById('boards-count-label').textContent = state.boards.length + ' Boards';
           document.getElementById('boards-grid').innerHTML = state.boards.map(function (b) {
@@ -1847,7 +1831,6 @@
           }).join('');
         }
 
-        // Level 2: Sub-Exams
         if (d.level === 2 && d.board) {
           var brd = state.boards.find(function (b) { return b.id === d.board; }) || state.boards[0];
           document.getElementById('level-2-title').textContent = '2. ' + brd.name + ' — Select Sub-Exam';
@@ -1867,7 +1850,6 @@
           }).join('');
         }
 
-        // Level 3 & 4: Categories + Full Set Sub-Filter + Tests
         if (d.level === 3 && d.board && d.subExam) {
           document.getElementById('level-3-title').textContent = d.subExam + ' — Choose Test Category';
           document.getElementById('category-pills-row').innerHTML = CATEGORIES.map(function (cat) {
@@ -2135,7 +2117,6 @@
           );
         }).join('');
 
-        // Update Palette Counts
         var ans = 0, notAns = 0, rev = 0, notVis = 0;
         c.test.questions.forEach(function (_, idx) {
           var st = c.status[idx];
@@ -2250,7 +2231,6 @@
         document.getElementById('res-rank').textContent = '#' + r.estRank;
         document.getElementById('res-time-taken').textContent = r.timeTaken || '—';
 
-        // Subject breakdown bars
         var sbHtml = Object.keys(r.subjectBreakdown || {}).map(function (sec) {
           var s = r.subjectBreakdown[sec];
           var pct = s.total > 0 ? Math.round((s.correct / s.total) * 100) : 0;
@@ -2338,8 +2318,8 @@
             var pnl = document.getElementById('admin-panel-' + t);
             if (btn) {
               btn.className = t === state.adminTab
-                ? 'px-3.5 py-2 rounded-xl text-xs font-extrabold bg-brand-600 text-white whitespace-nowrap transition'
-                : 'px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 whitespace-nowrap transition';
+                ? 'inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-extrabold bg-brand-600 text-white whitespace-nowrap transition'
+                : 'inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 whitespace-nowrap transition';
             }
             if (pnl) pnl.classList.toggle('hidden', t !== state.adminTab);
           });
@@ -2439,7 +2419,6 @@
         var valid = [];
         var errors = 0;
 
-        // 1. Check Tab-Separated (Excel / Google Sheets copy-paste)
         var lines = text.split('\n').filter(function (l) { return l.trim() !== ''; });
         var tabLines = lines.filter(function (l) { return l.indexOf('\t') !== -1; }).length;
         if (tabLines >= Math.max(1, Math.floor(lines.length * 0.5))) {
@@ -2447,7 +2426,6 @@
           for (var r = startIdx; r < lines.length; r++) {
             var cols = lines[r].split('\t').map(function (c) { return c.trim(); });
             if (cols.length >= 6) {
-              // Support 7-9 cols (sec, en, a, b, c, d, ans, exp) or 9+ cols (sec, en, hi, a, b, c, d, ans, exp)
               var hasHi = cols.length >= 9;
               var sec = cols[0] || 'GS / GK';
               var en = cols[1] || '';
@@ -2468,7 +2446,6 @@
           return { valid: valid, errors: errors };
         }
 
-        // 2. Check Numbered Word/PDF Text: 1. Question... A) ... B) ... C) ... D) ... Ans: B | Exp: ...
         var numRegex = /(?:^|\n)\s*(?:Q(?:uestion)?\s*\.?\s*)?\d+\s*[.)\-:]\s+/i;
         if (numRegex.test('\n' + text)) {
           var chunks = ('\n' + text).split(/\n\s*(?:Q(?:uestion)?\s*\.?\s*)?\d+\s*[.)\-:]\s+/i).filter(function (c) { return c.trim() !== ''; });
@@ -2503,7 +2480,6 @@
           return { valid: valid, errors: errors };
         }
 
-        // 3. Fallback: CSV Format
         var matrix = parseCsvRows(text);
         if (matrix.length) {
           var start = matrix[0].join(',').toLowerCase().indexOf('question') !== -1 ? 1 : 0;
@@ -2532,32 +2508,68 @@
       }
 
       function renderStagedQuestions() {
-        var wrap = document.getElementById('staged-review-wrapper');
         var lbl = document.getElementById('publish-ready-label');
-        lbl.textContent = state.stagedQuestions.length + ' question(s) ready to publish';
+        var badge = document.getElementById('staged-count-badges');
+        var listEl = document.getElementById('staged-questions-list');
+        if (lbl) lbl.textContent = state.stagedQuestions.length + ' question(s) ready to publish';
+        if (badge) badge.textContent = state.stagedQuestions.length + ' Questions';
+        if (!listEl) return;
+
         if (!state.stagedQuestions.length) {
-          wrap.classList.add('hidden');
+          listEl.innerHTML =
+            '<div class="h-full flex flex-col items-center justify-center text-center p-6">' +
+              '<div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-brand-500 to-indigo-600 text-white flex items-center justify-center text-2xl shadow-md mb-3">👀</div>' +
+              '<p class="text-sm font-extrabold text-slate-800">Right Side Live Preview Ready Hai!</p>' +
+              '<p class="text-xs text-slate-500 mt-1 max-w-xs">Left side me 100+ questions paste karein ya <strong>"Load 100 Unique Qs"</strong> dabayein — saare questions colorful cards me turant yahan dikhenge.</p>' +
+            '</div>';
           return;
         }
-        wrap.classList.remove('hidden');
-        document.getElementById('staged-count-badges').innerHTML =
-          '<span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800">✓ ' + state.stagedQuestions.length + ' Questions Staged</span>';
 
         var filterQ = (document.getElementById('staged-filter-input').value || '').trim().toLowerCase();
         var letters = ['A', 'B', 'C', 'D'];
-        document.getElementById('staged-questions-list').innerHTML = state.stagedQuestions.map(function (q, i) {
-          if (filterQ && (q.en + ' ' + q.hi + ' ' + q.section).toLowerCase().indexOf(filterQ) === -1) return '';
+        var secColors = {
+          'Math': 'bg-amber-100 text-amber-800 border-amber-200',
+          'Reasoning': 'bg-purple-100 text-purple-800 border-purple-200',
+          'Current Affairs': 'bg-sky-100 text-sky-800 border-sky-200',
+          'English': 'bg-rose-100 text-rose-800 border-rose-200',
+          'GS / GK': 'bg-teal-100 text-teal-800 border-teal-200'
+        };
+        var accentBorders = ['border-l-indigo-500', 'border-l-teal-500', 'border-l-amber-500', 'border-l-purple-500', 'border-l-sky-500'];
+
+        listEl.innerHTML = state.stagedQuestions.map(function (q, i) {
+          if (filterQ && (q.en + ' ' + q.hi + ' ' + q.section + ' ' + (q.options || []).join(' ')).toLowerCase().indexOf(filterQ) === -1) return '';
+          var secBadgeCls = secColors[q.section] || 'bg-indigo-100 text-indigo-800 border-indigo-200';
+          var leftAccent = accentBorders[i % accentBorders.length];
+
+          var optsPreview = (q.options || []).map(function (opt, oi) {
+            var isRight = oi === q.correctIndex;
+            return (
+              '<div class="px-2.5 py-1.5 rounded-xl text-[11px] flex items-center gap-1.5 border ' +
+                (isRight
+                  ? 'bg-gradient-to-r from-emerald-50 to-teal-50 border-emerald-400 text-emerald-950 font-extrabold shadow-2xs'
+                  : 'bg-slate-50/80 border-slate-200 text-slate-700') + '">' +
+                '<span class="w-4 h-4 rounded-full text-[10px] font-extrabold flex items-center justify-center shrink-0 ' +
+                  (isRight ? 'bg-emerald-600 text-white' : 'bg-slate-200 text-slate-700') + '">' + letters[oi] + '</span>' +
+                '<span class="truncate">' + esc(opt) + '</span>' +
+                (isRight ? '<span class="ml-auto text-[10px] text-emerald-700 font-extrabold">✓</span>' : '') +
+              '</div>'
+            );
+          }).join('');
+
           return (
-            '<div class="p-3 flex items-center justify-between gap-2 text-xs hover:bg-slate-50">' +
-              '<div class="min-w-0 flex-1">' +
-                '<span class="font-extrabold text-brand-700 mr-1.5">Q' + (i + 1) + '.</span>' +
-                '<span class="font-semibold text-slate-800">' + esc(q.en) + '</span>' +
-                '<span class="ml-2 px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-700 font-extrabold">Ans: ' + letters[q.correctIndex] + '</span>' +
+            '<div class="rounded-2xl bg-white border border-slate-200 border-l-4 ' + leftAccent + ' p-3.5 shadow-2xs hover:shadow-md transition space-y-2.5">' +
+              '<div class="flex items-start justify-between gap-2">' +
+                '<div class="flex items-center flex-wrap gap-1.5">' +
+                  '<span class="px-2 py-0.5 rounded-lg bg-gradient-to-r from-brand-600 to-indigo-600 text-white font-extrabold text-[11px]">Q' + (i + 1) + '</span>' +
+                  '<span class="px-2 py-0.5 rounded-lg border text-[10px] font-extrabold ' + secBadgeCls + '">' + esc(q.section || 'GS / GK') + '</span>' +
+                '</div>' +
+                '<div class="flex items-center gap-1 shrink-0">' +
+                  '<button type="button" data-action="edit-staged-q" data-id="' + i + '" class="px-2 py-1 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-extrabold text-[11px]" title="Edit Question">✏️ Edit</button>' +
+                  '<button type="button" data-action="del-staged-q" data-id="' + i + '" class="px-2 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 font-extrabold text-[11px]" title="Delete">🗑️</button>' +
+                '</div>' +
               '</div>' +
-              '<div class="flex items-center gap-1 shrink-0">' +
-                '<button type="button" data-action="edit-staged-q" data-id="' + i + '" class="px-2.5 py-1 rounded-lg bg-brand-50 hover:bg-brand-100 text-brand-700 font-extrabold">✏️ Edit</button>' +
-                '<button type="button" data-action="del-staged-q" data-id="' + i + '" class="px-2 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 font-extrabold">🗑️</button>' +
-              '</div>' +
+              '<p class="text-xs sm:text-sm font-bold text-slate-900 leading-snug">' + esc(q.en) + '</p>' +
+              '<div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">' + optsPreview + '</div>' +
             '</div>'
           );
         }).join('');
@@ -2690,7 +2702,6 @@
 
       // ==================== 10. GLOBAL EVENT DELEGATION ====================
       document.addEventListener('click', function (e) {
-        // Calculator keys
         var calcBtn = e.target.closest('[data-calc]');
         if (calcBtn) {
           var k = calcBtn.dataset.calc;
@@ -2876,27 +2887,128 @@
           state.inputMode = btn.dataset.mode;
           ['paste', 'csv', 'single'].forEach(function (m) {
             document.getElementById('input-mode-btn-' + m).className = m === state.inputMode
-              ? 'px-3 py-1.5 rounded-lg text-xs font-extrabold bg-brand-600 text-white'
-              : 'px-3 py-1.5 rounded-lg text-xs font-bold text-slate-700 hover:bg-slate-100';
+              ? 'px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-brand-600 text-white'
+              : 'px-2.5 py-1 rounded-lg text-[11px] font-bold text-slate-700 hover:bg-slate-100';
             document.getElementById('input-box-' + m).classList.toggle('hidden', m !== state.inputMode);
           });
         } else if (act === 'load-100-paste-demo') {
-          var sampleLines = [];
-          var seeds = [
+          var uniqueBank = [
             ['GS / GK', 'Where is the headquarters of Indian Railways?', 'New Delhi', 'Mumbai', 'Kolkata', 'Chennai', 'B', 'Ministry of Railways is in New Delhi.'],
+            ['GS / GK', 'Who was the first President of independent India?', 'Dr. B.R. Ambedkar', 'Dr. Rajendra Prasad', 'Jawaharlal Nehru', 'Sardar Patel', 'B', 'Dr. Rajendra Prasad served as the first President.'],
+            ['GS / GK', 'Which planet is closest to the Sun?', 'Venus', 'Earth', 'Mercury', 'Mars', 'C', 'Mercury is the innermost planet of the Solar System.'],
+            ['GS / GK', 'What is the chemical formula of common salt?', 'KCl', 'NaCl', 'CaCO3', 'Na2CO3', 'B', 'Sodium chloride (NaCl) is common table salt.'],
+            ['GS / GK', 'Which river is the longest river in India?', 'Yamuna', 'Brahmaputra', 'Ganga', 'Godavari', 'C', 'The Ganga is the longest river flowing within India (2525 km).'],
+            ['GS / GK', 'Who wrote the national anthem Jana Gana Mana?', 'Bankim Chandra Chatterjee', 'Rabindranath Tagore', 'Sarojini Naidu', 'Subhas Chandra Bose', 'B', 'Composed by Rabindranath Tagore.'],
+            ['GS / GK', 'In which year did the Quit India Movement begin?', '1930', '1940', '1942', '1945', 'C', 'Launched by Mahatma Gandhi on 8 August 1942.'],
+            ['GS / GK', 'What is the SI unit of Force?', 'Joule', 'Pascal', 'Newton', 'Watt', 'C', 'Newton (N) is the SI unit of force.'],
+            ['GS / GK', 'Which organ purifies blood in the human body?', 'Heart', 'Kidney', 'Liver', 'Pancreas', 'B', 'Kidneys filter waste products from the blood.'],
+            ['GS / GK', 'Where is Kaziranga National Park located?', 'West Bengal', 'Assam', 'Odisha', 'Madhya Pradesh', 'B', 'Kaziranga is located in Assam.'],
+            ['GS / GK', 'Which Article of the Indian Constitution deals with Right to Equality?', 'Article 14', 'Article 19', 'Article 21', 'Article 32', 'A', 'Article 14 guarantees equality before law.'],
+            ['GS / GK', 'Who discovered Penicillin?', 'Louis Pasteur', 'Alexander Fleming', 'Robert Koch', 'Edward Jenner', 'B', 'Alexander Fleming discovered penicillin in 1928.'],
+            ['GS / GK', 'What is the capital of Australia?', 'Sydney', 'Melbourne', 'Canberra', 'Perth', 'C', 'Canberra is the capital city of Australia.'],
+            ['GS / GK', 'Which gas is used in fire extinguishers?', 'Oxygen', 'Carbon Dioxide', 'Hydrogen', 'Nitrogen', 'B', 'CO2 cuts off oxygen supply to fire.'],
+            ['GS / GK', 'Who is known as the Iron Man of India?', 'Bhagat Singh', 'Sardar Vallabhbhai Patel', 'Lala Lajpat Rai', 'Bal Gangadhar Tilak', 'B', 'Sardar Patel unified princely states of India.'],
+            ['GS / GK', 'Which Mughal emperor built the Taj Mahal?', 'Akbar', 'Jahangir', 'Shah Jahan', 'Aurangzeb', 'C', 'Shah Jahan built it in Agra.'],
+            ['GS / GK', 'What is the normal human body temperature in Celsius?', '35°C', '37°C', '39°C', '40°C', 'B', 'Normal human body temperature is 37°C (98.6°F).'],
+            ['GS / GK', 'Which metal is liquid at room temperature?', 'Sodium', 'Mercury', 'Aluminium', 'Zinc', 'B', 'Mercury is the only metal liquid at room temperature.'],
+            ['GS / GK', 'Where is the headquarters of RBI located?', 'New Delhi', 'Mumbai', 'Kolkata', 'Chennai', 'B', 'Reserve Bank of India is headquartered in Mumbai.'],
+            ['GS / GK', 'Which vitamin deficiency causes Scurvy?', 'Vitamin A', 'Vitamin B1', 'Vitamin C', 'Vitamin D', 'C', 'Deficiency of Vitamin C causes scurvy.'],
+            ['GS / GK', 'Who was the first woman Prime Minister of India?', 'Sarojini Naidu', 'Indira Gandhi', 'Pratibha Patil', 'Sushma Swaraj', 'B', 'Indira Gandhi became PM in 1966.'],
+            ['GS / GK', 'Which state has the longest coastline in India?', 'Tamil Nadu', 'Andhra Pradesh', 'Gujarat', 'Maharashtra', 'C', 'Gujarat has the longest coastline in India.'],
+            ['GS / GK', 'What is the currency of Japan?', 'Yuan', 'Won', 'Yen', 'Ringgit', 'C', 'Japanese Yen is the currency of Japan.'],
+            ['GS / GK', 'Which instrument measures atmospheric pressure?', 'Thermometer', 'Barometer', 'Hygrometer', 'Anemometer', 'B', 'Barometer measures atmospheric pressure.'],
+            ['GS / GK', 'Who founded the Brahmo Samaj?', 'Swami Vivekananda', 'Dayanand Saraswati', 'Raja Ram Mohan Roy', 'Ishwar Chandra Vidyasagar', 'C', 'Founded by Raja Ram Mohan Roy in 1828.'],
             ['Math', 'What is 20% of 450?', '75', '80', '90', '95', 'C', '20% of 450 = 90.'],
+            ['Math', 'Find the LCM of 12, 15 and 20.', '40', '60', '80', '120', 'B', '60 is the smallest common multiple of 12, 15, and 20.'],
+            ['Math', 'If CP = ₹500 and SP = ₹575, what is the profit percentage?', '12%', '15%', '18%', '20%', 'B', 'Profit = 75; (75/500)×100 = 15%.'],
+            ['Math', 'A train 180 m long crosses a pole in 9 seconds. Find its speed in km/h.', '60 km/h', '72 km/h', '80 km/h', '90 km/h', 'B', 'Speed = 20 m/s = 72 km/h.'],
+            ['Math', 'What is the square root of 1764?', '38', '42', '44', '46', 'B', '42 × 42 = 1764.'],
+            ['Math', 'Find the simple interest on ₹3000 at 8% per annum for 2 years.', '₹420', '₹480', '₹500', '₹540', 'B', 'SI = (3000 × 8 × 2)/100 = ₹480.'],
+            ['Math', 'If x + 1/x = 5, find the value of x² + 1/x².', '21', '23', '25', '27', 'B', '5² - 2 = 23.'],
+            ['Math', 'The average of 5 consecutive numbers is 18. What is the largest number?', '19', '20', '21', '22', 'B', 'Numbers are 16, 17, 18, 19, 20.'],
+            ['Math', 'Find the area of a rectangle of length 16 cm and breadth 9 cm.', '124 cm²', '144 cm²', '154 cm²', '164 cm²', 'B', 'Area = 16 × 9 = 144 cm².'],
+            ['Math', 'A can do a piece of work in 12 days and B in 24 days. Together they finish in:', '6 days', '8 days', '9 days', '10 days', 'B', '(12×24)/(12+24) = 8 days.'],
+            ['Math', 'What is the value of (15² - 13²)?', '48', '52', '56', '64', 'C', '(15+13)(15-13) = 28 × 2 = 56.'],
+            ['Math', 'If 3x + 7 = 28, find the value of x.', '5', '6', '7', '8', 'C', '3x = 21 → x = 7.'],
+            ['Math', 'Ratio of two numbers is 4:5 and their sum is 81. Find the smaller number.', '32', '36', '40', '45', 'B', '4/9 × 81 = 36.'],
+            ['Math', 'Find the compound interest on ₹1000 at 10% p.a. for 2 years.', '₹200', '₹210', '₹220', '₹250', 'B', '1000 × 1.21 - 1000 = ₹210.'],
+            ['Math', 'What is 3/4 expressed as a percentage?', '65%', '70%', '75%', '80%', 'C', '(3/4) × 100 = 75%.'],
+            ['Math', 'Find the perimeter of an equilateral triangle of side 14 cm.', '28 cm', '42 cm', '56 cm', '49 cm', 'B', '3 × 14 = 42 cm.'],
+            ['Math', 'Simplify: 144 ÷ 12 + 8 × 3', '32', '36', '40', '44', 'B', '12 + 24 = 36.'],
+            ['Math', 'If speed = 54 km/h, what is the speed in m/s?', '12 m/s', '15 m/s', '18 m/s', '20 m/s', 'B', '54 × (5/18) = 15 m/s.'],
+            ['Math', 'Find the HCF of 36 and 84.', '6', '12', '18', '24', 'B', '12 is the greatest common divisor.'],
+            ['Math', 'Volume of a cube of edge 5 cm is:', '25 cm³', '75 cm³', '125 cm³', '150 cm³', 'C', '5³ = 125 cm³.'],
+            ['Math', 'What is the value of cos 0° + sin 90°?', '0', '1', '2', '0.5', 'C', '1 + 1 = 2.'],
+            ['Math', 'A car covers 240 km in 4 hours. Find its average speed.', '50 km/h', '55 km/h', '60 km/h', '65 km/h', 'C', '240 / 4 = 60 km/h.'],
+            ['Math', 'If 40% of A = 60% of B, find A : B.', '2 : 3', '3 : 2', '4 : 5', '5 : 4', 'B', 'A/B = 60/40 = 3/2.'],
+            ['Math', 'Find the median of: 12, 7, 19, 15, 22.', '12', '15', '19', '7', 'B', 'Sorted: 7, 12, 15, 19, 22; middle is 15.'],
+            ['Math', 'How many seconds are there in 2.5 hours?', '7200', '8400', '9000', '9600', 'C', '2.5 × 3600 = 9000 seconds.'],
             ['Reasoning', 'Complete the series: 4, 9, 19, 39, ?', '69', '79', '89', '99', 'B', '39 × 2 + 1 = 79.'],
-            ['Current Affairs', 'Which agency operates UPI in India?', 'SEBI', 'NPCI', 'RBI', 'SIDBI', 'B', 'NPCI operates UPI.']
+            ['Reasoning', 'Find the odd one out: Iron, Copper, Brass, Silver', 'Iron', 'Copper', 'Brass', 'Silver', 'C', 'Brass is an alloy; others are pure metals.'],
+            ['Reasoning', 'If BOOK is coded as CPPL, how is PEN coded?', 'QFO', 'QEO', 'PFO', 'QFN', 'A', 'Each letter shifts +1.'],
+            ['Reasoning', 'A walks 10 m South, turns left and walks 6 m. Which direction is he facing?', 'North', 'South', 'East', 'West', 'C', 'Turning left from South faces East.'],
+            ['Reasoning', 'Analogy: Eye : Myopia :: Teeth : ?', 'Pyorrhea', 'Cataract', 'Eczema', 'Trachoma', 'A', 'Pyorrhea is a disease of teeth/gums.'],
+            ['Reasoning', 'Missing term: B, E, H, K, ?', 'M', 'N', 'O', 'P', 'B', '+3 pattern: K(11) + 3 = N(14).'],
+            ['Reasoning', 'If 5 * 3 = 16 and 7 * 4 = 29, then 6 * 5 = ?', '30', '31', '32', '29', 'B', 'a × b + 1 → 6 × 5 + 1 = 31.'],
+            ['Reasoning', 'Find the odd number: 27, 64, 125, 144, 216', '64', '125', '144', '216', 'C', '144 is a square; others are cubes.'],
+            ['Reasoning', 'How many months in a year have 31 days?', '5', '6', '7', '8', 'C', 'Jan, Mar, May, Jul, Aug, Oct, Dec (7 months).'],
+            ['Reasoning', 'If South-East becomes North, what does North-East become?', 'West', 'South', 'East', 'North-West', 'A', '135° anti-clockwise rotation turns NE to West.'],
+            ['Reasoning', 'Series: 1, 4, 9, 16, 25, ?', '30', '36', '42', '49', 'B', 'Squares of natural numbers: 6² = 36.'],
+            ['Reasoning', 'Pointing to a man, Sita said, "His mother is the only daughter of my mother." How is Sita related to the man?', 'Sister', 'Mother', 'Aunt', 'Grandmother', 'B', 'Only daughter of Sita’s mother is Sita herself.'],
+            ['Reasoning', 'Complete: Thermometer : Temperature :: Seismograph : ?', 'Rainfall', 'Earthquake', 'Wind', 'Humidity', 'B', 'Seismograph records earthquakes.'],
+            ['Reasoning', 'Find the odd pair: 2-4, 3-9, 4-16, 5-20', '2-4', '3-9', '4-16', '5-20', 'D', '5² should be 25, not 20.'],
+            ['Reasoning', 'If Z = 26 and ACT = 24, then BAT = ?', '21', '22', '23', '24', 'C', '2 + 1 + 20 = 23.'],
+            ['Reasoning', 'Arrange in logical order: 1.Seed 2.Fruit 3.Plant 4.Flower', '1,3,4,2', '1,4,3,2', '3,1,4,2', '1,3,2,4', 'A', 'Seed → Plant → Flower → Fruit.'],
+            ['Reasoning', 'Which word cannot be formed from "ENVIRONMENT"?', 'RIVER', 'MENTOR', 'ENTER', 'MOVEMENT', 'D', 'ENVIRONMENT has only one M.'],
+            ['Reasoning', 'At 6:00, what is the angle between the two hands of a clock?', '90°', '120°', '180°', '360°', 'C', 'At 6:00 the hands are opposite (180°).'],
+            ['Reasoning', 'Series: 80, 70, 61, 53, 46, ?', '38', '39', '40', '41', 'C', '-10, -9, -8, -7, -6 → 46 - 6 = 40.'],
+            ['Reasoning', 'Lion : Den :: Horse : ?', 'Shed', 'Stable', 'Burrow', 'Nest', 'B', 'A horse lives in a stable.'],
+            ['Reasoning', 'Odd one out: Square, Circle, Triangle, Cube', 'Square', 'Circle', 'Triangle', 'Cube', 'D', 'Cube is 3D; others are 2D figures.'],
+            ['Reasoning', 'If + means × and - means ÷, what is 12 - 4 + 3?', '6', '9', '12', '15', 'B', '12 ÷ 4 × 3 = 9.'],
+            ['Reasoning', 'Missing number: 3, 6, 12, 24, ?', '36', '42', '48', '60', 'C', 'Doubling each step: 24 × 2 = 48.'],
+            ['Reasoning', 'Day after tomorrow is Friday. What day was yesterday?', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'B', 'Today is Wednesday, so yesterday was Tuesday.'],
+            ['Reasoning', 'India : New Delhi :: France : ?', 'Rome', 'Berlin', 'Paris', 'Madrid', 'C', 'Paris is the capital of France.'],
+            ['Current Affairs', 'Which agency operates UPI in India?', 'SEBI', 'NPCI', 'RBI', 'SIDBI', 'B', 'NPCI operates UPI.'],
+            ['Current Affairs', 'Where is the headquarters of ISRO located?', 'Hyderabad', 'Bengaluru', 'Chennai', 'Thiruvananthapuram', 'B', 'ISRO HQ is in Bengaluru.'],
+            ['Current Affairs', 'Who is the ex-officio Chairman of NITI Aayog?', 'President', 'Prime Minister', 'Finance Minister', 'RBI Governor', 'B', 'The Prime Minister is the Chairperson of NITI Aayog.'],
+            ['Current Affairs', 'Which mission of ISRO landed near the South Pole of the Moon?', 'Chandrayaan-1', 'Chandrayaan-2', 'Chandrayaan-3', 'Mangalyaan', 'C', 'Chandrayaan-3 soft-landed on 23 August 2023.'],
+            ['Current Affairs', 'National Space Day in India is celebrated on:', '15 August', '23 August', '28 February', '4 October', 'B', 'Celebrated on 23 August to mark Chandrayaan-3 landing.'],
+            ['Current Affairs', 'Which article provides for GST Council in India?', 'Article 246A', 'Article 279A', 'Article 280', 'Article 300A', 'B', 'Article 279A establishes the GST Council.'],
+            ['Current Affairs', 'Where is the headquarters of WHO located?', 'New York', 'Paris', 'Geneva', 'Vienna', 'C', 'World Health Organization is headquartered in Geneva.'],
+            ['Current Affairs', 'Who appoints the Chief Election Commissioner of India?', 'Prime Minister', 'President of India', 'Chief Justice', 'Lok Sabha Speaker', 'B', 'Appointed by the President of India.'],
+            ['Current Affairs', 'Which Indian state launched the Ladli Behna scheme?', 'Rajasthan', 'Madhya Pradesh', 'Uttar Pradesh', 'Bihar', 'B', 'Launched by Madhya Pradesh government.'],
+            ['Current Affairs', 'What is the minimum age to become a member of Lok Sabha?', '18 years', '21 years', '25 years', '30 years', 'C', 'Minimum age for Lok Sabha MP is 25 years.'],
+            ['Current Affairs', 'Which river is known as Dakshin Ganga?', 'Krishna', 'Kaveri', 'Godavari', 'Mahanadi', 'C', 'Godavari is called Dakshin Ganga.'],
+            ['Current Affairs', 'Where is the headquarters of SEBI located?', 'New Delhi', 'Mumbai', 'Kolkata', 'Ahmedabad', 'B', 'SEBI is headquartered in Mumbai.'],
+            ['Current Affairs', 'National Science Day is celebrated on:', '28 February', '22 March', '5 June', '11 July', 'A', 'Marks the discovery of the Raman Effect on 28 Feb.'],
+            ['Current Affairs', 'Which country hosted the G20 Summit in 2023?', 'Indonesia', 'India', 'Brazil', 'South Africa', 'B', 'India hosted the 2023 G20 Summit in New Delhi.'],
+            ['Current Affairs', 'Who is known as the Missile Man of India?', 'Vikram Sarabhai', 'Homi J. Bhabha', 'Dr. A.P.J. Abdul Kalam', 'Satish Dhawan', 'C', 'Dr. A.P.J. Abdul Kalam is known as the Missile Man of India.'],
+            ['English', 'Choose the synonym of "ABUNDANT":', 'Scarce', 'Plentiful', 'Rare', 'Empty', 'B', 'Abundant means existing in large quantities (plentiful).'],
+            ['English', 'Choose the antonym of "TRANSPARENT":', 'Clear', 'Opaque', 'Lucid', 'Bright', 'B', 'Opaque is the opposite of transparent.'],
+            ['English', 'One word substitution: "A person who loves books"', 'Bibliophile', 'Philanthropist', 'Optimist', 'Altruist', 'A', 'A bibliophile is a lover of books.'],
+            ['English', 'Choose the correctly spelt word:', 'Accomodate', 'Accommodate', 'Acommodate', 'Accomadate', 'B', 'Accommodate has double c and double m.'],
+            ['English', 'Idiom "Once in a blue moon" means:', 'Very frequently', 'Very rarely', 'Every month', 'Never', 'B', 'It means something that happens very rarely.'],
+            ['English', 'Fill in the blank: He has been living here _____ 2018.', 'for', 'since', 'from', 'by', 'B', 'Since is used with a specific point in time.'],
+            ['English', 'Synonym of "DILIGENT":', 'Lazy', 'Hardworking', 'Careless', 'Weak', 'B', 'Diligent means showing steady, hardworking effort.'],
+            ['English', 'Antonym of "ARTIFICIAL":', 'Synthetic', 'Natural', 'Fake', 'Man-made', 'B', 'Natural is the antonym of artificial.'],
+            ['English', 'One word: "A speech delivered without preparation"', 'Extempore', 'Debate', 'Dialogue', 'Monologue', 'A', 'Extempore means spoken without prior preparation.'],
+            ['English', 'Identify the noun in: "Honesty is the best policy."', 'Best', 'Is', 'Honesty', 'The', 'C', 'Honesty is an abstract noun.']
           ];
-          for (var x = 0; x < 100; x++) {
-            var row = seeds[x % seeds.length].slice();
-            row[1] = '[Q' + (x + 1) + '] ' + row[1];
-            sampleLines.push(row.join('\t'));
-          }
-          document.getElementById('adm-paste-box').value = sampleLines.join('\n');
-          toast('100 Sample Questions loaded in paste box! Click "Parse & Add to Set".', 'info');
+          var sampleLines = uniqueBank.map(function (row, idx) {
+            var copy = row.slice();
+            copy[1] = (idx + 1) + '. ' + copy[1];
+            return copy.join('\t');
+          });
+          var box = document.getElementById('adm-paste-box');
+          box.value = sampleLines.join('\n');
+          var autoParsed = parseBulkQuestionsText(box.value);
+          state.stagedQuestions = autoParsed.valid;
+          document.getElementById('paste-feedback-text').textContent = 'Auto-loaded ' + autoParsed.valid.length + ' unique questions in Live Preview →';
+          renderStagedQuestions();
+          toast('⚡ 100 Unique Questions loaded & shown in Right Preview!', 'success');
         } else if (act === 'clear-paste-area') {
           document.getElementById('adm-paste-box').value = '';
+          document.getElementById('paste-feedback-text').textContent = 'Paste box cleared.';
         } else if (act === 'parse-paste') {
           var rawTxt = document.getElementById('adm-paste-box').value;
           var parsed = parseBulkQuestionsText(rawTxt);
@@ -3173,6 +3285,27 @@
 
         var admBrd = document.getElementById('adm-board');
         if (admBrd) admBrd.addEventListener('change', populateAdminSubExamSelect);
+
+        var pasteBox = document.getElementById('adm-paste-box');
+        if (pasteBox) {
+          var liveSyncPaste = function () {
+            var txt = pasteBox.value.trim();
+            if (!txt) {
+              document.getElementById('paste-feedback-text').textContent = 'Paste text to preview instantly on right.';
+              return;
+            }
+            var res = parseBulkQuestionsText(txt);
+            if (res.valid.length) {
+              state.stagedQuestions = res.valid;
+              document.getElementById('paste-feedback-text').textContent = '✓ Live Preview updated: ' + res.valid.length + ' question(s)' + (res.errors ? ' (' + res.errors + ' skipped)' : '');
+              renderStagedQuestions();
+            } else {
+              document.getElementById('paste-feedback-text').textContent = 'Format check: Include Q1, Options A-D & Ans: B';
+            }
+          };
+          pasteBox.addEventListener('paste', function () { setTimeout(liveSyncPaste, 30); });
+          pasteBox.addEventListener('input', liveSyncPaste);
+        }
 
         var stagedFilter = document.getElementById('staged-filter-input');
         if (stagedFilter) stagedFilter.addEventListener('input', renderStagedQuestions);
