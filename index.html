@@ -21,12 +21,12 @@
           },
           colors: {
             brand: {
-              50: '#eef2ff',
-              100: '#e0e7ff',
-              500: '#4f46e5',
-              600: '#4338ca',
-              700: '#3730a3',
-              900: '#1e1b4b',
+              50: '#f0fdfa',
+              100: '#ccfbf1',
+              500: '#00B5AD',
+              600: '#00968f',
+              700: '#0f766e',
+              900: '#0F172A',
             },
           },
         },
@@ -145,10 +145,11 @@
 
       <!-- Right Actions -->
       <div class="flex items-center gap-2">
-        <span id="sync-status-pill" class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
-          <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-          <span id="sync-status-text">Ready</span>
-        </span>
+        <button type="button" data-action="manual-cloud-sync" id="sync-status-pill" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-[11px] font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 transition" title="Sync latest tests from cloud">
+          <span id="sync-status-dot" class="w-2 h-2 rounded-full bg-amber-500"></span>
+          <span id="sync-status-text">Local Mode</span>
+          <span class="text-[10px]">🔄</span>
+        </button>
         <button type="button" data-action="toggle-lang" class="px-2.5 py-1.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-extrabold text-slate-700 transition">
           🌐 <span id="global-lang-label">EN + HI</span>
         </button>
@@ -340,7 +341,7 @@
             4. Pass Pricing Settings
           </button>
           <button type="button" data-action="admin-tab" data-tab="sync" id="admin-tab-btn-sync" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 whitespace-nowrap transition">
-            5. Share &amp; Cross-Device Sync
+            5. Student Phone Sync &amp; Share
           </button>
         </div>
       </div>
@@ -549,96 +550,96 @@
             </select>
           </div>
         </div>
-        <div id="manage-tests-list" class="divide-y divide-slate-100"></div>
-      </div>
-
-      <!-- TAB 3: BOARDS & SUB-EXAMS MANAGER -->
-      <div id="admin-panel-boards" class="hidden bg-white rounded-2xl border border-slate-200 shadow-xs p-5 sm:p-6 space-y-6">
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 pb-5 border-b border-slate-100">
-          <!-- Add New Board -->
-          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
-            <h3 class="text-sm font-extrabold text-slate-900">➕ Add New Exam Board</h3>
-            <div class="grid grid-cols-3 gap-2">
-              <input id="new-brd-name" type="text" placeholder="Board Name (e.g. Teaching)" class="col-span-2 px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white" />
-              <input id="new-brd-icon" type="text" value="🎓" placeholder="Icon" class="px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white text-center" />
-            </div>
-            <div class="grid grid-cols-2 gap-2">
-              <select id="new-brd-color" class="px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white">
-                <option value="from-blue-600 to-indigo-700">Royal Blue</option>
-                <option value="from-emerald-600 to-teal-700">Emerald Green</option>
-                <option value="from-amber-500 to-orange-600">Saffron Orange</option>
-                <option value="from-purple-600 to-pink-700">Purple Pink</option>
-                <option value="from-rose-600 to-red-800">Crimson Red</option>
-              </select>
-              <button type="button" data-action="create-board" class="py-2 px-4 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-extrabold text-xs">
-                Add Board
-              </button>
-            </div>
-          </div>
-
-          <!-- Add New Sub-Exam -->
-          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
-            <h3 class="text-sm font-extrabold text-slate-900">➕ Add New Sub-Exam Under Board</h3>
-            <select id="new-sub-board" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white font-bold"></select>
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-              <input id="new-sub-name" type="text" placeholder="Sub-Exam (e.g. CTET)" class="px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white" />
-              <input id="new-sub-tag" type="text" placeholder="Tagline (Paper 1 & 2)" class="px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white" />
-              <button type="button" data-action="create-subexam" class="py-2 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-extrabold text-xs">
-                Add Sub-Exam
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <div id="boards-manager-cards" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
-      </div>
-
-      <!-- TAB 4: PASS PRICING SETTINGS -->
-      <div id="admin-panel-pricing" class="hidden bg-white rounded-2xl border border-slate-200 shadow-xs p-5 sm:p-6 space-y-5">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-100">
-          <div>
-            <h3 class="text-lg font-extrabold text-slate-900">🎟️ Pass Subscription Pricing (1M, 3M, 6M, 1 Year)</h3>
-            <p class="text-xs text-slate-500">Selling Price (₹), MRP (₹) aur Badge text customize karke Save karein.</p>
-          </div>
-          <button type="button" data-action="save-pricing" class="self-start sm:self-center px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs shadow">
-            💾 Save Pricing
-          </button>
-        </div>
-        <div id="pricing-editor-rows" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
-      </div>
-
-      <!-- TAB 5: SHARE & CROSS-DEVICE SYNC -->
-      <div id="admin-panel-sync" class="hidden bg-white rounded-2xl border border-slate-200 shadow-xs p-5 sm:p-6 space-y-5">
-        <div class="p-4 rounded-2xl bg-slate-900 text-white space-y-3">
+      <!-- TAB 5: STUDENT PHONE SYNC & SHARE -->
+      <div id="admin-panel-sync" class="hidden bg-white rounded-2xl border border-slate-200 shadow-xs p-5 sm:p-6 space-y-6">
+        <div class="p-4 sm:p-5 rounded-2xl bg-slate-900 text-white space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <span id="sync-panel-badge" class="text-[11px] font-extrabold uppercase px-2.5 py-0.5 rounded-full bg-emerald-400 text-slate-950">Local + Share Link Active</span>
-              <h3 class="text-lg font-extrabold mt-1">Share Tests &amp; Cross-Device Cloud Sync</h3>
+              <span id="sync-panel-badge" class="text-[11px] font-extrabold uppercase px-2.5 py-0.5 rounded-full bg-amber-400 text-slate-950">Local Storage Mode</span>
+              <h3 class="text-lg font-extrabold mt-1">Student Ke Phone Me New Sets Kaise Bhejein?</h3>
             </div>
             <div class="flex flex-wrap gap-2">
-              <button type="button" data-action="copy-share-link" class="px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs">
-                🔗 Copy Link
+              <button type="button" data-action="copy-share-link" class="px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs shadow">
+                🔗 Copy Student Link
               </button>
-              <button type="button" data-action="whatsapp-share-link" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs">
+              <button type="button" data-action="whatsapp-share-link" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs shadow">
                 💬 Share on WhatsApp
               </button>
             </div>
           </div>
-          <p class="text-xs text-slate-300">
-            Jab aap naya test banate hain, to is Share Link me aapke saare custom tests, boards aur pass prices encode ho jaate hain. Saath hi neeche apna Firebase Config paste karke Netlify/GitHub par live database sync bhi chalu kar sakte hain.
+          <p class="text-xs text-slate-300 leading-relaxed">
+            <strong>Kyon pehle student ke phone me set nahi dikh raha tha?</strong> Browser ka <code>localStorage</code> sirf aapke apne phone/laptop par rehta hai. Sabhi students ke phone me 100+ questions wale naye sets turant dikhane ke liye neeche diye gaye <strong>Option A (Live Cloud DB)</strong> ya <strong>Option B (Updated Website Export)</strong> ka use karein:
           </p>
         </div>
 
-        <div class="p-4 rounded-2xl border border-slate-200 bg-slate-50 space-y-3">
-          <h4 class="text-sm font-extrabold text-slate-900">Optional: Custom Firebase Realtime Database / Firestore Config (JSON)</h4>
-          <textarea id="custom-fb-config-input" rows="4" placeholder='{"apiKey":"...","authDomain":"...","projectId":"..."}' class="w-full p-3 rounded-xl border border-slate-300 font-mono text-xs bg-white"></textarea>
+        <!-- OPTION A: LIVE CLOUD DATABASE SYNC (FIREBASE REALTIME DB REST API) -->
+        <div class="p-4 sm:p-5 rounded-2xl border-2 border-brand-500/40 bg-brand-50/40 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <span class="text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-brand-600 text-white">Option A • Recommended (Automatic Live Sync)</span>
+              <h4 class="text-base font-extrabold text-slate-900 mt-1">Free Firebase Realtime Database Sync (No Coding Required)</h4>
+            </div>
+            <button type="button" data-action="manual-cloud-sync" class="self-start sm:self-center px-3.5 py-1.5 rounded-xl bg-white border border-slate-300 hover:bg-slate-50 text-xs font-extrabold text-slate-800">
+              🔄 Test &amp; Sync Now
+            </button>
+          </div>
+
+          <div class="bg-white rounded-xl p-3.5 border border-slate-200 text-xs text-slate-700 space-y-1.5">
+            <p class="font-extrabold text-slate-900">1-Minute Setup Guide (Sirf 1 Baar Karna Hai):</p>
+            <ol class="list-decimal list-inside space-y-1">
+              <li><a href="https://console.firebase.google.com" target="_blank" rel="noopener" class="text-brand-700 font-bold underline">console.firebase.google.com</a> kholein → <strong>Create Project</strong> → <strong>Build → Realtime Database → Create Database</strong> (Start in <strong>Test Mode</strong>).</li>
+              <li>Wahan jo URL dikhe (jaise <code>https://parikshabook-default-rtdb.firebaseio.com</code>) use copy karke neeche paste karein.</li>
+              <li><strong>"Connect &amp; Push All Tests to Cloud"</strong> dabayein, phir <strong>"Copy Student Link"</strong> karke WhatsApp par bhej dein. Uske baad aap jab bhi naya set upload karenge, har student ke phone me automatic aa jayega!</li>
+            </ol>
+          </div>
+
+          <div class="flex flex-col sm:flex-row gap-2">
+            <input
+              id="cloud-db-url-input"
+              type="url"
+              placeholder="https://your-project-default-rtdb.firebaseio.com"
+              class="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-300 font-mono text-xs bg-white focus:ring-2 focus:ring-brand-500 focus:outline-none"
+            />
+            <button type="button" data-action="connect-cloud-db" class="px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-extrabold text-xs shadow shrink-0">
+              ☁️ Connect &amp; Push All Tests to Cloud
+            </button>
+            <button type="button" data-action="disconnect-cloud-db" id="disconnect-cloud-btn" class="hidden px-3.5 py-2.5 rounded-xl border border-rose-200 bg-rose-50 text-rose-700 font-bold text-xs shrink-0">
+              Disconnect
+            </button>
+          </div>
+          <p id="cloud-db-status-detail" class="text-xs font-semibold text-slate-600">Status: Not connected yet. Using local browser storage.</p>
+        </div>
+
+        <!-- OPTION B: ONE-CLICK UPDATED WEBSITE EXPORT (INDEX.HTML) -->
+        <div class="p-4 sm:p-5 rounded-2xl border border-slate-200 bg-slate-50 space-y-3">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <span class="text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-slate-800 text-white">Option B • Zero-Database Hosting Update</span>
+              <h4 class="text-base font-extrabold text-slate-900 mt-1">Download Updated Website (<code>index.html</code>) with All New Sets</h4>
+            </div>
+            <button type="button" data-action="download-baked-html" class="self-start sm:self-center px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs shadow">
+              ⬇ Download Updated index.html
+            </button>
+          </div>
+          <p class="text-xs text-slate-600">
+            Yeh button aapke saare naye 100+ question sets, boards, sub-exams aur Pass prices ko seedha website ke code ke andar save karke ek ready-to-upload <code>index.html</code> file download kar deta hai. Is file ko apne Netlify ya GitHub Pages par upload karte hi 100% students ko saare naye sets turant dikhne lagenge!
+          </p>
+        </div>
+
+        <!-- OPTION C: JSON BACKUP & RESTORE -->
+        <div class="p-4 rounded-2xl border border-slate-200 bg-white flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h4 class="text-sm font-extrabold text-slate-900">Full Catalog JSON Backup / Restore</h4>
+            <p class="text-xs text-slate-500">Saare tests aur settings ka backup file save ya import karein.</p>
+          </div>
           <div class="flex flex-wrap gap-2">
-            <button type="button" data-action="save-custom-fb" class="px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-extrabold text-xs">
-              Connect Firebase Config
+            <button type="button" data-action="export-backup-json" class="px-4 py-2 rounded-xl border border-slate-300 bg-slate-50 hover:bg-slate-100 text-slate-800 font-bold text-xs">
+              ⬇ Export JSON Backup
             </button>
-            <button type="button" data-action="export-backup-json" class="px-4 py-2 rounded-xl border border-slate-300 bg-white text-slate-800 font-bold text-xs">
-              ⬇ Download Full JSON Backup
-            </button>
+            <label class="px-4 py-2 rounded-xl border border-slate-300 bg-slate-50 hover:bg-slate-100 text-slate-800 font-bold text-xs cursor-pointer">
+              ⬆ Import JSON Backup
+              <input id="import-backup-json-file" type="file" accept=".json,application/json" class="hidden" />
+            </label>
           </div>
         </div>
       </div>
@@ -887,7 +888,7 @@
   <nav id="mobile-bottom-nav" class="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-white border-t border-slate-200 px-2 py-1.5 flex items-center justify-around shadow-lg">
     <button type="button" data-action="nav" data-target="home" id="mob-nav-home" class="flex flex-col items-center gap-0.5 px-3 py-1 rounded-xl text-brand-700 font-extrabold text-[11px]">
       <span class="text-base">🏠</span>
-      <span>Home</span>
+      <span>Exams</span>
     </button>
     <button type="button" data-action="nav" data-target="attempts" id="mob-nav-attempts" class="flex flex-col items-center gap-0.5 px-3 py-1 rounded-xl text-slate-600 font-bold text-[11px]">
       <span class="text-base">📊</span>
@@ -1111,6 +1112,10 @@
         { id: 'pass-1y', name: '1 Year', days: 365, price: 399, mrp: 899, badge: 'Best Seller', features: ['365 Days Unlimited Pro Access', 'All Previous Year Papers', 'All Upcoming 2026-27 Sets'] }
       ];
 
+      // /* BAKED_CATALOG_START */
+      var BAKED_CATALOG = null;
+      // /* BAKED_CATALOG_END */
+
       var SEED_TESTS = [
         {
           id: 'test-ntpc-pyq-1',
@@ -1259,10 +1264,14 @@
       ];
 
       // ==================== 2. CENTRAL APPLICATION STATE ====================
-      var STORAGE_KEY = 'parikshabook_pro_v5';
+      var STORAGE_KEY = 'parikshabook_pro_v6';
+      var CLOUD_URL_KEY = 'parikshabook_cloud_db_url';
       var state = {
         view: 'home', // 'home' | 'attempts' | 'pass' | 'admin' | 'cbt' | 'result'
         lang: 'both', // 'both' | 'en' | 'hi'
+        cloudDbUrl: '',
+        cloudSyncState: 'local', // 'local' | 'syncing' | 'synced' | 'error'
+        lastSyncedAt: null,
         activePass: null,
         checkoutPlanId: null,
         boards: JSON.parse(JSON.stringify(DEFAULT_BOARDS)),
@@ -1287,8 +1296,176 @@
         calcExpr: ''
       };
 
-      // ==================== 3. LOCAL STORAGE & SHARE LINK PERSISTENCE ====================
+      // ==================== 3. CROSS-DEVICE CLOUD DB, BAKED CATALOG & STORAGE ====================
+      function normalizeDbUrl(raw) {
+        var u = String(raw || '').trim().replace(/\/+$/, '');
+        if (!u) return '';
+        if (!/^https?:\/\//i.test(u)) u = 'https://' + u;
+        return u;
+      }
+
+      function applyCatalogPayload(payload) {
+        if (!payload || typeof payload !== 'object') return false;
+        var changed = false;
+        if (Array.isArray(payload.boards) && payload.boards.length > 0) {
+          state.boards = payload.boards;
+          changed = true;
+        }
+        if (Array.isArray(payload.passPlans) && payload.passPlans.length > 0) {
+          state.passPlans = payload.passPlans;
+          changed = true;
+        }
+        if (Array.isArray(payload.tests) && payload.tests.length > 0) {
+          mergeTests(payload.tests);
+          changed = true;
+        }
+        return changed;
+      }
+
+      function updateSyncIndicators() {
+        var dot = document.getElementById('sync-status-dot');
+        var txt = document.getElementById('sync-status-text');
+        var pill = document.getElementById('sync-status-pill');
+        var badge = document.getElementById('sync-panel-badge');
+        var detail = document.getElementById('cloud-db-status-detail');
+        var discBtn = document.getElementById('disconnect-cloud-btn');
+        var inp = document.getElementById('cloud-db-url-input');
+
+        if (inp && document.activeElement !== inp && state.cloudDbUrl) {
+          inp.value = state.cloudDbUrl;
+        }
+        if (discBtn) {
+          discBtn.classList.toggle('hidden', !state.cloudDbUrl);
+        }
+
+        if (!state.cloudDbUrl) {
+          if (dot) dot.className = 'w-2 h-2 rounded-full bg-amber-500';
+          if (txt) txt.textContent = 'Local Mode';
+          if (pill) pill.className = 'inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-[11px] font-bold bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 transition';
+          if (badge) {
+            badge.className = 'text-[11px] font-extrabold uppercase px-2.5 py-0.5 rounded-full bg-amber-400 text-slate-950';
+            badge.textContent = 'Local Mode (Setup Cloud Sync Below)';
+          }
+          if (detail) detail.textContent = 'Status: Not connected to Cloud DB yet. Connect Firebase Realtime DB URL above so students receive all new sets automatically.';
+          return;
+        }
+
+        if (state.cloudSyncState === 'syncing') {
+          if (dot) dot.className = 'w-2 h-2 rounded-full bg-sky-500 animate-ping';
+          if (txt) txt.textContent = 'Syncing...';
+          if (detail) detail.textContent = 'Syncing catalog with ' + state.cloudDbUrl + ' ...';
+        } else if (state.cloudSyncState === 'error') {
+          if (dot) dot.className = 'w-2 h-2 rounded-full bg-rose-500';
+          if (txt) txt.textContent = 'Sync Error';
+          if (pill) pill.className = 'inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-[11px] font-bold bg-rose-50 text-rose-700 border border-rose-200 transition';
+          if (badge) {
+            badge.className = 'text-[11px] font-extrabold uppercase px-2.5 py-0.5 rounded-full bg-rose-500 text-white';
+            badge.textContent = 'Cloud Sync Error — Check DB Rules';
+          }
+          if (detail) detail.textContent = 'Error reaching ' + state.cloudDbUrl + '. Ensure Realtime Database is created in Test Mode (.read: true, .write: true).';
+        } else {
+          if (dot) dot.className = 'w-2 h-2 rounded-full bg-emerald-500';
+          if (txt) txt.textContent = 'Live Synced';
+          if (pill) pill.className = 'inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-[11px] font-bold bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 transition';
+          if (badge) {
+            badge.className = 'text-[11px] font-extrabold uppercase px-2.5 py-0.5 rounded-full bg-emerald-400 text-slate-950';
+            badge.textContent = '● Live Cloud Sync Active';
+          }
+          var when = state.lastSyncedAt ? new Date(state.lastSyncedAt).toLocaleTimeString() : 'Just now';
+          if (detail) detail.textContent = 'Connected to ' + state.cloudDbUrl + ' • Last synced: ' + when + ' (' + state.tests.length + ' sets live for all students).';
+        }
+      }
+
+      function pushCatalogToCloud(silent) {
+        if (!state.cloudDbUrl) return Promise.resolve(false);
+        state.cloudSyncState = 'syncing';
+        updateSyncIndicators();
+        var endpoint = state.cloudDbUrl + '/parikshabook_catalog.json';
+        var payload = {
+          updatedAt: Date.now(),
+          boards: state.boards,
+          passPlans: state.passPlans,
+          tests: state.tests
+        };
+        return fetch(endpoint, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        })
+          .then(function (res) {
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+            return res.json();
+          })
+          .then(function () {
+            state.cloudSyncState = 'synced';
+            state.lastSyncedAt = Date.now();
+            updateSyncIndicators();
+            if (!silent) toast('☁️ Synced! All students will now see these sets on their phones.', 'success');
+            return true;
+          })
+          .catch(function (err) {
+            console.warn('Cloud push error:', err);
+            state.cloudSyncState = 'error';
+            updateSyncIndicators();
+            if (!silent) toast('Cloud sync failed. Check Firebase DB URL & Test Mode rules.', 'error');
+            return false;
+          });
+      }
+
+      function pullCatalogFromCloud(silent) {
+        if (!state.cloudDbUrl) return Promise.resolve(false);
+        state.cloudSyncState = 'syncing';
+        updateSyncIndicators();
+        var endpoint = state.cloudDbUrl + '/parikshabook_catalog.json?t=' + Date.now();
+        return fetch(endpoint)
+          .then(function (res) {
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+            return res.json();
+          })
+          .then(function (data) {
+            state.cloudSyncState = 'synced';
+            state.lastSyncedAt = Date.now();
+            if (data && applyCatalogPayload(data)) {
+              saveLocalOnly();
+              renderView();
+              if (!silent) toast('🔄 Latest tests & sets synced from cloud!', 'success');
+            } else if (!silent) {
+              toast('Cloud connected! Catalog is up to date.', 'info');
+            }
+            updateSyncIndicators();
+            return true;
+          })
+          .catch(function (err) {
+            console.warn('Cloud pull error:', err);
+            state.cloudSyncState = 'error';
+            updateSyncIndicators();
+            if (!silent) toast('Could not fetch from Cloud DB URL.', 'error');
+            return false;
+          });
+      }
+
       function loadState() {
+        // 1. Load baked catalog if this file was exported via "Download Updated index.html"
+        if (BAKED_CATALOG && typeof BAKED_CATALOG === 'object') {
+          applyCatalogPayload(BAKED_CATALOG);
+        }
+
+        // 2. Load saved Cloud DB URL from localStorage or ?db= URL query param
+        try {
+          var savedDb = localStorage.getItem(CLOUD_URL_KEY) || '';
+          if (savedDb) state.cloudDbUrl = normalizeDbUrl(savedDb);
+        } catch (_) {}
+
+        try {
+          var params = new URLSearchParams(window.location.search || '');
+          var queryDb = params.get('db');
+          if (queryDb) {
+            state.cloudDbUrl = normalizeDbUrl(queryDb);
+            localStorage.setItem(CLOUD_URL_KEY, state.cloudDbUrl);
+          }
+        } catch (_) {}
+
+        // 3. Load local browser state
         try {
           var raw = localStorage.getItem(STORAGE_KEY);
           if (raw) {
@@ -1306,7 +1483,7 @@
           console.warn('Storage load fallback:', err);
         }
 
-        // Import from URL hash if opened via Share Link
+        // 4. Import from URL hash (#pb=...) if opened via serverless Share Link
         try {
           var hash = window.location.hash || '';
           var m = hash.match(/pb=([^&]+)/);
@@ -1315,14 +1492,104 @@
             var bytes = new Uint8Array(bin.length);
             for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
             var payload = JSON.parse(new TextDecoder().decode(bytes));
-            if (payload.boards && payload.boards.length) state.boards = payload.boards;
-            if (payload.passPlans && payload.passPlans.length) state.passPlans = payload.passPlans;
-            if (payload.tests && payload.tests.length) mergeTests(payload.tests);
-            saveState();
-            toast('Shared tests & exam catalog loaded!', 'success');
+            if (payload.dbUrl) {
+              state.cloudDbUrl = normalizeDbUrl(payload.dbUrl);
+              localStorage.setItem(CLOUD_URL_KEY, state.cloudDbUrl);
+            }
+            if (applyCatalogPayload(payload)) {
+              saveLocalOnly();
+              toast('Shared tests & exam catalog loaded!', 'success');
+            }
           }
         } catch (err2) {
           console.warn('Hash import skipped:', err2);
+        }
+
+        // 5. Auto-pull latest tests from Cloud DB on startup for every student phone
+        if (state.cloudDbUrl) {
+          pullCatalogFromCloud(true);
+        }
+      }
+
+      function saveLocalOnly() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify({
+            lang: state.lang,
+            activePass: state.activePass,
+            boards: state.boards,
+            passPlans: state.passPlans,
+            attempts: state.attempts.slice(0, 30),
+            customTests: state.tests
+          }));
+        } catch (err) {
+          console.warn('Storage save fallback:', err);
+        }
+      }
+
+      function saveState(syncToCloud) {
+        saveLocalOnly();
+        if (syncToCloud && state.cloudDbUrl) {
+          pushCatalogToCloud(false);
+        }
+      }
+
+      function mergeTests(list) {
+        var map = {};
+        state.tests.forEach(function (t) { map[t.id] = t; });
+        list.forEach(function (t) {
+          if (t && t.id && Array.isArray(t.questions) && t.questions.length > 0) {
+            map[t.id] = t;
+          }
+        });
+        state.tests = Object.keys(map).map(function (k) { return map[k]; });
+      }
+
+      function generateShareUrl() {
+        var base = window.location.origin + window.location.pathname;
+        // If Cloud DB is connected, generate a super-clean short link that works with unlimited 100-Q sets!
+        if (state.cloudDbUrl) {
+          return base + '?db=' + encodeURIComponent(state.cloudDbUrl);
+        }
+        // Fallback: embed catalog in hash for smaller sets
+        var payload = {
+          boards: state.boards,
+          passPlans: state.passPlans,
+          tests: state.tests
+        };
+        var bytes = new TextEncoder().encode(JSON.stringify(payload));
+        var bin = '';
+        for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+        return base + '#pb=' + encodeURIComponent(btoa(bin));
+      }
+
+      function downloadUpdatedWebsiteHtml() {
+        try {
+          var docHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+          var bakedData = JSON.stringify({
+            boards: state.boards,
+            passPlans: state.passPlans,
+            tests: state.tests
+          });
+          var pattern = /\/\* BAKED_CATALOG_START \*\/[\s\S]*?\/\* BAKED_CATALOG_END \*\//;
+          var replacement = '/* BAKED_CATALOG_START */\n      var BAKED_CATALOG = ' + bakedData + ';\n      // /* BAKED_CATALOG_END */';
+          if (!pattern.test(docHtml)) {
+            toast('Could not prepare baked HTML template.', 'error');
+            return;
+          }
+          docHtml = docHtml.replace(pattern, replacement);
+          var blob = new Blob([docHtml], { type: 'text/html;charset=utf-8;' });
+          var url = URL.createObjectURL(blob);
+          var a = document.createElement('a');
+          a.href = url;
+          a.download = 'index.html';
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+          toast('⬇ Updated index.html downloaded! Upload it to Netlify/GitHub for all students.', 'success');
+        } catch (err) {
+          console.error(err);
+          toast('Failed to generate updated index.html.', 'error');
         }
       }
 
@@ -1411,6 +1678,7 @@
       }
 
       function updateHeaderBars() {
+        updateSyncIndicators();
         var langMap = { both: 'EN + HI', en: 'EN Only', hi: 'HI Only' };
         var lbl = langMap[state.lang] || 'EN + HI';
         var gLbl = document.getElementById('global-lang-label');
@@ -2687,9 +2955,9 @@
           state.tests.unshift(newTest);
           state.stagedQuestions = [];
           document.getElementById('adm-title').value = '';
-          saveState();
+          saveState(true);
           state.drill = { level: 3, board: brd, subExam: sub, category: 'All', fullSetType: 'All Full Sets' };
-          toast('🚀 Test "' + title + '" published!', 'success');
+          toast(state.cloudDbUrl ? '🚀 Published & synced to all students!' : '🚀 Published locally! Open Tab 5 to sync to student phones.', 'success');
           switchView('home');
         } else if (act === 'open-manage-questions') {
           state.managingTestId = btn.dataset.id;
@@ -2747,7 +3015,7 @@
             var pubT = state.tests.find(function (t) { return t.id === tgt.testId; });
             if (pubT && pubT.questions[tgt.index]) {
               pubT.questions[tgt.index] = updated;
-              saveState();
+              saveState(true);
               renderPublishedQuestionsDrawer();
               renderManageTests();
             }
@@ -2758,12 +3026,12 @@
           var togT = state.tests.find(function (t) { return t.id === btn.dataset.id; });
           if (togT) {
             togT.access = togT.access === 'free' ? 'pass' : 'free';
-            saveState();
+            saveState(true);
             renderManageTests();
           }
         } else if (act === 'delete-published-test') {
           state.tests = state.tests.filter(function (t) { return t.id !== btn.dataset.id; });
-          saveState();
+          saveState(true);
           renderManageTests();
           toast('Test deleted.', 'info');
         } else if (act === 'create-board') {
@@ -2778,13 +3046,13 @@
             subExams: [{ name: bName + ' General', tag: 'All Mock Tests' }]
           });
           document.getElementById('new-brd-name').value = '';
-          saveState();
+          saveState(true);
           renderAdmin();
           toast('✅ Board "' + bName + '" added!', 'success');
         } else if (act === 'del-board') {
           if (state.boards.length <= 1) { toast('Keep at least 1 board.', 'warning'); return; }
           state.boards = state.boards.filter(function (b) { return b.id !== btn.dataset.id; });
-          saveState();
+          saveState(true);
           renderAdmin();
         } else if (act === 'create-subexam') {
           var parentId = document.getElementById('new-sub-board').value;
@@ -2796,7 +3064,7 @@
             pBrd.subExams.push({ name: sName, tag: sTag });
             document.getElementById('new-sub-name').value = '';
             document.getElementById('new-sub-tag').value = '';
-            saveState();
+            saveState(true);
             renderAdmin();
             toast('✅ Sub-Exam "' + sName + '" added under ' + parentId + '!', 'success');
           }
@@ -2805,7 +3073,7 @@
           if (pb && pb.subExams.length <= 1) { toast('Keep at least 1 Sub-Exam.', 'warning'); return; }
           if (pb) {
             pb.subExams = pb.subExams.filter(function (s) { return (typeof s === 'string' ? s : s.name) !== btn.dataset.sub; });
-            saveState();
+            saveState(true);
             renderAdmin();
           }
         } else if (act === 'save-pricing') {
@@ -2816,8 +3084,35 @@
             if (f === 'price' || f === 'mrp') state.passPlans[idx][f] = Math.max(0, Number(inp.value) || 0);
             else if (f === 'badge') state.passPlans[idx][f] = inp.value.trim() || 'Pro';
           });
-          saveState();
+          saveState(true);
           toast('💰 Pass prices updated!', 'success');
+        } else if (act === 'connect-cloud-db') {
+          var rawUrl = document.getElementById('cloud-db-url-input').value;
+          var cleanUrl = normalizeDbUrl(rawUrl);
+          if (!cleanUrl || cleanUrl.indexOf('.') === -1) {
+            toast('Please enter a valid Firebase Realtime Database URL (e.g., https://xxx.firebaseio.com).', 'error');
+            return;
+          }
+          state.cloudDbUrl = cleanUrl;
+          try { localStorage.setItem(CLOUD_URL_KEY, cleanUrl); } catch (_) {}
+          pushCatalogToCloud(false);
+        } else if (act === 'disconnect-cloud-db') {
+          state.cloudDbUrl = '';
+          state.cloudSyncState = 'local';
+          try { localStorage.removeItem(CLOUD_URL_KEY); } catch (_) {}
+          document.getElementById('cloud-db-url-input').value = '';
+          updateSyncIndicators();
+          toast('Disconnected from Cloud DB.', 'info');
+        } else if (act === 'manual-cloud-sync') {
+          if (!state.cloudDbUrl) {
+            state.adminTab = 'sync';
+            switchView('admin');
+            toast('Connect your free Firebase Realtime DB URL in Tab 5 to sync across phones.', 'info');
+            return;
+          }
+          pullCatalogFromCloud(false);
+        } else if (act === 'download-baked-html') {
+          downloadUpdatedWebsiteHtml();
         } else if (act === 'copy-share-link') {
           var link = generateShareUrl();
           var ta = document.createElement('textarea');
@@ -2828,10 +3123,10 @@
           ta.select();
           document.execCommand('copy');
           document.body.removeChild(ta);
-          toast('🔗 Shareable Link copied! Students can open it on any phone.', 'success');
+          toast(state.cloudDbUrl ? '🔗 Short Live-Sync Student Link copied!' : '🔗 Shareable Link copied! (Connect Cloud DB for 100+ Q sets)', 'success');
         } else if (act === 'whatsapp-share-link') {
-          var waUrl = 'https://wa.me/?text=' + encodeURIComponent('ParikshaBook CBT Mock Tests & PYQs link: ' + generateShareUrl());
-          window.open(waUrl, '_blank');
+          var waMsg = '📚 ParikshaBook Online CBT Mock Tests & PYQs (Railway, SSC, Banking, State Exam):\n' + generateShareUrl();
+          window.open('https://wa.me/?text=' + encodeURIComponent(waMsg), '_blank');
         } else if (act === 'export-backup-json') {
           var b = new Blob([JSON.stringify({ boards: state.boards, passPlans: state.passPlans, tests: state.tests }, null, 2)], { type: 'application/json' });
           var u = URL.createObjectURL(b);
@@ -2842,16 +3137,6 @@
           dl.click();
           document.body.removeChild(dl);
           URL.revokeObjectURL(u);
-        } else if (act === 'save-custom-fb') {
-          try {
-            var cfg = JSON.parse(document.getElementById('custom-fb-config-input').value.trim());
-            if (!cfg.projectId) throw new Error('Missing projectId');
-            localStorage.setItem('parikshabook_fb_cfg', JSON.stringify(cfg));
-            document.getElementById('sync-panel-badge').textContent = 'Firebase Config Saved (' + cfg.projectId + ')';
-            toast('Firebase config saved!', 'success');
-          } catch (_) {
-            toast('Invalid JSON config. Paste valid Firebase config object.', 'error');
-          }
         }
       });
 
@@ -2901,6 +3186,30 @@
                 toast('✅ Imported ' + res.valid.length + ' questions from ' + file.name, 'success');
               } else {
                 toast('Could not parse questions from CSV file.', 'error');
+              }
+            };
+            reader.readAsText(file, 'UTF-8');
+          });
+        }
+
+        var jsonBackupFile = document.getElementById('import-backup-json-file');
+        if (jsonBackupFile) {
+          jsonBackupFile.addEventListener('change', function (ev) {
+            var file = ev.target.files && ev.target.files[0];
+            if (!file) return;
+            var reader = new FileReader();
+            reader.onload = function (e) {
+              try {
+                var parsed = JSON.parse(e.target.result || '{}');
+                if (applyCatalogPayload(parsed)) {
+                  saveState(true);
+                  renderAdmin();
+                  toast('✅ JSON Backup imported & synced!', 'success');
+                } else {
+                  toast('Invalid backup JSON structure.', 'error');
+                }
+              } catch (_) {
+                toast('Could not read JSON backup file.', 'error');
               }
             };
             reader.readAsText(file, 'UTF-8');
