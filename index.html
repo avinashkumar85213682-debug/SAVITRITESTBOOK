@@ -656,7 +656,9 @@
   <script>
     // ==================== STATE & STORAGE ====================
     const STORAGE_KEY = 'parikshabook_cbt_v3';
-    const DEFAULT_FIREBASE_URL = 'https://parikshabook-default-rtdb.firebaseio.com';
+    const DB_NAME = 'ParikshaBookDB';
+    const STORE_NAME = 'catalog';
+    let firebaseUrl = localStorage.getItem('parikshabook_fb_url') || 'https://parikshabook-default-rtdb.firebaseio.com';
 
     const DEFAULT_BOARDS = [
       { id: 'railway', name: 'Railway', icon: '🚆', subExams: ['RRB NTPC', 'NTPC GRADUATE', 'RRB Group D', 'RRB ALP & Tech', 'RRB JE'] },
@@ -705,44 +707,90 @@
         .replace(/"/g, '&quot;');
     }
 
-    function loadState() {
+    // IndexedDB Helper (High-capacity storage so 20+ sets of 100 Qs never fail to save)
+    function idbSave(payload) {
+      return new Promise((resolve) => {
+        try {
+          const req = indexedDB.open(DB_NAME, 1);
+          req.onupgradeneeded = () => req.result.createObjectStore(STORE_NAME);
+          req.onsuccess = () => {
+            const tx = req.result.transaction(STORE_NAME, 'readwrite');
+            tx.objectStore(STORE_NAME).put(payload, 'state');
+            tx.oncomplete = () => resolve(true);
+            tx.onerror = () => resolve(false);
+          };
+          req.onerror = () => resolve(false);
+        } catch (_) {
+          resolve(false);
+        }
+      });
+    }
+
+    function idbLoad() {
+      return new Promise((resolve) => {
+        try {
+          const req = indexedDB.open(DB_NAME, 1);
+          req.onupgradeneeded = () => req.result.createObjectStore(STORE_NAME);
+          req.onsuccess = () => {
+            const tx = req.result.transaction(STORE_NAME, 'readonly');
+            const getReq = tx.objectStore(STORE_NAME).get('state');
+            getReq.onsuccess = () => resolve(getReq.result || null);
+            getReq.onerror = () => resolve(null);
+          };
+          req.onerror = () => resolve(null);
+        } catch (_) {
+          resolve(null);
+        }
+      });
+    }
+
+    function applyLoadedData(parsed) {
+      if (!parsed || typeof parsed !== 'object') return;
+      if (Array.isArray(parsed.boards) && parsed.boards.length) state.boards = parsed.boards;
+      if (Array.isArray(parsed.tests) && parsed.tests.length) state.tests = parsed.tests;
+      if (Array.isArray(parsed.attempts)) state.attempts = parsed.attempts;
+      if (Array.isArray(parsed.plans) && parsed.plans.length) state.plans = parsed.plans;
+      if (typeof parsed.passUnlocked === 'boolean') state.passUnlocked = parsed.passUnlocked;
+      if (parsed.lang) state.lang = parsed.lang;
+    }
+
+    async function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          if (Array.isArray(parsed.boards) && parsed.boards.length) state.boards = parsed.boards;
-          if (Array.isArray(parsed.tests)) state.tests = parsed.tests;
-          if (Array.isArray(parsed.attempts)) state.attempts = parsed.attempts;
-          if (Array.isArray(parsed.plans) && parsed.plans.length) state.plans = parsed.plans;
-          if (typeof parsed.passUnlocked === 'boolean') state.passUnlocked = parsed.passUnlocked;
-          if (parsed.lang) state.lang = parsed.lang;
-        }
+        if (raw) applyLoadedData(JSON.parse(raw));
       } catch (e) {
-        console.warn('Local load error', e);
+        console.warn('LocalStorage load error', e);
+      }
+      const idbData = await idbLoad();
+      if (idbData && Array.isArray(idbData.tests) && idbData.tests.length >= state.tests.length) {
+        applyLoadedData(idbData);
       }
     }
 
     function saveState(syncToCloud = true) {
+      const payload = {
+        boards: state.boards,
+        tests: state.tests,
+        attempts: state.attempts,
+        passUnlocked: state.passUnlocked,
+        plans: state.plans,
+        lang: state.lang
+      };
+      idbSave(payload);
       try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify({
-          boards: state.boards,
-          tests: state.tests,
-          attempts: state.attempts,
-          passUnlocked: state.passUnlocked,
-          plans: state.plans,
-          lang: state.lang
-        }));
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
       } catch (e) {
-        console.warn('Local save error', e);
+        console.warn('LocalStorage quota reached, safely stored in IndexedDB', e);
       }
       if (syncToCloud) pushToFirebase();
     }
 
     async function pushToFirebase() {
       const pill = document.getElementById('cloud-sync-text');
+      const base = firebaseUrl.replace(/\/+$/, '');
       try {
         if (pill) pill.textContent = 'Syncing...';
-        await fetch(`${DEFAULT_FIREBASE_URL}/parikshabook_catalog.json`, {
+        const res = await fetch(`${base}/parikshabook_catalog.json`, {
           method: 'PUT',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
@@ -752,7 +800,39 @@
             updatedAt: Date.now()
           })
         });
-        if (pill) pill.textContent = 'Live Synced';
+        if (pill) pill.textContent = res.ok ? 'Live Synced' : 'Local Saved';
+      } catch (e) {
+        if (pill) pill.textContent = 'Local Saved';
+      }
+    }
+
+    async function pullFromFirebase() {
+      const pill = document.getElementById('cloud-sync-text');
+      const base = firebaseUrl.replace(/\/+$/, '');
+      try {
+        const res = await fetch(`${base}/parikshabook_catalog.json`);
+        if (!res.ok) {
+          if (pill) pill.textContent = 'Local Saved';
+          return;
+        }
+        const data = await res.json();
+        // NEVER overwrite local sets with empty cloud data!
+        if (data && Array.isArray(data.tests) && data.tests.length > 0) {
+          const map = new Map();
+          state.tests.forEach(t => map.set(t.id, t));
+          data.tests.forEach(t => map.set(t.id, t));
+          state.tests = Array.from(map.values());
+          if (Array.isArray(data.boards) && data.boards.length) state.boards = data.boards;
+          if (Array.isArray(data.plans) && data.plans.length) state.plans = data.plans;
+          saveState(false);
+          renderAll();
+          if (pill) pill.textContent = 'Live Synced';
+        } else if (state.tests.length > 0) {
+          // Local has sets but cloud is empty -> push local sets to cloud
+          await pushToFirebase();
+        } else {
+          if (pill) pill.textContent = 'Local Ready';
+        }
       } catch (e) {
         if (pill) pill.textContent = 'Local Saved';
       }
@@ -2135,9 +2215,11 @@
     });
 
     // Boot
-    loadState();
-    renderAll();
-    pullFromFirebase();
+    (async () => {
+      await loadState();
+      renderAll();
+      await pullFromFirebase();
+    })();
   </script>
 </body>
 </html>
