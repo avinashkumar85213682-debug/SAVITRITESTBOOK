@@ -1,308 +1,2143 @@
 <!DOCTYPE html>
 <html lang="hi">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SAVITRI DIGITAL LIBRARY - Railway CBT Online Test Portal</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
-
-    <script>
-        if (typeof firebase !== "undefined" && firebase.firestore && typeof firebase.firestore.setLogLevel === "function") {
-            firebase.firestore.setLogLevel("silent");
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ParikshaBook — Sarkari Naukri Online CBT Platform</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              200: '#c7d2fe',
+              300: '#a5b4fc',
+              400: '#818cf8',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+              800: '#3730a3',
+              900: '#312e81',
+              950: '#1e1b4b',
+            }
+          }
         }
-        const EMBEDDED_FIREBASE_CONFIG = {
-            apiKey: "AIzaSyCmCilh3a0LGmQnQslBbdbsxi4kM4xA5HI",
-            authDomain: "savitritestbook.firebaseapp.com",
-            projectId: "savitritestbook",
-            storageBucket: "savitritestbook.firebasestorage.app",
-            messagingSenderId: "707665393909",
-            appId: "1:707665393909:web:40759fe7dd0e8812fd6dbc",
-            measurementId: "G-N0ZVEYW7K4"
-        };
-    </script>
-
-    <style>
-        body {
-            font-family: 'Inter', 'Noto Sans Devanagari', sans-serif;
-            background-color: #eef2f6;
-        }
-        .tcs-topbar {
-            background: linear-gradient(90deg, #0f294a 0%, #163a66 100%);
-            border-bottom: 2px solid #f59e0b;
-        }
-        .cbt-palette-btn {
-            width: 34px;
-            height: 30px;
-            font-size: 11px;
-            font-weight: 700;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            border-radius: 3px;
-            cursor: pointer;
-        }
-        .palette-not-visited { background-color: #e2e8f0; color: #1e293b; border: 1px solid #94a3b8; }
-        .palette-not-answered { background-color: #dc2626; color: #ffffff; border: 1px solid #991b1b; }
-        .palette-answered { background-color: #16a34a; color: #ffffff; border: 1px solid #166534; }
-        .palette-marked { background-color: #7e22ce; color: #ffffff; border: 1px solid #581c87; }
-        .palette-marked-answered { background-color: #7e22ce; color: #ffffff; border: 2px solid #16a34a; position: relative; }
-        .palette-marked-answered::after {
-            content: "✓";
-            position: absolute;
-            top: -5px;
-            right: -4px;
-            width: 12px;
-            height: 12px;
-            background: #22c55e;
-            color: #fff;
-            font-size: 8px;
-            border-radius: 9999px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-    </style>
+      }
+    };
+  </script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap');
+    body {
+      font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    .font-hindi {
+      font-family: 'Noto Sans Devanagari', 'Plus Jakarta Sans', sans-serif;
+    }
+    /* Custom Slim Scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #f1f5f9; border-radius: 8px; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 8px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+  </style>
 </head>
-<body class="text-slate-800 min-h-screen flex flex-col">
+<body class="min-h-screen flex flex-col">
 
-    <div id="toast-container" class="fixed top-4 right-4 z-50 flex flex-col gap-2 max-w-sm"></div>
+  <!-- TOP NAVBAR -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 shadow-2xs">
+    <div class="max-w-[1440px] mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2">
+      <!-- Brand -->
+      <div class="flex items-center gap-2.5 cursor-pointer" data-action="nav" data-page="home">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-700 to-indigo-600 text-white font-extrabold text-lg flex items-center justify-center shadow-sm">P</div>
+        <div>
+          <div class="flex items-center gap-1.5">
+            <span class="font-extrabold text-base sm:text-lg tracking-tight text-slate-900">ParikshaBook</span>
+            <span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 border border-amber-300">CBT LIVE</span>
+          </div>
+          <p class="text-[11px] text-slate-500 hidden sm:block">Sarkari Naukri Online CBT Platform</p>
+        </div>
+      </div>
 
-    <!-- HEADER -->
-    <header id="main-navbar" class="bg-blue-950 text-white shadow-md sticky top-0 z-30">
-        <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-2">
-            <div class="flex items-center gap-2.5 cursor-pointer" onclick="goHome()">
-                <div class="w-9 h-9 rounded-lg bg-amber-400 text-blue-950 flex items-center justify-center font-extrabold text-lg shadow">
-                    <i class="fa-solid fa-train-subway"></i>
+      <!-- Main Navigation -->
+      <nav class="hidden md:flex items-center gap-1.5 bg-slate-100 p-1 rounded-xl border border-slate-200">
+        <button type="button" data-action="nav" data-page="home" id="nav-btn-home" class="px-3.5 py-1.5 rounded-lg text-xs font-extrabold bg-white text-brand-700 shadow-2xs transition">🏠 Home &amp; Exams</button>
+        <button type="button" data-action="nav" data-page="attempts" id="nav-btn-attempts" class="px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-700 hover:bg-white/70 transition">📊 My Attempts</button>
+        <button type="button" data-action="nav" data-page="pass" id="nav-btn-pass" class="px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-700 hover:bg-white/70 transition">🎟️ Pass Plans</button>
+        <button type="button" data-action="nav" data-page="admin" id="nav-btn-admin" class="px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-700 hover:bg-white/70 transition">⚙️ Admin Panel</button>
+      </nav>
+
+      <!-- Right Status & Language -->
+      <div class="flex items-center gap-2">
+        <span id="cloud-sync-pill" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-emerald-50 text-emerald-700 border border-emerald-200">
+          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+          <span id="cloud-sync-text">Cloud Ready</span>
+        </span>
+        <button type="button" data-action="toggle-lang" id="global-lang-btn" class="px-2.5 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 text-xs font-extrabold transition">
+          🌐 HI + EN
+        </button>
+        <button type="button" data-action="nav" data-page="pass" id="header-pass-btn" class="px-3 py-1.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white text-xs font-extrabold shadow-xs transition">
+          👑 Pass
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTAINER -->
+  <main class="flex-1 max-w-[1440px] w-full mx-auto px-3 sm:px-6 py-4 sm:py-6 pb-20 md:pb-8">
+
+    <!-- ==================== PAGE 1: HOME & EXAMS ==================== -->
+    <section id="page-home" class="space-y-6">
+      <!-- Hero Banner -->
+      <div class="rounded-3xl bg-gradient-to-r from-brand-950 via-brand-800 to-indigo-700 text-white p-6 sm:p-8 shadow-lg relative overflow-hidden">
+        <div class="max-w-2xl space-y-3 relative z-10">
+          <span class="inline-block px-3 py-1 rounded-full bg-white/15 text-amber-300 text-xs font-extrabold tracking-wide">🇮🇳 INDIA'S REAL CBT EXAM SIMULATOR</span>
+          <h1 class="text-2xl sm:text-4xl font-extrabold leading-tight">Practice Real TCS / RRB / SSC Pattern CBT Mock Tests</h1>
+          <p class="text-xs sm:text-sm text-indigo-100">Bilingual (Hindi + English) interface, live timer, negative marking, section switcher, and instant All-India style scorecard.</p>
+          <div class="flex flex-wrap gap-2.5 pt-2">
+            <button type="button" data-action="scroll-boards" class="px-5 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs sm:text-sm shadow-md transition">
+              🚀 Explore Exam Boards
+            </button>
+            <button type="button" data-action="nav" data-page="admin" class="px-5 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-white font-bold text-xs sm:text-sm border border-white/25 transition">
+              ➕ Admin Upload Sets
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Boards Grid -->
+      <div id="home-boards-wrapper" class="space-y-3">
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">Select Exam Board / Category</h2>
+            <p class="text-xs text-slate-500">Apna exam board chunein aur CBT mock tests start karein</p>
+          </div>
+          <span id="home-total-tests-badge" class="px-3 py-1 rounded-full bg-brand-50 text-brand-700 text-xs font-extrabold border border-brand-200">0 Tests Live</span>
+        </div>
+        <div id="home-boards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+      </div>
+
+      <!-- Sub-Exams & Tests Drilldown -->
+      <div id="home-drilldown" class="hidden space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 bg-white p-3.5 rounded-2xl border border-slate-200">
+          <div class="flex items-center gap-2.5">
+            <button type="button" data-action="back-to-boards" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-extrabold">← Back</button>
+            <div id="breadcrumb-text" class="text-xs sm:text-sm font-extrabold text-slate-800"></div>
+          </div>
+        </div>
+
+        <!-- Sub-exams list -->
+        <div id="home-subexams-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+
+        <!-- Tests list for selected Sub-exam -->
+        <div id="home-tests-section" class="hidden space-y-3">
+          <div id="home-category-pills" class="flex flex-wrap gap-1.5"></div>
+          <div id="home-tests-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 2: MY ATTEMPTS ==================== -->
+    <section id="page-attempts" class="hidden space-y-4">
+      <div class="bg-white p-5 rounded-2xl border border-slate-200 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">📊 My Attempted Tests &amp; Scorecards</h2>
+          <p class="text-xs text-slate-500">Apne diye gaye sabhi CBT tests ka detailed result aur solutions dekhein</p>
+        </div>
+        <button type="button" data-action="clear-attempts" class="px-3.5 py-2 rounded-xl border border-rose-200 text-rose-600 hover:bg-rose-50 text-xs font-bold">Clear History</button>
+      </div>
+      <div id="attempts-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </section>
+
+    <!-- ==================== PAGE 3: PASS PLANS ==================== -->
+    <section id="page-pass" class="hidden space-y-5">
+      <div class="bg-gradient-to-r from-amber-500 via-orange-500 to-rose-500 text-white p-6 rounded-3xl shadow-md">
+        <h2 class="text-2xl font-extrabold">👑 ParikshaBook Pro Pass</h2>
+        <p class="text-xs sm:text-sm text-amber-50 mt-1">Unlock all Pro PYQ &amp; Full Mock Test series across Railway, SSC, Banking &amp; State Exams.</p>
+      </div>
+      <div id="pass-plans-grid" class="grid grid-cols-1 md:grid-cols-3 gap-5"></div>
+    </section>
+
+    <!-- ==================== PAGE 4: ADMIN STUDIO ==================== -->
+    <section id="page-admin" class="hidden space-y-4">
+      <!-- Admin Header & 5 Navigation Tabs -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-2xs p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-[10px] font-extrabold uppercase tracking-wider text-brand-600">ADMIN STUDIO</span>
+            <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">Manage Mock Tests, Questions, Boards &amp; Pass Pricing</h2>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" data-action="export-backup" class="px-3 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-xs font-extrabold">
+              ⬇ Backup Sets
+            </button>
+            <label class="px-3 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 text-xs font-extrabold cursor-pointer">
+              ⬆ Restore Sets
+              <input id="admin-restore-file" type="file" accept=".json,application/json" class="hidden" />
+            </label>
+            <button type="button" data-action="copy-share-link" class="px-3.5 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold shadow-2xs">
+              🔗 Copy Share Link for Students
+            </button>
+          </div>
+        </div>
+
+        <!-- 5 Admin Tabs -->
+        <div class="flex items-center gap-1.5 overflow-x-auto pb-1 border-t border-slate-100 pt-2.5" id="admin-tabs-bar">
+          <button type="button" data-action="admin-tab" data-tab="create" id="admin-tab-btn-create" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-extrabold bg-brand-600 text-white whitespace-nowrap transition">
+            <span>➕ 1. Create &amp; Bulk Upload Test</span>
+          </button>
+          <button type="button" data-action="admin-tab" data-tab="manage" id="admin-tab-btn-manage" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 whitespace-nowrap transition">
+            📋 2. Manage &amp; Edit Published Tests
+          </button>
+          <button type="button" data-action="admin-tab" data-tab="boards" id="admin-tab-btn-boards" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 whitespace-nowrap transition">
+            🏛️ 3. Boards &amp; Sub-Exams
+          </button>
+          <button type="button" data-action="admin-tab" data-tab="pricing" id="admin-tab-btn-pricing" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 whitespace-nowrap transition">
+            💳 4. Pass Pricing Settings
+          </button>
+          <button type="button" data-action="admin-tab" data-tab="sync" id="admin-tab-btn-sync" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 whitespace-nowrap transition">
+            ☁️ 5. Student Phone Sync &amp; Share
+          </button>
+        </div>
+      </div>
+
+      <!-- TAB 1: CREATE & BULK UPLOAD TEST (TOP EXAM DETAILS + EXACT 50% LEFT COPY/PASTE & 50% RIGHT LIVE PREVIEW) -->
+      <div id="admin-panel-create" class="bg-white rounded-2xl border border-slate-200 shadow-2xs p-3.5 sm:p-5 space-y-4">
+        <!-- Top Full-Width Exam & Set Details Bar -->
+        <div class="bg-gradient-to-r from-slate-50 via-indigo-50/40 to-slate-50 rounded-2xl border border-slate-200 p-3.5 space-y-3">
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
+            <div class="md:col-span-5">
+              <label class="block text-xs font-extrabold text-slate-700 mb-1">Test Title *</label>
+              <input id="adm-title" type="text" placeholder="e.g. RRB NTPC CBT-1 Full Mock Test #05" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm font-semibold focus:ring-2 focus:ring-brand-500 focus:outline-none" />
+            </div>
+            <div class="md:col-span-4">
+              <label class="block text-xs font-extrabold text-slate-700 mb-1">Board *</label>
+              <div class="flex gap-1.5">
+                <select id="adm-board" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm font-semibold bg-white"></select>
+                <button type="button" data-action="quick-new-board" class="px-2.5 py-2 rounded-xl bg-brand-50 hover:bg-brand-100 text-brand-700 border border-brand-200 font-extrabold text-xs shrink-0" title="Add Board">+Board</button>
+              </div>
+            </div>
+            <div class="md:col-span-3">
+              <label class="block text-xs font-extrabold text-slate-700 mb-1">Sub-Exam *</label>
+              <div class="flex gap-1.5">
+                <select id="adm-subexam" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm font-semibold bg-white"></select>
+                <button type="button" data-action="quick-new-subexam" class="px-2.5 py-2 rounded-xl bg-brand-50 hover:bg-brand-100 text-brand-700 border border-brand-200 font-extrabold text-xs shrink-0" title="Add Sub-Exam">+Sub</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
+            <div>
+              <label class="block text-[11px] font-extrabold text-slate-700 mb-1">Category</label>
+              <select id="adm-category" class="w-full px-2.5 py-2 rounded-xl border border-slate-300 text-xs font-bold bg-white">
+                <option value="Full Set">Full Set</option>
+                <option value="Half Set">Half Set</option>
+                <option value="Math">Math</option>
+                <option value="Reasoning">Reasoning</option>
+                <option value="GS / GK">GS / GK</option>
+                <option value="Current Affairs">Current Affairs</option>
+                <option value="English">English</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] font-extrabold text-slate-700 mb-1">Set Type</label>
+              <select id="adm-settype" class="w-full px-2.5 py-2 rounded-xl border border-slate-300 text-xs font-bold bg-white">
+                <option value="Mock Test">Mock Test</option>
+                <option value="Previous Year">Previous Year (PYQ)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] font-extrabold text-slate-700 mb-1">Access</label>
+              <select id="adm-access" class="w-full px-2.5 py-2 rounded-xl border border-slate-300 text-xs font-bold bg-white">
+                <option value="free">Free</option>
+                <option value="pass">Pro Pass</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] font-extrabold text-brand-800 mb-1">⏱ Time (Mins)</label>
+              <input id="adm-mins" type="number" min="1" max="300" value="90" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm font-extrabold text-slate-900 text-center focus:ring-2 focus:ring-brand-500 focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-extrabold text-emerald-700 mb-1">✓ +Marks / Q</label>
+              <input id="adm-pos" type="number" step="0.25" min="0.25" value="1" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm font-extrabold text-emerald-800 text-center focus:ring-2 focus:ring-emerald-500 focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-extrabold text-rose-700 mb-1">✕ -Negative</label>
+              <input id="adm-neg" type="number" step="0.01" min="0" value="0.33" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm font-extrabold text-rose-700 text-center focus:ring-2 focus:ring-rose-500 focus:outline-none" />
+            </div>
+          </div>
+        </div>
+
+        <!-- EXACT HALF-HALF SPLIT WORKSPACE: 50% LEFT (COPY/PASTE/UPLOAD) | 50% RIGHT (LIVE PREVIEW) -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 md:h-[540px]">
+          <!-- LEFT HALF (50%): COPY / PASTE / CSV UPLOAD -->
+          <div class="bg-slate-50 border-2 border-dashed border-brand-300 rounded-2xl p-3.5 flex flex-col gap-2.5 h-full min-h-[420px]">
+            <div class="flex flex-wrap items-center justify-between gap-2 shrink-0">
+              <span class="text-xs sm:text-sm font-extrabold text-slate-900">📋 Copy / Paste &amp; Upload (100+ Qs)</span>
+              <div class="flex flex-wrap gap-1 bg-white p-1 rounded-xl border border-slate-200">
+                <button type="button" data-action="input-mode" data-mode="paste" id="input-mode-btn-paste" class="px-2.5 py-1 rounded-lg text-xs font-extrabold bg-brand-600 text-white">
+                  📋 Paste
+                </button>
+                <button type="button" data-action="input-mode" data-mode="csv" id="input-mode-btn-csv" class="px-2.5 py-1 rounded-lg text-xs font-bold text-slate-700 hover:bg-slate-100">
+                  📂 CSV
+                </button>
+                <button type="button" data-action="input-mode" data-mode="single" id="input-mode-btn-single" class="px-2.5 py-1 rounded-lg text-xs font-bold text-slate-700 hover:bg-slate-100">
+                  ✍️ Single Q
+                </button>
+              </div>
+            </div>
+
+            <!-- Method 1: Copy-Paste Bulk Box -->
+            <div id="input-box-paste" class="bg-white p-3 rounded-xl border border-slate-200 shadow-2xs flex-1 min-h-0 flex flex-col gap-2">
+              <div class="flex flex-wrap items-center justify-between gap-1.5 shrink-0">
+                <span class="text-[11px] font-bold text-slate-600">Yahan paste karein — right side me live preview dikhega:</span>
+                <div class="flex flex-wrap gap-1.5">
+                  <button type="button" data-action="paste-from-clipboard" class="px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-[11px] shadow-2xs">
+                    📋 Paste &amp; Load All
+                  </button>
+                  <button type="button" data-action="clear-paste-area" class="px-2.5 py-1 rounded-lg border border-slate-200 hover:bg-slate-50 text-slate-600 font-bold text-[11px]">
+                    Clear
+                  </button>
+                </div>
+              </div>
+              <textarea
+                id="adm-paste-box"
+                placeholder="Apne copied Hindi ya Hindi + English CSV/MCQs yahan paste karein (Ctrl+V) — jitne bhi questions paste karenge, sab ke sab turant right side preview me dikhenge..."
+                class="w-full flex-1 min-h-[220px] p-3 rounded-xl border border-slate-300 font-hindi text-xs overflow-y-auto resize-none focus:ring-2 focus:ring-brand-500 focus:outline-none"
+              ></textarea>
+              <div class="flex items-center justify-between gap-2 shrink-0 pt-1">
+                <span id="paste-feedback-text" class="text-[11px] font-semibold text-slate-600 truncate">Hindi + English dono ek saath load honge.</span>
+                <div class="flex gap-1.5 shrink-0">
+                  <button type="button" data-action="parse-paste" data-op="replace" class="px-3 py-1.5 rounded-lg bg-brand-600 hover:bg-brand-700 text-white font-extrabold text-xs">
+                    ↻ Sync Preview
+                  </button>
+                  <button type="button" data-action="parse-paste" data-op="add" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-900 text-white font-bold text-xs">
+                    ➕ Append
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Method 2: CSV Upload + Templates -->
+            <div id="input-box-csv" class="hidden space-y-3 bg-white p-4 rounded-xl border border-slate-200 shadow-2xs flex-1 overflow-y-auto">
+              <p class="text-xs font-extrabold text-slate-800">Upload .CSV File (Bilingual Supported)</p>
+              <p class="text-[11px] text-slate-600">Supports <code>section,question_en,question_hi,opt_a,opt_b,opt_c,opt_d,answer,explanation</code> or 12-col bilingual CSV format.</p>
+              <div class="flex flex-wrap gap-2 pt-1">
+                <button type="button" data-action="dl-blank-csv" class="px-3 py-2 rounded-xl border border-slate-300 text-slate-800 font-bold text-xs">
+                  📄 Blank CSV Template
+                </button>
+                <label class="px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-xs cursor-pointer">
+                  📂 Select .CSV File
+                  <input id="adm-csv-file" type="file" accept=".csv,text/csv" class="hidden" />
+                </label>
+              </div>
+            </div>
+
+            <!-- Method 3: Manual Single Question -->
+            <div id="input-box-single" class="hidden space-y-2.5 bg-white p-3.5 rounded-xl border border-slate-200 shadow-2xs flex-1 overflow-y-auto">
+              <div class="grid grid-cols-2 gap-2">
+                <input id="sng-sec" type="text" value="GS / GK" placeholder="Section (Math, Reasoning, GS)" class="px-3 py-2 rounded-xl border border-slate-300 text-xs" />
+                <select id="sng-ans" class="px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white font-bold">
+                  <option value="0">Correct: Option A</option>
+                  <option value="1">Correct: Option B</option>
+                  <option value="2">Correct: Option C</option>
+                  <option value="3">Correct: Option D</option>
+                </select>
+              </div>
+              <input id="sng-hi" type="text" placeholder="प्रश्न हिन्दी में *" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-hindi" />
+              <input id="sng-en" type="text" placeholder="Question in English *" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs" />
+              <div class="grid grid-cols-2 gap-2">
+                <input id="sng-a" type="text" placeholder="Option A *" class="px-3 py-1.5 rounded-xl border border-slate-300 text-xs" />
+                <input id="sng-b" type="text" placeholder="Option B *" class="px-3 py-1.5 rounded-xl border border-slate-300 text-xs" />
+                <input id="sng-c" type="text" placeholder="Option C *" class="px-3 py-1.5 rounded-xl border border-slate-300 text-xs" />
+                <input id="sng-d" type="text" placeholder="Option D *" class="px-3 py-1.5 rounded-xl border border-slate-300 text-xs" />
+              </div>
+              <input id="sng-exp" type="text" placeholder="Explanation / Solution (Optional)" class="w-full px-3 py-1.5 rounded-xl border border-slate-300 text-xs" />
+              <button type="button" data-action="add-single-q" class="w-full py-2.5 px-4 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-extrabold text-xs">
+                + Add Question to Preview
+              </button>
+            </div>
+          </div>
+
+          <!-- RIGHT HALF (50%): FULL-HEIGHT COLORFUL BILINGUAL LIVE PREVIEW -->
+          <div class="rounded-2xl border-2 border-indigo-200 bg-gradient-to-b from-indigo-50/60 via-white to-teal-50/40 shadow-sm overflow-hidden flex flex-col h-full min-h-[420px]">
+            <!-- Colorful Gradient Preview Header -->
+            <div class="bg-gradient-to-r from-brand-900 via-indigo-800 to-brand-700 text-white px-4 py-3 flex flex-wrap items-center justify-between gap-2 shrink-0">
+              <div class="flex items-center gap-2">
+                <span class="w-7 h-7 rounded-xl bg-white/15 flex items-center justify-center text-sm">✨</span>
+                <div class="flex items-center gap-2">
+                  <h3 class="text-xs sm:text-sm font-extrabold">Live Preview (Hindi + English)</h3>
+                  <span id="staged-count-badges" class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-amber-400 text-slate-950 shadow-2xs">0 Qs</span>
+                </div>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <input id="staged-filter-input" type="text" placeholder="🔍 Search..." class="w-28 sm:w-36 px-2.5 py-1 rounded-xl border border-white/25 bg-white/15 text-white placeholder-indigo-200 text-xs focus:outline-none focus:bg-white/25" />
+                <button type="button" data-action="clear-staged" class="px-2.5 py-1 rounded-xl bg-rose-500/90 hover:bg-rose-500 text-white text-[11px] font-extrabold">Clear</button>
+              </div>
+            </div>
+
+            <!-- Scrollable Colorful Cards Container -->
+            <div id="staged-questions-list" class="p-3.5 overflow-y-auto space-y-2.5 flex-1 min-h-0">
+              <div class="h-full flex flex-col items-center justify-center text-center p-6">
+                <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-brand-500 to-indigo-600 text-white flex items-center justify-center text-xl shadow-md mb-2.5">👀</div>
+                <p class="text-sm font-extrabold text-slate-800">Hindi + English Live Preview Ready!</p>
+                <p class="text-xs text-slate-500 mt-1 max-w-xs">Left box me Hindi + English questions paste karein — dono bhashayein ek saath colorful cards me yahan dikhengi.</p>
+              </div>
+            </div>
+
+            <!-- Sticky Colorful Publish Footer inside Right Panel -->
+            <div class="px-4 py-3 bg-white border-t border-indigo-100 flex items-center justify-between gap-2 shrink-0">
+              <div id="publish-ready-label" class="text-xs font-extrabold text-indigo-950 bg-indigo-50 px-3 py-1.5 rounded-xl border border-indigo-100">0 question(s) ready</div>
+              <button type="button" data-action="publish-new-test" class="inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-extrabold text-xs sm:text-sm shadow-md transition">
+                <span>➕ Publish Test Now</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: MANAGE & EDIT PUBLISHED TESTS (NUMBER WISE CARD GRID LIKE 3RD PHOTO + FULL DETAILS EDIT) -->
+      <div id="admin-panel-manage" class="hidden space-y-4">
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h3 class="text-base sm:text-lg font-extrabold text-slate-900">📋 Published Mock Tests &amp; Question Editor</h3>
+            <p class="text-xs text-slate-500">Exam #1, #2, #3, #4 number-wise grid — kisi bhi test ka naam, Board, Sub-Exam ya questions edit karein</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <select id="manage-filter-board" class="px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold bg-white">
+              <option value="ALL">All Boards</option>
+            </select>
+            <select id="manage-filter-sub" class="px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold bg-white">
+              <option value="ALL">All Sub-Exams</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Numbered Card Grid (Matches 3rd Screenshot Style) -->
+        <div id="admin-tests-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+
+        <!-- Inline Question Editor Drawer for a Selected Test -->
+        <div id="manage-question-editor" class="hidden bg-white rounded-2xl border-2 border-brand-300 p-4 sm:p-5 space-y-4 shadow-md">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">
+            <div>
+              <span class="text-[10px] font-extrabold uppercase text-brand-600">QUESTION EDITOR</span>
+              <h4 id="mqe-test-title" class="text-base font-extrabold text-slate-900">Test Questions</h4>
+            </div>
+            <div class="flex items-center gap-2">
+              <button type="button" data-action="mqe-add-q" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold">+ Add New Q</button>
+              <button type="button" data-action="mqe-close" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-extrabold">✕ Close</button>
+            </div>
+          </div>
+          <div id="mqe-questions-list" class="space-y-3 max-h-[540px] overflow-y-auto pr-1"></div>
+        </div>
+      </div>
+
+      <!-- TAB 3: BOARDS & SUB-EXAMS -->
+      <div id="admin-panel-boards" class="hidden bg-white rounded-2xl border border-slate-200 p-5 space-y-5">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <!-- Add Board -->
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+            <h3 class="text-sm font-extrabold text-slate-900">➕ Add New Exam Board</h3>
+            <div class="grid grid-cols-3 gap-2">
+              <input id="new-board-icon" type="text" value="🏛️" class="px-3 py-2 rounded-xl border border-slate-300 text-center text-sm bg-white" placeholder="Icon" />
+              <input id="new-board-name" type="text" class="col-span-2 px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold bg-white" placeholder="Board Name (e.g. Railway, SSC, State)" />
+            </div>
+            <button type="button" data-action="add-board" class="w-full py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-extrabold">Save Board</button>
+          </div>
+
+          <!-- Add Sub-Exam -->
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+            <h3 class="text-sm font-extrabold text-slate-900">➕ Add Sub-Exam Under Board</h3>
+            <div class="grid grid-cols-2 gap-2">
+              <select id="new-sub-board" class="px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold bg-white"></select>
+              <input id="new-sub-name" type="text" class="px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold bg-white" placeholder="e.g. RRB NTPC Graduate" />
+            </div>
+            <button type="button" data-action="add-subexam" class="w-full py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold">Save Sub-Exam</button>
+          </div>
+        </div>
+        <div id="admin-boards-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </div>
+
+      <!-- TAB 4: PASS PRICING SETTINGS -->
+      <div id="admin-panel-pricing" class="hidden bg-white rounded-2xl border border-slate-200 p-5 space-y-4">
+        <div class="flex items-center justify-between">
+          <div>
+            <h3 class="text-base font-extrabold text-slate-900">💳 Pass Plans &amp; UPI QR Settings</h3>
+            <p class="text-xs text-slate-500">Students ke liye Pass validity aur price set karein</p>
+          </div>
+          <button type="button" data-action="save-pricing" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold">Save Pricing</button>
+        </div>
+        <div id="admin-pricing-form" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
+      </div>
+
+      <!-- TAB 5: STUDENT PHONE SYNC & SHARE -->
+      <div id="admin-panel-sync" class="hidden bg-white rounded-2xl border border-slate-200 p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h3 class="text-base font-extrabold text-slate-900">☁️ Cloud Sync, Backup &amp; Restore</h3>
+            <p class="text-xs text-slate-500">Apne sabhi sets ka JSON backup download karein ya kisi bhi device par restore karein — Firebase Realtime DB se sabhi students ke phone me sets live dikhenge.</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" data-action="push-cloud-now" class="px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-extrabold">☁️ Sync All Sets to Students Now</button>
+            <button type="button" data-action="export-backup" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold">⬇ Download Full Backup (.JSON)</button>
+            <label class="px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold cursor-pointer">
+              ⬆ Restore From Backup (.JSON)
+              <input id="sync-restore-file" type="file" accept=".json,application/json" class="hidden" />
+            </label>
+          </div>
+        </div>
+        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+          <label class="block text-xs font-extrabold text-slate-700">Student Share URL (Sabhi students ko yeh link bhejein):</label>
+          <div class="flex gap-2">
+            <input id="share-url-input" type="text" readonly class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-mono" />
+            <button type="button" data-action="copy-share-link" class="px-4 py-2 rounded-xl bg-slate-900 text-white text-xs font-extrabold shrink-0">Copy Link</button>
+          </div>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- MOBILE BOTTOM NAV -->
+  <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white border-t border-slate-200 grid grid-cols-4 py-1.5 text-center">
+    <button type="button" data-action="nav" data-page="home" class="flex flex-col items-center text-[11px] font-extrabold text-brand-600"><span>🏠</span><span>Exams</span></button>
+    <button type="button" data-action="nav" data-page="attempts" class="flex flex-col items-center text-[11px] font-bold text-slate-600"><span>📊</span><span>My Tests</span></button>
+    <button type="button" data-action="nav" data-page="pass" class="flex flex-col items-center text-[11px] font-bold text-slate-600"><span>🎟️</span><span>Pass</span></button>
+    <button type="button" data-action="nav" data-page="admin" class="flex flex-col items-center text-[11px] font-bold text-slate-600"><span>⚙️</span><span>Admin</span></button>
+  </nav>
+
+  <!-- ==================== FULLSCREEN REAL CBT EXAM MODAL ==================== -->
+  <div id="cbt-modal" class="hidden fixed inset-0 z-50 bg-slate-100 flex flex-col">
+    <!-- CBT Top Bar -->
+    <div class="bg-brand-950 text-white px-4 py-2.5 flex items-center justify-between gap-2 shrink-0">
+      <div class="min-w-0">
+        <div class="flex items-center gap-2">
+          <span class="px-2 py-0.5 rounded bg-amber-400 text-slate-950 text-[10px] font-extrabold">CBT MODE</span>
+          <h3 id="cbt-title" class="text-xs sm:text-sm font-extrabold truncate">Test Title</h3>
+        </div>
+        <p id="cbt-meta" class="text-[11px] text-indigo-200 truncate">Marks: +1 | Neg: -0.33</p>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <button type="button" data-action="cbt-toggle-lang" id="cbt-lang-btn" class="px-2.5 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 text-xs font-extrabold">🌐 HI + EN</button>
+        <div class="px-3 py-1.5 rounded-lg bg-rose-600 font-mono font-extrabold text-xs sm:text-sm" id="cbt-timer">90:00</div>
+        <button type="button" data-action="cbt-submit" class="px-3.5 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-extrabold text-xs">Submit Test</button>
+      </div>
+    </div>
+
+    <!-- CBT Section Tabs -->
+    <div id="cbt-sections-bar" class="bg-white border-b border-slate-200 px-4 py-2 flex items-center gap-1.5 overflow-x-auto shrink-0"></div>
+
+    <!-- CBT Body: Question Area + Palette -->
+    <div class="flex-1 overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+      <!-- Question Panel -->
+      <div class="lg:col-span-9 p-4 sm:p-6 overflow-y-auto flex flex-col justify-between bg-white">
+        <div id="cbt-question-area" class="space-y-4"></div>
+        <div class="pt-6 mt-6 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex gap-2">
+            <button type="button" data-action="cbt-clear-resp" class="px-3.5 py-2 rounded-xl border border-slate-300 text-slate-700 text-xs font-bold hover:bg-slate-50">Clear Response</button>
+            <button type="button" data-action="cbt-mark-review" class="px-3.5 py-2 rounded-xl bg-purple-100 text-purple-800 text-xs font-extrabold hover:bg-purple-200">🟣 Mark for Review &amp; Next</button>
+          </div>
+          <div class="flex gap-2">
+            <button type="button" data-action="cbt-prev" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-extrabold">← Previous</button>
+            <button type="button" data-action="cbt-save-next" class="px-5 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-extrabold shadow-sm">Save &amp; Next →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Palette Panel -->
+      <div class="lg:col-span-3 bg-slate-50 border-t lg:border-t-0 lg:border-l border-slate-200 p-4 overflow-y-auto space-y-4">
+        <div class="grid grid-cols-2 gap-2 text-[11px] font-bold bg-white p-3 rounded-xl border border-slate-200">
+          <div class="flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded bg-emerald-500 inline-block"></span> Answered (<span id="pal-ans-cnt">0</span>)</div>
+          <div class="flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded bg-rose-500 inline-block"></span> Not Ans (<span id="pal-notans-cnt">0</span>)</div>
+          <div class="flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded bg-purple-500 inline-block"></span> Marked (<span id="pal-mark-cnt">0</span>)</div>
+          <div class="flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded bg-slate-200 inline-block"></span> Not Visited (<span id="pal-notvis-cnt">0</span>)</div>
+        </div>
+        <div>
+          <p class="text-xs font-extrabold text-slate-700 mb-2">Question Palette</p>
+          <div id="cbt-palette-grid" class="grid grid-cols-5 sm:grid-cols-8 lg:grid-cols-5 gap-1.5"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SCORECARD & SOLUTIONS MODAL ==================== -->
+  <div id="result-modal" class="hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6">
+    <div class="bg-white rounded-3xl max-w-4xl w-full max-h-[90vh] flex flex-col overflow-hidden shadow-2xl">
+      <div class="bg-gradient-to-r from-brand-900 to-indigo-700 text-white p-5 flex items-center justify-between">
+        <div>
+          <span class="text-[10px] font-extrabold uppercase tracking-wider text-amber-300">CBT SCORECARD &amp; ANALYSIS</span>
+          <h3 id="res-test-title" class="text-base sm:text-lg font-extrabold">Result</h3>
+        </div>
+        <button type="button" data-action="close-result" class="px-3 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-xs font-extrabold">✕ Close</button>
+      </div>
+      <div id="res-body" class="p-5 overflow-y-auto space-y-5"></div>
+    </div>
+  </div>
+
+  <!-- ==================== EDIT TEST DETAILS MODAL (TITLE / BOARD / SUB-EXAM / TIME / MARKS) ==================== -->
+  <div id="edit-test-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-5 space-y-4 shadow-2xl border border-slate-200">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <h3 class="text-base font-extrabold text-slate-900">⚙️ Edit Exam Name, Board, Sub-Exam &amp; Settings</h3>
+        <button type="button" data-action="close-edit-test-modal" class="text-slate-500 hover:text-slate-900 font-extrabold text-sm">✕</button>
+      </div>
+      <input type="hidden" id="etm-id" />
+      <div class="space-y-3">
+        <div>
+          <label class="block text-xs font-extrabold text-slate-700 mb-1">Exam / Set Name *</label>
+          <input id="etm-title" type="text" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-bold" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-extrabold text-slate-700 mb-1">Board *</label>
+            <select id="etm-board" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold bg-white"></select>
+          </div>
+          <div>
+            <label class="block text-xs font-extrabold text-slate-700 mb-1">Sub-Exam *</label>
+            <select id="etm-subexam" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold bg-white"></select>
+          </div>
+        </div>
+        <div class="grid grid-cols-3 gap-2.5">
+          <div>
+            <label class="block text-xs font-extrabold text-slate-700 mb-1">Category</label>
+            <select id="etm-category" class="w-full px-2.5 py-2 rounded-xl border border-slate-300 text-xs font-bold bg-white">
+              <option value="Full Set">Full Set</option>
+              <option value="Half Set">Half Set</option>
+              <option value="Math">Math</option>
+              <option value="Reasoning">Reasoning</option>
+              <option value="GS / GK">GS / GK</option>
+              <option value="Current Affairs">Current Affairs</option>
+              <option value="English">English</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-extrabold text-slate-700 mb-1">Set Type</label>
+            <select id="etm-settype" class="w-full px-2.5 py-2 rounded-xl border border-slate-300 text-xs font-bold bg-white">
+              <option value="Mock Test">Mock Test</option>
+              <option value="Previous Year">Previous Year (PYQ)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-extrabold text-slate-700 mb-1">Access</label>
+            <select id="etm-access" class="w-full px-2.5 py-2 rounded-xl border border-slate-300 text-xs font-bold bg-white">
+              <option value="free">Free</option>
+              <option value="pass">Pro Pass</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid grid-cols-3 gap-2.5">
+          <div>
+            <label class="block text-xs font-extrabold text-brand-800 mb-1">⏱ Time (Mins)</label>
+            <input id="etm-mins" type="number" min="1" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-extrabold text-center" />
+          </div>
+          <div>
+            <label class="block text-xs font-extrabold text-emerald-700 mb-1">✓ +Marks / Q</label>
+            <input id="etm-pos" type="number" step="0.25" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-extrabold text-center" />
+          </div>
+          <div>
+            <label class="block text-xs font-extrabold text-rose-700 mb-1">✕ -Negative</label>
+            <input id="etm-neg" type="number" step="0.01" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-extrabold text-center" />
+          </div>
+        </div>
+      </div>
+      <div class="flex justify-end gap-2 pt-2 border-t border-slate-100">
+        <button type="button" data-action="close-edit-test-modal" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-extrabold">Cancel</button>
+        <button type="button" data-action="save-edit-test-modal" class="px-5 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-extrabold shadow-sm">Save Changes</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" class="hidden fixed bottom-16 md:bottom-6 right-4 z-50 px-4 py-2.5 rounded-2xl bg-slate-900 text-white text-xs font-extrabold shadow-xl"></div>
+
+  <script>
+    // ==================== STATE & STORAGE ====================
+    const STORAGE_KEY = 'parikshabook_cbt_v3';
+    const DEFAULT_FIREBASE_URL = 'https://parikshabook-default-rtdb.firebaseio.com';
+
+    const DEFAULT_BOARDS = [
+      { id: 'railway', name: 'Railway', icon: '🚆', subExams: ['RRB NTPC', 'NTPC GRADUATE', 'RRB Group D', 'RRB ALP & Tech', 'RRB JE'] },
+      { id: 'ssc', name: 'SSC', icon: '🏛️', subExams: ['SSC CGL', 'SSC CHSL', 'SSC MTS', 'SSC GD'] },
+      { id: 'banking', name: 'Banking', icon: '🏦', subExams: ['IBPS PO', 'IBPS Clerk', 'SBI PO', 'SBI Clerk'] },
+      { id: 'state', name: 'State Exams', icon: '🗺️', subExams: ['BSSC Inter Level', 'Bihar Police', 'UP Police', 'BPSC TRE'] }
+    ];
+
+    // No auto demo sets — only user-uploaded sets appear!
+    const SEED_TESTS = [];
+
+    let state = {
+      boards: DEFAULT_BOARDS,
+      tests: [],
+      attempts: [],
+      passUnlocked: false,
+      plans: [
+        { id: 'm1', name: 'Monthly Pro Pass', days: 30, price: 99, badge: 'Starter' },
+        { id: 'y1', name: 'Yearly Pro Pass', days: 365, price: 299, badge: 'Most Popular' },
+        { id: 'l1', name: 'Lifetime Pro Pass', days: 3650, price: 499, badge: 'Best Value' }
+      ],
+      lang: 'both', // 'both' | 'hi' | 'en'
+      selectedBoardId: null,
+      selectedSubExam: null,
+      selectedCategory: 'ALL'
+    };
+
+    let stagedQuestions = [];
+    let editingTestId = null;
+    let cbtSession = null;
+    let cbtTimerInterval = null;
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => t.classList.add('hidden'), 3200);
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed.boards) && parsed.boards.length) state.boards = parsed.boards;
+          if (Array.isArray(parsed.tests)) state.tests = parsed.tests;
+          if (Array.isArray(parsed.attempts)) state.attempts = parsed.attempts;
+          if (Array.isArray(parsed.plans) && parsed.plans.length) state.plans = parsed.plans;
+          if (typeof parsed.passUnlocked === 'boolean') state.passUnlocked = parsed.passUnlocked;
+          if (parsed.lang) state.lang = parsed.lang;
+        }
+      } catch (e) {
+        console.warn('Local load error', e);
+      }
+    }
+
+    function saveState(syncToCloud = true) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          boards: state.boards,
+          tests: state.tests,
+          attempts: state.attempts,
+          passUnlocked: state.passUnlocked,
+          plans: state.plans,
+          lang: state.lang
+        }));
+      } catch (e) {
+        console.warn('Local save error', e);
+      }
+      if (syncToCloud) pushToFirebase();
+    }
+
+    async function pushToFirebase() {
+      const pill = document.getElementById('cloud-sync-text');
+      try {
+        if (pill) pill.textContent = 'Syncing...';
+        await fetch(`${DEFAULT_FIREBASE_URL}/parikshabook_catalog.json`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            boards: state.boards,
+            tests: state.tests,
+            plans: state.plans,
+            updatedAt: Date.now()
+          })
+        });
+        if (pill) pill.textContent = 'Live Synced';
+      } catch (e) {
+        if (pill) pill.textContent = 'Local Saved';
+      }
+    }
+
+    async function pullFromFirebase() {
+      const pill = document.getElementById('cloud-sync-text');
+      try {
+        const res = await fetch(`${DEFAULT_FIREBASE_URL}/parikshabook_catalog.json`);
+        if (!res.ok) return;
+        const data = await res.json();
+        if (data && Array.isArray(data.tests)) {
+          if (Array.isArray(data.boards) && data.boards.length) state.boards = data.boards;
+          state.tests = data.tests;
+          if (Array.isArray(data.plans) && data.plans.length) state.plans = data.plans;
+          saveState(false);
+          renderAll();
+        }
+        if (pill) pill.textContent = 'Live Synced';
+      } catch (e) {
+        if (pill) pill.textContent = 'Local Mode';
+      }
+    }
+
+    // ==================== SMART CSV & BILINGUAL MCQ PARSER ====================
+    function parseCsvRows(text) {
+      const rows = [];
+      let row = [];
+      let cell = '';
+      let inQuotes = false;
+      for (let i = 0; i < text.length; i++) {
+        const ch = text[i];
+        const next = text[i + 1];
+        if (inQuotes) {
+          if (ch === '"' && next === '"') {
+            cell += '"';
+            i++;
+          } else if (ch === '"') {
+            inQuotes = false;
+          } else {
+            cell += ch;
+          }
+        } else {
+          if (ch === '"') {
+            inQuotes = true;
+          } else if (ch === ',') {
+            row.push(cell.trim());
+            cell = '';
+          } else if (ch === '\r' && next === '\n') {
+            row.push(cell.trim());
+            rows.push(row);
+            row = [];
+            cell = '';
+            i++;
+          } else if (ch === '\n' || ch === '\r') {
+            row.push(cell.trim());
+            rows.push(row);
+            row = [];
+            cell = '';
+          } else {
+            cell += ch;
+          }
+        }
+      }
+      if (cell.length > 0 || row.length > 0) {
+        row.push(cell.trim());
+        rows.push(row);
+      }
+      return rows.filter(r => r.some(c => c.length > 0));
+    }
+
+    function ansLetterToIdx(ans) {
+      const s = String(ans || '').trim().toUpperCase().replace(/[^A-D0-4क-घ]/g, '');
+      if (s === 'B' || s === '2' || s === 'ख') return 1;
+      if (s === 'C' || s === '3' || s === 'ग') return 2;
+      if (s === 'D' || s === '4' || s === 'घ') return 3;
+      return 0;
+    }
+
+    function parseBulkQuestionsText(raw) {
+      const text = String(raw || '').replace(/^\uFEFF/, '').trim();
+      if (!text) return [];
+      const out = [];
+
+      // 1) Check for CSV format (9-col: section,question_en,question_hi,opt_a,opt_b,opt_c,opt_d,answer,explanation
+      // OR 12-col: Question_HI,Question_EN,OptA_HI,OptA_EN,OptB_HI,OptB_EN,OptC_HI,OptC_EN,OptD_HI,OptD_EN,Answer,Explanation)
+      const lines = text.split(/\r?\n/);
+      const hdrIdx = lines.findIndex(l =>
+        /section\s*,\s*question_en/i.test(l) ||
+        /question_hi\s*,\s*question_en/i.test(l)
+      );
+
+      if (hdrIdx !== -1 || (text.includes(',') && (text.match(/,/g) || []).length >= 8)) {
+        const csvBody = hdrIdx !== -1 ? lines.slice(hdrIdx).join('\n') : text;
+        const rows = parseCsvRows(csvBody);
+        if (rows.length > 0) {
+          const firstRow = rows[0].map(c => c.toLowerCase());
+          const is12Col = firstRow[0]?.includes('question_hi');
+          const is9Col = firstRow[0]?.includes('section') || firstRow[1]?.includes('question_en');
+          const startIdx = (is12Col || is9Col) ? 1 : 0;
+
+          for (let i = startIdx; i < rows.length; i++) {
+            const r = rows[i];
+            if (is12Col && r.length >= 11) {
+              const qHi = r[0] || '';
+              const qEn = r[1] || qHi;
+              const optA = r[2] && r[3] && r[2] !== r[3] ? `${r[2]} / ${r[3]}` : (r[2] || r[3] || '');
+              const optB = r[4] && r[5] && r[4] !== r[5] ? `${r[4]} / ${r[5]}` : (r[4] || r[5] || '');
+              const optC = r[6] && r[7] && r[6] !== r[7] ? `${r[6]} / ${r[7]}` : (r[6] || r[7] || '');
+              const optD = r[8] && r[9] && r[8] !== r[9] ? `${r[8]} / ${r[9]}` : (r[8] || r[9] || '');
+              if (qHi || qEn) {
+                out.push({
+                  id: 'q_' + Date.now() + '_' + out.length,
+                  section: 'General',
+                  en: qEn,
+                  hi: qHi || qEn,
+                  options: [optA, optB, optC, optD],
+                  ans: ansLetterToIdx(r[10]),
+                  exp: r[11] || ''
+                });
+              }
+            } else if (r.length >= 8) {
+              const sec = r[0] || 'General';
+              const qEn = r[1] || r[2] || '';
+              const qHi = r[2] || r[1] || '';
+              if (qEn || qHi) {
+                out.push({
+                  id: 'q_' + Date.now() + '_' + out.length,
+                  section: sec,
+                  en: qEn,
+                  hi: qHi,
+                  options: [r[3] || '', r[4] || '', r[5] || '', r[6] || ''],
+                  ans: ansLetterToIdx(r[7]),
+                  exp: r[8] || ''
+                });
+              }
+            }
+          }
+          if (out.length > 0) return out;
+        }
+      }
+
+      // 2) Numbered MCQ format (Q1. ... (a) ... (b) ... (c) ... (d) ... उत्तर: (d) व्याख्या: ...)
+      const normalized = text.replace(/([।?!\.\)])\s*(?=(?:Q\.?\s*\d+|प्रश्न\s*\d+)\s*[\.\):])/gi, '$1\n');
+      const blocks = normalized.split(/(?:^|\n)\s*(?:Q\.?\s*\d+|प्रश्न\s*\d+|\d+)\s*[\.\):]\s*/i).filter(b => b.trim());
+      for (const blk of blocks) {
+        const optMatch = blk.match(/([\s\S]*?)(?:\n|\s)\(?[aAक]\)?[\.\)]\s*([\s\S]*?)(?:\n|\s)\(?[bBख]\)?[\.\)]\s*([\s\S]*?)(?:\n|\s)\(?[cCग]\)?[\.\)]\s*([\s\S]*?)(?:\n|\s)\(?[dDघ]\)?[\.\)]\s*([\s\S]*)/);
+        if (optMatch) {
+          const qText = optMatch[1].trim();
+          const optA = optMatch[2].trim();
+          const optB = optMatch[3].trim();
+          const optC = optMatch[4].trim();
+          let restD = optMatch[5].trim();
+          let ans = 0;
+          let exp = '';
+
+          const ansMatch = restD.match(/(?:उत्तर|सही उत्तर|Ans(?:wer)?)\s*[:\-]\s*\(?([A-Da-dक-घ1-4])\)?([\s\S]*)/i);
+          if (ansMatch) {
+            ans = ansLetterToIdx(ansMatch[1]);
+            const tail = ansMatch[2].trim();
+            const expMatch = tail.match(/(?:व्याख्या|Explanation|हल|Solution)\s*[:\-]\s*([\s\S]*)/i);
+            exp = expMatch ? expMatch[1].trim() : tail;
+            restD = restD.slice(0, ansMatch.index).trim();
+          }
+
+          if (qText && optA && optB) {
+            out.push({
+              id: 'q_' + Date.now() + '_' + out.length,
+              section: 'General',
+              en: qText,
+              hi: qText,
+              options: [optA, optB, optC, restD],
+              ans,
+              exp
+            });
+          }
+        }
+      }
+      return out;
+    }
+
+    // ==================== RENDER FUNCTIONS ====================
+    function renderAll() {
+      renderBoardsDropdowns();
+      renderHome();
+      renderAttempts();
+      renderPassPlans();
+      renderAdminManageTests();
+      renderAdminBoardsList();
+      renderAdminPricing();
+      const shareInp = document.getElementById('share-url-input');
+      if (shareInp) shareInp.value = window.location.href.split('#')[0];
+    }
+
+    function renderBoardsDropdowns() {
+      const boardSel = document.getElementById('adm-board');
+      const subSel = document.getElementById('adm-subexam');
+      const mngBoardSel = document.getElementById('manage-filter-board');
+      const newSubBoard = document.getElementById('new-sub-board');
+
+      if (boardSel) {
+        const prev = boardSel.value;
+        boardSel.innerHTML = state.boards.map(b => `<option value="${escapeHtml(b.name)}">${escapeHtml(b.icon)} ${escapeHtml(b.name)}</option>`).join('');
+        if (prev && state.boards.some(b => b.name === prev)) boardSel.value = prev;
+        updateSubExamSelect('adm-board', 'adm-subexam');
+      }
+      if (newSubBoard) {
+        newSubBoard.innerHTML = state.boards.map(b => `<option value="${escapeHtml(b.id)}">${escapeHtml(b.icon)} ${escapeHtml(b.name)}</option>`).join('');
+      }
+      if (mngBoardSel) {
+        const prevB = mngBoardSel.value || 'ALL';
+        mngBoardSel.innerHTML = `<option value="ALL">All Boards (${state.tests.length})</option>` +
+          state.boards.map(b => `<option value="${escapeHtml(b.name)}">${escapeHtml(b.name)}</option>`).join('');
+        mngBoardSel.value = prevB;
+        updateManageSubFilter();
+      }
+    }
+
+    function updateSubExamSelect(boardElId, subElId, selectedSub = '') {
+      const bEl = document.getElementById(boardElId);
+      const sEl = document.getElementById(subElId);
+      if (!bEl || !sEl) return;
+      const bObj = state.boards.find(b => b.name === bEl.value) || state.boards[0];
+      const subs = bObj ? bObj.subExams : ['General'];
+      sEl.innerHTML = subs.map(s => `<option value="${escapeHtml(s)}">${escapeHtml(s)}</option>`).join('');
+      if (selectedSub && subs.includes(selectedSub)) sEl.value = selectedSub;
+    }
+
+    function updateManageSubFilter() {
+      const bVal = document.getElementById('manage-filter-board')?.value || 'ALL';
+      const sSel = document.getElementById('manage-filter-sub');
+      if (!sSel) return;
+      const prevS = sSel.value || 'ALL';
+      const subs = new Set();
+      state.tests.forEach(t => {
+        if (bVal === 'ALL' || t.board === bVal) subs.add(t.subExam);
+      });
+      sSel.innerHTML = `<option value="ALL">All Sub-Exams</option>` +
+        Array.from(subs).map(s => `<option value="${escapeHtml(s)}">${escapeHtml(s)}</option>`).join('');
+      if (prevS === 'ALL' || subs.has(prevS)) sSel.value = prevS;
+    }
+
+    function getSectionBadgeStyle(sec) {
+      const s = String(sec || '').toLowerCase();
+      if (s.includes('math')) return 'bg-blue-100 text-blue-800 border-blue-200';
+      if (s.includes('reason')) return 'bg-purple-100 text-purple-800 border-purple-200';
+      if (s.includes('current')) return 'bg-amber-100 text-amber-800 border-amber-200';
+      if (s.includes('eng')) return 'bg-pink-100 text-pink-800 border-pink-200';
+      return 'bg-emerald-100 text-emerald-800 border-emerald-200';
+    }
+
+    function renderStagedPreview() {
+      const list = document.getElementById('staged-questions-list');
+      const badge = document.getElementById('staged-count-badges');
+      const ready = document.getElementById('publish-ready-label');
+      const qFilter = (document.getElementById('staged-filter-input')?.value || '').trim().toLowerCase();
+
+      if (badge) badge.textContent = `${stagedQuestions.length} Qs`;
+      if (ready) ready.textContent = `${stagedQuestions.length} question(s) ready to publish`;
+      if (!list) return;
+
+      const filtered = stagedQuestions
+        .map((q, idx) => ({ q, idx }))
+        .filter(({ q }) => !qFilter || `${q.hi} ${q.en} ${q.section} ${q.options.join(' ')}`.toLowerCase().includes(qFilter));
+
+      if (filtered.length === 0) {
+        list.innerHTML = `
+          <div class="h-full flex flex-col items-center justify-center text-center p-6">
+            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-brand-500 to-indigo-600 text-white flex items-center justify-center text-xl shadow-md mb-2.5">👀</div>
+            <p class="text-sm font-extrabold text-slate-800">Hindi + English Live Preview Ready!</p>
+            <p class="text-xs text-slate-500 mt-1 max-w-xs">Left box me Hindi + English questions paste karein — dono bhashayein ek saath colorful cards me yahan dikhengi.</p>
+          </div>`;
+        return;
+      }
+
+      const letters = ['A', 'B', 'C', 'D'];
+      list.innerHTML = filtered.map(({ q, idx }) => {
+        const showBilingual = q.hi && q.en && q.hi !== q.en;
+        return `
+          <div class="bg-white rounded-2xl border border-indigo-100 border-l-4 border-l-brand-600 p-3 shadow-2xs space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-1.5">
+                <span class="px-2 py-0.5 rounded-lg bg-brand-600 text-white text-[11px] font-extrabold">Q${idx + 1}</span>
+                <span class="px-2 py-0.5 rounded-lg border text-[10px] font-extrabold ${getSectionBadgeStyle(q.section)}">${escapeHtml(q.section)}</span>
+              </div>
+              <button type="button" data-action="remove-staged-q" data-idx="${idx}" class="text-rose-500 hover:text-rose-700 text-xs font-extrabold px-1.5 py-0.5 rounded hover:bg-rose-50" title="Remove">🗑️</button>
+            </div>
+            <div class="space-y-1">
+              <p class="text-xs sm:text-[13px] font-bold text-slate-900 font-hindi leading-snug">${escapeHtml(q.hi || q.en)}</p>
+              ${showBilingual ? `<p class="text-[11px] font-medium text-indigo-700 leading-snug">${escapeHtml(q.en)}</p>` : ''}
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+              ${q.options.map((opt, oIdx) => {
+                const isAns = oIdx === q.ans;
+                return `
+                  <div class="px-2.5 py-1.5 rounded-xl border text-[11px] font-hindi flex items-center justify-between gap-1 ${isAns ? 'bg-emerald-50 border-emerald-400 text-emerald-900 font-extrabold' : 'bg-slate-50 border-slate-200 text-slate-700'}">
+                    <span class="truncate"><strong class="mr-1">${letters[oIdx]}.</strong>${escapeHtml(opt)}</span>
+                    ${isAns ? '<span class="text-emerald-600 font-extrabold shrink-0">✓ Ans</span>' : ''}
+                  </div>`;
+              }).join('')}
+            </div>
+            ${q.exp ? `<div class="text-[11px] text-amber-900 bg-amber-50 border border-amber-200 rounded-xl px-2.5 py-1 font-hindi">💡 ${escapeHtml(q.exp)}</div>` : ''}
+          </div>`;
+      }).join('');
+    }
+
+    // ==================== TAB 2: MANAGE & EDIT PUBLISHED TESTS (NUMBER WISE GRID LIKE 3RD PHOTO) ====================
+    function renderAdminManageTests() {
+      const grid = document.getElementById('admin-tests-grid');
+      if (!grid) return;
+
+      const bFilter = document.getElementById('manage-filter-board')?.value || 'ALL';
+      const sFilter = document.getElementById('manage-filter-sub')?.value || 'ALL';
+
+      const filtered = state.tests.filter(t =>
+        (bFilter === 'ALL' || t.board === bFilter) &&
+        (sFilter === 'ALL' || t.subExam === sFilter)
+      );
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full bg-white rounded-2xl border-2 border-dashed border-slate-200 p-10 text-center space-y-2">
+            <div class="text-3xl">📂</div>
+            <p class="text-sm font-extrabold text-slate-800">Abhi koi test published nahi hai</p>
+            <p class="text-xs text-slate-500">Tab 1 ("Create & Bulk Upload Test") me apna CSV ya questions paste karke publish karein — sabhi sets yahan Exam #1, #2, #3... number-wise dikhenge.</p>
+          </div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map((t, index) => {
+        const examNum = index + 1;
+        const isPro = t.access === 'pass';
+        return `
+          <div class="bg-white rounded-2xl border border-slate-200 hover:border-brand-400 shadow-2xs hover:shadow-md transition p-4 flex flex-col justify-between gap-3">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <span class="px-2.5 py-0.5 rounded-lg bg-brand-600 text-white text-[11px] font-extrabold">Exam #${examNum}</span>
+                  <span class="px-2 py-0.5 rounded-lg bg-indigo-50 text-indigo-700 text-[10px] font-extrabold border border-indigo-100">${escapeHtml(t.setType === 'Previous Year' ? 'PYQ' : 'MOCK')}</span>
+                  <span class="text-[11px] font-bold text-slate-500">${escapeHtml(t.board)} • ${escapeHtml(t.subExam)}</span>
+                </div>
+                <span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold ${isPro ? 'bg-amber-100 text-amber-800 border border-amber-300' : 'bg-emerald-100 text-emerald-800 border border-emerald-300'}">
+                  ${isPro ? 'PRO PASS' : 'FREE'}
+                </span>
+              </div>
+
+              <h4 class="text-sm sm:text-base font-extrabold text-slate-900 leading-snug">${escapeHtml(t.title)}</h4>
+
+              <div class="grid grid-cols-3 gap-2 pt-1 text-center bg-slate-50 rounded-xl p-2 border border-slate-100">
+                <div>
+                  <div class="text-xs font-extrabold text-slate-900">${t.questions.length} Qs</div>
+                  <div class="text-[10px] text-slate-500 font-semibold">Questions</div>
                 </div>
                 <div>
-                    <div class="flex items-center gap-2">
-                        <span class="font-extrabold tracking-wide text-sm sm:text-lg text-white">SAVITRI DIGITAL LIBRARY</span>
-                        <span class="hidden md:inline-block text-[10px] uppercase bg-amber-400 text-blue-950 font-extrabold px-2 py-0.5 rounded">Railway CBT</span>
-                    </div>
-                    <p class="text-[11px] text-blue-200 hidden sm:block">Bilingual CBT Mock Test Portal (Hindi & English)</p>
+                  <div class="text-xs font-extrabold text-slate-900">${t.durationMins}m</div>
+                  <div class="text-[10px] text-slate-500 font-semibold">Duration</div>
                 </div>
+                <div>
+                  <div class="text-xs font-extrabold text-slate-900">${Math.round(t.questions.length * (t.posMarks || 1))}M</div>
+                  <div class="text-[10px] text-slate-500 font-semibold">-${t.negMarks ?? 0.33} Neg</div>
+                </div>
+              </div>
             </div>
 
+            <div class="space-y-1.5 pt-2 border-t border-slate-100">
+              <div class="grid grid-cols-2 gap-1.5">
+                <button type="button" data-action="open-edit-test-modal" data-id="${escapeHtml(t.id)}" class="px-2.5 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 text-[11px] font-extrabold">
+                  ⚙️ Edit Name / Board
+                </button>
+                <button type="button" data-action="open-mqe" data-id="${escapeHtml(t.id)}" class="px-2.5 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 text-[11px] font-extrabold">
+                  ✍️ Edit Questions
+                </button>
+              </div>
+              <div class="grid grid-cols-3 gap-1.5">
+                <button type="button" data-action="start-test" data-id="${escapeHtml(t.id)}" class="px-2 py-1.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-[11px] font-extrabold">
+                  ▶ Preview
+                </button>
+                <button type="button" data-action="toggle-test-access" data-id="${escapeHtml(t.id)}" class="px-2 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-[11px] font-bold">
+                  ${isPro ? 'Make Free' : 'Make Pro'}
+                </button>
+                <button type="button" data-action="delete-test" data-id="${escapeHtml(t.id)}" class="px-2 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 text-[11px] font-extrabold">
+                  🗑 Delete
+                </button>
+              </div>
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    function openEditTestModal(testId) {
+      const t = state.tests.find(x => x.id === testId);
+      if (!t) return;
+      document.getElementById('etm-id').value = t.id;
+      document.getElementById('etm-title').value = t.title;
+      const bSel = document.getElementById('etm-board');
+      bSel.innerHTML = state.boards.map(b => `<option value="${escapeHtml(b.name)}">${escapeHtml(b.name)}</option>`).join('');
+      if (!state.boards.some(b => b.name === t.board)) {
+        bSel.innerHTML += `<option value="${escapeHtml(t.board)}">${escapeHtml(t.board)}</option>`;
+      }
+      bSel.value = t.board;
+      updateSubExamSelect('etm-board', 'etm-subexam', t.subExam);
+      const sSel = document.getElementById('etm-subexam');
+      if (!Array.from(sSel.options).some(o => o.value === t.subExam)) {
+        sSel.innerHTML += `<option value="${escapeHtml(t.subExam)}">${escapeHtml(t.subExam)}</option>`;
+      }
+      sSel.value = t.subExam;
+      document.getElementById('etm-category').value = t.category || 'Full Set';
+      document.getElementById('etm-settype').value = t.setType || 'Mock Test';
+      document.getElementById('etm-access').value = t.access || 'free';
+      document.getElementById('etm-mins').value = t.durationMins || 90;
+      document.getElementById('etm-pos').value = t.posMarks || 1;
+      document.getElementById('etm-neg').value = t.negMarks ?? 0.33;
+      document.getElementById('edit-test-modal').classList.remove('hidden');
+    }
+
+    function renderManageQuestionEditor() {
+      const box = document.getElementById('manage-question-editor');
+      const list = document.getElementById('mqe-questions-list');
+      const titleEl = document.getElementById('mqe-test-title');
+      const t = state.tests.find(x => x.id === editingTestId);
+      if (!t) {
+        box.classList.add('hidden');
+        return;
+      }
+      box.classList.remove('hidden');
+      titleEl.textContent = `${t.title} (${t.questions.length} Questions)`;
+
+      list.innerHTML = t.questions.map((q, idx) => `
+        <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="px-2.5 py-0.5 rounded-lg bg-brand-600 text-white text-xs font-extrabold">Q${idx + 1}</span>
             <div class="flex items-center gap-2">
-                <button onclick="syncAllSetsFromCloud(true)" class="px-3 py-1.5 rounded-lg bg-blue-800 hover:bg-blue-700 text-xs font-semibold flex items-center gap-1.5">
-                    <i id="sync-icon" class="fa-solid fa-rotate"></i>
-                    <span>Sync Sets</span>
-                </button>
-                <button onclick="openStudentPanel()" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-xs font-bold flex items-center gap-1.5 shadow">
-                    <i class="fa-solid fa-square-poll-vertical"></i>
-                    <span>Student Panel / Results</span>
-                </button>
-                <button onclick="copyPortalShareLink()" class="px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-500 text-xs font-bold flex items-center gap-1.5">
-                    <i class="fa-solid fa-share-nodes"></i>
-                    <span>Share Link</span>
-                </button>
-                <button onclick="openAdminLoginModal()" id="admin-nav-btn" class="hidden px-3 py-1.5 rounded-lg bg-amber-400 hover:bg-amber-300 text-blue-950 text-xs font-extrabold flex items-center gap-1.5 shadow">
-                    <i class="fa-solid fa-user-shield"></i>
-                    <span id="admin-nav-label">Admin Dashboard</span>
-                </button>
+              <input type="text" data-mqe-field="section" data-idx="${idx}" value="${escapeHtml(q.section)}" class="px-2 py-1 rounded-lg border border-slate-300 text-xs font-bold bg-white w-28" />
+              <select data-mqe-field="ans" data-idx="${idx}" class="px-2 py-1 rounded-lg border border-slate-300 text-xs font-extrabold bg-white">
+                <option value="0" ${q.ans === 0 ? 'selected' : ''}>Ans: A</option>
+                <option value="1" ${q.ans === 1 ? 'selected' : ''}>Ans: B</option>
+                <option value="2" ${q.ans === 2 ? 'selected' : ''}>Ans: C</option>
+                <option value="3" ${q.ans === 3 ? 'selected' : ''}>Ans: D</option>
+              </select>
+              <button type="button" data-action="mqe-del-q" data-idx="${idx}" class="px-2 py-1 rounded-lg bg-rose-100 text-rose-700 text-xs font-extrabold">Delete</button>
             </div>
+          </div>
+          <textarea data-mqe-field="hi" data-idx="${idx}" rows="2" class="w-full p-2 rounded-xl border border-slate-300 text-xs font-hindi bg-white" placeholder="Hindi Question">${escapeHtml(q.hi)}</textarea>
+          <textarea data-mqe-field="en" data-idx="${idx}" rows="2" class="w-full p-2 rounded-xl border border-slate-300 text-xs bg-white" placeholder="English Question">${escapeHtml(q.en)}</textarea>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            ${[0, 1, 2, 3].map(o => `
+              <input type="text" data-mqe-opt="${o}" data-idx="${idx}" value="${escapeHtml(q.options[o] || '')}" class="px-2.5 py-1.5 rounded-xl border border-slate-300 text-xs font-hindi bg-white" placeholder="Option ${['A','B','C','D'][o]}" />
+            `).join('')}
+          </div>
+          <input type="text" data-mqe-field="exp" data-idx="${idx}" value="${escapeHtml(q.exp || '')}" class="w-full px-2.5 py-1.5 rounded-xl border border-slate-300 text-xs font-hindi bg-white" placeholder="Explanation" />
         </div>
-    </header>
+      `).join('');
+    }
 
-    <!-- HOME VIEW -->
-    <main id="home-view" class="flex-1 max-w-7xl w-full mx-auto px-4 py-5 space-y-5">
+    // ==================== HOME / STUDENT VIEW ====================
+    function renderHome() {
+      const totalBadge = document.getElementById('home-total-tests-badge');
+      if (totalBadge) totalBadge.textContent = `${state.tests.length} Tests Live`;
 
-        <!-- HERO BANNER -->
-        <section class="bg-gradient-to-r from-blue-950 via-blue-900 to-indigo-900 rounded-2xl p-5 sm:p-6 text-white shadow-lg flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4">
-            <div class="space-y-2">
-                <span class="inline-block bg-white/10 border border-white/20 px-3 py-1 rounded-full text-xs font-medium">
-                    RRB NTPC • Group D • ALP • RPF • JE — Real CBT Exam Pattern
+      const boardsWrapper = document.getElementById('home-boards-wrapper');
+      const drilldown = document.getElementById('home-drilldown');
+      const boardsGrid = document.getElementById('home-boards-grid');
+
+      if (!state.selectedBoardId) {
+        boardsWrapper.classList.remove('hidden');
+        drilldown.classList.add('hidden');
+        boardsGrid.innerHTML = state.boards.map(b => {
+          const count = state.tests.filter(t => t.board === b.name).length;
+          return `
+            <div data-action="select-board" data-board-id="${escapeHtml(b.id)}" class="cursor-pointer bg-white hover:bg-indigo-50/40 rounded-2xl border border-slate-200 hover:border-brand-400 p-5 shadow-2xs hover:shadow-md transition flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3.5">
+                <div class="w-12 h-12 rounded-2xl bg-brand-50 text-2xl flex items-center justify-center border border-brand-100">${escapeHtml(b.icon)}</div>
+                <div>
+                  <h3 class="text-base font-extrabold text-slate-900">${escapeHtml(b.name)}</h3>
+                  <p class="text-xs text-slate-500">${b.subExams.length} Sub-Exams • ${count} Sets</p>
+                </div>
+              </div>
+              <span class="text-brand-600 font-extrabold text-lg">→</span>
+            </div>`;
+        }).join('');
+        return;
+      }
+
+      boardsWrapper.classList.add('hidden');
+      drilldown.classList.remove('hidden');
+      const bObj = state.boards.find(b => b.id === state.selectedBoardId) || state.boards[0];
+      const crumb = document.getElementById('breadcrumb-text');
+      const subGrid = document.getElementById('home-subexams-grid');
+      const testsSec = document.getElementById('home-tests-section');
+
+      if (!state.selectedSubExam) {
+        crumb.textContent = `Home › ${bObj.name}`;
+        subGrid.classList.remove('hidden');
+        testsSec.classList.add('hidden');
+        subGrid.innerHTML = bObj.subExams.map(sub => {
+          const cnt = state.tests.filter(t => t.board === bObj.name && t.subExam === sub).length;
+          return `
+            <div data-action="select-subexam" data-sub="${escapeHtml(sub)}" class="cursor-pointer bg-white hover:bg-indigo-50/40 rounded-2xl border border-slate-200 hover:border-brand-400 p-5 shadow-2xs hover:shadow-md transition flex items-center justify-between">
+              <div>
+                <span class="text-[10px] font-extrabold uppercase text-brand-600">${escapeHtml(bObj.name)}</span>
+                <h4 class="text-base font-extrabold text-slate-900 mt-0.5">${escapeHtml(sub)}</h4>
+                <p class="text-xs text-slate-500 mt-1">${cnt} Practice Set(s) Available</p>
+              </div>
+              <span class="px-3 py-1.5 rounded-xl bg-brand-50 text-brand-700 text-xs font-extrabold">Open →</span>
+            </div>`;
+        }).join('');
+        return;
+      }
+
+      crumb.textContent = `Home › ${bObj.name} › ${state.selectedSubExam}`;
+      subGrid.classList.add('hidden');
+      testsSec.classList.remove('hidden');
+
+      const subTests = state.tests.filter(t => t.board === bObj.name && t.subExam === state.selectedSubExam);
+      const cats = ['ALL', 'Full Set', 'Half Set', 'Math', 'Reasoning', 'GS / GK', 'Current Affairs', 'English'];
+      document.getElementById('home-category-pills').innerHTML = cats.map(c => {
+        const cCount = c === 'ALL' ? subTests.length : subTests.filter(t => t.category === c).length;
+        const active = state.selectedCategory === c;
+        return `<button type="button" data-action="select-cat" data-cat="${escapeHtml(c)}" class="px-3.5 py-1.5 rounded-full text-xs font-extrabold transition ${active ? 'bg-brand-600 text-white shadow-2xs' : 'bg-white border border-slate-200 text-slate-700 hover:bg-slate-100'}">${escapeHtml(c)} (${cCount})</button>`;
+      }).join('');
+
+      const visTests = state.selectedCategory === 'ALL' ? subTests : subTests.filter(t => t.category === state.selectedCategory);
+      const tGrid = document.getElementById('home-tests-grid');
+      if (visTests.length === 0) {
+        tGrid.innerHTML = `<div class="col-span-full bg-white rounded-2xl border border-slate-200 p-8 text-center text-xs font-bold text-slate-500">Is category me abhi koi set upload nahi hua hai.</div>`;
+        return;
+      }
+
+      tGrid.innerHTML = visTests.map((t, idx) => {
+        const locked = t.access === 'pass' && !state.passUnlocked;
+        return `
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-2xs hover:shadow-md transition flex flex-col justify-between gap-4">
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-1.5">
+                  <span class="px-2 py-0.5 rounded bg-brand-600 text-white text-[10px] font-extrabold">#${idx + 1}</span>
+                  <span class="px-2 py-0.5 rounded bg-indigo-50 text-indigo-700 text-[10px] font-extrabold">${escapeHtml(t.setType === 'Previous Year' ? 'PYQ' : 'MOCK')}</span>
+                  <span class="text-[11px] font-bold text-slate-500">${escapeHtml(t.subExam)} • ${escapeHtml(t.category)}</span>
+                </div>
+                <span class="px-2 py-0.5 rounded text-[10px] font-extrabold ${t.access === 'pass' ? 'bg-amber-100 text-amber-800' : 'bg-emerald-100 text-emerald-800'}">
+                  ${t.access === 'pass' ? 'PRO PASS' : 'FREE'}
                 </span>
-                <h1 class="text-xl sm:text-3xl font-extrabold">
-                    अपनी रेलवे CBT परीक्षा की तैयारी <span class="text-amber-400">असली एग्जाम पैटर्न</span> पर करें
-                </h1>
-                <p class="text-xs sm:text-sm text-blue-100">
-                    नीचे से अपना एग्जाम और टेस्ट सेट चुनें। छात्र अपने फ़ोन में लिंक खोलकर सीधे टेस्ट दे सकते हैं।
-                </p>
-                <div class="flex flex-wrap gap-2 pt-1">
-                    <button onclick="quickStartDemo()" class="px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-blue-950 font-extrabold text-xs sm:text-sm shadow">
-                        <i class="fa-solid fa-play mr-1"></i> Start CBT Test
-                    </button>
-                    <button onclick="openStudentPanel()" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs sm:text-sm shadow">
-                        <i class="fa-solid fa-user-graduate mr-1"></i> Student Panel
-                    </button>
-                    <button onclick="openPassModal()" class="px-4 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white font-bold text-xs sm:text-sm">
-                        <i class="fa-solid fa-key text-amber-400 mr-1"></i> Pass Code
-                    </button>
+              </div>
+              <h4 class="text-base font-extrabold text-slate-900">${escapeHtml(t.title)}</h4>
+              <div class="grid grid-cols-3 gap-2 pt-1 text-center bg-slate-50 rounded-xl p-2.5">
+                <div>
+                  <div class="text-xs font-extrabold text-slate-900">${t.questions.length} Qs</div>
+                  <div class="text-[10px] text-slate-500">Questions</div>
                 </div>
-            </div>
-
-            <div class="grid grid-cols-3 gap-2.5 w-full lg:w-auto shrink-0 text-center">
-                <div class="bg-white/10 rounded-xl p-3 border border-white/15">
-                    <div class="text-xl sm:text-2xl font-extrabold text-amber-400" id="stat-total-sets">0</div>
-                    <div class="text-[11px] text-blue-100">Total Sets</div>
+                <div>
+                  <div class="text-xs font-extrabold text-slate-900">${t.durationMins}m</div>
+                  <div class="text-[10px] text-slate-500">Duration</div>
                 </div>
-                <div class="bg-white/10 rounded-xl p-3 border border-white/15">
-                    <div class="text-xl sm:text-2xl font-extrabold text-emerald-400" id="stat-total-qs">0</div>
-                    <div class="text-[11px] text-blue-100">Questions</div>
+                <div>
+                  <div class="text-xs font-extrabold text-slate-900">${Math.round(t.questions.length * (t.posMarks || 1))}M</div>
+                  <div class="text-[10px] text-slate-500">-${t.negMarks ?? 0.33} Neg</div>
                 </div>
-                <div class="bg-white/10 rounded-xl p-3 border border-white/15">
-                    <div class="text-xl sm:text-2xl font-extrabold text-pink-300" id="stat-pyq-count">0</div>
-                    <div class="text-[11px] text-blue-100">PYQ Sets</div>
-                </div>
+              </div>
             </div>
-        </section>
-
-        <!-- SIMPLE FILTER BAR -->
-        <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 space-y-3">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-                <div class="flex flex-wrap gap-1.5" id="board-pills"></div>
-                <span id="cloud-status-badge" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
-                    <i class="fa-solid fa-circle-check mr-1"></i> Ready
-                </span>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 pt-2 border-t border-slate-100">
-                <select id="filter-subexam-dropdown" onchange="selectSubExam(this.value)" class="text-xs sm:text-sm bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 font-semibold text-slate-700"></select>
-                <select id="filter-settype-dropdown" onchange="selectSetType(this.value)" class="text-xs sm:text-sm bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 font-semibold text-slate-700"></select>
-                <select id="filter-source-type" onchange="renderSetsGrid()" class="text-xs sm:text-sm bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 font-semibold text-slate-700">
-                    <option value="ALL">सभी सेट (PYQ + New Mock)</option>
-                    <option value="PYQ">केवल Previous Year (PYQ)</option>
-                    <option value="NEW">केवल New / Mock सेट</option>
-                </select>
-                <select id="filter-access-type" onchange="renderSetsGrid()" class="text-xs sm:text-sm bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 font-semibold text-slate-700">
-                    <option value="ALL">सभी (Free + Paid)</option>
-                    <option value="FREE">केवल Free Demo</option>
-                    <option value="PAID">केवल Paid Pass</option>
-                </select>
-            </div>
-        </section>
-
-        <!-- ADMIN BANNER (ONLY FOR YOU) -->
-        <div id="admin-active-banner" class="hidden bg-amber-50 border border-amber-300 rounded-xl p-3.5 flex flex-wrap items-center justify-between gap-3">
-            <div class="text-xs sm:text-sm text-amber-950 font-semibold">
-                <i class="fa-solid fa-crown text-amber-600 mr-1.5"></i>
-                <strong>Admin Mode Active:</strong> आप किसी भी सेट के ऊपर <strong>Edit Name / + प्रश्न जोड़ें</strong> दबाकर सीधे सुधार कर सकते हैं।
-            </div>
-            <div class="flex gap-2">
-                <button onclick="openAdminDashboard()" class="px-3 py-1.5 rounded-lg bg-amber-400 text-blue-950 text-xs font-extrabold hover:bg-amber-300">Admin Dashboard</button>
-                <button onclick="logoutAdmin()" class="px-3 py-1.5 rounded-lg bg-slate-800 text-white text-xs font-bold">Logout Admin</button>
-            </div>
-        </div>
-
-        <!-- SETS LIST -->
-        <section class="space-y-3">
-            <div class="flex items-center justify-between">
-                <h2 class="text-base sm:text-lg font-extrabold text-slate-900" id="sets-section-title">उपलब्ध प्रैक्टिस सेट</h2>
-                <span class="text-xs text-slate-500 font-semibold" id="sets-section-subtitle"></span>
-            </div>
-            <div id="sets-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
-        </section>
-    </main>
-
-    <!-- STUDENT PANEL VIEW -->
-    <div id="student-panel-view" class="hidden flex-1 max-w-5xl w-full mx-auto px-4 py-5 space-y-5">
-        <div class="bg-blue-950 text-white rounded-2xl p-5 flex flex-wrap items-center justify-between gap-3 shadow">
-            <div>
-                <h2 class="text-lg sm:text-xl font-extrabold">Student Panel — Profile & Score History</h2>
-                <p class="text-xs text-blue-200">अपना नाम व मोबाइल सेव करें और अपने पुराने टेस्ट स्कोर देखें।</p>
-            </div>
-            <button onclick="goHome()" class="px-4 py-2 rounded-xl bg-amber-400 text-blue-950 font-extrabold text-xs sm:text-sm">
-                <i class="fa-solid fa-arrow-left mr-1"></i> Back to Tests
+            <button type="button" data-action="${locked ? 'nav' : 'start-test'}" data-page="pass" data-id="${escapeHtml(t.id)}" class="w-full py-2.5 rounded-xl font-extrabold text-xs sm:text-sm transition ${locked ? 'bg-amber-500 hover:bg-amber-600 text-white' : 'bg-brand-600 hover:bg-brand-700 text-white shadow-sm'}">
+              ${locked ? '🔒 Unlock With Pass' : 'Start CBT Test →'}
             </button>
+          </div>`;
+      }).join('');
+    }
+
+    function renderAttempts() {
+      const box = document.getElementById('attempts-list');
+      if (!box) return;
+      if (state.attempts.length === 0) {
+        box.innerHTML = `<div class="col-span-full bg-white rounded-2xl border border-slate-200 p-8 text-center text-xs font-bold text-slate-500">Aapne abhi tak koi CBT test attempt nahi kiya hai.</div>`;
+        return;
+      }
+      box.innerHTML = state.attempts.map((a, idx) => `
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 flex items-center justify-between gap-3">
+          <div>
+            <span class="text-[10px] font-extrabold text-brand-600">${new Date(a.date).toLocaleString()}</span>
+            <h4 class="text-sm font-extrabold text-slate-900">${escapeHtml(a.testTitle)}</h4>
+            <p class="text-xs text-slate-600 mt-1">Score: <strong>${a.score} / ${a.maxMarks}</strong> • Correct: <span class="text-emerald-600 font-bold">${a.correct}</span> • Wrong: <span class="text-rose-600 font-bold">${a.wrong}</span></p>
+          </div>
+          <button type="button" data-action="view-attempt" data-idx="${idx}" class="px-3.5 py-2 rounded-xl bg-brand-50 hover:bg-brand-100 text-brand-700 text-xs font-extrabold shrink-0">View Solutions</button>
+        </div>`).join('');
+    }
+
+    function renderPassPlans() {
+      const grid = document.getElementById('pass-plans-grid');
+      if (!grid) return;
+      grid.innerHTML = state.plans.map(p => `
+        <div class="bg-white rounded-3xl border-2 ${p.id === 'y1' ? 'border-amber-400 shadow-lg' : 'border-slate-200'} p-6 flex flex-col justify-between gap-4">
+          <div>
+            <span class="px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 text-[10px] font-extrabold">${escapeHtml(p.badge)}</span>
+            <h3 class="text-lg font-extrabold text-slate-900 mt-2">${escapeHtml(p.name)}</h3>
+            <div class="text-3xl font-extrabold text-brand-700 mt-2">₹${p.price} <span class="text-xs font-bold text-slate-500">/ ${p.days} Days</span></div>
+            <ul class="text-xs text-slate-600 space-y-1.5 mt-4 font-medium">
+              <li>✅ Unlimited Access to All Pro PYQ &amp; Mock Sets</li>
+              <li>✅ Bilingual (Hindi + English) CBT Interface</li>
+              <li>✅ Detailed Solutions &amp; Section Analysis</li>
+            </ul>
+          </div>
+          <button type="button" data-action="buy-pass" data-plan="${escapeHtml(p.name)}" class="w-full py-3 rounded-xl bg-gradient-to-r from-brand-600 to-indigo-600 hover:from-brand-700 hover:to-indigo-700 text-white font-extrabold text-xs shadow-md">
+            ${state.passUnlocked ? '✅ Pass Active' : 'Activate Pass Instantly'}
+          </button>
+        </div>`).join('');
+    }
+
+    function renderAdminBoardsList() {
+      const box = document.getElementById('admin-boards-list');
+      if (!box) return;
+      box.innerHTML = state.boards.map(b => `
+        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="text-sm font-extrabold text-slate-900">${escapeHtml(b.icon)} ${escapeHtml(b.name)}</span>
+            <button type="button" data-action="del-board" data-id="${escapeHtml(b.id)}" class="text-rose-600 text-xs font-extrabold">Delete</button>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            ${b.subExams.map(s => `
+              <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-xs font-bold text-slate-700">
+                ${escapeHtml(s)}
+                <button type="button" data-action="del-subexam" data-board="${escapeHtml(b.id)}" data-sub="${escapeHtml(s)}" class="text-rose-500 font-extrabold ml-1">×</button>
+              </span>`).join('')}
+          </div>
+        </div>`).join('');
+    }
+
+    function renderAdminPricing() {
+      const form = document.getElementById('admin-pricing-form');
+      if (!form) return;
+      form.innerHTML = state.plans.map((p, idx) => `
+        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2.5">
+          <label class="block text-xs font-extrabold text-slate-700">Plan #${idx + 1} Name</label>
+          <input type="text" data-plan-idx="${idx}" data-plan-key="name" value="${escapeHtml(p.name)}" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold bg-white" />
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="block text-[11px] font-bold text-slate-600">Price (₹)</label>
+              <input type="number" data-plan-idx="${idx}" data-plan-key="price" value="${p.price}" class="w-full px-3 py-1.5 rounded-xl border border-slate-300 text-xs font-extrabold bg-white" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-slate-600">Validity (Days)</label>
+              <input type="number" data-plan-idx="${idx}" data-plan-key="days" value="${p.days}" class="w-full px-3 py-1.5 rounded-xl border border-slate-300 text-xs font-extrabold bg-white" />
+            </div>
+          </div>
+        </div>`).join('');
+    }
+
+    // ==================== CBT ENGINE ====================
+    function startCbtTest(testId) {
+      const test = state.tests.find(t => t.id === testId);
+      if (!test || !test.questions.length) {
+        showToast('Is test me abhi koi question nahi hai.');
+        return;
+      }
+      cbtSession = {
+        test,
+        qIdx: 0,
+        answers: new Array(test.questions.length).fill(null),
+        marked: new Array(test.questions.length).fill(false),
+        visited: new Array(test.questions.length).fill(false),
+        secondsLeft: (test.durationMins || 90) * 60
+      };
+      cbtSession.visited[0] = true;
+
+      document.getElementById('cbt-title').textContent = test.title;
+      document.getElementById('cbt-meta').textContent = `${test.board} • ${test.subExam} | +${test.posMarks || 1} Correct | -${test.negMarks ?? 0.33} Wrong`;
+      document.getElementById('cbt-modal').classList.remove('hidden');
+
+      clearInterval(cbtTimerInterval);
+      cbtTimerInterval = setInterval(() => {
+        if (!cbtSession) return;
+        cbtSession.secondsLeft--;
+        if (cbtSession.secondsLeft <= 0) {
+          submitCbtTest();
+          return;
+        }
+        const m = Math.floor(cbtSession.secondsLeft / 60);
+        const s = cbtSession.secondsLeft % 60;
+        document.getElementById('cbt-timer').textContent = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+      }, 1000);
+
+      renderCbtScreen();
+    }
+
+    function renderCbtScreen() {
+      if (!cbtSession) return;
+      const { test, qIdx, answers, marked, visited } = cbtSession;
+      const q = test.questions[qIdx];
+      visited[qIdx] = true;
+
+      // Sections
+      const secs = Array.from(new Set(test.questions.map(x => x.section || 'General')));
+      document.getElementById('cbt-sections-bar').innerHTML = secs.map(s => {
+        const active = (q.section || 'General') === s;
+        return `<button type="button" data-action="cbt-jump-sec" data-sec="${escapeHtml(s)}" class="px-3 py-1.5 rounded-lg text-xs font-extrabold whitespace-nowrap ${active ? 'bg-brand-600 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}">${escapeHtml(s)}</button>`;
+      }).join('');
+
+      // Question text according to language
+      const lang = state.lang;
+      let qHtml = '';
+      if (lang === 'hi') {
+        qHtml = `<p class="text-base sm:text-lg font-bold text-slate-900 font-hindi leading-relaxed">${escapeHtml(q.hi || q.en)}</p>`;
+      } else if (lang === 'en') {
+        qHtml = `<p class="text-base sm:text-lg font-bold text-slate-900 leading-relaxed">${escapeHtml(q.en || q.hi)}</p>`;
+      } else {
+        qHtml = `<p class="text-base sm:text-lg font-bold text-slate-900 font-hindi leading-relaxed">${escapeHtml(q.hi || q.en)}</p>` +
+          (q.en && q.en !== q.hi ? `<p class="text-sm font-semibold text-indigo-800 mt-1.5 leading-relaxed">${escapeHtml(q.en)}</p>` : '');
+      }
+
+      const letters = ['A', 'B', 'C', 'D'];
+      document.getElementById('cbt-question-area').innerHTML = `
+        <div class="flex items-center justify-between border-b border-slate-100 pb-2.5">
+          <span class="text-xs sm:text-sm font-extrabold text-brand-700">Question No. ${qIdx + 1} of ${test.questions.length}</span>
+          <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold border ${getSectionBadgeStyle(q.section)}">${escapeHtml(q.section || 'General')}</span>
         </div>
+        <div>${qHtml}</div>
+        <div class="space-y-2.5 pt-2">
+          ${q.options.map((opt, oIdx) => {
+            const selected = answers[qIdx] === oIdx;
+            return `
+              <label data-action="cbt-select-opt" data-opt="${oIdx}" class="cursor-pointer flex items-center gap-3 p-3.5 rounded-2xl border-2 transition ${selected ? 'border-brand-600 bg-brand-50/70' : 'border-slate-200 hover:border-brand-300 bg-white'}">
+                <span class="w-7 h-7 rounded-full flex items-center justify-center text-xs font-extrabold shrink-0 ${selected ? 'bg-brand-600 text-white' : 'bg-slate-100 text-slate-700'}">${letters[oIdx]}</span>
+                <span class="text-xs sm:text-sm font-semibold text-slate-900 font-hindi">${escapeHtml(opt)}</span>
+              </label>`;
+          }).join('')}
+        </div>`;
 
-        <div class="grid grid-cols-1 md:grid-cols-12 gap-5">
-            <div class="md:col-span-5 bg-white rounded-2xl border border-slate-200 p-5 space-y-3">
-                <h3 class="text-sm font-extrabold text-slate-900">छात्र प्रोफ़ाइल (Student Profile)</h3>
-                <input type="text" id="sp-name-input" placeholder="पूरा नाम लिखें" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm font-semibold">
-                <input type="tel" id="sp-mobile-input" maxlength="10" oninput="this.value=this.value.replace(/[^0-9]/g,'')" placeholder="10 अंकों का मोबाइल नंबर" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm font-mono font-bold">
-                <button onclick="saveStudentProfileFromPanel()" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm">
-                    Save Profile
-                </button>
-                <div class="pt-3 border-t border-slate-100 space-y-1.5">
-                    <div class="text-xs font-bold text-slate-600">फ़ोन पर टेस्ट देने के लिए लिंक:</div>
-                    <div class="flex gap-2">
-                        <input type="text" id="sp-share-url" readonly class="flex-1 px-2.5 py-1.5 rounded bg-slate-100 border border-slate-300 text-xs font-mono">
-                        <button onclick="copyPortalShareLink()" class="px-3 py-1.5 rounded bg-blue-900 text-white text-xs font-bold">Copy</button>
-                    </div>
-                </div>
-            </div>
+      // Palette counts & grid
+      let ansCnt = 0, notAnsCnt = 0, markCnt = 0, notVisCnt = 0;
+      const palHtml = test.questions.map((_, i) => {
+        let cls = 'bg-slate-200 text-slate-700';
+        if (marked[i]) { cls = 'bg-purple-600 text-white'; markCnt++; }
+        else if (answers[i] !== null) { cls = 'bg-emerald-600 text-white'; ansCnt++; }
+        else if (visited[i]) { cls = 'bg-rose-500 text-white'; notAnsCnt++; }
+        else { notVisCnt++; }
+        const ring = i === qIdx ? 'ring-2 ring-offset-1 ring-brand-600' : '';
+        return `<button type="button" data-action="cbt-jump-q" data-q="${i}" class="h-8 rounded-lg text-xs font-extrabold ${cls} ${ring}">${i + 1}</button>`;
+      }).join('');
 
-            <div class="md:col-span-7 bg-white rounded-2xl border border-slate-200 p-5 space-y-3">
-                <div class="flex items-center justify-between gap-2">
-                    <h3 class="text-sm font-extrabold text-slate-900">मेरे टेस्ट स्कोर (My Results)</h3>
-                    <div class="flex gap-1.5">
-                        <input type="tel" id="history-mobile-search" maxlength="10" oninput="this.value=this.value.replace(/[^0-9]/g,'')" placeholder="मोबाइल नंबर..." class="w-36 px-2.5 py-1 rounded border border-slate-300 text-xs font-mono">
-                        <button onclick="loadStudentHistory()" class="px-3 py-1 rounded bg-blue-900 text-white text-xs font-bold">Search</button>
-                    </div>
-                </div>
-                <div id="student-history-list" class="max-h-80 overflow-y-auto space-y-2"></div>
-            </div>
+      document.getElementById('pal-ans-cnt').textContent = ansCnt;
+      document.getElementById('pal-notans-cnt').textContent = notAnsCnt;
+      document.getElementById('pal-mark-cnt').textContent = markCnt;
+      document.getElementById('pal-notvis-cnt').textContent = notVisCnt;
+      document.getElementById('cbt-palette-grid').innerHTML = palHtml;
+    }
+
+    function submitCbtTest() {
+      if (!cbtSession) return;
+      clearInterval(cbtTimerInterval);
+      const { test, answers } = cbtSession;
+      const pos = test.posMarks || 1;
+      const neg = test.negMarks ?? 0.33;
+
+      let correct = 0, wrong = 0, skipped = 0;
+      test.questions.forEach((q, i) => {
+        if (answers[i] === null) skipped++;
+        else if (answers[i] === q.ans) correct++;
+        else wrong++;
+      });
+
+      const score = Number((correct * pos - wrong * neg).toFixed(2));
+      const maxMarks = Number((test.questions.length * pos).toFixed(2));
+      const attempt = {
+        testId: test.id,
+        testTitle: test.title,
+        date: Date.now(),
+        score,
+        maxMarks,
+        correct,
+        wrong,
+        skipped,
+        answers: [...answers],
+        questions: test.questions
+      };
+      state.attempts.unshift(attempt);
+      saveState(false);
+
+      document.getElementById('cbt-modal').classList.add('hidden');
+      cbtSession = null;
+      renderAttempts();
+      openResultModal(attempt);
+    }
+
+    function openResultModal(attempt) {
+      document.getElementById('res-test-title').textContent = attempt.testTitle;
+      const letters = ['A', 'B', 'C', 'D'];
+      document.getElementById('res-body').innerHTML = `
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
+          <div class="p-3.5 rounded-2xl bg-indigo-50 border border-indigo-200">
+            <div class="text-xl font-extrabold text-brand-700">${attempt.score} / ${attempt.maxMarks}</div>
+            <div class="text-xs font-bold text-slate-600">Total Score</div>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200">
+            <div class="text-xl font-extrabold text-emerald-700">${attempt.correct}</div>
+            <div class="text-xs font-bold text-slate-600">Correct</div>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-rose-50 border border-rose-200">
+            <div class="text-xl font-extrabold text-rose-700">${attempt.wrong}</div>
+            <div class="text-xs font-bold text-slate-600">Wrong</div>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-slate-100 border border-slate-200">
+            <div class="text-xl font-extrabold text-slate-700">${attempt.skipped}</div>
+            <div class="text-xs font-bold text-slate-600">Skipped</div>
+          </div>
         </div>
-    </div>
-
-    <!-- CBT EXAM VIEW -->
-    <div id="exam-view" class="hidden fixed inset-0 z-40 bg-[#eef2f6] flex flex-col">
-        <div class="tcs-topbar text-white px-4 py-2 flex items-center justify-between gap-2 shrink-0">
-            <div class="flex items-center gap-2 min-w-0">
-                <span class="bg-amber-400 text-blue-950 font-extrabold text-[11px] px-2 py-0.5 rounded-xs shrink-0">CBT EXAM</span>
-                <h2 id="exam-test-title" class="font-bold text-sm sm:text-base truncate">Test Title</h2>
-            </div>
-
-            <div class="flex items-center gap-3 shrink-0">
-                <select id="exam-lang-select" onchange="changeExamLanguage(this.value)" class="bg-white/10 text-white text-xs font-bold px-2.5 py-1 rounded border border-white/20">
-                    <option value="BOTH" class="text-slate-900">Hindi & English</option>
-                    <option value="HI" class="text-slate-900">हिन्दी (HI)</option>
-                    <option value="EN" class="text-slate-900">English (EN)</option>
-                </select>
-                <div class="bg-slate-950 px-3 py-1 rounded border border-amber-400/70 font-mono font-extrabold text-xs sm:text-base text-amber-400" id="exam-timer">01:30:00</div>
-            </div>
-        </div>
-
-        <div class="bg-slate-50 border-b border-slate-300 px-4 py-1.5 flex items-center justify-between text-xs shrink-0">
-            <div class="flex items-center gap-3">
-                <span class="font-extrabold text-blue-950" id="q-type-badge">Question No. 1</span>
-                <span class="text-emerald-700 font-bold" id="q-marks-pos">+1</span>
-                <span class="text-rose-600 font-bold" id="q-marks-neg">-0.33</span>
-            </div>
-            <div class="font-bold text-slate-700" id="exam-candidate-name">Student</div>
-        </div>
-
-        <div class="flex-1 flex flex-col lg:flex-row overflow-hidden min-h-0">
-            <div class="flex-1 flex flex-col bg-white lg:border-r border-slate-300 min-h-0">
-                <div class="flex-1 overflow-y-auto p-4 sm:p-6 space-y-4">
-                    <div id="question-text-box" class="text-sm sm:text-base font-bold text-slate-900 leading-relaxed whitespace-pre-line pb-3 border-b border-slate-100"></div>
-                    <div id="question-options-box" class="space-y-2.5 max-w-3xl"></div>
+        <div class="space-y-3">
+          <h4 class="text-sm font-extrabold text-slate-900">Detailed Question-Wise Solutions</h4>
+          ${attempt.questions.map((q, i) => {
+            const uAns = attempt.answers[i];
+            const isCorrect = uAns === q.ans;
+            return `
+              <div class="p-3.5 rounded-2xl border ${uAns === null ? 'border-slate-200 bg-slate-50' : isCorrect ? 'border-emerald-300 bg-emerald-50/40' : 'border-rose-300 bg-rose-50/40'} space-y-2">
+                <div class="flex items-center justify-between text-xs font-extrabold">
+                  <span>Q${i + 1}. ${escapeHtml(q.section || '')}</span>
+                  <span>${uAns === null ? '⚪ Skipped' : isCorrect ? '✅ Correct' : `❌ Wrong (Your: ${letters[uAns]})`}</span>
                 </div>
-
-                <div class="bg-slate-100 border-t border-slate-300 px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 shrink-0">
-                    <div class="flex gap-2">
-                        <button onclick="markForReviewAndNext()" class="px-3 py-2 rounded border border-purple-400 bg-purple-50 text-purple-950 font-bold text-xs">Mark & Next</button>
-                        <button onclick="clearResponse()" class="px-3 py-2 rounded border border-slate-400 bg-white text-slate-800 font-bold text-xs">Clear</button>
-                    </div>
-                    <div class="flex gap-2">
-                        <button onclick="prevQuestion()" class="px-3.5 py-2 rounded border border-slate-400 bg-white text-slate-800 font-bold text-xs">Prev</button>
-                        <button onclick="saveAndNext()" class="px-4 py-2 rounded bg-[#163a66] hover:bg-[#0f294a] text-white font-extrabold text-xs sm:text-sm">Save & Next</button>
-                    </div>
+                <p class="text-xs sm:text-sm font-bold text-slate-900 font-hindi">${escapeHtml(q.hi || q.en)}</p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-xs font-hindi">
+                  ${q.options.map((o, oi) => `
+                    <div class="px-2.5 py-1.5 rounded-xl border ${oi === q.ans ? 'bg-emerald-100 border-emerald-400 font-extrabold text-emerald-950' : oi === uAns ? 'bg-rose-100 border-rose-400 text-rose-900' : 'bg-white border-slate-200'}">
+                      <strong>${letters[oi]}.</strong> ${escapeHtml(o)}
+                    </div>`).join('')}
                 </div>
-            </div>
+                ${q.exp ? `<div class="text-xs text-amber-900 bg-amber-50 border border-amber-200 rounded-xl p-2 font-hindi">💡 ${escapeHtml(q.exp)}</div>` : ''}
+              </div>`;
+          }).join('')}
+        </div>`;
+      document.getElementById('result-modal').classList.remove('hidden');
+    }
 
-            <aside class="w-full lg:w-72 bg-slate-50 flex flex-col max-h-[35vh] lg:max-h-full shrink-0">
-                <div class="p-2 bg-slate-100 border-b border-slate-200 grid grid-cols-2 gap-1 text-[11px] font-semibold">
-                    <div><span class="inline-block w-4 h-4 bg-green-600 text-white text-center rounded-xs mr-1" id="cnt-answered">0</span>Answered</div>
-                    <div><span class="inline-block w-4 h-4 bg-red-600 text-white text-center rounded-xs mr-1" id="cnt-not-answered">0</span>Not Ans</div>
-                    <div><span class="inline-block w-4 h-4 bg-slate-200 border border-slate-400 text-center rounded-xs mr-1" id="cnt-not-visited">0</span>Not Visited</div>
-                    <div><span class="inline-block w-4 h-4 bg-purple-700 text-white text-center rounded-xs mr-1" id="cnt-marked">0</span>Marked</div>
-                </div>
-                <div id="question-palette-grid" class="p-2.5 overflow-y-auto flex-1 flex flex-wrap content-start gap-1.5"></div>
-                <div class="p-2.5 bg-white border-t border-slate-300 shrink-0">
-                    <button onclick="confirmSubmitExam()" class="w-full py-2.5 rounded bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs sm:text-sm">
-                        SUBMIT TEST
-                    </button>
-                </div>
-            </aside>
-        </div>
-    </div>
+    // ==================== EVENT DELEGATION ====================
+    document.addEventListener('click', async (e) => {
+      const btn = e.target.closest('[data-action]');
+      if (!btn) return;
+      const act = btn.dataset.action;
 
-    <!-- RESULT VIEW -->
-    <div id="result-view" class="hidden flex-1 max-w-5xl w-full
+      if (act === 'nav') {
+        const page = btn.dataset.page;
+        ['home', 'attempts', 'pass', 'admin'].forEach(p => {
+          document.getElementById(`page-${p}`)?.classList.toggle('hidden', p !== page);
+          const nb = document.getElementById(`nav-btn-${p}`);
+          if (nb) {
+            nb.className = p === page
+              ? 'px-3.5 py-1.5 rounded-lg text-xs font-extrabold bg-white text-brand-700 shadow-2xs transition'
+              : 'px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-700 hover:bg-white/70 transition';
+          }
+        });
+        if (page === 'admin') renderAll();
+      }
+
+      if (act === 'scroll-boards') {
+        document.getElementById('home-boards-wrapper')?.scrollIntoView({ behavior: 'smooth' });
+      }
+
+      if (act === 'toggle-lang' || act === 'cbt-toggle-lang') {
+        state.lang = state.lang === 'both' ? 'hi' : state.lang === 'hi' ? 'en' : 'both';
+        const label = state.lang === 'both' ? '🌐 HI + EN' : state.lang === 'hi' ? '🇮🇳 HI Only' : '🇬🇧 EN Only';
+        document.getElementById('global-lang-btn').textContent = label;
+        document.getElementById('cbt-lang-btn').textContent = label;
+        saveState(false);
+        if (cbtSession) renderCbtScreen();
+      }
+
+      if (act === 'select-board') {
+        state.selectedBoardId = btn.dataset.boardId;
+        state.selectedSubExam = null;
+        renderHome();
+      }
+
+      if (act === 'back-to-boards') {
+        if (state.selectedSubExam) state.selectedSubExam = null;
+        else state.selectedBoardId = null;
+        renderHome();
+      }
+
+      if (act === 'select-subexam') {
+        state.selectedSubExam = btn.dataset.sub;
+        state.selectedCategory = 'ALL';
+        renderHome();
+      }
+
+      if (act === 'select-cat') {
+        state.selectedCategory = btn.dataset.cat;
+        renderHome();
+      }
+
+      if (act === 'admin-tab') {
+        const tab = btn.dataset.tab;
+        ['create', 'manage', 'boards', 'pricing', 'sync'].forEach(t => {
+          document.getElementById(`admin-panel-${t}`)?.classList.toggle('hidden', t !== tab);
+          const tb = document.getElementById(`admin-tab-btn-${t}`);
+          if (tb) {
+            tb.className = t === tab
+              ? 'inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-extrabold bg-brand-600 text-white whitespace-nowrap transition'
+              : 'px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 whitespace-nowrap transition';
+          }
+        });
+      }
+
+      if (act === 'input-mode') {
+        const mode = btn.dataset.mode;
+        ['paste', 'csv', 'single'].forEach(m => {
+          document.getElementById(`input-box-${m}`)?.classList.toggle('hidden', m !== mode);
+          const mb = document.getElementById(`input-mode-btn-${m}`);
+          if (mb) {
+            mb.className = m === mode
+              ? 'px-2.5 py-1 rounded-lg text-xs font-extrabold bg-brand-600 text-white'
+              : 'px-2.5 py-1 rounded-lg text-xs font-bold text-slate-700 hover:bg-slate-100';
+          }
+        });
+      }
+
+      if (act === 'paste-from-clipboard') {
+        try {
+          const clip = await navigator.clipboard.readText();
+          const box = document.getElementById('adm-paste-box');
+          box.value = clip;
+          const parsed = parseBulkQuestionsText(clip);
+          if (parsed.length > 0) {
+            stagedQuestions = parsed;
+            renderStagedPreview();
+            document.getElementById('paste-feedback-text').textContent = `✓ ${parsed.length} questions loaded into Live Preview!`;
+            showToast(`✅ ${parsed.length} questions loaded!`);
+          } else {
+            showToast('Text pasted — check format or click Sync Preview');
+          }
+        } catch (err) {
+          showToast('Box me click karke Ctrl+V se paste karein');
+          document.getElementById('adm-paste-box')?.focus();
+        }
+      }
+
+      if (act === 'parse-paste') {
+        const raw = document.getElementById('adm-paste-box')?.value || '';
+        const parsed = parseBulkQuestionsText(raw);
+        if (parsed.length === 0) {
+          showToast('⚠️ Koi valid question nahi mila — CSV ya Q1. format check karein');
+          return;
+        }
+        if (btn.dataset.op === 'add') stagedQuestions.push(...parsed);
+        else stagedQuestions = parsed;
+        renderStagedPreview();
+        document.getElementById('paste-feedback-text').textContent = `✓ Live Preview updated: ${stagedQuestions.length} question(s)`;
+        showToast(`✅ ${stagedQuestions.length} questions preview me load ho gaye!`);
+      }
+
+      if (act === 'clear-paste-area') {
+        document.getElementById('adm-paste-box').value = '';
+        document.getElementById('paste-feedback-text').textContent = 'Cleared.';
+      }
+
+      if (act === 'clear-staged') {
+        stagedQuestions = [];
+        renderStagedPreview();
+      }
+
+      if (act === 'remove-staged-q') {
+        stagedQuestions.splice(Number(btn.dataset.idx), 1);
+        renderStagedPreview();
+      }
+
+      if (act === 'add-single-q') {
+        const hi = document.getElementById('sng-hi').value.trim();
+        const en = document.getElementById('sng-en').value.trim();
+        const a = document.getElementById('sng-a').value.trim();
+        const b = document.getElementById('sng-b').value.trim();
+        const c = document.getElementById('sng-c').value.trim();
+        const d = document.getElementById('sng-d').value.trim();
+        if ((!hi && !en) || !a || !b) {
+          showToast('⚠️ Question aur kam se kam Option A & B bharein');
+          return;
+        }
+        stagedQuestions.push({
+          id: 'q_' + Date.now(),
+          section: document.getElementById('sng-sec').value.trim() || 'GS / GK',
+          hi: hi || en,
+          en: en || hi,
+          options: [a, b, c, d],
+          ans: Number(document.getElementById('sng-ans').value || 0),
+          exp: document.getElementById('sng-exp').value.trim()
+        });
+        ['sng-hi', 'sng-en', 'sng-a', 'sng-b', 'sng-c', 'sng-d', 'sng-exp'].forEach(id => document.getElementById(id).value = '');
+        renderStagedPreview();
+        showToast('✅ Question added to Live Preview!');
+      }
+
+      if (act === 'dl-blank-csv') {
+        const csv = 'section,question_en,question_hi,opt_a,opt_b,opt_c,opt_d,answer,explanation\nGS / GK,"Where is the headquarters of Indian Railways?","भारतीय रेलवे का मुख्यालय कहाँ है?","Mumbai","New Delhi","Kolkata","Chennai","B","New Delhi"\n';
+        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'parikshabook_template.csv';
+        a.click();
+      }
+
+      if (act === 'publish-new-test') {
+        const title = document.getElementById('adm-title').value.trim();
+        if (!title) {
+          showToast('⚠️ Pehle upar Test Title likhein!');
+          document.getElementById('adm-title').focus();
+          return;
+        }
+        if (stagedQuestions.length === 0) {
+          showToast('⚠️ Pehle left box me questions paste/upload karein!');
+          return;
+        }
+        const newTest = {
+          id: 'test_' + Date.now(),
+          title,
+          board: document.getElementById('adm-board').value,
+          subExam: document.getElementById('adm-subexam').value,
+          category: document.getElementById('adm-category').value,
+          setType: document.getElementById('adm-settype').value,
+          access: document.getElementById('adm-access').value,
+          durationMins: Number(document.getElementById('adm-mins').value || 90),
+          posMarks: Number(document.getElementById('adm-pos').value || 1),
+          negMarks: Number(document.getElementById('adm-neg').value ?? 0.33),
+          questions: [...stagedQuestions]
+        };
+        state.tests.push(newTest);
+        stagedQuestions = [];
+        document.getElementById('adm-title').value = '';
+        document.getElementById('adm-paste-box').value = '';
+        saveState(true);
+        renderStagedPreview();
+        renderAll();
+        showToast(`🎉 "${newTest.title}" (${newTest.questions.length} Qs) published & synced for all students!`);
+      }
+
+      if (act === 'quick-new-board') {
+        const name = prompt('Naye Board ka naam likhein (e.g. Defence, Teaching):');
+        if (name && name.trim()) {
+          const clean = name.trim();
+          if (!state.boards.some(b => b.name.toLowerCase() === clean.toLowerCase())) {
+            state.boards.push({ id: 'b_' + Date.now(), name: clean, icon: '📘', subExams: ['General'] });
+            saveState(true);
+            renderAll();
+            document.getElementById('adm-board').value = clean;
+            updateSubExamSelect('adm-board', 'adm-subexam');
+            showToast(`✅ Board "${clean}" added!`);
+          }
+        }
+      }
+
+      if (act === 'quick-new-subexam') {
+        const bName = document.getElementById('adm-board').value;
+        const bObj = state.boards.find(b => b.name === bName);
+        if (!bObj) return;
+        const sub = prompt(`"${bName}" ke andar naya Sub-Exam likhein:`);
+        if (sub && sub.trim()) {
+          const clean = sub.trim();
+          if (!bObj.subExams.includes(clean)) bObj.subExams.push(clean);
+          saveState(true);
+          renderAll();
+          document.getElementById('adm-subexam').value = clean;
+          showToast(`✅ Sub-Exam "${clean}" added!`);
+        }
+      }
+
+      if (act === 'add-board') {
+        const name = document.getElementById('new-board-name').value.trim();
+        const icon = document.getElementById('new-board-icon').value.trim() || '🏛️';
+        if (!name) return;
+        state.boards.push({ id: 'b_' + Date.now(), name, icon, subExams: ['General'] });
+        document.getElementById('new-board-name').value = '';
+        saveState(true);
+        renderAll();
+        showToast('✅ Board added!');
+      }
+
+      if (act === 'add-subexam') {
+        const bId = document.getElementById('new-sub-board').value;
+        const sub = document.getElementById('new-sub-name').value.trim();
+        const bObj = state.boards.find(b => b.id === bId);
+        if (!bObj || !sub) return;
+        if (!bObj.subExams.includes(sub)) bObj.subExams.push(sub);
+        document.getElementById('new-sub-name').value = '';
+        saveState(true);
+        renderAll();
+        showToast('✅ Sub-Exam added!');
+      }
+
+      if (act === 'del-board') {
+        if (state.boards.length <= 1) return;
+        state.boards = state.boards.filter(b => b.id !== btn.dataset.id);
+        saveState(true);
+        renderAll();
+      }
+
+      if (act === 'del-subexam') {
+        const bObj = state.boards.find(b => b.id === btn.dataset.board);
+        if (bObj) {
+          bObj.subExams = bObj.subExams.filter(s => s !== btn.dataset.sub);
+          saveState(true);
+          renderAll();
+        }
+      }
+
+      if (act === 'open-edit-test-modal') {
+        openEditTestModal(btn.dataset.id);
+      }
+
+      if (act === 'close-edit-test-modal') {
+        document.getElementById('edit-test-modal').classList.add('hidden');
+      }
+
+      if (act === 'save-edit-test-modal') {
+        const id = document.getElementById('etm-id').value;
+        const t = state.tests.find(x => x.id === id);
+        if (!t) return;
+        const newTitle = document.getElementById('etm-title').value.trim();
+        if (!newTitle) { showToast('Exam name khali nahi ho sakta'); return; }
+        t.title = newTitle;
+        t.board = document.getElementById('etm-board').value;
+        t.subExam = document.getElementById('etm-subexam').value;
+        t.category = document.getElementById('etm-category').value;
+        t.setType = document.getElementById('etm-settype').value;
+        t.access = document.getElementById('etm-access').value;
+        t.durationMins = Number(document.getElementById('etm-mins').value || 90);
+        t.posMarks = Number(document.getElementById('etm-pos').value || 1);
+        t.negMarks = Number(document.getElementById('etm-neg').value ?? 0.33);
+        saveState(true);
+        document.getElementById('edit-test-modal').classList.add('hidden');
+        renderAll();
+        showToast('✅ Exam details updated & synced!');
+      }
+
+      if (act === 'open-mqe') {
+        editingTestId = btn.dataset.id;
+        renderManageQuestionEditor();
+        document.getElementById('manage-question-editor')?.scrollIntoView({ behavior: 'smooth' });
+      }
+
+      if (act === 'mqe-close') {
+        editingTestId = null;
+        document.getElementById('manage-question-editor').classList.add('hidden');
+      }
+
+      if (act === 'mqe-add-q') {
+        const t = state.tests.find(x => x.id === editingTestId);
+        if (!t) return;
+        t.questions.push({
+          id: 'q_' + Date.now(),
+          section: 'General',
+          hi: 'नया प्रश्न यहाँ लिखें',
+          en: 'New Question Here',
+          options: ['Option A', 'Option B', 'Option C', 'Option D'],
+          ans: 0,
+          exp: ''
+        });
+        saveState(true);
+        renderManageQuestionEditor();
+        renderAdminManageTests();
+      }
+
+      if (act === 'mqe-del-q') {
+        const t = state.tests.find(x => x.id === editingTestId);
+        if (!t) return;
+        t.questions.splice(Number(btn.dataset.idx), 1);
+        saveState(true);
+        renderManageQuestionEditor();
+        renderAdminManageTests();
+      }
+
+      if (act === 'toggle-test-access') {
+        const t = state.tests.find(x => x.id === btn.dataset.id);
+        if (!t) return;
+        t.access = t.access === 'pass' ? 'free' : 'pass';
+        saveState(true);
+        renderAll();
+        showToast(`✅ Access changed to ${t.access.toUpperCase()}`);
+      }
+
+      if (act === 'delete-test') {
+        if (!confirm('Kya aap is test set ko delete karna chahte hain?')) return;
+        state.tests = state.tests.filter(x => x.id !== btn.dataset.id);
+        if (editingTestId === btn.dataset.id) editingTestId = null;
+        saveState(true);
+        renderAll();
+        showToast('🗑️ Test deleted');
+      }
+
+      if (act === 'save-pricing') {
+        document.querySelectorAll('[data-plan-idx]').forEach(inp => {
+          const idx = Number(inp.dataset.planIdx);
+          const key = inp.dataset.planKey;
+          state.plans[idx][key] = key === 'name' ? inp.value : Number(inp.value);
+        });
+        saveState(true);
+        renderPassPlans();
+        showToast('✅ Pass pricing saved!');
+      }
+
+      if (act === 'buy-pass') {
+        state.passUnlocked = true;
+        saveState(false);
+        renderAll();
+        showToast(`🎉 ${btn.dataset.plan} Activated! Sabhi Pro Sets unlock ho gaye hain.`);
+      }
+
+      if (act === 'export-backup') {
+        const backup = {
+          app: 'ParikshaBook',
+          exportedAt: new Date().toISOString(),
+          boards: state.boards,
+          tests: state.tests,
+          plans: state.plans
+        };
+        const blob = new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = `parikshabook_backup_${new Date().toISOString().slice(0, 10)}.json`;
+        a.click();
+        showToast('⬇ Backup JSON downloaded!');
+      }
+
+      if (act === 'push-cloud-now') {
+        await pushToFirebase();
+        showToast('☁️ Sabhi sets students ke liye sync ho gaye!');
+      }
+
+      if (act === 'copy-share-link') {
+        const url = window.location.href.split('#')[0];
+        try {
+          await navigator.clipboard.writeText(url);
+          showToast('🔗 Student link copied!');
+        } catch (_) {
+          showToast(url);
+        }
+      }
+
+      if (act === 'start-test') {
+        startCbtTest(btn.dataset.id);
+      }
+
+      if (act === 'cbt-select-opt') {
+        if (!cbtSession) return;
+        cbtSession.answers[cbtSession.qIdx] = Number(btn.dataset.opt);
+        renderCbtScreen();
+      }
+
+      if (act === 'cbt-clear-resp') {
+        if (!cbtSession) return;
+        cbtSession.answers[cbtSession.qIdx] = null;
+        cbtSession.marked[cbtSession.qIdx] = false;
+        renderCbtScreen();
+      }
+
+      if (act === 'cbt-mark-review') {
+        if (!cbtSession) return;
+        cbtSession.marked[cbtSession.qIdx] = true;
+        if (cbtSession.qIdx < cbtSession.test.questions.length - 1) cbtSession.qIdx++;
+        renderCbtScreen();
+      }
+
+      if (act === 'cbt-prev') {
+        if (!cbtSession) return;
+        if (cbtSession.qIdx > 0) cbtSession.qIdx--;
+        renderCbtScreen();
+      }
+
+      if (act === 'cbt-save-next') {
+        if (!cbtSession) return;
+        if (cbtSession.qIdx < cbtSession.test.questions.length - 1) cbtSession.qIdx++;
+        renderCbtScreen();
+      }
+
+      if (act === 'cbt-jump-q') {
+        if (!cbtSession) return;
+        cbtSession.qIdx = Number(btn.dataset.q);
+        renderCbtScreen();
+      }
+
+      if (act === 'cbt-jump-sec') {
+        if (!cbtSession) return;
+        const idx = cbtSession.test.questions.findIndex(q => (q.section || 'General') === btn.dataset.sec);
+        if (idx !== -1) {
+          cbtSession.qIdx = idx;
+          renderCbtScreen();
+        }
+      }
+
+      if (act === 'cbt-submit') {
+        if (confirm('Kya aap test submit karna chahte hain?')) submitCbtTest();
+      }
+
+      if (act === 'view-attempt') {
+        const att = state.attempts[Number(btn.dataset.idx)];
+        if (att) openResultModal(att);
+      }
+
+      if (act === 'close-result') {
+        document.getElementById('result-modal').classList.add('hidden');
+      }
+
+      if (act === 'clear-attempts') {
+        state.attempts = [];
+        saveState(false);
+        renderAttempts();
+      }
+    });
+
+    // Input & Change Listeners
+    document.getElementById('adm-board')?.addEventListener('change', () => updateSubExamSelect('adm-board', 'adm-subexam'));
+    document.getElementById('etm-board')?.addEventListener('change', () => updateSubExamSelect('etm-board', 'etm-subexam'));
+    document.getElementById('manage-filter-board')?.addEventListener('change', () => {
+      updateManageSubFilter();
+      renderAdminManageTests();
+    });
+    document.getElementById('manage-filter-sub')?.addEventListener('change', renderAdminManageTests);
+
+    // Auto-parse on paste into textarea
+    document.getElementById('adm-paste-box')?.addEventListener('input', (e) => {
+      const parsed = parseBulkQuestionsText(e.target.value);
+      if (parsed.length > 0) {
+        stagedQuestions = parsed;
+        renderStagedPreview();
+        document.getElementById('paste-feedback-text').textContent = `✓ Live Preview updated: ${parsed.length} question(s)`;
+      }
+    });
+
+    document.getElementById('staged-filter-input')?.addEventListener('input', renderStagedPreview);
+
+    // CSV File Upload
+    document.getElementById('adm-csv-file')?.addEventListener('change', (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const parsed = parseBulkQuestionsText(String(reader.result || ''));
+        if (parsed.length > 0) {
+          stagedQuestions = parsed;
+          renderStagedPreview();
+          showToast(`✅ CSV se ${parsed.length} questions preview me load ho gaye!`);
+        } else {
+          showToast('⚠️ CSV format sahi nahi hai');
+        }
+      };
+      reader.readAsText(file);
+    });
+
+    // Backup Restore File Upload (both header & Tab 5)
+    function handleRestoreFile(e) {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const data = JSON.parse(String(reader.result || '{}'));
+          if (Array.isArray(data.tests)) {
+            if (Array.isArray(data.boards) && data.boards.length) state.boards = data.boards;
+            state.tests = data.tests;
+            if (Array.isArray(data.plans) && data.plans.length) state.plans = data.plans;
+            saveState(true);
+            renderAll();
+            showToast(`✅ Restored ${state.tests.length} test set(s) & synced to cloud!`);
+          } else {
+            showToast('⚠️ Invalid backup JSON file');
+          }
+        } catch (err) {
+          showToast('⚠️ Backup file read error');
+        }
+      };
+      reader.readAsText(file);
+    }
+    document.getElementById('admin-restore-file')?.addEventListener('change', handleRestoreFile);
+    document.getElementById('sync-restore-file')?.addEventListener('change', handleRestoreFile);
+
+    // Live Question Editor auto-save on input
+    document.getElementById('mqe-questions-list')?.addEventListener('input', (e) => {
+      const t = state.tests.find(x => x.id === editingTestId);
+      if (!t) return;
+      const idx = Number(e.target.dataset.idx);
+      const q = t.questions[idx];
+      if (!q) return;
+      if (e.target.dataset.mqeField) {
+        const field = e.target.dataset.mqeField;
+        q[field] = field === 'ans' ? Number(e.target.value) : e.target.value;
+      } else if (e.target.dataset.mqeOpt !== undefined) {
+        q.options[Number(e.target.dataset.mqeOpt)] = e.target.value;
+      }
+      saveState(true);
+    });
+
+    // Boot
+    loadState();
+    renderAll();
+    pullFromFirebase();
+  </script>
+</body>
+</html>
