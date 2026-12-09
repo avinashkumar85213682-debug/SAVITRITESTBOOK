@@ -66,12 +66,12 @@
         <button type="button" data-action="nav" data-page="home" id="nav-btn-home" class="px-3.5 py-1.5 rounded-lg text-xs font-extrabold bg-white text-brand-700 shadow-2xs transition">🏠 Home &amp; Exams</button>
         <button type="button" data-action="nav" data-page="attempts" id="nav-btn-attempts" class="px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-700 hover:bg-white/70 transition">📊 My Attempts</button>
         <button type="button" data-action="nav" data-page="pass" id="nav-btn-pass" class="px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-700 hover:bg-white/70 transition">🎟️ Pass Plans</button>
-        <button type="button" data-action="nav" data-page="admin" id="nav-btn-admin" class="px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-700 hover:bg-white/70 transition">⚙️ Admin Panel</button>
+        <button type="button" data-action="nav" data-page="admin" id="nav-btn-admin" class="hidden px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-700 hover:bg-white/70 transition">⚙️ Admin Panel</button>
       </nav>
 
       <!-- Right Status & Language -->
       <div class="flex items-center gap-2">
-        <span id="cloud-sync-pill" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-emerald-50 text-emerald-700 border border-emerald-200">
+        <span id="cloud-sync-pill" class="hidden inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-emerald-50 text-emerald-700 border border-emerald-200">
           <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
           <span id="cloud-sync-text">Cloud Ready</span>
         </span>
@@ -169,7 +169,7 @@
       <div class="bg-white rounded-2xl border border-slate-200 shadow-2xs p-4 space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <span class="text-[10px] font-extrabold uppercase tracking-wider text-brand-600">ADMIN STUDIO</span>
+            <span class="text-[10px] font-extrabold uppercase tracking-wider text-brand-600">ADMIN STUDIO (OWNER ONLY)</span>
             <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">Manage Mock Tests, Questions, Boards &amp; Pass Pricing</h2>
           </div>
           <div class="flex flex-wrap items-center gap-2">
@@ -182,6 +182,9 @@
             </label>
             <button type="button" data-action="copy-share-link" class="px-3.5 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold shadow-2xs">
               🔗 Copy Share Link for Students
+            </button>
+            <button type="button" data-action="admin-lock" class="px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-extrabold">
+              🔒 Lock Admin
             </button>
           </div>
         </div>
@@ -375,16 +378,36 @@
         <div class="bg-white rounded-2xl border border-slate-200 p-4 flex flex-wrap items-center justify-between gap-3">
           <div>
             <h3 class="text-base sm:text-lg font-extrabold text-slate-900">📋 Published Mock Tests &amp; Question Editor</h3>
-            <p class="text-xs text-slate-500">Exam #1, #2, #3, #4 number-wise grid — kisi bhi test ko Free ya Pro Paid banayein, naam/Board edit karein</p>
+            <p id="manage-subtitle-text" class="text-xs text-slate-500">Board aur Exam Category chunein — sabhi test sets alag-alag folder me organized hain</p>
           </div>
           <div class="flex flex-wrap items-center gap-2">
+            <input id="manage-search-input" type="text" placeholder="🔍 Search test name..." class="px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold bg-white focus:ring-2 focus:ring-brand-500 focus:outline-none" />
             <select id="manage-filter-board" class="px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold bg-white">
               <option value="ALL">All Boards</option>
             </select>
             <select id="manage-filter-sub" class="px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold bg-white">
               <option value="ALL">All Sub-Exams</option>
             </select>
+            <select id="manage-filter-cat" class="px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold bg-white">
+              <option value="ALL">All Categories</option>
+              <option value="Full Set">Full Set</option>
+              <option value="Half Set">Half Set</option>
+              <option value="Math">Math</option>
+              <option value="Reasoning">Reasoning</option>
+              <option value="GS / GK">GS / GK</option>
+              <option value="Current Affairs">Current Affairs</option>
+              <option value="English">English</option>
+            </select>
           </div>
+        </div>
+
+        <!-- Drilldown Breadcrumb & Category Pills inside Admin Manage -->
+        <div id="manage-drilldown-bar" class="hidden bg-indigo-50/80 border border-indigo-200 rounded-2xl p-3 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <button type="button" data-action="manage-back-folders" class="px-3 py-1.5 rounded-xl bg-white hover:bg-slate-100 text-slate-800 border border-slate-200 text-xs font-extrabold shadow-2xs">← All Exam Folders</button>
+            <span id="manage-breadcrumb" class="text-xs sm:text-sm font-extrabold text-brand-900"></span>
+          </div>
+          <div id="manage-cat-pills" class="flex flex-wrap gap-1.5"></div>
         </div>
 
         <div id="admin-tests-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
@@ -539,8 +562,17 @@
           </p>
         </div>
 
+        <!-- Admin PIN Settings -->
+        <div class="p-4 rounded-2xl bg-amber-50/70 border border-amber-200 space-y-2">
+          <label class="block text-xs font-extrabold text-slate-800">🔐 Apna Admin PIN / Password Set Karein (Sirf aapko pata rahega):</label>
+          <div class="flex flex-col sm:flex-row gap-2">
+            <input id="adm-pin-input" type="password" placeholder="Naya Admin PIN dalein (default: 2026)" class="flex-1 px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-xs font-bold" />
+            <button type="button" data-action="save-admin-pin" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs font-extrabold shrink-0">Save Admin PIN</button>
+          </div>
+        </div>
+
         <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
-          <label class="block text-xs font-extrabold text-slate-700">Student Share URL (Is link ko students ko bhejein — isme aapka Firebase DB link jude hue hai):</label>
+          <label class="block text-xs font-extrabold text-slate-700">Student Share URL (Is link ko students ko bhejein — isme Admin Panel nahi dikhega):</label>
           <div class="flex gap-2">
             <input id="share-url-input" type="text" readonly class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-mono" />
             <button type="button" data-action="copy-share-link" class="px-4 py-2 rounded-xl bg-slate-900 text-white text-xs font-extrabold shrink-0">Copy Link</button>
@@ -552,12 +584,30 @@
   </main>
 
   <!-- MOBILE BOTTOM NAV -->
-  <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white border-t border-slate-200 grid grid-cols-4 py-1.5 text-center">
+  <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white border-t border-slate-200 grid grid-cols-3 py-1.5 text-center" id="mobile-bottom-nav">
     <button type="button" data-action="nav" data-page="home" class="flex flex-col items-center text-[11px] font-extrabold text-brand-600"><span>🏠</span><span>Exams</span></button>
     <button type="button" data-action="nav" data-page="attempts" class="flex flex-col items-center text-[11px] font-bold text-slate-600"><span>📊</span><span>My Tests</span></button>
     <button type="button" data-action="nav" data-page="pass" class="flex flex-col items-center text-[11px] font-bold text-slate-600"><span>🎟️</span><span>Pass</span></button>
-    <button type="button" data-action="nav" data-page="admin" class="flex flex-col items-center text-[11px] font-bold text-slate-600"><span>⚙️</span><span>Admin</span></button>
+    <button type="button" data-action="nav" data-page="admin" id="mob-nav-admin" class="hidden flex-col items-center text-[11px] font-bold text-slate-600"><span>⚙️</span><span>Admin</span></button>
   </nav>
+
+  <!-- ==================== ADMIN LOGIN MODAL (OWNER ONLY) ==================== -->
+  <div id="admin-login-modal" class="hidden fixed inset-0 z-50 bg-slate-900/75 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-6 space-y-4 shadow-2xl border border-slate-200">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <div>
+          <span class="text-[10px] font-extrabold uppercase text-brand-600">OWNER AUTHENTICATION</span>
+          <h3 class="text-base font-extrabold text-slate-900">🔐 Admin Login</h3>
+        </div>
+        <button type="button" data-action="close-admin-login" class="w-8 h-8 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-extrabold">✕</button>
+      </div>
+      <p class="text-xs text-slate-500">Admin Panel kholne ke liye apna Admin PIN dalein (default: <code>2026</code>).</p>
+      <input id="admin-login-pin" type="password" placeholder="Enter Admin PIN..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-bold focus:ring-2 focus:ring-brand-500 focus:outline-none" />
+      <button type="button" data-action="verify-admin-login" class="w-full py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-extrabold shadow-sm">
+        Unlock Admin Panel →
+      </button>
+    </div>
+  </div>
 
   <!-- ==================== STUDENT UPI QR PAYMENT MODAL ==================== -->
   <div id="upi-pay-modal" class="hidden fixed inset-0 z-50 bg-slate-900/75 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5">
@@ -751,17 +801,45 @@
   <script>
     // ==================== STATE & STORAGE ====================
     const STORAGE_KEY = 'parikshabook_cbt_v3';
+    const ADMIN_AUTH_KEY = 'parikshabook_admin_unlocked_v1';
+    const ADMIN_PIN_KEY = 'parikshabook_admin_pin_v1';
     const DB_NAME = 'ParikshaBookDB';
     const STORE_NAME = 'catalog';
     const urlParams = new URLSearchParams(window.location.search);
+    const isStudentLink = urlParams.get('role') === 'student';
     const paramDb = urlParams.get('db');
     if (paramDb && /^https:\/\/.+\.firebaseio\.com\/?$/i.test(paramDb.trim())) {
       localStorage.setItem('parikshabook_fb_url', paramDb.trim().replace(/\/+$/, ''));
     }
     let firebaseUrl = (localStorage.getItem('parikshabook_fb_url') || 'https://parikshabook-default-rtdb.firebaseio.com').replace(/\/+$/, '');
+    let adminPin = localStorage.getItem(ADMIN_PIN_KEY) || '2026';
+    let isAdminUnlocked = !isStudentLink && sessionStorage.getItem(ADMIN_AUTH_KEY) === '1';
+
+    function applyAdminVisibilityUI() {
+      const navAdmin = document.getElementById('nav-btn-admin');
+      const mobAdmin = document.getElementById('mob-nav-admin');
+      const mobNav = document.getElementById('mobile-bottom-nav');
+      const syncPill = document.getElementById('cloud-sync-pill');
+      const canShowAdmin = !isStudentLink && isAdminUnlocked;
+
+      if (navAdmin) navAdmin.classList.toggle('hidden', !canShowAdmin);
+      if (mobAdmin) mobAdmin.classList.toggle('hidden', !canShowAdmin);
+      if (mobNav) {
+        mobNav.className = canShowAdmin
+          ? 'md:hidden fixed bottom-0 inset-x-0 z-40 bg-white border-t border-slate-200 grid grid-cols-4 py-1.5 text-center'
+          : 'md:hidden fixed bottom-0 inset-x-0 z-40 bg-white border-t border-slate-200 grid grid-cols-3 py-1.5 text-center';
+      }
+      if (syncPill) syncPill.classList.toggle('hidden', !canShowAdmin);
+      if (!canShowAdmin) {
+        const admSec = document.getElementById('page-admin');
+        if (admSec && !admSec.classList.contains('hidden')) {
+          switchPage('home');
+        }
+      }
+    }
 
     const DEFAULT_BOARDS = [
-      { id: 'b-railway', name: 'Railway', icon: '🚆', subExams: ['RRB NTPC', 'RRB Group D', 'RRB ALP & Tech', 'RRB JE', 'RPF SI & Constable'] },
+      { id: 'b-railway', name: 'Railway', icon: '🚆', subExams: ['RRB NTPC (Graduate)', 'RRB NTPC (Under Graduate)', 'RRB Group D', 'RRB ALP & Tech', 'RRB JE', 'RPF SI & Constable'] },
       { id: 'b-ssc', name: 'SSC', icon: '🏛️', subExams: ['SSC CGL', 'SSC CHSL', 'SSC MTS', 'SSC GD Constable', 'SSC CPO'] },
       { id: 'b-banking', name: 'Banking', icon: '🏦', subExams: ['IBPS PO', 'IBPS Clerk', 'SBI PO', 'SBI Clerk', 'RBI Assistant'] },
       { id: 'b-state', name: 'State Exams', icon: '🗺️', subExams: ['BSSC Inter Level', 'Bihar Police', 'UP Police Constable', 'UPSSSC PET'] }
@@ -792,7 +870,13 @@
     let stagedQuestions = [];
     let selectedBoardId = null;
     let selectedSubExam = null;
+    let selectedNtpcGroup = false;
+    let selectedSetType = null; // null | 'Previous Year' | 'Mock Test'
     let selectedCategoryFilter = 'ALL';
+    let manageViewMode = 'FOLDERS'; // 'FOLDERS' | 'NTPCSUB' | 'SETTYPE' | 'TESTS'
+    let manageBoardCtx = null;
+    let manageSubExamCtx = null;
+    let manageSetTypeCtx = null;
     let editingTestId = null;
     let activePayPlan = null;
 
@@ -1186,13 +1270,15 @@
     // ==================== RENDER FUNCTIONS ====================
     function getStudentShareUrl() {
       const basePage = window.location.href.split('?')[0].split('#')[0];
+      const params = ['role=student'];
       if (firebaseUrl && !firebaseUrl.includes('parikshabook-default-rtdb')) {
-        return `${basePage}?db=${encodeURIComponent(firebaseUrl)}`;
+        params.push(`db=${encodeURIComponent(firebaseUrl)}`);
       }
-      return basePage;
+      return `${basePage}?${params.join('&')}`;
     }
 
     function renderAll() {
+      applyAdminVisibilityUI();
       renderBoardsDropdowns();
       renderHome();
       renderAttempts();
@@ -1300,7 +1386,7 @@
 
       const bc = document.getElementById('breadcrumb-text');
       if (bc) {
-        bc.innerHTML = `<span class="text-brand-600 cursor-pointer" data-action="back-to-boards">Home</span> › <span>${esc(board.name)}</span>${selectedSubExam ? ` › <span class="text-indigo-700">${esc(selectedSubExam)}</span>` : ''}`;
+        bc.innerHTML = `<span class="text-brand-600 cursor-pointer" data-action="back-to-boards">Home</span> › <span class="${selectedNtpcGroup || selectedSubExam ? 'text-brand-600 cursor-pointer' : ''}" data-action="back-to-subexams">${esc(board.name)}</span>${selectedNtpcGroup ? ` › <span class="${selectedSubExam ? 'text-brand-600 cursor-pointer' : 'text-indigo-700'}" data-action="select-ntpc-group">RRB NTPC</span>` : ''}${selectedSubExam ? ` › <span class="${selectedSetType ? 'text-brand-600 cursor-pointer' : 'text-indigo-700'}" data-action="back-to-settype">${esc(selectedSubExam)}</span>` : ''}${selectedSetType ? ` › <span class="text-indigo-700">${esc(selectedSetType === 'Mock Test' ? 'New Mock Test' : 'Previous Year')}</span>` : ''}`;
       }
 
       const subGrid = document.getElementById('home-subexams-grid');
@@ -1309,25 +1395,98 @@
       if (!selectedSubExam) {
         if (subGrid) {
           subGrid.classList.remove('hidden');
-          subGrid.innerHTML = board.subExams.map(sub => {
-            const cnt = state.tests.filter(t => t.board === board.name && t.subExam === sub).length;
-            return `
-              <div data-action="select-subexam" data-sub="${esc(sub)}" class="cursor-pointer bg-white hover:border-brand-400 p-5 rounded-2xl border border-slate-200 shadow-2xs hover:shadow-md transition flex items-center justify-between">
-                <div>
-                  <h4 class="font-extrabold text-sm sm:text-base text-slate-900">${esc(sub)}</h4>
-                  <p class="text-xs text-slate-500 mt-1">${cnt} Mock Test Sets Available</p>
+          const ntpcSubs = board.subExams.filter(s => /^rrb\s*ntpc/i.test(s));
+          if (selectedNtpcGroup && ntpcSubs.length > 0) {
+            const levels = ntpcSubs.length >= 2 ? ntpcSubs : ['RRB NTPC (Graduate)', 'RRB NTPC (Under Graduate)'];
+            subGrid.innerHTML = levels.map(sub => {
+              const cnt = state.tests.filter(t => t.board === board.name && t.subExam === sub).length;
+              const isUG = /under/i.test(sub);
+              return `
+                <div data-action="select-subexam" data-sub="${esc(sub)}" class="cursor-pointer bg-white hover:border-brand-500 p-5 rounded-2xl border-2 border-indigo-100 shadow-2xs hover:shadow-md transition flex items-center justify-between">
+                  <div class="flex items-center gap-3">
+                    <div class="w-11 h-11 rounded-2xl ${isUG ? 'bg-amber-50 text-amber-700' : 'bg-indigo-50 text-brand-700'} text-xl flex items-center justify-center font-extrabold">${isUG ? '📘' : '🎓'}</div>
+                    <div>
+                      <h4 class="font-extrabold text-sm sm:text-base text-slate-900">${esc(sub)}</h4>
+                      <p class="text-xs text-slate-500 mt-0.5">${cnt} Total Sets Available</p>
+                    </div>
+                  </div>
+                  <span class="px-3 py-1.5 rounded-xl bg-brand-50 text-brand-700 text-xs font-extrabold">Open →</span>
                 </div>
-                <span class="px-3 py-1.5 rounded-xl bg-brand-50 text-brand-700 text-xs font-extrabold">Open →</span>
+              `;
+            }).join('');
+          } else {
+            const otherSubs = board.subExams.filter(s => !/^rrb\s*ntpc/i.test(s));
+            let cardsHtml = '';
+            if (ntpcSubs.length > 0) {
+              const ntpcTotal = state.tests.filter(t => t.board === board.name && /^rrb\s*ntpc/i.test(t.subExam || '')).length;
+              cardsHtml += `
+                <div data-action="select-ntpc-group" class="cursor-pointer bg-white hover:border-brand-500 p-5 rounded-2xl border-2 border-indigo-200 shadow-2xs hover:shadow-md transition flex items-center justify-between">
+                  <div>
+                    <div class="flex items-center gap-2">
+                      <h4 class="font-extrabold text-sm sm:text-base text-slate-900">🚆 RRB NTPC</h4>
+                      <span class="px-2 py-0.5 rounded bg-indigo-50 text-brand-700 text-[10px] font-extrabold">Graduate &amp; Under Graduate</span>
+                    </div>
+                    <p class="text-xs text-slate-500 mt-1">${ntpcTotal} Total Sets (Graduate + UG)</p>
+                  </div>
+                  <span class="px-3 py-1.5 rounded-xl bg-brand-600 text-white text-xs font-extrabold">Select Level →</span>
+                </div>
+              `;
+            }
+            cardsHtml += otherSubs.map(sub => {
+              const cnt = state.tests.filter(t => t.board === board.name && t.subExam === sub).length;
+              return `
+                <div data-action="select-subexam" data-sub="${esc(sub)}" class="cursor-pointer bg-white hover:border-brand-400 p-5 rounded-2xl border border-slate-200 shadow-2xs hover:shadow-md transition flex items-center justify-between">
+                  <div>
+                    <h4 class="font-extrabold text-sm sm:text-base text-slate-900">${esc(sub)}</h4>
+                    <p class="text-xs text-slate-500 mt-1">${cnt} Total Sets Available</p>
+                  </div>
+                  <span class="px-3 py-1.5 rounded-xl bg-brand-50 text-brand-700 text-xs font-extrabold">Open →</span>
+                </div>
+              `;
+            }).join('');
+            subGrid.innerHTML = cardsHtml;
+          }
+        }
+        if (testsSec) testsSec.classList.add('hidden');
+      } else if (!selectedSetType) {
+        if (subGrid) {
+          subGrid.classList.remove('hidden');
+          const subAll = state.tests.filter(t => t.board === board.name && t.subExam === selectedSubExam);
+          const pyqCnt = subAll.filter(t => t.setType === 'Previous Year').length;
+          const mockCnt = subAll.filter(t => (t.setType || 'Mock Test') !== 'Previous Year').length;
+          subGrid.innerHTML = `
+            <div data-action="select-settype" data-settype="Previous Year" class="cursor-pointer bg-white hover:border-brand-500 p-5 rounded-2xl border-2 border-indigo-200 shadow-2xs hover:shadow-md transition flex items-center justify-between">
+              <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-2xl bg-indigo-50 text-brand-700 text-xl flex items-center justify-center font-extrabold">📄</div>
+                <div>
+                  <h4 class="font-extrabold text-sm sm:text-base text-slate-900">Previous Year (PYQ)</h4>
+                  <p class="text-xs text-slate-500 mt-0.5">${pyqCnt} Official Shift Sets Available</p>
+                </div>
               </div>
-            `;
-          }).join('');
+              <span class="px-3 py-1.5 rounded-xl bg-brand-600 text-white text-xs font-extrabold">Open →</span>
+            </div>
+            <div data-action="select-settype" data-settype="Mock Test" class="cursor-pointer bg-white hover:border-emerald-500 p-5 rounded-2xl border-2 border-emerald-200 shadow-2xs hover:shadow-md transition flex items-center justify-between">
+              <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-2xl bg-emerald-50 text-emerald-700 text-xl flex items-center justify-center font-extrabold">📝</div>
+                <div>
+                  <h4 class="font-extrabold text-sm sm:text-base text-slate-900">New Mock Test</h4>
+                  <p class="text-xs text-slate-500 mt-0.5">${mockCnt} Practice Mock Sets Available</p>
+                </div>
+              </div>
+              <span class="px-3 py-1.5 rounded-xl bg-emerald-600 text-white text-xs font-extrabold">Open →</span>
+            </div>
+          `;
         }
         if (testsSec) testsSec.classList.add('hidden');
       } else {
         if (subGrid) subGrid.classList.add('hidden');
         if (testsSec) testsSec.classList.remove('hidden');
 
-        const subTests = state.tests.filter(t => t.board === board.name && t.subExam === selectedSubExam);
+        const subTests = state.tests.filter(t =>
+          t.board === board.name &&
+          t.subExam === selectedSubExam &&
+          (selectedSetType === 'Previous Year' ? t.setType === 'Previous Year' : (t.setType || 'Mock Test') !== 'Previous Year')
+        );
         const cats = ['ALL', 'Full Set', 'Half Set', 'Math', 'Reasoning', 'GS / GK', 'Current Affairs'];
         const pillsEl = document.getElementById('home-category-pills');
         if (pillsEl) {
@@ -1434,6 +1593,8 @@
       if (!grid) return;
       const fBoard = document.getElementById('manage-filter-board')?.value || 'ALL';
       const fSub = document.getElementById('manage-filter-sub')?.value || 'ALL';
+      const fCat = document.getElementById('manage-filter-cat')?.value || 'ALL';
+      const qSearch = (document.getElementById('manage-search-input')?.value || '').trim().toLowerCase();
 
       const mngSub = document.getElementById('manage-filter-sub');
       if (mngSub) {
@@ -1444,9 +1605,173 @@
         if (prev && (prev === 'ALL' || subs.has(prev))) mngSub.value = prev;
       }
 
-      const list = state.tests.filter(t => (fBoard === 'ALL' || t.board === fBoard) && (fSub === 'ALL' || t.subExam === fSub));
-      if (list.length === 0) {
+      if (state.tests.length === 0) {
+        document.getElementById('manage-drilldown-bar')?.classList.add('hidden');
         grid.innerHTML = `<div class="col-span-full bg-white p-8 rounded-2xl border border-slate-200 text-center text-xs font-bold text-slate-500">Abhi koi test published nahi hai. Tab 1 se apna pehla set upload karein!</div>`;
+        return;
+      }
+
+      const hasActiveFilter = fBoard !== 'ALL' || fSub !== 'ALL' || fCat !== 'ALL' || qSearch.length > 0;
+      const showTests = manageViewMode === 'TESTS' || hasActiveFilter;
+      const drillBar = document.getElementById('manage-drilldown-bar');
+
+      if (manageViewMode === 'NTPCSUB' && !hasActiveFilter) {
+        if (drillBar) {
+          drillBar.classList.remove('hidden');
+          const bc = document.getElementById('manage-breadcrumb');
+          if (bc) bc.textContent = 'Railway › RRB NTPC (Choose Level)';
+          const pills = document.getElementById('manage-cat-pills');
+          if (pills) pills.innerHTML = '';
+        }
+        const ntpcLevels = ['RRB NTPC (Graduate)', 'RRB NTPC (Under Graduate)'];
+        grid.innerHTML = ntpcLevels.map(lvl => {
+          const lvlTests = state.tests.filter(t => t.board === 'Railway' && t.subExam === lvl);
+          const freeCnt = lvlTests.filter(x => x.access !== 'pass').length;
+          const paidCnt = lvlTests.filter(x => x.access === 'pass').length;
+          return `
+            <div data-action="manage-open-settype" data-board="Railway" data-sub="${esc(lvl)}" class="cursor-pointer bg-white hover:border-brand-500 rounded-2xl border-2 border-indigo-200 p-5 shadow-2xs hover:shadow-md transition flex flex-col justify-between gap-4">
+              <div class="space-y-2">
+                <div class="flex items-center justify-between">
+                  <span class="px-2.5 py-1 rounded-lg bg-indigo-50 text-brand-700 text-xs font-extrabold">🚆 RRB NTPC</span>
+                  <span class="px-2.5 py-1 rounded-full bg-brand-600 text-white text-xs font-extrabold">${lvlTests.length} Sets</span>
+                </div>
+                <h4 class="font-extrabold text-base sm:text-lg text-slate-900">📂 ${esc(lvl)}</h4>
+              </div>
+              <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-extrabold">
+                <div class="flex gap-2">
+                  <span class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-700">${freeCnt} Free</span>
+                  <span class="px-2 py-0.5 rounded bg-amber-50 text-amber-800">${paidCnt} Pro</span>
+                </div>
+                <span class="text-brand-600">Choose Type →</span>
+              </div>
+            </div>
+          `;
+        }).join('');
+        return;
+      }
+
+      if (manageViewMode === 'SETTYPE' && !hasActiveFilter) {
+        if (drillBar) {
+          drillBar.classList.remove('hidden');
+          const bc = document.getElementById('manage-breadcrumb');
+          if (bc) bc.textContent = `${manageBoardCtx || 'Exam'} › ${manageSubExamCtx || 'Sub-Exam'} (Choose Type)`;
+          const pills = document.getElementById('manage-cat-pills');
+          if (pills) pills.innerHTML = '';
+        }
+        const subPool = state.tests.filter(t => t.board === manageBoardCtx && t.subExam === manageSubExamCtx);
+        const pyqPool = subPool.filter(t => t.setType === 'Previous Year');
+        const mockPool = subPool.filter(t => (t.setType || 'Mock Test') !== 'Previous Year');
+        grid.innerHTML = `
+          <div data-action="manage-open-folder" data-board="${esc(manageBoardCtx)}" data-sub="${esc(manageSubExamCtx)}" data-settype="Previous Year" class="cursor-pointer bg-white hover:border-brand-500 rounded-2xl border-2 border-indigo-200 p-5 shadow-2xs hover:shadow-md transition flex flex-col justify-between gap-4">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="px-2.5 py-1 rounded-lg bg-indigo-50 text-brand-700 text-xs font-extrabold">📄 PYQ</span>
+                <span class="px-2.5 py-1 rounded-full bg-brand-600 text-white text-xs font-extrabold">${pyqPool.length} Sets</span>
+              </div>
+              <h4 class="font-extrabold text-base sm:text-lg text-slate-900">📂 Previous Year (PYQ)</h4>
+            </div>
+            <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-extrabold">
+              <span class="text-slate-500">Official Exam Papers</span>
+              <span class="text-brand-600">Open Sets →</span>
+            </div>
+          </div>
+          <div data-action="manage-open-folder" data-board="${esc(manageBoardCtx)}" data-sub="${esc(manageSubExamCtx)}" data-settype="Mock Test" class="cursor-pointer bg-white hover:border-emerald-500 rounded-2xl border-2 border-emerald-200 p-5 shadow-2xs hover:shadow-md transition flex flex-col justify-between gap-4">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 text-xs font-extrabold">📝 NEW</span>
+                <span class="px-2.5 py-1 rounded-full bg-emerald-600 text-white text-xs font-extrabold">${mockPool.length} Sets</span>
+              </div>
+              <h4 class="font-extrabold text-base sm:text-lg text-slate-900">📂 New Mock Test</h4>
+            </div>
+            <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-extrabold">
+              <span class="text-slate-500">Practice Mock Sets</span>
+              <span class="text-emerald-700">Open Sets →</span>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      if (!showTests) {
+        if (drillBar) drillBar.classList.add('hidden');
+        const folderMap = new Map();
+        state.tests.forEach(t => {
+          const bName = t.board || 'General';
+          const rawSub = t.subExam || 'General';
+          const isNtpc = bName === 'Railway' && /^rrb\s*ntpc/i.test(rawSub);
+          const sName = isNtpc ? 'RRB NTPC' : rawSub;
+          const key = `${bName}|||${sName}`;
+          if (!folderMap.has(key)) {
+            const bObj = state.boards.find(b => b.name === bName);
+            folderMap.set(key, {
+              board: bName,
+              icon: bObj ? bObj.icon : '📁',
+              subExam: sName,
+              isNtpcGroup: isNtpc,
+              tests: []
+            });
+          }
+          folderMap.get(key).tests.push(t);
+        });
+
+        grid.innerHTML = Array.from(folderMap.values()).map(f => {
+          const freeCnt = f.tests.filter(x => x.access !== 'pass').length;
+          const paidCnt = f.tests.filter(x => x.access === 'pass').length;
+          const subNote = f.isNtpcGroup
+            ? 'Includes: Graduate & Under Graduate'
+            : 'Categories: ' + Array.from(new Set(f.tests.map(x => x.category || 'Full Set'))).join(', ');
+          return `
+            <div data-action="${f.isNtpcGroup ? 'manage-open-ntpc-group' : 'manage-open-settype'}" data-board="${esc(f.board)}" data-sub="${esc(f.subExam)}" class="cursor-pointer bg-white hover:border-brand-500 rounded-2xl border-2 border-slate-200 p-5 shadow-2xs hover:shadow-md transition flex flex-col justify-between gap-4">
+              <div class="space-y-2.5">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="px-2.5 py-1 rounded-lg bg-indigo-50 text-brand-700 text-xs font-extrabold">${esc(f.icon)} ${esc(f.board)}</span>
+                  <span class="px-2.5 py-1 rounded-full bg-brand-600 text-white text-xs font-extrabold">${f.tests.length} Sets</span>
+                </div>
+                <h4 class="font-extrabold text-base sm:text-lg text-slate-900">📂 ${esc(f.subExam)}</h4>
+                <p class="text-[11px] font-semibold text-slate-500 truncate">${esc(subNote)}</p>
+              </div>
+              <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-extrabold">
+                <div class="flex gap-2">
+                  <span class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-700">${freeCnt} Free</span>
+                  <span class="px-2 py-0.5 rounded bg-amber-50 text-amber-800">${paidCnt} Pro</span>
+                </div>
+                <span class="text-brand-600">${f.isNtpcGroup ? 'Choose Graduate / UG →' : 'Open Folder →'}</span>
+              </div>
+            </div>
+          `;
+        }).join('');
+        return;
+      }
+
+      const baseList = state.tests.filter(t =>
+        (fBoard === 'ALL' || t.board === fBoard) &&
+        (fSub === 'ALL' || t.subExam === fSub) &&
+        (!manageSetTypeCtx || fSub === 'ALL' || (manageSetTypeCtx === 'Previous Year' ? t.setType === 'Previous Year' : (t.setType || 'Mock Test') !== 'Previous Year')) &&
+        (!qSearch || (t.title || '').toLowerCase().includes(qSearch))
+      );
+
+      if (drillBar) {
+        drillBar.classList.remove('hidden');
+        const bc = document.getElementById('manage-breadcrumb');
+        if (bc) {
+          const typeLabel = manageSetTypeCtx ? ` › ${manageSetTypeCtx === 'Mock Test' ? 'New Mock Test' : 'Previous Year'}` : '';
+          bc.textContent = `${fBoard === 'ALL' ? 'All Boards' : fBoard}${fSub !== 'ALL' ? ' › ' + fSub : ''}${typeLabel}`;
+        }
+        const pills = document.getElementById('manage-cat-pills');
+        if (pills) {
+          const cats = ['ALL', 'Full Set', 'Half Set', 'Math', 'Reasoning', 'GS / GK', 'Current Affairs', 'English'];
+          pills.innerHTML = cats.map(c => {
+            const cnt = c === 'ALL' ? baseList.length : baseList.filter(t => (t.category || 'Full Set') === c).length;
+            if (c !== 'ALL' && cnt === 0 && fCat !== c) return '';
+            const active = fCat === c;
+            return `<button type="button" data-action="manage-pick-cat" data-cat="${esc(c)}" class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold transition ${active ? 'bg-brand-600 text-white' : 'bg-white text-slate-700 border border-slate-200 hover:bg-slate-50'}">${esc(c)} (${cnt})</button>`;
+          }).join('');
+        }
+      }
+
+      const list = fCat === 'ALL' ? baseList : baseList.filter(t => (t.category || 'Full Set') === fCat);
+      if (list.length === 0) {
+        grid.innerHTML = `<div class="col-span-full bg-white p-8 rounded-2xl border border-slate-200 text-center text-xs font-bold text-slate-500">Is category me koi test set nahi mila.</div>`;
         return;
       }
 
@@ -1454,7 +1779,7 @@
         <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-2xs hover:shadow-md transition flex flex-col justify-between gap-4">
           <div class="space-y-2.5">
             <div class="flex items-center justify-between gap-2">
-              <span class="px-2.5 py-1 rounded-lg bg-brand-600 text-white text-xs font-extrabold">Exam #${index + 1}</span>
+              <span class="px-2.5 py-1 rounded-lg bg-brand-600 text-white text-xs font-extrabold">Set #${index + 1}</span>
               <span class="px-2.5 py-0.5 rounded-lg text-[11px] font-extrabold ${t.access === 'pass' ? 'bg-amber-100 text-amber-800' : 'bg-emerald-100 text-emerald-800'}">
                 ${t.access === 'pass' ? '👑 PRO PAID' : 'FREE'}
               </span>
@@ -1539,7 +1864,6 @@
     }
 
     function renderAdminPricing() {
-      // QR & UPI fields
       const qrBox = document.getElementById('admin-qr-preview-box');
       if (qrBox) {
         if (state.upiConfig && state.upiConfig.qrDataUrl) {
@@ -1555,7 +1879,6 @@
       if (upiNameEl) upiNameEl.value = state.upiConfig.receiverName || '';
       if (upiPhoneEl) upiPhoneEl.value = state.upiConfig.whatsapp || '';
 
-      // Plans
       const el = document.getElementById('admin-pricing-form');
       if (el) {
         el.innerHTML = state.plans.map((p, idx) => `
@@ -1579,7 +1902,6 @@
         `).join('');
       }
 
-      // Payments log
       const payBadge = document.getElementById('payments-count-badge');
       const payList = document.getElementById('admin-payments-list');
       if (payBadge) payBadge.textContent = `${state.payments.length} Payments`;
@@ -1851,7 +2173,21 @@
     }
 
     // ==================== NAVIGATION & EVENT WIRING ====================
+    function openAdminGate() {
+      if (isStudentLink) {
+        showToast('Student view me Admin Panel available nahi hai.');
+        return false;
+      }
+      if (isAdminUnlocked) return true;
+      const modal = document.getElementById('admin-login-modal');
+      const pinInp = document.getElementById('admin-login-pin');
+      if (modal) modal.classList.remove('hidden');
+      if (pinInp) { pinInp.value = ''; pinInp.focus(); }
+      return false;
+    }
+
     function switchPage(page) {
+      if (page === 'admin' && !openAdminGate()) return;
       ['home', 'attempts', 'pass', 'admin'].forEach(p => {
         const sec = document.getElementById(`page-${p}`);
         const btn = document.getElementById(`nav-btn-${p}`);
@@ -1886,6 +2222,44 @@
         switchPage(target.dataset.page);
       }
 
+      if (act === 'close-admin-login') {
+        document.getElementById('admin-login-modal')?.classList.add('hidden');
+      }
+
+      if (act === 'verify-admin-login') {
+        const entered = (document.getElementById('admin-login-pin')?.value || '').trim();
+        if (entered === adminPin) {
+          isAdminUnlocked = true;
+          sessionStorage.setItem(ADMIN_AUTH_KEY, '1');
+          document.getElementById('admin-login-modal')?.classList.add('hidden');
+          applyAdminVisibilityUI();
+          switchPage('admin');
+          showToast('🔓 Admin Panel unlocked!');
+        } else {
+          showToast('❌ Galat Admin PIN! Sahi PIN dalein.');
+        }
+      }
+
+      if (act === 'admin-lock') {
+        isAdminUnlocked = false;
+        sessionStorage.removeItem(ADMIN_AUTH_KEY);
+        applyAdminVisibilityUI();
+        switchPage('home');
+        showToast('🔒 Admin Panel locked.');
+      }
+
+      if (act === 'save-admin-pin') {
+        const newPin = (document.getElementById('adm-pin-input')?.value || '').trim();
+        if (newPin.length < 4) {
+          showToast('⚠️ PIN kam se kam 4 character ka hona chahiye.');
+          return;
+        }
+        adminPin = newPin;
+        localStorage.setItem(ADMIN_PIN_KEY, adminPin);
+        document.getElementById('adm-pin-input').value = '';
+        showToast('✅ Naya Admin PIN save ho gaya!');
+      }
+
       if (act === 'scroll-boards') {
         document.getElementById('home-boards-wrapper')?.scrollIntoView({ behavior: 'smooth' });
       }
@@ -1899,6 +2273,7 @@
       if (act === 'select-board') {
         selectedBoardId = target.dataset.boardId;
         selectedSubExam = null;
+        selectedNtpcGroup = false;
         selectedCategoryFilter = 'ALL';
         renderHome();
       }
@@ -1906,11 +2281,39 @@
       if (act === 'back-to-boards') {
         selectedBoardId = null;
         selectedSubExam = null;
+        selectedNtpcGroup = false;
+        renderHome();
+      }
+
+      if (act === 'back-to-subexams') {
+        selectedSubExam = null;
+        selectedSetType = null;
+        selectedNtpcGroup = false;
+        renderHome();
+      }
+
+      if (act === 'select-ntpc-group') {
+        selectedSubExam = null;
+        selectedSetType = null;
+        selectedNtpcGroup = true;
         renderHome();
       }
 
       if (act === 'select-subexam') {
         selectedSubExam = target.dataset.sub;
+        selectedSetType = null;
+        selectedCategoryFilter = 'ALL';
+        renderHome();
+      }
+
+      if (act === 'back-to-settype') {
+        selectedSetType = null;
+        selectedCategoryFilter = 'ALL';
+        renderHome();
+      }
+
+      if (act === 'select-settype') {
+        selectedSetType = target.dataset.settype;
         selectedCategoryFilter = 'ALL';
         renderHome();
       }
@@ -2179,6 +2582,55 @@
         }
       }
 
+      if (act === 'manage-open-ntpc-group') {
+        manageSetTypeCtx = null;
+        manageViewMode = 'NTPCSUB';
+        renderAdminManageTests();
+      }
+
+      if (act === 'manage-open-settype') {
+        manageBoardCtx = target.dataset.board || null;
+        manageSubExamCtx = target.dataset.sub || null;
+        manageSetTypeCtx = null;
+        manageViewMode = 'SETTYPE';
+        renderAdminManageTests();
+      }
+
+      if (act === 'manage-open-folder') {
+        const bSel = document.getElementById('manage-filter-board');
+        const sSel = document.getElementById('manage-filter-sub');
+        const cSel = document.getElementById('manage-filter-cat');
+        manageSetTypeCtx = target.dataset.settype || null;
+        if (bSel) bSel.value = target.dataset.board || 'ALL';
+        renderAdminManageTests();
+        if (sSel) sSel.value = target.dataset.sub || 'ALL';
+        if (cSel) cSel.value = 'ALL';
+        manageViewMode = 'TESTS';
+        renderAdminManageTests();
+      }
+
+      if (act === 'manage-back-folders') {
+        manageViewMode = 'FOLDERS';
+        manageBoardCtx = null;
+        manageSubExamCtx = null;
+        manageSetTypeCtx = null;
+        const bSel = document.getElementById('manage-filter-board');
+        const sSel = document.getElementById('manage-filter-sub');
+        const cSel = document.getElementById('manage-filter-cat');
+        const qInp = document.getElementById('manage-search-input');
+        if (bSel) bSel.value = 'ALL';
+        if (sSel) sSel.value = 'ALL';
+        if (cSel) cSel.value = 'ALL';
+        if (qInp) qInp.value = '';
+        renderAdminManageTests();
+      }
+
+      if (act === 'manage-pick-cat') {
+        const cSel = document.getElementById('manage-filter-cat');
+        if (cSel) cSel.value = target.dataset.cat || 'ALL';
+        renderAdminManageTests();
+      }
+
       if (act === 'toggle-test-access') {
         const t = state.tests.find(x => x.id === target.dataset.id);
         if (t) {
@@ -2411,8 +2863,14 @@
     // Input & Change Listeners
     document.getElementById('adm-board')?.addEventListener('change', () => updateSubExamDropdown('adm-board', 'adm-subexam'));
     document.getElementById('etm-board')?.addEventListener('change', () => updateSubExamDropdown('etm-board', 'etm-subexam'));
-    document.getElementById('manage-filter-board')?.addEventListener('change', renderAdminManageTests);
+    document.getElementById('manage-filter-board')?.addEventListener('change', () => {
+      const sSel = document.getElementById('manage-filter-sub');
+      if (sSel) sSel.value = 'ALL';
+      renderAdminManageTests();
+    });
     document.getElementById('manage-filter-sub')?.addEventListener('change', renderAdminManageTests);
+    document.getElementById('manage-filter-cat')?.addEventListener('change', renderAdminManageTests);
+    document.getElementById('manage-search-input')?.addEventListener('input', renderAdminManageTests);
     document.getElementById('staged-filter-input')?.addEventListener('input', renderStagedPreview);
 
     document.getElementById('adm-paste-box')?.addEventListener('input', (e) => {
@@ -2512,11 +2970,9 @@
     });
 
     // Boot
+    applyAdminVisibilityUI();
     renderStagedPreview();
     initStorage();
   </script>
 </body>
 </html>
-```
-
-Maine `parikshabook-cbt.html` ke incomplete code placeholders ko hata kar poora working JavaScript aur HTML restore kar diya hai. Ab koi syntax ya runtime error nahi aayega, aur **Admin Panel → Tab 5 (`5. Student Phone Sync & Share`)** me apna Firebase Realtime Database URL daalte hi aapke saare sets aur UPI QR students ke phone par live sync ho jayenge.
