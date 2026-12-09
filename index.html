@@ -69,14 +69,20 @@
         <button type="button" data-action="nav" data-page="admin" id="nav-btn-admin" class="hidden px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-700 hover:bg-white/70 transition">⚙️ Admin Panel</button>
       </nav>
 
-      <!-- Right Status & Language -->
-      <div class="flex items-center gap-2">
+      <!-- Right Status & Auth -->
+      <div class="flex items-center gap-1.5 sm:gap-2">
         <span id="cloud-sync-pill" class="hidden inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-emerald-50 text-emerald-700 border border-emerald-200">
           <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
           <span id="cloud-sync-text">Cloud Ready</span>
         </span>
         <button type="button" data-action="toggle-lang" id="global-lang-btn" class="px-2.5 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 text-xs font-extrabold transition">
           🌐 HI + EN
+        </button>
+        <button type="button" data-action="open-student-auth" id="header-student-btn" class="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-extrabold shadow-2xs transition">
+          👤 Student Login
+        </button>
+        <button type="button" data-action="open-admin-gate-btn" id="header-admin-btn" class="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 text-xs font-extrabold transition" title="Owner / Admin Login">
+          🔐 Admin
         </button>
         <button type="button" data-action="nav" data-page="pass" id="header-pass-btn" class="px-3 py-1.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white text-xs font-extrabold shadow-xs transition">
           👑 Pass
@@ -99,6 +105,9 @@
           <div class="flex flex-wrap gap-2.5 pt-2">
             <button type="button" data-action="scroll-boards" class="px-5 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs sm:text-sm shadow-md transition">
               🚀 Explore Exam Boards
+            </button>
+            <button type="button" data-action="open-student-auth" id="hero-student-cta" class="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs sm:text-sm shadow-md transition">
+              📝 Student Register / Login
             </button>
             <button type="button" data-action="nav" data-page="pass" class="px-5 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-white font-bold text-xs sm:text-sm border border-white/25 transition">
               👑 Unlock Pro Pass
@@ -170,7 +179,7 @@
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
             <span class="text-[10px] font-extrabold uppercase tracking-wider text-brand-600">ADMIN STUDIO (OWNER ONLY)</span>
-            <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">Manage Mock Tests, Questions, Boards &amp; Pass Pricing</h2>
+            <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">Manage Mock Tests, Questions, Students &amp; Account Settings</h2>
           </div>
           <div class="flex flex-wrap items-center gap-2">
             <button type="button" data-action="export-backup" class="px-3 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-xs font-extrabold">
@@ -201,10 +210,10 @@
             🏛️ 3. Boards &amp; Sub-Exams
           </button>
           <button type="button" data-action="admin-tab" data-tab="pricing" id="admin-tab-btn-pricing" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 whitespace-nowrap transition">
-            💳 4. Pass Pricing &amp; UPI QR Settings
+            💳 4. Pass Pricing &amp; UPI QR
           </button>
           <button type="button" data-action="admin-tab" data-tab="sync" id="admin-tab-btn-sync" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 whitespace-nowrap transition">
-            ☁️ 5. Student Phone Sync &amp; Share
+            🔐 5. Account, Students &amp; Sync
           </button>
         </div>
       </div>
@@ -277,7 +286,6 @@
 
         <!-- HALF-HALF SPLIT WORKSPACE -->
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4 md:h-[540px]">
-          <!-- LEFT HALF (50%): COPY / PASTE / CSV UPLOAD -->
           <div class="bg-slate-50 border-2 border-dashed border-brand-300 rounded-2xl p-3.5 flex flex-col gap-2.5 h-full min-h-[420px]">
             <div class="flex flex-wrap items-center justify-between gap-2 shrink-0">
               <span class="text-xs sm:text-sm font-extrabold text-slate-900">📋 Copy / Paste &amp; Upload (100+ Qs)</span>
@@ -345,7 +353,6 @@
             </div>
           </div>
 
-          <!-- RIGHT HALF (50%): LIVE PREVIEW -->
           <div class="rounded-2xl border-2 border-indigo-200 bg-gradient-to-b from-indigo-50/60 via-white to-teal-50/40 shadow-sm overflow-hidden flex flex-col h-full min-h-[420px]">
             <div class="bg-gradient-to-r from-brand-900 via-indigo-800 to-brand-700 text-white px-4 py-3 flex flex-wrap items-center justify-between gap-2 shrink-0">
               <div class="flex items-center gap-2">
@@ -401,7 +408,6 @@
           </div>
         </div>
 
-        <!-- Drilldown Breadcrumb & Category Pills inside Admin Manage -->
         <div id="manage-drilldown-bar" class="hidden bg-indigo-50/80 border border-indigo-200 rounded-2xl p-3 flex flex-wrap items-center justify-between gap-2">
           <div class="flex items-center gap-2">
             <button type="button" data-action="manage-back-folders" class="px-3 py-1.5 rounded-xl bg-white hover:bg-slate-100 text-slate-800 border border-slate-200 text-xs font-extrabold shadow-2xs">← All Exam Folders</button>
@@ -453,7 +459,6 @@
 
       <!-- TAB 4: PASS PRICING & UPI QR CODE SETTINGS -->
       <div id="admin-panel-pricing" class="hidden space-y-5">
-        <!-- UPI QR & Payment Details Box -->
         <div class="bg-white rounded-2xl border border-slate-200 p-5 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
             <div>
@@ -465,7 +470,6 @@
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-center">
-            <!-- QR Image Upload & Preview -->
             <div class="md:col-span-5 bg-slate-50 border-2 border-dashed border-indigo-300 rounded-2xl p-4 flex flex-col items-center text-center gap-3">
               <div id="admin-qr-preview-box" class="w-44 h-44 rounded-2xl bg-white border border-slate-200 flex items-center justify-center overflow-hidden shadow-2xs">
                 <span class="text-xs font-bold text-slate-400 px-3">Abhi koi QR uploaded nahi hai</span>
@@ -479,11 +483,10 @@
               </div>
             </div>
 
-            <!-- UPI ID, Receiver Name, WhatsApp -->
             <div class="md:col-span-7 space-y-3">
               <div>
                 <label class="block text-xs font-extrabold text-slate-700 mb-1">Apni UPI ID * (PhonePe / GPay / Paytm / BHIM)</label>
-                <input id="adm-upi-id" type="text" placeholder="e.g. avinashkumar@ybl ya 9876543210@paytm" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-bold bg-white" />
+                <input id="adm-upi-id" type="text" placeholder="e.g. avinashkumar@ybl ya 6206305120@paytm" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-bold bg-white" />
               </div>
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
@@ -492,17 +495,13 @@
                 </div>
                 <div>
                   <label class="block text-xs font-extrabold text-slate-700 mb-1">Support WhatsApp No. (Optional)</label>
-                  <input id="adm-upi-phone" type="text" placeholder="e.g. 919876543210" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-xs font-bold bg-white" />
+                  <input id="adm-upi-phone" type="text" placeholder="e.g. 916206305120" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-xs font-bold bg-white" />
                 </div>
-              </div>
-              <div class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-[11px] font-semibold text-amber-900">
-                💡 <strong>Kaise kaam karega:</strong> Student QR scan karke ya UPI ID par payment karega → apna Name, Mobile aur 12-digit UTR/Ref No. daal kar "Verify &amp; Unlock Paid Tests" dabayega → turant saare Paid tests unlock ho jayenge aur payment entry neeche list me aa jayegi!
               </div>
             </div>
           </div>
         </div>
 
-        <!-- Pass Plans Pricing Cards -->
         <div class="bg-white rounded-2xl border border-slate-200 p-5 space-y-4">
           <div class="flex items-center justify-between">
             <div>
@@ -514,7 +513,6 @@
           <div id="admin-pricing-form" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
         </div>
 
-        <!-- Student Payments Log -->
         <div class="bg-white rounded-2xl border border-slate-200 p-5 space-y-3">
           <div class="flex items-center justify-between">
             <div>
@@ -527,55 +525,86 @@
         </div>
       </div>
 
-      <!-- TAB 5: STUDENT PHONE SYNC & SHARE -->
-      <div id="admin-panel-sync" class="hidden bg-white rounded-2xl border border-slate-200 p-5 space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <h3 class="text-base font-extrabold text-slate-900">☁️ Cloud Sync, Backup &amp; Restore</h3>
-            <p class="text-xs text-slate-500">Apne sabhi sets aur QR settings ka JSON backup download karein ya restore karein — sabhi students ke phone me sets aur QR live dikhenge.</p>
+      <!-- TAB 5: OWNER ACCOUNT SETTINGS, REGISTERED STUDENTS & SYNC -->
+      <div id="admin-panel-sync" class="hidden space-y-5">
+        <!-- Owner / Admin Credentials Change Box -->
+        <div class="bg-white rounded-2xl border-2 border-amber-200 p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+            <div>
+              <span class="text-[10px] font-extrabold uppercase text-amber-700">OWNER / ADMIN LOGIN CREDENTIALS</span>
+              <h3 class="text-base font-extrabold text-slate-900">🔐 Apna Admin Gmail, Phone Number &amp; PIN Update Karein</h3>
+              <p class="text-xs text-slate-500">Aap apne Gmail <strong>ya</strong> Phone Number dono me se kisi se bhi Admin Login kar sakte hain, aur jab chahein yahan se badal sakte hain.</p>
+            </div>
+            <button type="button" data-action="save-owner-profile" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs font-extrabold shadow-sm">
+              💾 Save Owner Details
+            </button>
           </div>
-          <div class="flex flex-wrap gap-2">
-            <button type="button" data-action="push-cloud-now" class="px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-extrabold">☁️ Sync All Sets &amp; QR to Students Now</button>
-            <button type="button" data-action="export-backup" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold">⬇ Download Full Backup (.JSON)</button>
-            <label class="px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold cursor-pointer">
-              ⬆ Restore From Backup (.JSON)
-              <input id="sync-restore-file" type="file" accept=".json,application/json" class="hidden" />
-            </label>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+            <div>
+              <label class="block text-xs font-extrabold text-slate-700 mb-1">Owner Gmail ID *</label>
+              <input id="adm-owner-email" type="email" placeholder="avinashkumar85213682@gmail.com" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-xs font-bold" />
+            </div>
+            <div>
+              <label class="block text-xs font-extrabold text-slate-700 mb-1">Owner Mobile Number *</label>
+              <input id="adm-owner-phone" type="tel" placeholder="6206305120" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-xs font-bold" />
+            </div>
+            <div>
+              <label class="block text-xs font-extrabold text-slate-700 mb-1">Admin 4-Digit PIN / Password *</label>
+              <input id="adm-pin-input" type="text" placeholder="e.g. 2026" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-xs font-extrabold" />
+            </div>
           </div>
         </div>
 
-        <!-- Firebase Realtime Database URL Setup -->
-        <div class="p-4 rounded-2xl bg-indigo-50/70 border border-indigo-200 space-y-3">
+        <!-- Registered Students Directory -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <span class="text-[10px] font-extrabold uppercase text-brand-700">FIREBASE REALTIME DATABASE CONNECTION</span>
-              <h4 class="text-sm font-extrabold text-slate-900">🔥 Apna Firebase Realtime Database URL Dalein</h4>
+              <span class="text-[10px] font-extrabold uppercase text-brand-600">REGISTERED STUDENTS DATABASE</span>
+              <h3 class="text-base font-extrabold text-slate-900">🎓 Registered Students List (Name, Mobile, Gmail, State, DOB, PIN)</h3>
             </div>
-            <span id="fb-conn-status" class="px-3 py-1 rounded-full bg-white border border-slate-200 text-xs font-extrabold text-slate-700">Checking connection...</span>
+            <span id="students-count-badge" class="px-3 py-1 rounded-full bg-brand-50 text-brand-700 text-xs font-extrabold">0 Students</span>
           </div>
-          <div class="flex flex-col sm:flex-row gap-2">
-            <input id="fb-url-input" type="url" placeholder="https://your-project-id-default-rtdb.firebaseio.com" class="flex-1 px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-xs font-mono font-bold" />
-            <button type="button" data-action="save-fb-url" class="px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-extrabold shrink-0">Save &amp; Test Connection</button>
-          </div>
-          <p class="text-[11px] text-slate-600 leading-relaxed">
-            <strong>Note:</strong> Default URL ek placeholder hai — jab tak aap apna asli Firebase Realtime Database URL (jiske Rules me <code>".read": true, ".write": true</code> ho) yahan save nahi karenge, tab tak data sirf aapke PC me save rahega. Save karte hi <strong>Student Share Link</strong> me aapka database URL automatically jud jayega!
-          </p>
+          <div id="admin-students-list" class="space-y-2 max-h-[340px] overflow-y-auto"></div>
         </div>
 
-        <!-- Admin PIN Settings -->
-        <div class="p-4 rounded-2xl bg-amber-50/70 border border-amber-200 space-y-2">
-          <label class="block text-xs font-extrabold text-slate-800">🔐 Apna Admin PIN / Password Set Karein (Sirf aapko pata rahega):</label>
-          <div class="flex flex-col sm:flex-row gap-2">
-            <input id="adm-pin-input" type="password" placeholder="Naya Admin PIN dalein (default: 2026)" class="flex-1 px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-xs font-bold" />
-            <button type="button" data-action="save-admin-pin" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs font-extrabold shrink-0">Save Admin PIN</button>
+        <!-- Cloud Sync & Backup -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h3 class="text-base font-extrabold text-slate-900">☁️ Cloud Sync, Backup &amp; Share</h3>
+              <p class="text-xs text-slate-500">Apne sabhi sets, students aur QR settings ka JSON backup download karein ya cloud par sync karein.</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" data-action="push-cloud-now" class="px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-extrabold">☁️ Sync All Data Now</button>
+              <button type="button" data-action="export-backup" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold">⬇ Download Backup (.JSON)</button>
+              <label class="px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold cursor-pointer">
+                ⬆ Restore Backup (.JSON)
+                <input id="sync-restore-file" type="file" accept=".json,application/json" class="hidden" />
+              </label>
+            </div>
           </div>
-        </div>
 
-        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
-          <label class="block text-xs font-extrabold text-slate-700">Student Share URL (Is link ko students ko bhejein — isme Admin Panel nahi dikhega):</label>
-          <div class="flex gap-2">
-            <input id="share-url-input" type="text" readonly class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-mono" />
-            <button type="button" data-action="copy-share-link" class="px-4 py-2 rounded-xl bg-slate-900 text-white text-xs font-extrabold shrink-0">Copy Link</button>
+          <div class="p-4 rounded-2xl bg-indigo-50/70 border border-indigo-200 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <span class="text-[10px] font-extrabold uppercase text-brand-700">FIREBASE REALTIME DATABASE CONNECTION</span>
+                <h4 class="text-sm font-extrabold text-slate-900">🔥 Firebase Realtime Database URL</h4>
+              </div>
+              <span id="fb-conn-status" class="px-3 py-1 rounded-full bg-white border border-slate-200 text-xs font-extrabold text-slate-700">Checking connection...</span>
+            </div>
+            <div class="flex flex-col sm:flex-row gap-2">
+              <input id="fb-url-input" type="url" placeholder="https://your-project-id-default-rtdb.firebaseio.com" class="flex-1 px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-xs font-mono font-bold" />
+              <button type="button" data-action="save-fb-url" class="px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-extrabold shrink-0">Save &amp; Test Connection</button>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+            <label class="block text-xs font-extrabold text-slate-700">Student Share URL (Is link ko students ko bhejein):</label>
+            <div class="flex gap-2">
+              <input id="share-url-input" type="text" readonly class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-mono" />
+              <button type="button" data-action="copy-share-link" class="px-4 py-2 rounded-xl bg-slate-900 text-white text-xs font-extrabold shrink-0">Copy Link</button>
+            </div>
           </div>
         </div>
       </div>
@@ -584,25 +613,152 @@
   </main>
 
   <!-- MOBILE BOTTOM NAV -->
-  <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white border-t border-slate-200 grid grid-cols-3 py-1.5 text-center" id="mobile-bottom-nav">
+  <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white border-t border-slate-200 grid grid-cols-4 py-1.5 text-center" id="mobile-bottom-nav">
     <button type="button" data-action="nav" data-page="home" class="flex flex-col items-center text-[11px] font-extrabold text-brand-600"><span>🏠</span><span>Exams</span></button>
     <button type="button" data-action="nav" data-page="attempts" class="flex flex-col items-center text-[11px] font-bold text-slate-600"><span>📊</span><span>My Tests</span></button>
     <button type="button" data-action="nav" data-page="pass" class="flex flex-col items-center text-[11px] font-bold text-slate-600"><span>🎟️</span><span>Pass</span></button>
+    <button type="button" data-action="open-student-auth" id="mob-nav-student" class="flex flex-col items-center text-[11px] font-bold text-slate-600"><span>👤</span><span>Account</span></button>
     <button type="button" data-action="nav" data-page="admin" id="mob-nav-admin" class="hidden flex-col items-center text-[11px] font-bold text-slate-600"><span>⚙️</span><span>Admin</span></button>
   </nav>
 
-  <!-- ==================== ADMIN LOGIN MODAL (OWNER ONLY) ==================== -->
+  <!-- ==================== STUDENT REGISTER / 4-DIGIT PIN LOGIN MODAL ==================== -->
+  <div id="student-auth-modal" class="hidden fixed inset-0 z-50 bg-slate-900/75 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5">
+    <div class="bg-white rounded-3xl max-w-md w-full overflow-hidden shadow-2xl border border-slate-200 flex flex-col max-h-[92vh]">
+      <div class="bg-gradient-to-r from-brand-900 via-indigo-800 to-brand-700 text-white px-5 py-4 flex items-center justify-between">
+        <div>
+          <span class="text-[10px] font-extrabold uppercase tracking-wider text-amber-300">STUDENT PORTAL</span>
+          <h3 id="stu-modal-heading" class="text-base font-extrabold">🎓 Student Login &amp; Registration</h3>
+        </div>
+        <button type="button" data-action="close-student-auth" class="w-8 h-8 rounded-xl bg-white/15 hover:bg-white/25 text-xs font-extrabold">✕</button>
+      </div>
+
+      <!-- Mode Switcher (when logged out) -->
+      <div id="stu-auth-tabs" class="grid grid-cols-2 gap-1.5 bg-slate-100 p-1.5 m-4 mb-0 rounded-2xl border border-slate-200">
+        <button type="button" data-action="stu-auth-mode" data-mode="login" id="stu-tab-login" class="py-2 rounded-xl text-xs font-extrabold bg-white text-brand-700 shadow-2xs">🔑 Login (Mobile + PIN)</button>
+        <button type="button" data-action="stu-auth-mode" data-mode="register" id="stu-tab-register" class="py-2 rounded-xl text-xs font-bold text-slate-600 hover:bg-white/60">📝 First Time Register</button>
+      </div>
+
+      <div class="p-5 overflow-y-auto space-y-3.5">
+        <!-- SECOND TIME LOGIN FORM (Registered Mobile + 4-Digit PIN) -->
+        <div id="stu-form-login" class="space-y-3">
+          <div class="p-3 rounded-xl bg-indigo-50/70 border border-indigo-100 text-[11px] font-semibold text-indigo-900">
+            💡 Agar aap pehle register kar chuke hain, to apna <strong>Registered Mobile Number</strong> aur <strong>4-Digit PIN</strong> daal kar login karein.
+          </div>
+          <div>
+            <label class="block text-xs font-extrabold text-slate-700 mb-1">Registered Mobile Number *</label>
+            <input id="stu-login-mobile" type="tel" maxlength="10" placeholder="10-digit Mobile Number" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-bold focus:ring-2 focus:ring-brand-500 focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-extrabold text-slate-700 mb-1">Apna 4-Digit Password (PIN) *</label>
+            <input id="stu-login-pin" type="password" inputmode="numeric" maxlength="4" placeholder="•••• (4-Digit PIN)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-mono font-extrabold tracking-widest focus:ring-2 focus:ring-brand-500 focus:outline-none" />
+          </div>
+          <button type="button" data-action="submit-student-login" class="w-full py-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs sm:text-sm font-extrabold shadow-md">
+            🔓 Login to My Account →
+          </button>
+          <p class="text-center text-xs text-slate-500">
+            Naye student hain? <button type="button" data-action="stu-auth-mode" data-mode="register" class="text-brand-700 font-extrabold underline">First Time Register Karein</button>
+          </p>
+        </div>
+
+        <!-- FIRST TIME REGISTRATION FORM -->
+        <div id="stu-form-register" class="hidden space-y-2.5">
+          <div>
+            <label class="block text-[11px] font-extrabold text-slate-700 mb-1">Student Full Name *</label>
+            <input id="stu-reg-name" type="text" placeholder="Apna Poora Naam" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold" />
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-[11px] font-extrabold text-slate-700 mb-1">Mobile Number (10-Digit) *</label>
+              <input id="stu-reg-mobile" type="tel" maxlength="10" placeholder="e.g. 9876543210" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-extrabold text-slate-700 mb-1">Date of Birth (DOB) *</label>
+              <input id="stu-reg-dob" type="date" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold bg-white" />
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-[11px] font-extrabold text-slate-700 mb-1">Gmail ID *</label>
+              <input id="stu-reg-email" type="email" placeholder="example@gmail.com" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-extrabold text-slate-700 mb-1">State (राज्य) *</label>
+              <select id="stu-reg-state" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold bg-white">
+                <option value="Bihar">Bihar</option>
+                <option value="Uttar Pradesh">Uttar Pradesh</option>
+                <option value="Jharkhand">Jharkhand</option>
+                <option value="Madhya Pradesh">Madhya Pradesh</option>
+                <option value="Rajasthan">Rajasthan</option>
+                <option value="Delhi">Delhi</option>
+                <option value="Haryana">Haryana</option>
+                <option value="West Bengal">West Bengal</option>
+                <option value="Maharashtra">Maharashtra</option>
+                <option value="Tamil Nadu">Tamil Nadu</option>
+                <option value="Other State">Other State</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label class="block text-[11px] font-extrabold text-emerald-800 mb-1">Apna 4-Digit Password (PIN) Set Karein *</label>
+            <input id="stu-reg-pin" type="password" inputmode="numeric" maxlength="4" placeholder="4 अंकों का PIN बनाएं (e.g. 1234)" class="w-full px-3 py-2.5 rounded-xl border-2 border-emerald-300 bg-emerald-50/30 text-xs font-mono font-extrabold tracking-widest" />
+          </div>
+          <button type="button" data-action="submit-student-register" class="w-full py-3 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white text-xs sm:text-sm font-extrabold shadow-md">
+            ✅ Complete Registration &amp; Login
+          </button>
+        </div>
+
+        <!-- LOGGED-IN STUDENT PROFILE & PIN CHANGE VIEW -->
+        <div id="stu-profile-view" class="hidden space-y-3">
+          <div class="p-4 rounded-2xl bg-indigo-50 border border-indigo-200 space-y-1.5">
+            <div class="flex items-center justify-between">
+              <span class="px-2.5 py-0.5 rounded-full bg-emerald-600 text-white text-[10px] font-extrabold">VERIFIED STUDENT</span>
+              <span id="stu-prof-pass-badge" class="text-[11px] font-extrabold text-amber-800">Free Plan</span>
+            </div>
+            <h4 id="stu-prof-name" class="text-base font-extrabold text-slate-900">Student Name</h4>
+            <p id="stu-prof-details" class="text-xs text-slate-600 font-semibold"></p>
+          </div>
+
+          <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2.5">
+            <p class="text-xs font-extrabold text-slate-800">✏️ Profile / 4-Digit PIN Badlein (Update):</p>
+            <div class="grid grid-cols-2 gap-2">
+              <input id="stu-edit-mobile" type="tel" maxlength="10" placeholder="Mobile Number" class="px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-bold" />
+              <input id="stu-edit-pin" type="text" inputmode="numeric" maxlength="4" placeholder="New 4-Digit PIN" class="px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-mono font-extrabold" />
+            </div>
+            <input id="stu-edit-email" type="email" placeholder="Gmail ID" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-bold" />
+            <button type="button" data-action="update-student-profile" class="w-full py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-extrabold">
+              💾 Save Profile &amp; New PIN
+            </button>
+          </div>
+
+          <button type="button" data-action="logout-student" class="w-full py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-extrabold">
+            🚪 Logout Student Account
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== ADMIN LOGIN MODAL (GMAIL OR PHONE + PIN) ==================== -->
   <div id="admin-login-modal" class="hidden fixed inset-0 z-50 bg-slate-900/75 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-sm w-full p-6 space-y-4 shadow-2xl border border-slate-200">
       <div class="flex items-center justify-between border-b border-slate-100 pb-3">
         <div>
           <span class="text-[10px] font-extrabold uppercase text-brand-600">OWNER AUTHENTICATION</span>
-          <h3 class="text-base font-extrabold text-slate-900">🔐 Admin Login</h3>
+          <h3 class="text-base font-extrabold text-slate-900">🔐 Owner / Admin Login</h3>
         </div>
         <button type="button" data-action="close-admin-login" class="w-8 h-8 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-extrabold">✕</button>
       </div>
-      <p class="text-xs text-slate-500">Admin Panel kholne ke liye apna Admin PIN dalein (default: <code>2026</code>).</p>
-      <input id="admin-login-pin" type="password" placeholder="Enter Admin PIN..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-bold focus:ring-2 focus:ring-brand-500 focus:outline-none" />
+      <p class="text-xs text-slate-500">Apne registered <strong>Gmail ID</strong> ya <strong>Phone Number</strong> aur <strong>Admin PIN</strong> se login karein.</p>
+      <div class="space-y-2.5">
+        <div>
+          <label class="block text-[11px] font-extrabold text-slate-700 mb-1">Gmail ID ya Phone Number *</label>
+          <input id="admin-login-identifier" type="text" placeholder="6206305120 ya avinashkumar...@gmail.com" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs font-bold focus:ring-2 focus:ring-brand-500 focus:outline-none" />
+        </div>
+        <div>
+          <label class="block text-[11px] font-extrabold text-slate-700 mb-1">Admin PIN *</label>
+          <input id="admin-login-pin" type="password" placeholder="Enter Admin PIN (default: 2026)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-bold focus:ring-2 focus:ring-brand-500 focus:outline-none" />
+        </div>
+      </div>
       <button type="button" data-action="verify-admin-login" class="w-full py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-extrabold shadow-sm">
         Unlock Admin Panel →
       </button>
@@ -621,7 +777,6 @@
       </div>
 
       <div class="p-5 overflow-y-auto space-y-4">
-        <!-- Amount & QR Box -->
         <div class="bg-indigo-50/70 border border-indigo-200 rounded-2xl p-4 text-center space-y-2.5">
           <div class="inline-block px-3 py-1 rounded-full bg-amber-400 text-slate-950 text-xs font-extrabold">
             Pay Amount: ₹<span id="pay-modal-amount">299</span>
@@ -641,7 +796,6 @@
           </a>
         </div>
 
-        <!-- Step 2: Enter UTR / Transaction ID to Unlock -->
         <div class="space-y-2.5 border-t border-slate-100 pt-3">
           <p class="text-xs font-extrabold text-slate-900">✅ Step 2: Payment karne ke baad details bharein:</p>
           <div class="grid grid-cols-2 gap-2">
@@ -802,7 +956,7 @@
     // ==================== STATE & STORAGE ====================
     const STORAGE_KEY = 'parikshabook_cbt_v3';
     const ADMIN_AUTH_KEY = 'parikshabook_admin_unlocked_v1';
-    const ADMIN_PIN_KEY = 'parikshabook_admin_pin_v1';
+    const STUDENT_SESSION_KEY = 'parikshabook_current_student_v1';
     const DB_NAME = 'ParikshaBookDB';
     const STORE_NAME = 'catalog';
     const urlParams = new URLSearchParams(window.location.search);
@@ -812,22 +966,31 @@
       localStorage.setItem('parikshabook_fb_url', paramDb.trim().replace(/\/+$/, ''));
     }
     let firebaseUrl = (localStorage.getItem('parikshabook_fb_url') || 'https://parikshabook-default-rtdb.firebaseio.com').replace(/\/+$/, '');
-    let adminPin = localStorage.getItem(ADMIN_PIN_KEY) || '2026';
     let isAdminUnlocked = !isStudentLink && sessionStorage.getItem(ADMIN_AUTH_KEY) === '1';
+    let currentStudent = null;
+    try {
+      const savedStu = localStorage.getItem(STUDENT_SESSION_KEY);
+      if (savedStu) currentStudent = JSON.parse(savedStu);
+    } catch (_) {}
 
     function applyAdminVisibilityUI() {
       const navAdmin = document.getElementById('nav-btn-admin');
       const mobAdmin = document.getElementById('mob-nav-admin');
       const mobNav = document.getElementById('mobile-bottom-nav');
       const syncPill = document.getElementById('cloud-sync-pill');
+      const hdrAdminBtn = document.getElementById('header-admin-btn');
       const canShowAdmin = !isStudentLink && isAdminUnlocked;
 
       if (navAdmin) navAdmin.classList.toggle('hidden', !canShowAdmin);
       if (mobAdmin) mobAdmin.classList.toggle('hidden', !canShowAdmin);
+      if (hdrAdminBtn) {
+        hdrAdminBtn.classList.toggle('hidden', isStudentLink);
+        hdrAdminBtn.textContent = canShowAdmin ? '⚙️ Admin Open' : '🔐 Admin';
+      }
       if (mobNav) {
         mobNav.className = canShowAdmin
-          ? 'md:hidden fixed bottom-0 inset-x-0 z-40 bg-white border-t border-slate-200 grid grid-cols-4 py-1.5 text-center'
-          : 'md:hidden fixed bottom-0 inset-x-0 z-40 bg-white border-t border-slate-200 grid grid-cols-3 py-1.5 text-center';
+          ? 'md:hidden fixed bottom-0 inset-x-0 z-40 bg-white border-t border-slate-200 grid grid-cols-5 py-1.5 text-center'
+          : 'md:hidden fixed bottom-0 inset-x-0 z-40 bg-white border-t border-slate-200 grid grid-cols-4 py-1.5 text-center';
       }
       if (syncPill) syncPill.classList.toggle('hidden', !canShowAdmin);
       if (!canShowAdmin) {
@@ -852,7 +1015,13 @@
     ];
 
     let state = {
-      langMode: 'BOTH', // 'BOTH' | 'HI' | 'EN'
+      langMode: 'BOTH',
+      ownerConfig: {
+        email: 'avinashkumar85213682@gmail.com',
+        phone: '6206305120',
+        pin: '2026'
+      },
+      students: [],
       boards: JSON.parse(JSON.stringify(DEFAULT_BOARDS)),
       tests: [],
       plans: JSON.parse(JSON.stringify(DEFAULT_PLANS)),
@@ -860,7 +1029,7 @@
         qrDataUrl: '',
         upiId: '',
         receiverName: 'ParikshaBook Academy',
-        whatsapp: ''
+        whatsapp: '6206305120'
       },
       payments: [],
       attempts: [],
@@ -871,9 +1040,9 @@
     let selectedBoardId = null;
     let selectedSubExam = null;
     let selectedNtpcGroup = false;
-    let selectedSetType = null; // null | 'Previous Year' | 'Mock Test'
+    let selectedSetType = null;
     let selectedCategoryFilter = 'ALL';
-    let manageViewMode = 'FOLDERS'; // 'FOLDERS' | 'NTPCSUB' | 'SETTYPE' | 'TESTS'
+    let manageViewMode = 'FOLDERS';
     let manageBoardCtx = null;
     let manageSubExamCtx = null;
     let manageSetTypeCtx = null;
@@ -921,6 +1090,10 @@
 
     function applyLoadedData(parsed) {
       if (!parsed || typeof parsed !== 'object') return;
+      if (parsed.ownerConfig && typeof parsed.ownerConfig === 'object') {
+        state.ownerConfig = { ...state.ownerConfig, ...parsed.ownerConfig };
+      }
+      if (Array.isArray(parsed.students)) state.students = parsed.students;
       if (Array.isArray(parsed.boards) && parsed.boards.length) state.boards = parsed.boards;
       if (Array.isArray(parsed.tests)) state.tests = parsed.tests;
       if (Array.isArray(parsed.plans) && parsed.plans.length) state.plans = parsed.plans;
@@ -936,6 +1109,8 @@
     function saveState(syncCloud = true) {
       const payload = {
         langMode: state.langMode,
+        ownerConfig: state.ownerConfig,
+        students: state.students,
         boards: state.boards,
         tests: state.tests,
         plans: state.plans,
@@ -965,6 +1140,13 @@
       } else if (localParsed) {
         applyLoadedData(localParsed);
       }
+      if (currentStudent) {
+        const freshStu = state.students.find(s => s.mobile === currentStudent.mobile);
+        if (freshStu) {
+          currentStudent = freshStu;
+          localStorage.setItem(STUDENT_SESSION_KEY, JSON.stringify(currentStudent));
+        }
+      }
       renderAll();
       await pullFromFirebase();
     }
@@ -988,6 +1170,8 @@
           method: 'PUT',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
+            ownerConfig: state.ownerConfig,
+            students: state.students,
             boards: state.boards,
             tests: state.tests,
             plans: state.plans,
@@ -1005,18 +1189,10 @@
           return true;
         } else {
           if (pill) pill.textContent = `DB Error ${res.status}`;
-          if (statusEl) {
-            statusEl.textContent = `❌ Error ${res.status} (Firebase Rules me .read/.write true karein)`;
-            statusEl.className = 'px-3 py-1 rounded-full bg-rose-100 border border-rose-300 text-xs font-extrabold text-rose-800';
-          }
           return false;
         }
       } catch (e) {
         if (pill) pill.textContent = 'Offline / Local';
-        if (statusEl) {
-          statusEl.textContent = '❌ Connection Failed (URL ya Internet check karein)';
-          statusEl.className = 'px-3 py-1 rounded-full bg-rose-100 border border-rose-300 text-xs font-extrabold text-rose-800';
-        }
         return false;
       }
     }
@@ -1027,28 +1203,28 @@
       const base = firebaseUrl.replace(/\/+$/, '');
       if (!base || base.includes('parikshabook-default-rtdb')) {
         if (pill) pill.textContent = 'Set Firebase URL';
-        if (statusEl) {
-          statusEl.textContent = '⚠️ Placeholder URL — Apna Firebase URL dalein';
-          statusEl.className = 'px-3 py-1 rounded-full bg-amber-100 border border-amber-300 text-xs font-extrabold text-amber-900';
-        }
         return;
       }
       try {
         const res = await fetch(`${base}/parikshabook_catalog.json`);
-        if (!res.ok) {
-          if (pill) pill.textContent = `DB Error ${res.status}`;
-          if (statusEl) {
-            statusEl.textContent = `❌ Error ${res.status} (Rules me .read: true karein)`;
-            statusEl.className = 'px-3 py-1 rounded-full bg-rose-100 border border-rose-300 text-xs font-extrabold text-rose-800';
-          }
-          return;
-        }
+        if (!res.ok) return;
         const data = await res.json();
         if (statusEl) {
           statusEl.textContent = '✅ Firebase Connected!';
           statusEl.className = 'px-3 py-1 rounded-full bg-emerald-100 border border-emerald-300 text-xs font-extrabold text-emerald-800';
         }
         let changed = false;
+        if (data && data.ownerConfig) {
+          state.ownerConfig = { ...state.ownerConfig, ...data.ownerConfig };
+          changed = true;
+        }
+        if (data && Array.isArray(data.students)) {
+          const sMap = new Map();
+          state.students.forEach(s => sMap.set(s.mobile, s));
+          data.students.forEach(s => sMap.set(s.mobile, s));
+          state.students = Array.from(sMap.values());
+          changed = true;
+        }
         if (data && Array.isArray(data.tests) && data.tests.length > 0) {
           const map = new Map();
           state.tests.forEach(t => map.set(t.id, t));
@@ -1070,10 +1246,6 @@
           saveState(false);
           renderAll();
           if (pill) pill.textContent = 'Live Synced';
-        } else if (state.tests.length > 0 || state.upiConfig.qrDataUrl || state.upiConfig.upiId) {
-          await pushToFirebase();
-        } else {
-          if (pill) pill.textContent = 'Live Connected';
         }
       } catch (e) {
         if (pill) pill.textContent = 'Local Saved';
@@ -1103,7 +1275,6 @@
 
     function cleanDisplayText(raw) {
       let s = String(raw ?? '');
-      // Strip LaTeX wrappers & commands so questions, units (cm²), and math symbols read cleanly
       s = s.replace(/\$\$([\s\S]*?)\$\$/g, '$1');
       s = s.replace(/\$([^$]+)\$/g, '$1');
       s = s.replace(/\\text\{([^}]*)\}/g, '$1');
@@ -1154,7 +1325,6 @@
       s = s.replace(/\\cbrt\{([^}]*)\}/g, '∛$1');
       s = s.replace(/\\frac\{([^}]*)\}\{([^}]*)\}/g, '($1/$2)');
 
-      // Normalize verbal square/cube unit phrasing & superscripts (e.g., cm square / sq cm / cm^2 -> cm²)
       s = s.replace(/\b(sq\.?\s*cm|cm\s*square|वर्ग\s*सेमी|वर्ग\s*से\.?मी\.?|सेमी\s*वर्ग)\b/gi, 'cm²');
       s = s.replace(/\b(sq\.?\s*m|m\s*square|meter\s*square|मीटर\s*वर्ग|वर्ग\s*मीटर)\b/gi, 'm²');
       s = s.replace(/\b(sq\.?\s*km|km\s*square|वर्ग\s*किमी|वर्ग\s*कि\.?मी\.?)\b/gi, 'km²');
@@ -1187,7 +1357,8 @@
     }
 
     function hasActivePass() {
-      return state.passExpiry > Date.now();
+      const stuExpiry = (currentStudent && currentStudent.passExpiry) ? currentStudent.passExpiry : 0;
+      return Math.max(state.passExpiry || 0, stuExpiry) > Date.now();
     }
 
     function formatQuestionText(q) {
@@ -1281,7 +1452,6 @@
       if (!text) return [];
       const out = [];
 
-      // 1. Check CSV format (9-col standard or 12-col bilingual)
       const csvRows = parseCsvRows(text);
       const headerIdx = csvRows.findIndex(r => {
         const joined = r.join(',').toLowerCase();
@@ -1329,7 +1499,6 @@
         if (out.length > 0) return out;
       }
 
-      // 2. Numbered Hindi / English MCQ blocks (Q1. ... (a) (b) (c) (d) उत्तर: (d) व्याख्या: ...)
       const normalized = text.replace(/([।?!\.\)])\s*(Q\.?\s*\d+[\.\):])/gi, '$1\n$2');
       const blocks = normalized.split(/(?:^|\n)\s*(?:Q\.?\s*\d+|प्रश्न\s*\d+|\d+)[\.\):]\s*/i).filter(b => b.trim().length > 5);
 
@@ -1356,6 +1525,78 @@
       return out;
     }
 
+    // ==================== STUDENT AUTH & PROFILE MODAL ====================
+    function openStudentAuthModal(defaultMode = 'login') {
+      const modal = document.getElementById('student-auth-modal');
+      const tabs = document.getElementById('stu-auth-tabs');
+      const loginForm = document.getElementById('stu-form-login');
+      const regForm = document.getElementById('stu-form-register');
+      const profView = document.getElementById('stu-profile-view');
+      const heading = document.getElementById('stu-modal-heading');
+
+      if (currentStudent) {
+        tabs.classList.add('hidden');
+        loginForm.classList.add('hidden');
+        regForm.classList.add('hidden');
+        profView.classList.remove('hidden');
+        heading.textContent = '🎓 My Student Profile & PIN';
+        document.getElementById('stu-prof-name').textContent = currentStudent.name;
+        document.getElementById('stu-prof-details').textContent = `📱 ${currentStudent.mobile} • 📧 ${currentStudent.email} • 📍 ${currentStudent.state} • 🎂 ${currentStudent.dob}`;
+        document.getElementById('stu-prof-pass-badge').textContent = hasActivePass() ? '👑 Pro Pass Active' : 'Free Account';
+        document.getElementById('stu-edit-mobile').value = currentStudent.mobile;
+        document.getElementById('stu-edit-pin').value = currentStudent.pin;
+        document.getElementById('stu-edit-email').value = currentStudent.email;
+      } else {
+        tabs.classList.remove('hidden');
+        profView.classList.add('hidden');
+        heading.textContent = '🎓 Student Login & Registration';
+        switchStudentAuthMode(defaultMode);
+      }
+      modal.classList.remove('hidden');
+    }
+
+    function switchStudentAuthMode(mode) {
+      const isLogin = mode === 'login';
+      document.getElementById('stu-form-login')?.classList.toggle('hidden', !isLogin);
+      document.getElementById('stu-form-register')?.classList.toggle('hidden', isLogin);
+      const tLogin = document.getElementById('stu-tab-login');
+      const tReg = document.getElementById('stu-tab-register');
+      if (tLogin) {
+        tLogin.className = isLogin
+          ? 'py-2 rounded-xl text-xs font-extrabold bg-white text-brand-700 shadow-2xs'
+          : 'py-2 rounded-xl text-xs font-bold text-slate-600 hover:bg-white/60';
+      }
+      if (tReg) {
+        tReg.className = !isLogin
+          ? 'py-2 rounded-xl text-xs font-extrabold bg-white text-brand-700 shadow-2xs'
+          : 'py-2 rounded-xl text-xs font-bold text-slate-600 hover:bg-white/60';
+      }
+    }
+
+    function renderAdminStudentsList() {
+      const badge = document.getElementById('students-count-badge');
+      const list = document.getElementById('admin-students-list');
+      if (badge) badge.textContent = `${state.students.length} Students`;
+      if (!list) return;
+      if (state.students.length === 0) {
+        list.innerHTML = `<div class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold text-slate-500 text-center">Abhi tak kisi student ne register nahi kiya hai.</div>`;
+        return;
+      }
+      list.innerHTML = state.students.slice().reverse().map(st => `
+        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div>
+            <span class="font-extrabold text-slate-900">${esc(st.name)}</span> •
+            <span class="font-bold text-brand-700">📱 ${esc(st.mobile)}</span> •
+            <span class="text-slate-600">${esc(st.email)}</span>
+            <div class="text-[11px] text-slate-500 mt-0.5">📍 State: ${esc(st.state)} • 🎂 DOB: ${esc(st.dob)} • Registered: ${esc(st.createdAt || '')}</div>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="px-2.5 py-0.5 rounded bg-indigo-50 border border-indigo-200 font-mono font-extrabold text-indigo-800">PIN: ${esc(st.pin)}</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
     // ==================== RENDER FUNCTIONS ====================
     function getStudentShareUrl() {
       const basePage = window.location.href.split('?')[0].split('#')[0];
@@ -1375,19 +1616,40 @@
       renderAdminManageTests();
       renderAdminBoardsList();
       renderAdminPricing();
+      renderAdminStudentsList();
       updateHeaderPassBadge();
       const fbInp = document.getElementById('fb-url-input');
       if (fbInp) fbInp.value = firebaseUrl;
       const shareInp = document.getElementById('share-url-input');
       if (shareInp) shareInp.value = getStudentShareUrl();
+
+      const oEmail = document.getElementById('adm-owner-email');
+      const oPhone = document.getElementById('adm-owner-phone');
+      const oPin = document.getElementById('adm-pin-input');
+      if (oEmail) oEmail.value = state.ownerConfig.email || '';
+      if (oPhone) oPhone.value = state.ownerConfig.phone || '';
+      if (oPin) oPin.value = state.ownerConfig.pin || '';
     }
 
     function updateHeaderPassBadge() {
       const active = hasActivePass();
       const hdrBtn = document.getElementById('header-pass-btn');
       const banner = document.getElementById('student-pass-status-banner');
+      const stuBtn = document.getElementById('header-student-btn');
+      const heroStuBtn = document.getElementById('hero-student-cta');
+
+      if (currentStudent) {
+        const firstName = currentStudent.name.split(' ')[0];
+        if (stuBtn) stuBtn.textContent = `🎓 ${firstName}`;
+        if (heroStuBtn) heroStuBtn.textContent = `🎓 Welcome, ${firstName}`;
+      } else {
+        if (stuBtn) stuBtn.textContent = '👤 Student Login';
+        if (heroStuBtn) heroStuBtn.textContent = '📝 Student Register / Login';
+      }
+
+      const maxExp = Math.max(state.passExpiry || 0, (currentStudent && currentStudent.passExpiry) || 0);
       if (active) {
-        const d = new Date(state.passExpiry).toLocaleDateString('en-IN');
+        const d = new Date(maxExp).toLocaleDateString('en-IN');
         if (hdrBtn) hdrBtn.textContent = '👑 Pro Active';
         if (banner) banner.textContent = `✅ Pro Pass Active (Valid till ${d})`;
       } else {
@@ -2044,6 +2306,10 @@
       const modal = document.getElementById('upi-pay-modal');
       document.getElementById('pay-modal-plan-title').textContent = `${plan.name} (${plan.days} Days)`;
       document.getElementById('pay-modal-amount').textContent = plan.price;
+      if (currentStudent) {
+        document.getElementById('pay-stu-name').value = currentStudent.name || '';
+        document.getElementById('pay-stu-mobile').value = currentStudent.mobile || '';
+      }
 
       const upiId = (state.upiConfig.upiId || '').trim();
       const receiver = (state.upiConfig.receiverName || 'ParikshaBook Academy').trim();
@@ -2096,12 +2362,17 @@
 
     // ==================== CBT ENGINE ====================
     function startCbtTest(testId) {
+      if (!currentStudent && !isAdminUnlocked) {
+        showToast('📝 Pehle apna Student Registration / Login karein!');
+        openStudentAuthModal('login');
+        return;
+      }
       const test = state.tests.find(t => t.id === testId);
       if (!test || !test.questions.length) {
         showToast('Is test me koi question nahi hai.');
         return;
       }
-      if (test.access === 'pass' && !hasActivePass()) {
+      if (test.access === 'pass' && !hasActivePass() && !isAdminUnlocked) {
         showToast('🔒 Yeh Paid Set hai! Pehle Pro Pass unlock karein.');
         switchPage('pass');
         return;
@@ -2204,6 +2475,7 @@
       const attemptObj = {
         testId: test.id,
         testTitle: test.title,
+        studentMobile: currentStudent ? currentStudent.mobile : 'guest',
         date: new Date().toLocaleString('en-IN'),
         score,
         maxMarks,
@@ -2269,9 +2541,11 @@
       }
       if (isAdminUnlocked) return true;
       const modal = document.getElementById('admin-login-modal');
+      const idInp = document.getElementById('admin-login-identifier');
       const pinInp = document.getElementById('admin-login-pin');
       if (modal) modal.classList.remove('hidden');
-      if (pinInp) { pinInp.value = ''; pinInp.focus(); }
+      if (idInp) { idInp.value = ''; idInp.focus(); }
+      if (pinInp) pinInp.value = '';
       return false;
     }
 
@@ -2311,19 +2585,31 @@
         switchPage(target.dataset.page);
       }
 
+      if (act === 'open-admin-gate-btn') {
+        if (openAdminGate()) switchPage('admin');
+      }
+
       if (act === 'close-admin-login') {
         document.getElementById('admin-login-modal')?.classList.add('hidden');
       }
 
       if (act === 'verify-admin-login') {
-        const entered = (document.getElementById('admin-login-pin')?.value || '').trim();
-        if (entered === adminPin) {
+        const rawId = (document.getElementById('admin-login-identifier')?.value || '').trim().toLowerCase();
+        const enteredPin = (document.getElementById('admin-login-pin')?.value || '').trim();
+        const ownerEmail = (state.ownerConfig.email || 'avinashkumar85213682@gmail.com').trim().toLowerCase();
+        const ownerPhone = (state.ownerConfig.phone || '6206305120').replace(/\D/g, '').slice(-10);
+        const cleanEnteredPhone = rawId.replace(/\D/g, '').slice(-10);
+        const validId = (rawId === ownerEmail) || (cleanEnteredPhone.length === 10 && cleanEnteredPhone === ownerPhone);
+
+        if (validId && enteredPin === (state.ownerConfig.pin || '2026')) {
           isAdminUnlocked = true;
           sessionStorage.setItem(ADMIN_AUTH_KEY, '1');
           document.getElementById('admin-login-modal')?.classList.add('hidden');
           applyAdminVisibilityUI();
           switchPage('admin');
-          showToast('🔓 Admin Panel unlocked!');
+          showToast('🔓 Owner Admin Panel unlocked!');
+        } else if (!validId) {
+          showToast('❌ Galat Gmail ya Phone Number! Apna registered Gmail ya Mobile dalein.');
         } else {
           showToast('❌ Galat Admin PIN! Sahi PIN dalein.');
         }
@@ -2337,16 +2623,125 @@
         showToast('🔒 Admin Panel locked.');
       }
 
-      if (act === 'save-admin-pin') {
+      if (act === 'save-owner-profile') {
+        const newEmail = (document.getElementById('adm-owner-email')?.value || '').trim().toLowerCase();
+        const newPhone = (document.getElementById('adm-owner-phone')?.value || '').replace(/\D/g, '').slice(-10);
         const newPin = (document.getElementById('adm-pin-input')?.value || '').trim();
-        if (newPin.length < 4) {
-          showToast('⚠️ PIN kam se kam 4 character ka hona chahiye.');
+        if (!newEmail || !newEmail.includes('@')) {
+          showToast('⚠️ Valid Gmail ID dalein!');
           return;
         }
-        adminPin = newPin;
-        localStorage.setItem(ADMIN_PIN_KEY, adminPin);
-        document.getElementById('adm-pin-input').value = '';
-        showToast('✅ Naya Admin PIN save ho gaya!');
+        if (newPhone.length !== 10) {
+          showToast('⚠️ 10-digit Mobile Number dalein!');
+          return;
+        }
+        if (newPin.length < 4) {
+          showToast('⚠️ Admin PIN kam se kam 4 अंकों/अक्षरों का होना चाहिए!');
+          return;
+        }
+        state.ownerConfig = { email: newEmail, phone: newPhone, pin: newPin };
+        saveState(true);
+        showToast('✅ Owner Gmail, Phone Number aur Admin PIN update ho gaya!');
+      }
+
+      // Student Registration & 4-Digit PIN Login Actions
+      if (act === 'open-student-auth') {
+        openStudentAuthModal('login');
+      }
+
+      if (act === 'close-student-auth') {
+        document.getElementById('student-auth-modal')?.classList.add('hidden');
+      }
+
+      if (act === 'stu-auth-mode') {
+        switchStudentAuthMode(target.dataset.mode);
+      }
+
+      if (act === 'submit-student-register') {
+        const name = (document.getElementById('stu-reg-name')?.value || '').trim();
+        const mobile = (document.getElementById('stu-reg-mobile')?.value || '').replace(/\D/g, '').slice(-10);
+        const dob = (document.getElementById('stu-reg-dob')?.value || '').trim();
+        const email = (document.getElementById('stu-reg-email')?.value || '').trim().toLowerCase();
+        const stateName = (document.getElementById('stu-reg-state')?.value || '').trim();
+        const pin = (document.getElementById('stu-reg-pin')?.value || '').replace(/\D/g, '');
+
+        if (!name || mobile.length !== 10 || !dob || !email.includes('@') || !stateName) {
+          showToast('⚠️ Naam, 10-digit Mobile, DOB, Gmail aur State sabhi bharna zaroori hai!');
+          return;
+        }
+        if (pin.length !== 4) {
+          showToast('⚠️ Apna 4-digit PIN (4 अंकों का पासवर्ड) सेट करें!');
+          return;
+        }
+        const existingIdx = state.students.findIndex(s => s.mobile === mobile);
+        const studentObj = {
+          id: existingIdx !== -1 ? state.students[existingIdx].id : 'stu-' + Date.now(),
+          name,
+          mobile,
+          dob,
+          email,
+          state: stateName,
+          pin,
+          passExpiry: existingIdx !== -1 ? (state.students[existingIdx].passExpiry || 0) : 0,
+          createdAt: existingIdx !== -1 ? state.students[existingIdx].createdAt : new Date().toLocaleDateString('en-IN')
+        };
+        if (existingIdx !== -1) state.students[existingIdx] = studentObj;
+        else state.students.push(studentObj);
+
+        currentStudent = studentObj;
+        localStorage.setItem(STUDENT_SESSION_KEY, JSON.stringify(currentStudent));
+        saveState(true);
+        renderAll();
+        document.getElementById('student-auth-modal')?.classList.add('hidden');
+        showToast(`🎉 Welcome ${name}! Registration safal raha.`);
+      }
+
+      if (act === 'submit-student-login') {
+        const mobile = (document.getElementById('stu-login-mobile')?.value || '').replace(/\D/g, '').slice(-10);
+        const pin = (document.getElementById('stu-login-pin')?.value || '').replace(/\D/g, '');
+        if (mobile.length !== 10 || pin.length !== 4) {
+          showToast('⚠️ 10-digit Registered Mobile Number aur 4-Digit PIN dalein!');
+          return;
+        }
+        const found = state.students.find(s => s.mobile === mobile && s.pin === pin);
+        if (!found) {
+          showToast('❌ Mobile Number ya 4-Digit PIN galat hai! Pehle Register karein ya sahi PIN dalein.');
+          return;
+        }
+        currentStudent = found;
+        localStorage.setItem(STUDENT_SESSION_KEY, JSON.stringify(currentStudent));
+        renderAll();
+        document.getElementById('student-auth-modal')?.classList.add('hidden');
+        showToast(`🔓 Swagat hai, ${found.name}!`);
+      }
+
+      if (act === 'update-student-profile') {
+        if (!currentStudent) return;
+        const newMob = (document.getElementById('stu-edit-mobile')?.value || '').replace(/\D/g, '').slice(-10);
+        const newPin = (document.getElementById('stu-edit-pin')?.value || '').replace(/\D/g, '');
+        const newMail = (document.getElementById('stu-edit-email')?.value || '').trim().toLowerCase();
+        if (newMob.length !== 10 || newPin.length !== 4 || !newMail.includes('@')) {
+          showToast('⚠️ Valid 10-digit Mobile, Gmail aur 4-Digit PIN dalein!');
+          return;
+        }
+        const idx = state.students.findIndex(s => s.mobile === currentStudent.mobile);
+        currentStudent.mobile = newMob;
+        currentStudent.pin = newPin;
+        currentStudent.email = newMail;
+        if (idx !== -1) state.students[idx] = currentStudent;
+        localStorage.setItem(STUDENT_SESSION_KEY, JSON.stringify(currentStudent));
+        saveState(true);
+        renderAll();
+        document.getElementById('student-auth-modal')?.classList.add('hidden');
+        showToast('✅ Student Profile aur 4-Digit PIN update ho gaya!');
+      }
+
+      if (act === 'logout-student') {
+        currentStudent = null;
+        localStorage.removeItem(STUDENT_SESSION_KEY);
+        renderAll();
+        document.getElementById('student-auth-modal')?.classList.add('hidden');
+        showToast('🚪 Student account logout ho gaya.');
       }
 
       if (act === 'scroll-boards') {
@@ -2441,7 +2836,14 @@
           return;
         }
         const plan = activePayPlan || state.plans[0];
-        state.passExpiry = Date.now() + (plan.days || 30) * 86400 * 1000;
+        const newExpiry = Date.now() + (plan.days || 30) * 86400 * 1000;
+        state.passExpiry = newExpiry;
+        if (currentStudent) {
+          currentStudent.passExpiry = newExpiry;
+          const sIdx = state.students.findIndex(s => s.mobile === currentStudent.mobile);
+          if (sIdx !== -1) state.students[sIdx].passExpiry = newExpiry;
+          localStorage.setItem(STUDENT_SESSION_KEY, JSON.stringify(currentStudent));
+        }
         state.payments.push({
           id: 'pay-' + Date.now(),
           studentName: stuName,
@@ -2838,6 +3240,8 @@
 
       if (act === 'export-backup') {
         const dataStr = JSON.stringify({
+          ownerConfig: state.ownerConfig,
+          students: state.students,
           boards: state.boards,
           tests: state.tests,
           plans: state.plans,
@@ -2867,14 +3271,14 @@
 
       if (act === 'push-cloud-now') {
         const ok = await pushToFirebase();
-        showToast(ok ? '☁️ Sabhi sets aur QR settings students ke liye sync ho gaye!' : '⚠️ Pehle Tab 5 me apna Firebase URL save karein');
+        showToast(ok ? '☁️ Sabhi sets, students aur QR settings sync ho gaye!' : '⚠️ Pehle Tab 5 me apna Firebase URL save karein');
       }
 
       if (act === 'copy-share-link') {
         const url = getStudentShareUrl();
         try {
           await navigator.clipboard.writeText(url);
-          showToast('🔗 Student Share Link (with Firebase DB) copied!');
+          showToast('🔗 Student Share Link copied!');
         } catch (_) {
           showToast(url);
         }
@@ -2895,7 +3299,6 @@
         document.getElementById('result-modal').classList.add('hidden');
       }
 
-      // CBT Actions
       if (act === 'cbt-toggle-lang') {
         state.langMode = state.langMode === 'BOTH' ? 'HI' : state.langMode === 'HI' ? 'EN' : 'BOTH';
         updateHeaderPassBadge();
@@ -2988,7 +3391,6 @@
       reader.readAsText(file);
     });
 
-    // QR Code Image Upload Handler (Compressed Data URL for instant Cloud Sync)
     document.getElementById('admin-qr-file')?.addEventListener('change', (e) => {
       const file = e.target.files?.[0];
       if (!file) return;
@@ -3021,6 +3423,8 @@
           const parsed = JSON.parse(String(reader.result || '{}'));
           if (Array.isArray(parsed.tests)) {
             state.tests = parsed.tests;
+            if (parsed.ownerConfig) state.ownerConfig = { ...state.ownerConfig, ...parsed.ownerConfig };
+            if (Array.isArray(parsed.students)) state.students = parsed.students;
             if (Array.isArray(parsed.boards) && parsed.boards.length) state.boards = parsed.boards;
             if (Array.isArray(parsed.plans) && parsed.plans.length) state.plans = parsed.plans;
             if (parsed.upiConfig) state.upiConfig = { ...state.upiConfig, ...parsed.upiConfig };
