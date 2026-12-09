@@ -1081,8 +1081,97 @@
     }
 
     // ==================== HELPERS ====================
+    const SUPERSCRIPT_MAP = {
+      '0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴',
+      '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹',
+      '+': '⁺', '-': '⁻', '=': '⁼', '(': '⁽', ')': '⁾', 'n': 'ⁿ', 'i': 'ⁱ'
+    };
+
+    const SUBSCRIPT_MAP = {
+      '0': '₀', '1': '₁', '2': '₂', '3': '₃', '4': '₄',
+      '5': '₅', '6': '₆', '7': '₇', '8': '₈', '9': '₉',
+      '+': '₊', '-': '₋', '=': '₌', '(': '₍', ')': '₎', 'a': 'ₐ', 'e': 'ₑ', 'i': 'ᵢ', 'o': 'ₒ', 'u': 'ᵤ', 'x': 'ₓ', 'n': 'ₙ'
+    };
+
+    function toSuperscript(expr) {
+      return String(expr).split('').map(ch => SUPERSCRIPT_MAP[ch] || ch).join('');
+    }
+
+    function toSubscript(expr) {
+      return String(expr).split('').map(ch => SUBSCRIPT_MAP[ch] || ch).join('');
+    }
+
+    function cleanDisplayText(raw) {
+      let s = String(raw ?? '');
+      // Strip LaTeX wrappers & commands so questions, units (cm²), and math symbols read cleanly
+      s = s.replace(/\$\$([\s\S]*?)\$\$/g, '$1');
+      s = s.replace(/\$([^$]+)\$/g, '$1');
+      s = s.replace(/\\text\{([^}]*)\}/g, '$1');
+      s = s.replace(/\\mathrm\{([^}]*)\}/g, '$1');
+      s = s.replace(/\\mathbf\{([^}]*)\}/g, '$1');
+      s = s.replace(/\\mathbb\{([^}]*)\}/g, '$1');
+      s = s.replace(/\\mathcal\{([^}]*)\}/g, '$1');
+      s = s.replace(/\\times/g, '×');
+      s = s.replace(/\\cdot/g, '·');
+      s = s.replace(/\\div/g, '÷');
+      s = s.replace(/\\pm/g, '±');
+      s = s.replace(/\\mp/g, '∓');
+      s = s.replace(/\\le/g, '≤');
+      s = s.replace(/\\ge/g, '≥');
+      s = s.replace(/\\ne/g, '≠');
+      s = s.replace(/\\approx/g, '≈');
+      s = s.replace(/\\infty/g, '∞');
+      s = s.replace(/\\angle/g, '∠');
+      s = s.replace(/\\triangle/g, '△');
+      s = s.replace(/\\perp/g, '⊥');
+      s = s.replace(/\\parallel/g, '∥');
+      s = s.replace(/\\in/g, '∈');
+      s = s.replace(/\\notin/g, '∉');
+      s = s.replace(/\\subset/g, '⊂');
+      s = s.replace(/\\cup/g, '∪');
+      s = s.replace(/\\cap/g, '∩');
+      s = s.replace(/\\sum/g, '∑');
+      s = s.replace(/\\prod/g, '∏');
+      s = s.replace(/\\rightarrow|\\to/g, '→');
+      s = s.replace(/\\leftarrow/g, '←');
+      s = s.replace(/\\Rightarrow/g, '⇒');
+      s = s.replace(/\\Leftrightarrow/g, '⇔');
+      s = s.replace(/\\pi/g, 'π');
+      s = s.replace(/\\theta/g, 'θ');
+      s = s.replace(/\\alpha/g, 'α');
+      s = s.replace(/\\beta/g, 'β');
+      s = s.replace(/\\gamma/g, 'γ');
+      s = s.replace(/\\delta/g, 'δ');
+      s = s.replace(/\\Delta/g, 'Δ');
+      s = s.replace(/\\Omega/g, 'Ω');
+      s = s.replace(/\\omega/g, 'ω');
+      s = s.replace(/\\mu/g, 'μ');
+      s = s.replace(/\\lambda/g, 'λ');
+      s = s.replace(/\\sigma/g, 'σ');
+      s = s.replace(/\\phi|\\varphi/g, 'φ');
+      s = s.replace(/\\sqrt\{([^}]*)\}/g, '√$1');
+      s = s.replace(/\\sqrt\s+([A-Za-z0-9]+)/g, '√$1');
+      s = s.replace(/\\cbrt\{([^}]*)\}/g, '∛$1');
+      s = s.replace(/\\frac\{([^}]*)\}\{([^}]*)\}/g, '($1/$2)');
+
+      // Normalize verbal square/cube unit phrasing & superscripts (e.g., cm square / sq cm / cm^2 -> cm²)
+      s = s.replace(/\b(sq\.?\s*cm|cm\s*square|वर्ग\s*सेमी|वर्ग\s*से\.?मी\.?|सेमी\s*वर्ग)\b/gi, 'cm²');
+      s = s.replace(/\b(sq\.?\s*m|m\s*square|meter\s*square|मीटर\s*वर्ग|वर्ग\s*मीटर)\b/gi, 'm²');
+      s = s.replace(/\b(sq\.?\s*km|km\s*square|वर्ग\s*किमी|वर्ग\s*कि\.?मी\.?)\b/gi, 'km²');
+      s = s.replace(/\b(sq\.?\s*mm|mm\s*square|वर्ग\s*मिमी)\b/gi, 'mm²');
+      s = s.replace(/\b(cu\.?\s*cm|cm\s*cube|cubic\s*cm|घन\s*सेमी|घन\s*से\.?मी\.?)\b/gi, 'cm³');
+      s = s.replace(/\b(cu\.?\s*m|m\s*cube|cubic\s*meter|घन\s*मीटर)\b/gi, 'm³');
+      s = s.replace(/\b(cu\.?\s*km|km\s*cube|घन\s*किमी)\b/gi, 'km³');
+
+      s = s.replace(/\^\{([^}]+)\}/g, (_, g1) => toSuperscript(g1));
+      s = s.replace(/\^([0-9]+|[+\-][0-9]+)/g, (_, g1) => toSuperscript(g1));
+      s = s.replace(/_\{([^}]+)\}/g, (_, g1) => toSubscript(g1));
+      s = s.replace(/_([0-9]+)/g, (_, g1) => toSubscript(g1));
+      return s.trim();
+    }
+
     function esc(str) {
-      return String(str ?? '')
+      return cleanDisplayText(str)
         .replace(/&/g, '&amp;')
         .replace(/</g, '&lt;')
         .replace(/>/g, '&gt;')
