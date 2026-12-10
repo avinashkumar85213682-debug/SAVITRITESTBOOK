@@ -174,7 +174,6 @@
 
     <!-- ==================== PAGE 4: ADMIN STUDIO ==================== -->
     <section id="page-admin" class="hidden space-y-4">
-      <!-- Admin Header & 5 Navigation Tabs -->
       <div class="bg-white rounded-2xl border border-slate-200 shadow-2xs p-4 space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
@@ -198,7 +197,6 @@
           </div>
         </div>
 
-        <!-- 5 Admin Tabs -->
         <div class="flex items-center gap-1.5 overflow-x-auto pb-1 border-t border-slate-100 pt-2.5" id="admin-tabs-bar">
           <button type="button" data-action="admin-tab" data-tab="create" id="admin-tab-btn-create" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-extrabold bg-brand-600 text-white whitespace-nowrap transition">
             <span>➕ 1. Create &amp; Bulk Upload Test</span>
@@ -242,7 +240,14 @@
             </div>
           </div>
 
-          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
+          <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2.5">
+            <div>
+              <label class="block text-[11px] font-extrabold text-indigo-800 mb-1">Stage (CBT)</label>
+              <select id="adm-stage" class="w-full px-2.5 py-2 rounded-xl border border-indigo-300 text-xs font-extrabold bg-indigo-50/50 text-indigo-950">
+                <option value="CBT 1">CBT 1</option>
+                <option value="CBT 2">CBT 2</option>
+              </select>
+            </div>
             <div>
               <label class="block text-[11px] font-extrabold text-slate-700 mb-1">Category</label>
               <select id="adm-category" class="w-full px-2.5 py-2 rounded-xl border border-slate-300 text-xs font-bold bg-white">
@@ -527,7 +532,6 @@
 
       <!-- TAB 5: OWNER ACCOUNT SETTINGS, REGISTERED STUDENTS & SYNC -->
       <div id="admin-panel-sync" class="hidden space-y-5">
-        <!-- Owner / Admin Credentials Change Box -->
         <div class="bg-white rounded-2xl border-2 border-amber-200 p-5 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
             <div>
@@ -556,7 +560,6 @@
           </div>
         </div>
 
-        <!-- Registered Students Directory -->
         <div class="bg-white rounded-2xl border border-slate-200 p-5 space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
@@ -568,7 +571,6 @@
           <div id="admin-students-list" class="space-y-2 max-h-[340px] overflow-y-auto"></div>
         </div>
 
-        <!-- Cloud Sync & Backup -->
         <div class="bg-white rounded-2xl border border-slate-200 p-5 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-3">
             <div>
@@ -632,14 +634,12 @@
         <button type="button" data-action="close-student-auth" class="w-8 h-8 rounded-xl bg-white/15 hover:bg-white/25 text-xs font-extrabold">✕</button>
       </div>
 
-      <!-- Mode Switcher (when logged out) -->
       <div id="stu-auth-tabs" class="grid grid-cols-2 gap-1.5 bg-slate-100 p-1.5 m-4 mb-0 rounded-2xl border border-slate-200">
         <button type="button" data-action="stu-auth-mode" data-mode="login" id="stu-tab-login" class="py-2 rounded-xl text-xs font-extrabold bg-white text-brand-700 shadow-2xs">🔑 Login (Mobile + PIN)</button>
         <button type="button" data-action="stu-auth-mode" data-mode="register" id="stu-tab-register" class="py-2 rounded-xl text-xs font-bold text-slate-600 hover:bg-white/60">📝 First Time Register</button>
       </div>
 
       <div class="p-5 overflow-y-auto space-y-3.5">
-        <!-- SECOND TIME LOGIN FORM (Registered Mobile + 4-Digit PIN) -->
         <div id="stu-form-login" class="space-y-3">
           <div class="p-3 rounded-xl bg-indigo-50/70 border border-indigo-100 text-[11px] font-semibold text-indigo-900">
             💡 Agar aap pehle register kar chuke hain, to apna <strong>Registered Mobile Number</strong> aur <strong>4-Digit PIN</strong> daal kar login karein.
@@ -660,7 +660,6 @@
           </p>
         </div>
 
-        <!-- FIRST TIME REGISTRATION FORM -->
         <div id="stu-form-register" class="hidden space-y-2.5">
           <div>
             <label class="block text-[11px] font-extrabold text-slate-700 mb-1">Student Full Name *</label>
@@ -707,7 +706,6 @@
           </button>
         </div>
 
-        <!-- LOGGED-IN STUDENT PROFILE & PIN CHANGE VIEW -->
         <div id="stu-profile-view" class="hidden space-y-3">
           <div class="p-4 rounded-2xl bg-indigo-50 border border-indigo-200 space-y-1.5">
             <div class="flex items-center justify-between">
@@ -899,7 +897,14 @@
             <select id="etm-subexam" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold bg-white"></select>
           </div>
         </div>
-        <div class="grid grid-cols-3 gap-2.5">
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+          <div>
+            <label class="block text-xs font-extrabold text-indigo-800 mb-1">Stage (CBT)</label>
+            <select id="etm-stage" class="w-full px-2.5 py-2 rounded-xl border border-indigo-300 text-xs font-extrabold bg-indigo-50/50 text-indigo-950">
+              <option value="CBT 1">CBT 1</option>
+              <option value="CBT 2">CBT 2</option>
+            </select>
+          </div>
           <div>
             <label class="block text-xs font-extrabold text-slate-700 mb-1">Category</label>
             <select id="etm-category" class="w-full px-2.5 py-2 rounded-xl border border-slate-300 text-xs font-bold bg-white">
@@ -953,12 +958,21 @@
   <div id="toast" class="hidden fixed bottom-16 md:bottom-6 right-4 z-50 px-4 py-2.5 rounded-2xl bg-slate-900 text-white text-xs font-extrabold shadow-xl"></div>
 
   <script>
-    // ==================== STATE & STORAGE ====================
     const STORAGE_KEY = 'parikshabook_cbt_v3';
+    const BACKUP_SNAPSHOT_KEY = 'parikshabook_safe_sets_backup_v1';
     const ADMIN_AUTH_KEY = 'parikshabook_admin_unlocked_v1';
     const STUDENT_SESSION_KEY = 'parikshabook_current_student_v1';
     const DB_NAME = 'ParikshaBookDB';
     const STORE_NAME = 'catalog';
+
+    const MULTI_STAGE_EXAMS = new Set([
+      'RRB NTPC (Graduate)',
+      'RRB NTPC (Under Graduate)',
+      'RRB JE',
+      'SSC CGL',
+      'SSC CHSL'
+    ]);
+
     const urlParams = new URLSearchParams(window.location.search);
     const isStudentLink = urlParams.get('role') === 'student';
     const paramDb = urlParams.get('db');
@@ -1039,12 +1053,14 @@
     let stagedQuestions = [];
     let selectedBoardId = null;
     let selectedSubExam = null;
+    let selectedStage = null;
     let selectedNtpcGroup = false;
     let selectedSetType = null;
     let selectedCategoryFilter = 'ALL';
     let manageViewMode = 'FOLDERS';
     let manageBoardCtx = null;
     let manageSubExamCtx = null;
+    let manageStageCtx = null;
     let manageSetTypeCtx = null;
     let editingTestId = null;
     let activePayPlan = null;
@@ -1052,7 +1068,43 @@
     let cbtSession = null;
     let cbtTimerInterval = null;
 
-    // ==================== INDEXEDDB + LOCALSTORAGE ====================
+    function normalizeStage(s) {
+      const v = String(s || '').trim().toUpperCase();
+      if (v === 'CBT 2' || v === 'CBT-2' || v === 'CBT2' || v === '2') return 'CBT 2';
+      return 'CBT 1';
+    }
+
+    function mergeTestsNonDestructive(existingList, incomingList) {
+      const map = new Map();
+      (Array.isArray(existingList) ? existingList : []).forEach(t => {
+        if (t && t.id) {
+          map.set(t.id, { ...t, stage: normalizeStage(t.stage) });
+        }
+      });
+      (Array.isArray(incomingList) ? incomingList : []).forEach(t => {
+        if (t && t.id) {
+          const prev = map.get(t.id);
+          map.set(t.id, {
+            ...(prev || {}),
+            ...t,
+            stage: normalizeStage((t && t.stage) || (prev && prev.stage))
+          });
+        }
+      });
+      return Array.from(map.values());
+    }
+
+    function saveSafeBackupSnapshot(testsArr) {
+      try {
+        if (Array.isArray(testsArr) && testsArr.length > 0) {
+          localStorage.setItem(BACKUP_SNAPSHOT_KEY, JSON.stringify({
+            savedAt: Date.now(),
+            tests: testsArr
+          }));
+        }
+      } catch (_) {}
+    }
+
     function openIDB() {
       return new Promise((resolve, reject) => {
         if (!window.indexedDB) return reject('No IDB');
@@ -1094,19 +1146,37 @@
         state.ownerConfig = { ...state.ownerConfig, ...parsed.ownerConfig };
       }
       if (Array.isArray(parsed.students)) state.students = parsed.students;
-      if (Array.isArray(parsed.boards) && parsed.boards.length) state.boards = parsed.boards;
-      if (Array.isArray(parsed.tests)) state.tests = parsed.tests;
+      if (Array.isArray(parsed.boards) && parsed.boards.length) {
+        const bMap = new Map();
+        DEFAULT_BOARDS.forEach(db => bMap.set(db.id, JSON.parse(JSON.stringify(db))));
+        parsed.boards.forEach(pb => {
+          if (bMap.has(pb.id)) {
+            const base = bMap.get(pb.id);
+            const mergedSubs = Array.from(new Set([...base.subExams, ...(pb.subExams || [])]));
+            bMap.set(pb.id, { ...base, ...pb, subExams: mergedSubs });
+          } else {
+            bMap.set(pb.id, pb);
+          }
+        });
+        state.boards = Array.from(bMap.values());
+      }
+      if (Array.isArray(parsed.tests) && parsed.tests.length > 0) {
+        state.tests = mergeTestsNonDestructive(state.tests, parsed.tests);
+        saveSafeBackupSnapshot(state.tests);
+      }
       if (Array.isArray(parsed.plans) && parsed.plans.length) state.plans = parsed.plans;
       if (parsed.upiConfig && typeof parsed.upiConfig === 'object') {
         state.upiConfig = { ...state.upiConfig, ...parsed.upiConfig };
       }
       if (Array.isArray(parsed.payments)) state.payments = parsed.payments;
       if (Array.isArray(parsed.attempts)) state.attempts = parsed.attempts;
-      if (typeof parsed.passExpiry === 'number') state.passExpiry = parsed.passExpiry;
+      if (typeof parsed.passExpiry === 'number') state.passExpiry = Math.max(state.passExpiry || 0, parsed.passExpiry);
       if (parsed.langMode) state.langMode = parsed.langMode;
     }
 
     function saveState(syncCloud = true) {
+      state.tests = mergeTestsNonDestructive([], state.tests);
+      saveSafeBackupSnapshot(state.tests);
       const payload = {
         langMode: state.langMode,
         ownerConfig: state.ownerConfig,
@@ -1135,11 +1205,18 @@
         if (raw) localParsed = JSON.parse(raw);
       } catch (_) {}
       const idbParsed = await loadFromIDB();
-      if (idbParsed && (!localParsed || (idbParsed.tests || []).length >= (localParsed.tests || []).length)) {
-        applyLoadedData(idbParsed);
-      } else if (localParsed) {
-        applyLoadedData(localParsed);
+      let snapParsed = null;
+      try {
+        const snapRaw = localStorage.getItem(BACKUP_SNAPSHOT_KEY);
+        if (snapRaw) snapParsed = JSON.parse(snapRaw);
+      } catch (_) {}
+
+      if (localParsed) applyLoadedData(localParsed);
+      if (idbParsed) applyLoadedData(idbParsed);
+      if (snapParsed && Array.isArray(snapParsed.tests)) {
+        state.tests = mergeTestsNonDestructive(state.tests, snapParsed.tests);
       }
+
       if (currentStudent) {
         const freshStu = state.students.find(s => s.mobile === currentStudent.mobile);
         if (freshStu) {
@@ -1151,7 +1228,6 @@
       await pullFromFirebase();
     }
 
-    // ==================== FIREBASE REALTIME DB SYNC ====================
     async function pushToFirebase() {
       const pill = document.getElementById('cloud-sync-text');
       const statusEl = document.getElementById('fb-conn-status');
@@ -1226,10 +1302,7 @@
           changed = true;
         }
         if (data && Array.isArray(data.tests) && data.tests.length > 0) {
-          const map = new Map();
-          state.tests.forEach(t => map.set(t.id, t));
-          data.tests.forEach(t => map.set(t.id, t));
-          state.tests = Array.from(map.values());
+          state.tests = mergeTestsNonDestructive(state.tests, data.tests);
           if (Array.isArray(data.boards) && data.boards.length) state.boards = data.boards;
           if (Array.isArray(data.plans) && data.plans.length) state.plans = data.plans;
           changed = true;
@@ -1252,7 +1325,6 @@
       }
     }
 
-    // ==================== HELPERS ====================
     const SUPERSCRIPT_MAP = {
       '0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴',
       '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹',
@@ -1400,7 +1472,6 @@
       return 0;
     }
 
-    // ==================== BULK CSV + HINDI/ENGLISH PARSER ====================
     function parseCsvRows(raw) {
       const rows = [];
       let row = [];
@@ -1525,7 +1596,6 @@
       return out;
     }
 
-    // ==================== STUDENT AUTH & PROFILE MODAL ====================
     function openStudentAuthModal(defaultMode = 'login') {
       const modal = document.getElementById('student-auth-modal');
       const tabs = document.getElementById('stu-auth-tabs');
@@ -1597,7 +1667,6 @@
       `).join('');
     }
 
-    // ==================== RENDER FUNCTIONS ====================
     function getStudentShareUrl() {
       const basePage = window.location.href.split('?')[0].split('#')[0];
       const params = ['role=student'];
@@ -1694,6 +1763,12 @@
       sSel.innerHTML = subs.map(s => `<option value="${esc(s)}">${esc(s)}</option>`).join('');
     }
 
+    function isMultiStageExam(subName) {
+      if (!subName) return false;
+      if (MULTI_STAGE_EXAMS.has(subName)) return true;
+      return /ntpc|je|cgl|chsl|cbt/i.test(subName);
+    }
+
     function renderHome() {
       const totalBadge = document.getElementById('home-total-tests-badge');
       if (totalBadge) totalBadge.textContent = `${state.tests.length} Tests Live`;
@@ -1737,7 +1812,7 @@
 
       const bc = document.getElementById('breadcrumb-text');
       if (bc) {
-        bc.innerHTML = `<span class="text-brand-600 cursor-pointer" data-action="back-to-boards">Home</span> › <span class="${selectedNtpcGroup || selectedSubExam ? 'text-brand-600 cursor-pointer' : ''}" data-action="back-to-subexams">${esc(board.name)}</span>${selectedNtpcGroup ? ` › <span class="${selectedSubExam ? 'text-brand-600 cursor-pointer' : 'text-indigo-700'}" data-action="select-ntpc-group">RRB NTPC</span>` : ''}${selectedSubExam ? ` › <span class="${selectedSetType ? 'text-brand-600 cursor-pointer' : 'text-indigo-700'}" data-action="back-to-settype">${esc(selectedSubExam)}</span>` : ''}${selectedSetType ? ` › <span class="text-indigo-700">${esc(selectedSetType === 'Mock Test' ? 'New Mock Test' : 'Previous Year')}</span>` : ''}`;
+        bc.innerHTML = `<span class="text-brand-600 cursor-pointer" data-action="back-to-boards">Home</span> › <span class="${selectedNtpcGroup || selectedSubExam ? 'text-brand-600 cursor-pointer' : ''}" data-action="back-to-subexams">${esc(board.name)}</span>${selectedNtpcGroup ? ` › <span class="${selectedSubExam ? 'text-brand-600 cursor-pointer' : 'text-indigo-700'}" data-action="select-ntpc-group">RRB NTPC</span>` : ''}${selectedSubExam ? ` › <span class="${selectedStage || selectedSetType ? 'text-brand-600 cursor-pointer' : 'text-indigo-700'}" data-action="back-to-subexams-keep-ntpc">${esc(selectedSubExam)}</span>` : ''}${selectedStage ? ` › <span class="${selectedSetType ? 'text-brand-600 cursor-pointer' : 'text-indigo-700'}" data-action="back-to-settype">${esc(selectedStage)}</span>` : ''}${selectedSetType ? ` › <span class="text-indigo-700">${esc(selectedSetType === 'Mock Test' ? 'New Mock Test' : 'Previous Year')}</span>` : ''}`;
       }
 
       const subGrid = document.getElementById('home-subexams-grid');
@@ -1750,10 +1825,12 @@
           if (selectedNtpcGroup && ntpcSubs.length > 0) {
             const levels = ntpcSubs.length >= 2 ? ntpcSubs : ['RRB NTPC (Graduate)', 'RRB NTPC (Under Graduate)'];
             subGrid.innerHTML = levels.map(sub => {
-              const cnt = state.tests.filter(t => t.board === board.name && t.subExam === sub).length;
+              const cbt1Cnt = state.tests.filter(t => t.board === board.name && t.subExam === sub && normalizeStage(t.stage) === 'CBT 1').length;
+              const cbt2Cnt = state.tests.filter(t => t.board === board.name && t.subExam === sub && normalizeStage(t.stage) === 'CBT 2').length;
+              const cnt = cbt1Cnt + cbt2Cnt;
               const isUG = /under/i.test(sub);
               return `
-                <div data-action="select-subexam" data-sub="${esc(sub)}" class="cursor-pointer bg-white hover:border-brand-500 p-5 rounded-2xl border-2 border-indigo-100 shadow-2xs hover:shadow-md transition flex items-center justify-between">
+                <div class="bg-white hover:border-brand-500 p-5 rounded-2xl border-2 border-indigo-100 shadow-2xs hover:shadow-md transition flex flex-col justify-between gap-3.5">
                   <div class="flex items-center gap-3">
                     <div class="w-11 h-11 rounded-2xl ${isUG ? 'bg-amber-50 text-amber-700' : 'bg-indigo-50 text-brand-700'} text-xl flex items-center justify-center font-extrabold">${isUG ? '📘' : '🎓'}</div>
                     <div>
@@ -1761,7 +1838,14 @@
                       <p class="text-xs text-slate-500 mt-0.5">${cnt} Total Sets Available</p>
                     </div>
                   </div>
-                  <span class="px-3 py-1.5 rounded-xl bg-brand-50 text-brand-700 text-xs font-extrabold">Open →</span>
+                  <div class="grid grid-cols-2 gap-2 pt-1">
+                    <button type="button" data-action="select-subexam-stage" data-sub="${esc(sub)}" data-stage="CBT 1" class="py-2 px-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-extrabold shadow-2xs transition">
+                      CBT 1 (${cbt1Cnt})
+                    </button>
+                    <button type="button" data-action="select-subexam-stage" data-sub="${esc(sub)}" data-stage="CBT 2" class="py-2 px-3 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 text-xs font-extrabold transition">
+                      CBT 2 (${cbt2Cnt})
+                    </button>
+                  </div>
                 </div>
               `;
             }).join('');
@@ -1784,7 +1868,27 @@
               `;
             }
             cardsHtml += otherSubs.map(sub => {
-              const cnt = state.tests.filter(t => t.board === board.name && t.subExam === sub).length;
+              const cbt1Cnt = state.tests.filter(t => t.board === board.name && t.subExam === sub && normalizeStage(t.stage) === 'CBT 1').length;
+              const cbt2Cnt = state.tests.filter(t => t.board === board.name && t.subExam === sub && normalizeStage(t.stage) === 'CBT 2').length;
+              const cnt = cbt1Cnt + cbt2Cnt;
+              if (isMultiStageExam(sub)) {
+                return `
+                  <div class="bg-white hover:border-brand-400 p-5 rounded-2xl border border-slate-200 shadow-2xs hover:shadow-md transition flex flex-col justify-between gap-3">
+                    <div>
+                      <h4 class="font-extrabold text-sm sm:text-base text-slate-900">${esc(sub)}</h4>
+                      <p class="text-xs text-slate-500 mt-1">${cnt} Total Sets Available</p>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2">
+                      <button type="button" data-action="select-subexam-stage" data-sub="${esc(sub)}" data-stage="CBT 1" class="py-2 px-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-extrabold transition">
+                        CBT 1 (${cbt1Cnt})
+                      </button>
+                      <button type="button" data-action="select-subexam-stage" data-sub="${esc(sub)}" data-stage="CBT 2" class="py-2 px-3 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 text-xs font-extrabold transition">
+                        CBT 2 (${cbt2Cnt})
+                      </button>
+                    </div>
+                  </div>
+                `;
+              }
               return `
                 <div data-action="select-subexam" data-sub="${esc(sub)}" class="cursor-pointer bg-white hover:border-brand-400 p-5 rounded-2xl border border-slate-200 shadow-2xs hover:shadow-md transition flex items-center justify-between">
                   <div>
@@ -1799,10 +1903,44 @@
           }
         }
         if (testsSec) testsSec.classList.add('hidden');
+      } else if (!selectedStage && isMultiStageExam(selectedSubExam)) {
+        if (subGrid) {
+          subGrid.classList.remove('hidden');
+          const cbt1Cnt = state.tests.filter(t => t.board === board.name && t.subExam === selectedSubExam && normalizeStage(t.stage) === 'CBT 1').length;
+          const cbt2Cnt = state.tests.filter(t => t.board === board.name && t.subExam === selectedSubExam && normalizeStage(t.stage) === 'CBT 2').length;
+          subGrid.innerHTML = `
+            <div data-action="select-stage" data-stage="CBT 1" class="cursor-pointer bg-white hover:border-brand-500 p-5 rounded-2xl border-2 border-indigo-200 shadow-2xs hover:shadow-md transition flex items-center justify-between">
+              <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-2xl bg-indigo-50 text-brand-700 text-xl flex items-center justify-center font-extrabold">1️⃣</div>
+                <div>
+                  <h4 class="font-extrabold text-sm sm:text-base text-slate-900">CBT 1</h4>
+                  <p class="text-xs text-slate-500 mt-0.5">${cbt1Cnt} Sets Available</p>
+                </div>
+              </div>
+              <span class="px-3 py-1.5 rounded-xl bg-brand-600 text-white text-xs font-extrabold">Open CBT 1 →</span>
+            </div>
+            <div data-action="select-stage" data-stage="CBT 2" class="cursor-pointer bg-white hover:border-emerald-500 p-5 rounded-2xl border-2 border-emerald-200 shadow-2xs hover:shadow-md transition flex items-center justify-between">
+              <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-2xl bg-emerald-50 text-emerald-700 text-xl flex items-center justify-center font-extrabold">2️⃣</div>
+                <div>
+                  <h4 class="font-extrabold text-sm sm:text-base text-slate-900">CBT 2</h4>
+                  <p class="text-xs text-slate-500 mt-0.5">${cbt2Cnt} Sets Available</p>
+                </div>
+              </div>
+              <span class="px-3 py-1.5 rounded-xl bg-emerald-600 text-white text-xs font-extrabold">Open CBT 2 →</span>
+            </div>
+          `;
+        }
+        if (testsSec) testsSec.classList.add('hidden');
       } else if (!selectedSetType) {
         if (subGrid) {
           subGrid.classList.remove('hidden');
-          const subAll = state.tests.filter(t => t.board === board.name && t.subExam === selectedSubExam);
+          const activeStage = selectedStage || 'CBT 1';
+          const subAll = state.tests.filter(t =>
+            t.board === board.name &&
+            t.subExam === selectedSubExam &&
+            (!isMultiStageExam(selectedSubExam) || normalizeStage(t.stage) === activeStage)
+          );
           const pyqCnt = subAll.filter(t => t.setType === 'Previous Year').length;
           const mockCnt = subAll.filter(t => (t.setType || 'Mock Test') !== 'Previous Year').length;
           subGrid.innerHTML = `
@@ -1833,9 +1971,11 @@
         if (subGrid) subGrid.classList.add('hidden');
         if (testsSec) testsSec.classList.remove('hidden');
 
+        const activeStage = selectedStage || 'CBT 1';
         const subTests = state.tests.filter(t =>
           t.board === board.name &&
           t.subExam === selectedSubExam &&
+          (!isMultiStageExam(selectedSubExam) || normalizeStage(t.stage) === activeStage) &&
           (selectedSetType === 'Previous Year' ? t.setType === 'Previous Year' : (t.setType || 'Mock Test') !== 'Previous Year')
         );
         const cats = ['ALL', 'Full Set', 'Half Set', 'Math', 'Reasoning', 'GS / GK', 'Current Affairs'];
@@ -1852,7 +1992,7 @@
         const tGrid = document.getElementById('home-tests-grid');
         if (tGrid) {
           if (filtered.length === 0) {
-            tGrid.innerHTML = `<div class="col-span-full bg-white p-8 rounded-2xl border border-slate-200 text-center text-xs text-slate-500 font-bold">Is category me abhi koi test set uploaded nahi hai.</div>`;
+            tGrid.innerHTML = `<div class="col-span-full bg-white p-8 rounded-2xl border border-slate-200 text-center text-xs text-slate-500 font-bold">Is ${esc(activeStage)} category me abhi koi test set uploaded nahi hai.</div>`;
           } else {
             const isPro = hasActivePass();
             tGrid.innerHTML = filtered.map((t, idx) => {
@@ -1861,7 +2001,7 @@
                 <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-2xs hover:shadow-md transition flex flex-col justify-between gap-4">
                   <div class="space-y-2">
                     <div class="flex items-center justify-between gap-2">
-                      <span class="px-2.5 py-0.5 rounded-lg bg-indigo-50 text-brand-700 text-[11px] font-extrabold">${esc(t.setType || 'Mock Test')} • #${idx + 1}</span>
+                      <span class="px-2.5 py-0.5 rounded-lg bg-indigo-50 text-brand-700 text-[11px] font-extrabold">${esc(normalizeStage(t.stage))} • ${esc(t.setType || 'Mock Test')} • #${idx + 1}</span>
                       ${t.access === 'pass'
                         ? `<span class="px-2.5 py-0.5 rounded-lg bg-amber-100 text-amber-800 text-[11px] font-extrabold">👑 PRO PAID</span>`
                         : `<span class="px-2.5 py-0.5 rounded-lg bg-emerald-100 text-emerald-800 text-[11px] font-extrabold">FREE</span>`
@@ -1970,17 +2110,17 @@
         if (drillBar) {
           drillBar.classList.remove('hidden');
           const bc = document.getElementById('manage-breadcrumb');
-          if (bc) bc.textContent = 'Railway › RRB NTPC (Choose Level)';
+          if (bc) bc.textContent = 'Railway › RRB NTPC (Choose Level & Stage)';
           const pills = document.getElementById('manage-cat-pills');
           if (pills) pills.innerHTML = '';
         }
         const ntpcLevels = ['RRB NTPC (Graduate)', 'RRB NTPC (Under Graduate)'];
         grid.innerHTML = ntpcLevels.map(lvl => {
           const lvlTests = state.tests.filter(t => t.board === 'Railway' && t.subExam === lvl);
-          const freeCnt = lvlTests.filter(x => x.access !== 'pass').length;
-          const paidCnt = lvlTests.filter(x => x.access === 'pass').length;
+          const cbt1Cnt = lvlTests.filter(x => normalizeStage(x.stage) === 'CBT 1').length;
+          const cbt2Cnt = lvlTests.filter(x => normalizeStage(x.stage) === 'CBT 2').length;
           return `
-            <div data-action="manage-open-settype" data-board="Railway" data-sub="${esc(lvl)}" class="cursor-pointer bg-white hover:border-brand-500 rounded-2xl border-2 border-indigo-200 p-5 shadow-2xs hover:shadow-md transition flex flex-col justify-between gap-4">
+            <div class="bg-white hover:border-brand-500 rounded-2xl border-2 border-indigo-200 p-5 shadow-2xs hover:shadow-md transition flex flex-col justify-between gap-4">
               <div class="space-y-2">
                 <div class="flex items-center justify-between">
                   <span class="px-2.5 py-1 rounded-lg bg-indigo-50 text-brand-700 text-xs font-extrabold">🚆 RRB NTPC</span>
@@ -1988,12 +2128,13 @@
                 </div>
                 <h4 class="font-extrabold text-base sm:text-lg text-slate-900">📂 ${esc(lvl)}</h4>
               </div>
-              <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-extrabold">
-                <div class="flex gap-2">
-                  <span class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-700">${freeCnt} Free</span>
-                  <span class="px-2 py-0.5 rounded bg-amber-50 text-amber-800">${paidCnt} Pro</span>
-                </div>
-                <span class="text-brand-600">Choose Type →</span>
+              <div class="grid grid-cols-2 gap-2 pt-2 border-t border-slate-100">
+                <button type="button" data-action="manage-open-settype-stage" data-board="Railway" data-sub="${esc(lvl)}" data-stage="CBT 1" class="py-2 px-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-extrabold">
+                  CBT 1 (${cbt1Cnt})
+                </button>
+                <button type="button" data-action="manage-open-settype-stage" data-board="Railway" data-sub="${esc(lvl)}" data-stage="CBT 2" class="py-2 px-3 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 text-xs font-extrabold">
+                  CBT 2 (${cbt2Cnt})
+                </button>
               </div>
             </div>
           `;
@@ -2001,19 +2142,54 @@
         return;
       }
 
-      if (manageViewMode === 'SETTYPE' && !hasActiveFilter) {
+      if (manageViewMode === 'STAGE' && !hasActiveFilter) {
         if (drillBar) {
           drillBar.classList.remove('hidden');
           const bc = document.getElementById('manage-breadcrumb');
-          if (bc) bc.textContent = `${manageBoardCtx || 'Exam'} › ${manageSubExamCtx || 'Sub-Exam'} (Choose Type)`;
+          if (bc) bc.textContent = `${manageBoardCtx || 'Exam'} › ${manageSubExamCtx || 'Sub-Exam'} (Choose CBT 1 / CBT 2)`;
           const pills = document.getElementById('manage-cat-pills');
           if (pills) pills.innerHTML = '';
         }
         const subPool = state.tests.filter(t => t.board === manageBoardCtx && t.subExam === manageSubExamCtx);
+        const cbt1Cnt = subPool.filter(x => normalizeStage(x.stage) === 'CBT 1').length;
+        const cbt2Cnt = subPool.filter(x => normalizeStage(x.stage) === 'CBT 2').length;
+        grid.innerHTML = `
+          <div data-action="manage-open-settype-stage" data-board="${esc(manageBoardCtx)}" data-sub="${esc(manageSubExamCtx)}" data-stage="CBT 1" class="cursor-pointer bg-white hover:border-brand-500 rounded-2xl border-2 border-indigo-200 p-5 shadow-2xs hover:shadow-md transition flex items-center justify-between">
+            <div>
+              <h4 class="font-extrabold text-base text-slate-900">📂 CBT 1</h4>
+              <p class="text-xs text-slate-500 mt-1">${cbt1Cnt} Sets</p>
+            </div>
+            <span class="px-3 py-1.5 rounded-xl bg-brand-600 text-white text-xs font-extrabold">Open →</span>
+          </div>
+          <div data-action="manage-open-settype-stage" data-board="${esc(manageBoardCtx)}" data-sub="${esc(manageSubExamCtx)}" data-stage="CBT 2" class="cursor-pointer bg-white hover:border-emerald-500 rounded-2xl border-2 border-emerald-200 p-5 shadow-2xs hover:shadow-md transition flex items-center justify-between">
+            <div>
+              <h4 class="font-extrabold text-base text-slate-900">📂 CBT 2</h4>
+              <p class="text-xs text-slate-500 mt-1">${cbt2Cnt} Sets</p>
+            </div>
+            <span class="px-3 py-1.5 rounded-xl bg-emerald-600 text-white text-xs font-extrabold">Open →</span>
+          </div>
+        `;
+        return;
+      }
+
+      if (manageViewMode === 'SETTYPE' && !hasActiveFilter) {
+        const activeStg = manageStageCtx || 'CBT 1';
+        if (drillBar) {
+          drillBar.classList.remove('hidden');
+          const bc = document.getElementById('manage-breadcrumb');
+          if (bc) bc.textContent = `${manageBoardCtx || 'Exam'} › ${manageSubExamCtx || 'Sub-Exam'} › ${activeStg} (Choose Type)`;
+          const pills = document.getElementById('manage-cat-pills');
+          if (pills) pills.innerHTML = '';
+        }
+        const subPool = state.tests.filter(t =>
+          t.board === manageBoardCtx &&
+          t.subExam === manageSubExamCtx &&
+          (!isMultiStageExam(manageSubExamCtx) || normalizeStage(t.stage) === activeStg)
+        );
         const pyqPool = subPool.filter(t => t.setType === 'Previous Year');
         const mockPool = subPool.filter(t => (t.setType || 'Mock Test') !== 'Previous Year');
         grid.innerHTML = `
-          <div data-action="manage-open-folder" data-board="${esc(manageBoardCtx)}" data-sub="${esc(manageSubExamCtx)}" data-settype="Previous Year" class="cursor-pointer bg-white hover:border-brand-500 rounded-2xl border-2 border-indigo-200 p-5 shadow-2xs hover:shadow-md transition flex flex-col justify-between gap-4">
+          <div data-action="manage-open-folder" data-board="${esc(manageBoardCtx)}" data-sub="${esc(manageSubExamCtx)}" data-stage="${esc(activeStg)}" data-settype="Previous Year" class="cursor-pointer bg-white hover:border-brand-500 rounded-2xl border-2 border-indigo-200 p-5 shadow-2xs hover:shadow-md transition flex flex-col justify-between gap-4">
             <div class="space-y-2">
               <div class="flex items-center justify-between">
                 <span class="px-2.5 py-1 rounded-lg bg-indigo-50 text-brand-700 text-xs font-extrabold">📄 PYQ</span>
@@ -2026,7 +2202,7 @@
               <span class="text-brand-600">Open Sets →</span>
             </div>
           </div>
-          <div data-action="manage-open-folder" data-board="${esc(manageBoardCtx)}" data-sub="${esc(manageSubExamCtx)}" data-settype="Mock Test" class="cursor-pointer bg-white hover:border-emerald-500 rounded-2xl border-2 border-emerald-200 p-5 shadow-2xs hover:shadow-md transition flex flex-col justify-between gap-4">
+          <div data-action="manage-open-folder" data-board="${esc(manageBoardCtx)}" data-sub="${esc(manageSubExamCtx)}" data-stage="${esc(activeStg)}" data-settype="Mock Test" class="cursor-pointer bg-white hover:border-emerald-500 rounded-2xl border-2 border-emerald-200 p-5 shadow-2xs hover:shadow-md transition flex flex-col justify-between gap-4">
             <div class="space-y-2">
               <div class="flex items-center justify-between">
                 <span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 text-xs font-extrabold">📝 NEW</span>
@@ -2069,10 +2245,10 @@
           const freeCnt = f.tests.filter(x => x.access !== 'pass').length;
           const paidCnt = f.tests.filter(x => x.access === 'pass').length;
           const subNote = f.isNtpcGroup
-            ? 'Includes: Graduate & Under Graduate'
+            ? 'Includes: Graduate & Under Graduate (CBT 1 / CBT 2)'
             : 'Categories: ' + Array.from(new Set(f.tests.map(x => x.category || 'Full Set'))).join(', ');
           return `
-            <div data-action="${f.isNtpcGroup ? 'manage-open-ntpc-group' : 'manage-open-settype'}" data-board="${esc(f.board)}" data-sub="${esc(f.subExam)}" class="cursor-pointer bg-white hover:border-brand-500 rounded-2xl border-2 border-slate-200 p-5 shadow-2xs hover:shadow-md transition flex flex-col justify-between gap-4">
+            <div data-action="${f.isNtpcGroup ? 'manage-open-ntpc-group' : (isMultiStageExam(f.subExam) ? 'manage-open-stage' : 'manage-open-settype')}" data-board="${esc(f.board)}" data-sub="${esc(f.subExam)}" class="cursor-pointer bg-white hover:border-brand-500 rounded-2xl border-2 border-slate-200 p-5 shadow-2xs hover:shadow-md transition flex flex-col justify-between gap-4">
               <div class="space-y-2.5">
                 <div class="flex items-center justify-between gap-2">
                   <span class="px-2.5 py-1 rounded-lg bg-indigo-50 text-brand-700 text-xs font-extrabold">${esc(f.icon)} ${esc(f.board)}</span>
@@ -2097,6 +2273,7 @@
       const baseList = state.tests.filter(t =>
         (fBoard === 'ALL' || t.board === fBoard) &&
         (fSub === 'ALL' || t.subExam === fSub) &&
+        (!manageStageCtx || fSub === 'ALL' || !isMultiStageExam(fSub) || normalizeStage(t.stage) === manageStageCtx) &&
         (!manageSetTypeCtx || fSub === 'ALL' || (manageSetTypeCtx === 'Previous Year' ? t.setType === 'Previous Year' : (t.setType || 'Mock Test') !== 'Previous Year')) &&
         (!qSearch || (t.title || '').toLowerCase().includes(qSearch))
       );
@@ -2105,8 +2282,9 @@
         drillBar.classList.remove('hidden');
         const bc = document.getElementById('manage-breadcrumb');
         if (bc) {
+          const stgLabel = manageStageCtx ? ` › ${manageStageCtx}` : '';
           const typeLabel = manageSetTypeCtx ? ` › ${manageSetTypeCtx === 'Mock Test' ? 'New Mock Test' : 'Previous Year'}` : '';
-          bc.textContent = `${fBoard === 'ALL' ? 'All Boards' : fBoard}${fSub !== 'ALL' ? ' › ' + fSub : ''}${typeLabel}`;
+          bc.textContent = `${fBoard === 'ALL' ? 'All Boards' : fBoard}${fSub !== 'ALL' ? ' › ' + fSub : ''}${stgLabel}${typeLabel}`;
         }
         const pills = document.getElementById('manage-cat-pills');
         if (pills) {
@@ -2130,7 +2308,7 @@
         <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-2xs hover:shadow-md transition flex flex-col justify-between gap-4">
           <div class="space-y-2.5">
             <div class="flex items-center justify-between gap-2">
-              <span class="px-2.5 py-1 rounded-lg bg-brand-600 text-white text-xs font-extrabold">Set #${index + 1}</span>
+              <span class="px-2.5 py-1 rounded-lg bg-brand-600 text-white text-xs font-extrabold">${esc(normalizeStage(t.stage))} • Set #${index + 1}</span>
               <span class="px-2.5 py-0.5 rounded-lg text-[11px] font-extrabold ${t.access === 'pass' ? 'bg-amber-100 text-amber-800' : 'bg-emerald-100 text-emerald-800'}">
                 ${t.access === 'pass' ? '👑 PRO PAID' : 'FREE'}
               </span>
@@ -2360,7 +2538,6 @@
       `).join('');
     }
 
-    // ==================== CBT ENGINE ====================
     function startCbtTest(testId) {
       if (!currentStudent && !isAdminUnlocked) {
         showToast('📝 Pehle apna Student Registration / Login karein!');
@@ -2387,7 +2564,7 @@
         remainingSec: (test.mins || 90) * 60
       };
       document.getElementById('cbt-title').textContent = test.title;
-      document.getElementById('cbt-meta').textContent = `${test.board} • ${test.subExam} | +${test.pos} / -${test.neg}`;
+      document.getElementById('cbt-meta').textContent = `${test.board} • ${test.subExam} • ${normalizeStage(test.stage)} | +${test.pos} / -${test.neg}`;
       document.getElementById('cbt-modal').classList.remove('hidden');
       renderCbtQuestion();
       clearInterval(cbtTimerInterval);
@@ -2533,7 +2710,6 @@
       document.getElementById('result-modal').classList.remove('hidden');
     }
 
-    // ==================== NAVIGATION & EVENT WIRING ====================
     function openAdminGate() {
       if (isStudentLink) {
         showToast('Student view me Admin Panel available nahi hai.');
@@ -2644,7 +2820,6 @@
         showToast('✅ Owner Gmail, Phone Number aur Admin PIN update ho gaya!');
       }
 
-      // Student Registration & 4-Digit PIN Login Actions
       if (act === 'open-student-auth') {
         openStudentAuthModal('login');
       }
@@ -2757,6 +2932,8 @@
       if (act === 'select-board') {
         selectedBoardId = target.dataset.boardId;
         selectedSubExam = null;
+        selectedStage = null;
+        selectedSetType = null;
         selectedNtpcGroup = false;
         selectedCategoryFilter = 'ALL';
         renderHome();
@@ -2765,19 +2942,30 @@
       if (act === 'back-to-boards') {
         selectedBoardId = null;
         selectedSubExam = null;
+        selectedStage = null;
+        selectedSetType = null;
         selectedNtpcGroup = false;
         renderHome();
       }
 
       if (act === 'back-to-subexams') {
         selectedSubExam = null;
+        selectedStage = null;
         selectedSetType = null;
         selectedNtpcGroup = false;
         renderHome();
       }
 
+      if (act === 'back-to-subexams-keep-ntpc') {
+        selectedSubExam = null;
+        selectedStage = null;
+        selectedSetType = null;
+        renderHome();
+      }
+
       if (act === 'select-ntpc-group') {
         selectedSubExam = null;
+        selectedStage = null;
         selectedSetType = null;
         selectedNtpcGroup = true;
         renderHome();
@@ -2785,6 +2973,22 @@
 
       if (act === 'select-subexam') {
         selectedSubExam = target.dataset.sub;
+        selectedStage = isMultiStageExam(selectedSubExam) ? null : 'CBT 1';
+        selectedSetType = null;
+        selectedCategoryFilter = 'ALL';
+        renderHome();
+      }
+
+      if (act === 'select-subexam-stage') {
+        selectedSubExam = target.dataset.sub;
+        selectedStage = normalizeStage(target.dataset.stage);
+        selectedSetType = null;
+        selectedCategoryFilter = 'ALL';
+        renderHome();
+      }
+
+      if (act === 'select-stage') {
+        selectedStage = normalizeStage(target.dataset.stage);
         selectedSetType = null;
         selectedCategoryFilter = 'ALL';
         renderHome();
@@ -2985,11 +3189,13 @@
         const boardId = document.getElementById('adm-board').value;
         const board = state.boards.find(b => b.id === boardId) || state.boards[0];
         const subExam = document.getElementById('adm-subexam').value || (board.subExams[0] || 'General');
+        const stageVal = normalizeStage(document.getElementById('adm-stage')?.value || 'CBT 1');
         const newTest = {
           id: 'test-' + Date.now(),
           title,
           board: board.name,
           subExam,
+          stage: stageVal,
           category: document.getElementById('adm-category').value,
           setType: document.getElementById('adm-settype').value,
           access: document.getElementById('adm-access').value,
@@ -3006,7 +3212,7 @@
         document.getElementById('adm-paste-box').value = '';
         renderStagedPreview();
         renderAll();
-        showToast(`🎉 "${newTest.title}" (${newTest.questions.length} Qs) published & synced!`);
+        showToast(`🎉 "${newTest.title}" (${stageVal}, ${newTest.questions.length} Qs) published & safe!`);
       }
 
       if (act === 'quick-new-board') {
@@ -3074,14 +3280,34 @@
       }
 
       if (act === 'manage-open-ntpc-group') {
+        manageStageCtx = null;
         manageSetTypeCtx = null;
         manageViewMode = 'NTPCSUB';
+        renderAdminManageTests();
+      }
+
+      if (act === 'manage-open-stage') {
+        manageBoardCtx = target.dataset.board || null;
+        manageSubExamCtx = target.dataset.sub || null;
+        manageStageCtx = null;
+        manageSetTypeCtx = null;
+        manageViewMode = 'STAGE';
         renderAdminManageTests();
       }
 
       if (act === 'manage-open-settype') {
         manageBoardCtx = target.dataset.board || null;
         manageSubExamCtx = target.dataset.sub || null;
+        manageStageCtx = 'CBT 1';
+        manageSetTypeCtx = null;
+        manageViewMode = 'SETTYPE';
+        renderAdminManageTests();
+      }
+
+      if (act === 'manage-open-settype-stage') {
+        manageBoardCtx = target.dataset.board || null;
+        manageSubExamCtx = target.dataset.sub || null;
+        manageStageCtx = normalizeStage(target.dataset.stage || 'CBT 1');
         manageSetTypeCtx = null;
         manageViewMode = 'SETTYPE';
         renderAdminManageTests();
@@ -3092,6 +3318,7 @@
         const sSel = document.getElementById('manage-filter-sub');
         const cSel = document.getElementById('manage-filter-cat');
         manageSetTypeCtx = target.dataset.settype || null;
+        if (target.dataset.stage) manageStageCtx = normalizeStage(target.dataset.stage);
         if (bSel) bSel.value = target.dataset.board || 'ALL';
         renderAdminManageTests();
         if (sSel) sSel.value = target.dataset.sub || 'ALL';
@@ -3104,6 +3331,7 @@
         manageViewMode = 'FOLDERS';
         manageBoardCtx = null;
         manageSubExamCtx = null;
+        manageStageCtx = null;
         manageSetTypeCtx = null;
         const bSel = document.getElementById('manage-filter-board');
         const sSel = document.getElementById('manage-filter-sub');
@@ -3133,7 +3361,14 @@
       }
 
       if (act === 'delete-test') {
-        if (!confirm('Kya aap is test set ko delete karna chahte hain?')) return;
+        const t = state.tests.find(x => x.id === target.dataset.id);
+        const label = t ? `"${t.title}"` : 'is test set';
+        if (!confirm(`⚠️ Confirm Delete: Kya aap sach me ${label} ko permanently delete karna chahte hain?`)) return;
+        const pinCheck = prompt('Suraksha ke liye apna Admin PIN dalein:');
+        if (pinCheck !== (state.ownerConfig.pin || '2026')) {
+          showToast('❌ Galat PIN! Set delete nahi kiya gaya.');
+          return;
+        }
         state.tests = state.tests.filter(x => x.id !== target.dataset.id);
         if (editingTestId === target.dataset.id) editingTestId = null;
         saveState(true);
@@ -3151,6 +3386,7 @@
         document.getElementById('etm-board').value = bObj.id;
         updateSubExamDropdown('etm-board', 'etm-subexam');
         document.getElementById('etm-subexam').value = t.subExam;
+        document.getElementById('etm-stage').value = normalizeStage(t.stage);
         document.getElementById('etm-category').value = t.category || 'Full Set';
         document.getElementById('etm-settype').value = t.setType || 'Mock Test';
         document.getElementById('etm-access').value = t.access || 'free';
@@ -3172,6 +3408,7 @@
         t.title = document.getElementById('etm-title').value.trim() || t.title;
         t.board = bObj.name;
         t.subExam = document.getElementById('etm-subexam').value || t.subExam;
+        t.stage = normalizeStage(document.getElementById('etm-stage')?.value || t.stage);
         t.category = document.getElementById('etm-category').value;
         t.setType = document.getElementById('etm-settype').value;
         t.access = document.getElementById('etm-access').value;
@@ -3352,7 +3589,6 @@
       }
     });
 
-    // Input & Change Listeners
     document.getElementById('adm-board')?.addEventListener('change', () => updateSubExamDropdown('adm-board', 'adm-subexam'));
     document.getElementById('etm-board')?.addEventListener('change', () => updateSubExamDropdown('etm-board', 'etm-subexam'));
     document.getElementById('manage-filter-board')?.addEventListener('change', () => {
@@ -3422,7 +3658,7 @@
         try {
           const parsed = JSON.parse(String(reader.result || '{}'));
           if (Array.isArray(parsed.tests)) {
-            state.tests = parsed.tests;
+            state.tests = mergeTestsNonDestructive(state.tests, parsed.tests);
             if (parsed.ownerConfig) state.ownerConfig = { ...state.ownerConfig, ...parsed.ownerConfig };
             if (Array.isArray(parsed.students)) state.students = parsed.students;
             if (Array.isArray(parsed.boards) && parsed.boards.length) state.boards = parsed.boards;
@@ -3469,3 +3705,4 @@
   </script>
 </body>
 </html>
+```[cite: 321]
