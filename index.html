@@ -35,6 +35,7 @@
       font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', sans-serif;
       background-color: #f8fafc;
       color: #0f172a;
+      overflow-x: hidden;
     }
     .font-hindi {
       font-family: 'Noto Sans Devanagari', 'Plus Jakarta Sans', sans-serif;
@@ -45,53 +46,56 @@
     ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
   </style>
 </head>
-<body class="min-h-screen flex flex-col">
+<body class="min-h-screen flex flex-col overflow-x-hidden">
 
   <!-- TOP NAVBAR -->
   <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 shadow-2xs">
-    <div class="max-w-[1440px] mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2">
+    <div class="max-w-[1440px] mx-auto px-2.5 sm:px-6 h-16 flex items-center justify-between gap-1.5 sm:gap-2">
       <!-- Brand -->
-      <div class="flex items-center gap-2.5 cursor-pointer" data-action="nav" data-page="home">
-        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-700 to-indigo-600 text-white font-extrabold text-lg flex items-center justify-center shadow-sm">P</div>
-        <div>
-          <div class="flex items-center gap-1.5">
-            <span class="font-extrabold text-base sm:text-lg tracking-tight text-slate-900">ParikshaBook</span>
-            <span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 border border-amber-300">CBT LIVE</span>
+      <div class="flex items-center gap-2 cursor-pointer min-w-0 shrink-0" data-action="nav" data-page="home">
+        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-brand-700 to-indigo-600 text-white font-extrabold text-base sm:text-lg flex items-center justify-center shadow-sm shrink-0">P</div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-1 sm:gap-1.5">
+            <span class="font-extrabold text-sm sm:text-lg tracking-tight text-slate-900 whitespace-nowrap">ParikshaBook</span>
+            <span class="hidden sm:inline-block text-[10px] font-extrabold px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 border border-amber-300 whitespace-nowrap">CBT LIVE</span>
           </div>
-          <p class="text-[11px] text-slate-500 hidden sm:block">Sarkari Naukri Online CBT Platform</p>
+          <p class="text-[11px] text-slate-500 hidden lg:block">Sarkari Naukri Online CBT Platform</p>
         </div>
       </div>
 
       <!-- Main Navigation -->
       <nav class="hidden md:flex items-center gap-1.5 bg-slate-100 p-1 rounded-xl border border-slate-200">
-        <button type="button" data-action="nav" data-page="home" id="nav-btn-home" class="px-3.5 py-1.5 rounded-lg text-xs font-extrabold bg-white text-brand-700 shadow-2xs transition">🏠 Home &amp; Exams</button>
-        <button type="button" data-action="nav" data-page="attempts" id="nav-btn-attempts" class="px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-700 hover:bg-white/70 transition">📊 My Attempts</button>
-        <button type="button" data-action="nav" data-page="pass" id="nav-btn-pass" class="px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-700 hover:bg-white/70 transition">🎟️ Pass Plans</button>
-        <button type="button" data-action="nav" data-page="admin" id="nav-btn-admin" class="hidden px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-700 hover:bg-white/70 transition">⚙️ Admin Panel</button>
+        <button type="button" data-action="nav" data-page="home" id="nav-btn-home" class="px-3.5 py-1.5 rounded-lg text-xs font-extrabold bg-white text-brand-700 shadow-2xs whitespace-nowrap transition">🏠 Home &amp; Exams</button>
+        <button type="button" data-action="nav" data-page="attempts" id="nav-btn-attempts" class="px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-700 hover:bg-white/70 whitespace-nowrap transition">📊 My Attempts</button>
+        <button type="button" data-action="nav" data-page="pass" id="nav-btn-pass" class="px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-700 hover:bg-white/70 whitespace-nowrap transition">🎟️ Pass Plans</button>
+        <button type="button" data-action="nav" data-page="admin" id="nav-btn-admin" class="hidden px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-700 hover:bg-white/70 whitespace-nowrap transition">⚙️ Admin Panel</button>
       </nav>
 
       <!-- Right Status & Auth -->
-      <div class="flex items-center gap-1.5 sm:gap-2">
-        <span id="cloud-sync-pill" class="hidden inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-emerald-50 text-emerald-700 border border-emerald-200">
+      <div class="flex items-center gap-1 sm:gap-2 shrink-0">
+        <span id="cloud-sync-pill" class="hidden inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-emerald-50 text-emerald-700 border border-emerald-200 whitespace-nowrap">
           <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
           <span id="cloud-sync-text">Cloud Ready</span>
         </span>
-        <button type="button" data-action="toggle-lang" id="global-lang-btn" class="px-2.5 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 text-xs font-extrabold transition">
+        <button type="button" data-action="toggle-lang" id="global-lang-btn" class="px-2 sm:px-2.5 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 text-[11px] sm:text-xs font-extrabold whitespace-nowrap transition">
           🌐 HI + EN
-        </button><a
-  href="https://github.com/avinashkumar85213682-debug/SAVITRITESTBOOK/releases/download/v1.0/ParikshaBook.apk"
-  download="ParikshaBook.apk"
-  class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-blue-700 hover:bg-blue-800 text-white font-semibold text-xs sm:text-sm whitespace-nowrap transition"
->
-  APK Download
-</a>
-        <button type="button" data-action="open-student-auth" id="header-student-btn" class="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-extrabold shadow-2xs transition">
-          👤 Student Login
         </button>
-        <button type="button" data-action="open-admin-gate-btn" id="header-admin-btn" class="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 text-xs font-extrabold transition" title="Owner / Admin Login">
+        <a
+          href="https://github.com/avinashkumar85213682-debug/SAVITRITESTBOOK/releases/download/v1.0/ParikshaBook.apk"
+          download="ParikshaBook.apk"
+          class="inline-flex items-center gap-1 px-2 sm:px-3 py-1.5 rounded-xl bg-blue-700 hover:bg-blue-800 text-white font-semibold text-[11px] sm:text-xs whitespace-nowrap transition"
+        >
+          <span>📥</span>
+          <span class="sm:hidden">APK</span>
+          <span class="hidden sm:inline">APK Download</span>
+        </a>
+        <button type="button" data-action="open-student-auth" id="header-student-btn" class="px-2 sm:px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-[11px] sm:text-xs font-extrabold shadow-2xs whitespace-nowrap transition">
+          👤 Login
+        </button>
+        <button type="button" data-action="open-admin-gate-btn" id="header-admin-btn" class="hidden sm:inline-flex px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 text-xs font-extrabold whitespace-nowrap transition" title="Owner / Admin Login">
           🔐 Admin
         </button>
-        <button type="button" data-action="nav" data-page="pass" id="header-pass-btn" class="px-3 py-1.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white text-xs font-extrabold shadow-xs transition">
+        <button type="button" data-action="nav" data-page="pass" id="header-pass-btn" class="hidden sm:inline-flex px-3 py-1.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white text-xs font-extrabold shadow-xs whitespace-nowrap transition">
           👑 Pass
         </button>
       </div>
@@ -1800,7 +1804,7 @@
         if (stuBtn) stuBtn.textContent = `🎓 ${firstName}`;
         if (heroStuBtn) heroStuBtn.textContent = `🎓 Welcome, ${firstName}`;
       } else {
-        if (stuBtn) stuBtn.textContent = '👤 Student Login';
+        if (stuBtn) stuBtn.textContent = '👤 Login';
         if (heroStuBtn) heroStuBtn.textContent = '📝 Student Register / Login';
       }
 
