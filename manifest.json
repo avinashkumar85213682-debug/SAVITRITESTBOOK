@@ -1,17 +1,29 @@
 {
-  "background_color": "#ffffff",
+  "id": "/SAVITRITESTBOOK/",
+  "name": "PARIKSHABOOK",
+  "short_name": "ParikshaBook",
+  "description": "Online CBT Test Platform for student",
+  "lang": "hi",
   "dir": "ltr",
   "display": "standalone",
-  "name": "PARIKSHABOOK",
   "orientation": "any",
   "scope": "/SAVITRITESTBOOK/",
-  "short_name": "ParikshaBook",
   "start_url": "/SAVITRITESTBOOK/",
+  "background_color": "#ffffff",
   "theme_color": "#1565c0",
-  "description": "Online CBT Test Platform for student",
-  "id": "/SAVITRITESTBOOK/",
-  "lang": "hi",
   "categories": [
     "education"
+  ],
+  "icons": [
+    {
+      "src": "/SAVITRITESTBOOK/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/SAVITRITESTBOOK/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
   ]
 }
