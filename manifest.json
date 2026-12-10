@@ -1,0 +1,17 @@
+{
+  "background_color": "#ffffff",
+  "dir": "ltr",
+  "display": "standalone",
+  "name": "PARIKSHABOOK",
+  "orientation": "any",
+  "scope": "/SAVITRITESTBOOK/",
+  "short_name": "ParikshaBook",
+  "start_url": "/SAVITRITESTBOOK/",
+  "theme_color": "#1565c0",
+  "description": "Online CBT Test Platform for student",
+  "id": "/SAVITRITESTBOOK/",
+  "lang": "hi",
+  "categories": [
+    "education"
+  ]
+}
