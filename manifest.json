@@ -17,12 +17,12 @@
   "icons": [
     {
       "src": "/SAVITRITESTBOOK/icon-192.png",
-      "sizes": "192x192",
+      "sizes": "1254x1254",
       "type": "image/png"
     },
     {
       "src": "/SAVITRITESTBOOK/icon-512.png",
-      "sizes": "512x512",
+      "sizes": "2048x2048",
       "type": "image/png"
     }
   ]
