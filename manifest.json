@@ -18,12 +18,14 @@
     {
       "src": "/SAVITRITESTBOOK/icon-192.png",
       "sizes": "1254x1254",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
     },
     {
       "src": "/SAVITRITESTBOOK/icon-512.png",
       "sizes": "2048x2048",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
     }
   ]
 }
