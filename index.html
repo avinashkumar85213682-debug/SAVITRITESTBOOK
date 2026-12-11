@@ -919,6 +919,78 @@
     </div>
   </div>
 
+  <!-- ==================== PRE-EXAM CBT INSTRUCTIONS & TERMS MODAL ==================== -->
+  <div id="cbt-instructions-modal" class="hidden fixed inset-0 z-50 bg-slate-900/80 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5">
+    <div class="bg-white rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl border border-slate-200 flex flex-col max-h-[92vh]">
+      <div class="bg-gradient-to-r from-brand-950 via-brand-800 to-indigo-700 text-white px-5 py-4 flex items-center justify-between gap-2 shrink-0">
+        <div class="min-w-0">
+          <span class="text-[10px] font-extrabold uppercase tracking-wider text-amber-300">GENERAL INSTRUCTIONS &amp; TERMS</span>
+          <h3 id="cbt-inst-title" class="text-sm sm:text-base font-extrabold truncate">CBT Mock Test Instructions</h3>
+        </div>
+        <button type="button" data-action="close-cbt-instructions" class="w-8 h-8 rounded-xl bg-white/15 hover:bg-white/25 text-xs font-extrabold shrink-0">✕</button>
+      </div>
+
+      <div class="p-4 sm:p-5 overflow-y-auto space-y-4 text-xs sm:text-sm">
+        <!-- Exam Summary Cards: Time, Total Marks, Questions, Marking -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-center">
+          <div class="p-3 rounded-2xl bg-indigo-50 border border-indigo-200">
+            <div id="cbt-inst-qcnt" class="text-base sm:text-lg font-extrabold text-brand-700">0</div>
+            <div class="text-[11px] font-bold text-slate-600">Total Questions</div>
+          </div>
+          <div class="p-3 rounded-2xl bg-emerald-50 border border-emerald-200">
+            <div id="cbt-inst-maxmarks" class="text-base sm:text-lg font-extrabold text-emerald-700">0</div>
+            <div class="text-[11px] font-bold text-slate-600">Total Marks</div>
+          </div>
+          <div class="p-3 rounded-2xl bg-amber-50 border border-amber-200">
+            <div id="cbt-inst-mins" class="text-base sm:text-lg font-extrabold text-amber-800">90m</div>
+            <div class="text-[11px] font-bold text-slate-600">Total Time</div>
+          </div>
+          <div class="p-3 rounded-2xl bg-rose-50 border border-rose-200">
+            <div id="cbt-inst-marking" class="text-base sm:text-lg font-extrabold text-rose-700">+1 / -0.33</div>
+            <div class="text-[11px] font-bold text-slate-600">Marking Scheme</div>
+          </div>
+        </div>
+
+        <!-- Question Palette Legend -->
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3.5 space-y-2">
+          <p class="text-xs font-extrabold text-slate-900">🎨 Question Palette Status Guide:</p>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs font-bold text-slate-700">
+            <div class="flex items-center gap-1.5"><span class="w-4 h-4 rounded bg-emerald-500 inline-block shrink-0"></span> Answered</div>
+            <div class="flex items-center gap-1.5"><span class="w-4 h-4 rounded bg-rose-500 inline-block shrink-0"></span> Not Answered</div>
+            <div class="flex items-center gap-1.5"><span class="w-4 h-4 rounded bg-purple-600 inline-block shrink-0"></span> Marked for Review</div>
+            <div class="flex items-center gap-1.5"><span class="w-4 h-4 rounded bg-slate-200 inline-block shrink-0"></span> Not Visited</div>
+          </div>
+        </div>
+
+        <!-- Terms & Conditions -->
+        <div class="bg-white border border-slate-200 rounded-2xl p-3.5 space-y-2 text-xs text-slate-700 leading-relaxed">
+          <p class="font-extrabold text-slate-900">📜 Exam Rules &amp; Terms and Conditions:</p>
+          <ul class="list-disc pl-5 space-y-1 font-hindi">
+            <li>परीक्षा शुरू होते ही <strong>Live Timer</strong> चलना शुरू हो जाएगा और समय समाप्त होने पर टेस्ट अपने आप सबमिट हो जाएगा।</li>
+            <li>प्रत्येक सही उत्तर के लिए निर्धारित <strong>+Marks</strong> मिलेंगे तथा प्रत्येक गलत उत्तर पर <strong>Negative Marking</strong> लागू होगी। छोड़े गए (Unanswered) प्रश्नों पर कोई अंक नहीं कटेगा।</li>
+            <li>आप <strong>Save &amp; Next</strong>, <strong>Clear Response</strong>, या <strong>Mark for Review</strong> का उपयोग करके प्रश्नों के बीच आ-जा सकते हैं।</li>
+            <li>अभ्यास के दौरान निष्पक्षता बनाए रखें; टेस्ट सबमिट होने के बाद तुरंत Scorecard और Detailed Solutions उपलब्ध होंगे।</li>
+          </ul>
+        </div>
+
+        <!-- Consent Checkbox -->
+        <label class="flex items-start gap-2.5 p-3 rounded-2xl bg-indigo-50/70 border border-indigo-200 cursor-pointer select-none">
+          <input id="cbt-terms-agree-chk" type="checkbox" class="mt-0.5 w-4 h-4 rounded border-slate-400 text-brand-600 focus:ring-brand-500" />
+          <span class="text-xs font-extrabold text-slate-900 font-hindi">मैंने सभी निर्देश, समय, अंकन योजना (Marks) और नियम व शर्तें (Terms &amp; Conditions) ध्यानपूर्वक पढ़ व समझ लिए हैं।</span>
+        </label>
+      </div>
+
+      <div class="px-4 sm:px-5 py-3.5 bg-slate-50 border-t border-slate-200 flex items-center justify-end gap-2.5 shrink-0">
+        <button type="button" data-action="close-cbt-instructions" class="px-4 py-2.5 rounded-xl bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 text-xs font-extrabold">
+          Cancel
+        </button>
+        <button type="button" data-action="confirm-start-cbt" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-brand-600 to-indigo-600 hover:from-brand-700 hover:to-indigo-700 text-white text-xs sm:text-sm font-extrabold shadow-md">
+          🚀 Start Exam Now →
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- ==================== FULLSCREEN REAL CBT EXAM MODAL ==================== -->
   <div id="cbt-modal" class="hidden fixed inset-0 z-50 bg-slate-100 flex flex-col">
     <div class="bg-brand-950 text-white px-4 py-2.5 flex items-center justify-between gap-2 shrink-0">
@@ -1175,12 +1247,15 @@
       const result = [];
       list.forEach((b, idx) => {
         if (!b || !b.name) return;
-        const key = String(b.name).trim().toLowerCase();
-        const subs = Array.isArray(b.subExams) ? b.subExams.filter(Boolean) : [];
+        const cleanName = String(b.name).trim().replace(/\s+/g, ' ');
+        const key = cleanName.toLowerCase();
+        const subs = Array.isArray(b.subExams)
+          ? b.subExams.map(s => String(s || '').trim().replace(/\s+/g, ' ')).filter(Boolean)
+          : [];
         if (!seenByName.has(key)) {
           const item = {
             id: b.id || ('b-' + key.replace(/[^a-z0-9]+/g, '-') + '-' + idx),
-            name: String(b.name).trim(),
+            name: cleanName,
             icon: b.icon || '🏛️',
             subExams: Array.from(new Set(subs))
           };
@@ -1267,15 +1342,21 @@
       const map = new Map();
       (Array.isArray(existingList) ? existingList : []).forEach(t => {
         if (t && t.id) {
-          map.set(t.id, { ...t, stage: normalizeStage(t.stage) });
+          map.set(t.id, {
+            ...t,
+            subExam: String(t.subExam || '').trim().replace(/\s+/g, ' '),
+            stage: normalizeStage(t.stage)
+          });
         }
       });
       (Array.isArray(incomingList) ? incomingList : []).forEach(t => {
         if (t && t.id) {
           const prev = map.get(t.id);
+          const rawSub = (t && t.subExam) || (prev && prev.subExam) || '';
           map.set(t.id, {
             ...(prev || {}),
             ...t,
+            subExam: String(rawSub).trim().replace(/\s+/g, ' '),
             stage: normalizeStage((t && t.stage) || (prev && prev.stage))
           });
         }
@@ -1334,6 +1415,7 @@
 
     let editingTestId = null;
     let activePayPlan = null;
+    let pendingCbtTestId = null;
 
     let cbtSession = null;
     let cbtTimerInterval = null;
@@ -2356,11 +2438,21 @@
 
       const mngSub = document.getElementById('manage-filter-sub');
       if (mngSub) {
-        const subs = new Set();
-        state.tests.forEach(t => { if (fBoard === 'ALL' || t.board === fBoard) subs.add(t.subExam); });
+        const seenSubLower = new Set();
+        const subs = [];
+        state.tests.forEach(t => {
+          if (fBoard !== 'ALL' && t.board !== fBoard) return;
+          const cleanSub = String(t.subExam || '').trim().replace(/\s+/g, ' ');
+          if (!cleanSub) return;
+          const key = cleanSub.toLowerCase();
+          if (!seenSubLower.has(key)) {
+            seenSubLower.add(key);
+            subs.push(cleanSub);
+          }
+        });
         const prev = mngSub.value;
-        mngSub.innerHTML = `<option value="ALL">All Sub-Exams</option>` + Array.from(subs).map(s => `<option value="${esc(s)}">${esc(s)}</option>`).join('');
-        if (prev && (prev === 'ALL' || subs.has(prev))) mngSub.value = prev;
+        mngSub.innerHTML = `<option value="ALL">All Sub-Exams</option>` + subs.map(s => `<option value="${esc(s)}">${esc(s)}</option>`).join('');
+        if (prev && (prev === 'ALL' || subs.includes(prev))) mngSub.value = prev;
       }
 
       if (state.tests.length === 0) {
@@ -2455,7 +2547,7 @@
         const folderMap = new Map();
         state.tests.forEach(t => {
           const bName = t.board || 'General';
-          const rawSub = t.subExam || 'General';
+          const rawSub = String(t.subExam || 'General').trim();
           const isNtpc = bName === 'Railway' && /^rrb\s*ntpc/i.test(rawSub);
           const sName = isNtpc ? 'RRB NTPC' : rawSub;
           const key = `${bName}|||${sName}`;
@@ -2503,7 +2595,7 @@
 
       const baseList = state.tests.filter(t =>
         (fBoard === 'ALL' || t.board === fBoard) &&
-        (fSub === 'ALL' || t.subExam === fSub) &&
+        (fSub === 'ALL' || String(t.subExam || '').trim() === fSub) &&
         (!manageSetTypeCtx || fSub === 'ALL' || (manageSetTypeCtx === 'Previous Year' ? t.setType === 'Previous Year' : (t.setType || 'Mock Test') !== 'Previous Year')) &&
         (!qSearch || (t.title || '').toLowerCase().includes(qSearch))
       );
@@ -2831,6 +2923,30 @@
         switchPage('pass');
         return;
       }
+
+      pendingCbtTestId = test.id;
+      const posVal = Number(test.pos) || 1;
+      const negVal = Number(test.neg) || 0;
+      const totalMarks = Math.round(test.questions.length * posVal * 100) / 100;
+
+      document.getElementById('cbt-inst-title').textContent = test.title;
+      document.getElementById('cbt-inst-qcnt').textContent = `${test.questions.length} Qs`;
+      document.getElementById('cbt-inst-maxmarks').textContent = `${totalMarks} Marks`;
+      document.getElementById('cbt-inst-mins').textContent = `${test.mins || 90} Mins`;
+      document.getElementById('cbt-inst-marking').textContent = `+${posVal} / -${negVal}`;
+
+      const chk = document.getElementById('cbt-terms-agree-chk');
+      if (chk) chk.checked = false;
+
+      document.getElementById('cbt-instructions-modal')?.classList.remove('hidden');
+    }
+
+    function launchConfirmedCbtTest(testId) {
+      const test = state.tests.find(t => t.id === testId);
+      if (!test || !test.questions.length) {
+        showToast('Is test me koi question nahi hai.');
+        return;
+      }
       const sections = Array.from(new Set(test.questions.map(q => q.section || 'General')));
       cbtSession = {
         test,
@@ -3034,6 +3150,23 @@
       const target = e.target.closest('[data-action]');
       if (!target) return;
       const act = target.dataset.action;
+
+      if (act === 'close-cbt-instructions') {
+        pendingCbtTestId = null;
+        document.getElementById('cbt-instructions-modal')?.classList.add('hidden');
+      }
+
+      if (act === 'confirm-start-cbt') {
+        const chk = document.getElementById('cbt-terms-agree-chk');
+        if (!chk || !chk.checked) {
+          showToast('⚠️ Pehle Terms & Conditions box par tick karein!');
+          return;
+        }
+        const testIdToLaunch = pendingCbtTestId;
+        pendingCbtTestId = null;
+        document.getElementById('cbt-instructions-modal')?.classList.add('hidden');
+        if (testIdToLaunch) launchConfirmedCbtTest(testIdToLaunch);
+      }
 
       if (act === 'open-refer-modal') {
         openReferShareModal();
@@ -3559,7 +3692,7 @@
         }
         const boardId = document.getElementById('adm-board').value;
         const board = state.boards.find(b => b.id === boardId) || state.boards[0];
-        const subExam = document.getElementById('adm-subexam').value || (board.subExams[0] || 'General');
+        const subExam = (document.getElementById('adm-subexam').value || (board.subExams[0] || 'General')).trim();
         const stageVal = normalizeStage(document.getElementById('adm-stage')?.value || 'CBT 1');
         const rawOrderNo = parseInt(document.getElementById('adm-order-no')?.value || '', 10);
         const orderNoVal = (!isNaN(rawOrderNo) && rawOrderNo > 0) ? rawOrderNo : (state.tests.length + 1);
@@ -3608,10 +3741,13 @@
         if (!board) return;
         const sub = prompt(`New Sub-Exam under ${board.name}:`);
         if (sub && sub.trim()) {
-          board.subExams.push(sub.trim());
+          const cleanSub = sub.trim().replace(/\s+/g, ' ');
+          if (!board.subExams.some(x => x.toLowerCase() === cleanSub.toLowerCase())) {
+            board.subExams.push(cleanSub);
+          }
           saveState(true);
           renderAll();
-          document.getElementById('adm-subexam').value = sub.trim();
+          document.getElementById('adm-subexam').value = cleanSub;
         }
       }
 
@@ -3643,10 +3779,12 @@
 
       if (act === 'add-subexam') {
         const bId = document.getElementById('new-sub-board').value;
-        const sub = document.getElementById('new-sub-name').value.trim();
+        const sub = document.getElementById('new-sub-name').value.trim().replace(/\s+/g, ' ');
         const board = state.boards.find(b => b.id === bId);
         if (!board || !sub) return showToast('Sub-Exam name dalein');
-        if (!board.subExams.includes(sub)) board.subExams.push(sub);
+        if (!board.subExams.some(x => x.toLowerCase() === sub.toLowerCase())) {
+          board.subExams.push(sub);
+        }
         document.getElementById('new-sub-name').value = '';
         saveState(true);
         renderAll();
@@ -3802,7 +3940,7 @@
           t.orderNo = editedOrder;
         }
         t.board = bObj.name;
-        t.subExam = document.getElementById('etm-subexam').value || t.subExam;
+        t.subExam = (document.getElementById('etm-subexam').value || t.subExam).trim();
         t.stage = normalizeStage(document.getElementById('etm-stage')?.value || t.stage);
         t.category = document.getElementById('etm-category').value;
         t.setType = document.getElementById('etm-settype').value;
