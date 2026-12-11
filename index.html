@@ -246,7 +246,8 @@
           <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
             <div class="md:col-span-5">
               <label class="block text-xs font-extrabold text-slate-700 mb-1">Test Title *</label>
-              <input id="adm-title" type="text" placeholder="e.g. RRB NTPC CBT-1 Full Mock Test #05" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm font-semibold focus:ring-2 focus:ring-brand-500 focus:outline-none" />
+              <input id="adm-title" list="adm-title-history-list" type="text" placeholder="e.g. RRB NTPC CBT-1 Full Mock Test #05" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm font-semibold focus:ring-2 focus:ring-brand-500 focus:outline-none" />
+              <datalist id="adm-title-history-list"></datalist>
             </div>
             <div class="md:col-span-4">
               <label class="block text-xs font-extrabold text-slate-700 mb-1">Board *</label>
@@ -266,7 +267,7 @@
 
           <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2.5">
             <div>
-              <label class="block text-[11px] font-extrabold text-purple-800 mb-1">🔢 Set No.</label>
+              <label class="block text-[11px] font-extrabold text-purple-800 mb-1">🔢 Set No. (Auto)</label>
               <input id="adm-order-no" type="number" min="1" max="999" placeholder="Auto" class="w-full px-2.5 py-2 rounded-xl border border-purple-300 bg-purple-50/40 text-sm font-extrabold text-purple-950 text-center focus:ring-2 focus:ring-purple-500 focus:outline-none" />
             </div>
             <div>
@@ -931,7 +932,6 @@
       </div>
 
       <div class="p-4 sm:p-5 overflow-y-auto space-y-4 text-xs sm:text-sm">
-        <!-- Exam Summary Cards: Time, Total Marks, Questions, Marking -->
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-center">
           <div class="p-3 rounded-2xl bg-indigo-50 border border-indigo-200">
             <div id="cbt-inst-qcnt" class="text-base sm:text-lg font-extrabold text-brand-700">0</div>
@@ -951,7 +951,6 @@
           </div>
         </div>
 
-        <!-- Question Palette Legend -->
         <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3.5 space-y-2">
           <p class="text-xs font-extrabold text-slate-900">🎨 Question Palette Status Guide:</p>
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs font-bold text-slate-700">
@@ -962,7 +961,6 @@
           </div>
         </div>
 
-        <!-- Terms & Conditions -->
         <div class="bg-white border border-slate-200 rounded-2xl p-3.5 space-y-2 text-xs text-slate-700 leading-relaxed">
           <p class="font-extrabold text-slate-900">📜 Exam Rules &amp; Terms and Conditions:</p>
           <ul class="list-disc pl-5 space-y-1 font-hindi">
@@ -973,7 +971,6 @@
           </ul>
         </div>
 
-        <!-- Consent Checkbox -->
         <label class="flex items-start gap-2.5 p-3 rounded-2xl bg-indigo-50/70 border border-indigo-200 cursor-pointer select-none">
           <input id="cbt-terms-agree-chk" type="checkbox" class="mt-0.5 w-4 h-4 rounded border-slate-400 text-brand-600 focus:ring-brand-500" />
           <span class="text-xs font-extrabold text-slate-900 font-hindi">मैंने सभी निर्देश, समय, अंकन योजना (Marks) और नियम व शर्तें (Terms &amp; Conditions) ध्यानपूर्वक पढ़ व समझ लिए हैं।</span>
@@ -1146,6 +1143,7 @@
     const STORAGE_KEY = 'parikshabook_cbt_v3';
     const BACKUP_SNAPSHOT_KEY = 'parikshabook_safe_sets_backup_v1';
     const ADMIN_AUTH_KEY = 'parikshabook_admin_unlocked_v1';
+    const CREATE_PREFS_KEY = 'parikshabook_create_prefs_v1';
     const MULTI_STAGE_EXAMS = new Set([
       'RRB NTPC (Graduate)',
       'RRB NTPC (Under Graduate)',
@@ -1174,6 +1172,77 @@
       const savedStu = localStorage.getItem(STUDENT_SESSION_KEY);
       if (savedStu) currentStudent = JSON.parse(savedStu);
     } catch (_) {}
+
+    let createPrefs = {
+      lastTitle: '',
+      titleHistory: [],
+      boardId: '',
+      subExam: '',
+      stage: 'CBT 1',
+      setType: 'Mock Test',
+      category: 'Full Set',
+      manualSetNo: false
+    };
+    try {
+      const savedPrefs = JSON.parse(localStorage.getItem(CREATE_PREFS_KEY) || 'null');
+      if (savedPrefs && typeof savedPrefs === 'object') {
+        createPrefs = { ...createPrefs, ...savedPrefs };
+      }
+    } catch (_) {}
+
+    function saveCreatePrefs() {
+      try {
+        localStorage.setItem(CREATE_PREFS_KEY, JSON.stringify(createPrefs));
+      } catch (_) {}
+    }
+
+    function computeNextSetNumberForSelection() {
+      const bId = document.getElementById('adm-board')?.value;
+      const board = state.boards.find(b => b.id === bId) || state.boards[0];
+      const bName = (board && board.name) || '';
+      const subName = String(document.getElementById('adm-subexam')?.value || '').trim();
+      const stageVal = normalizeStage(document.getElementById('adm-stage')?.value || 'CBT 1');
+      const setTypeVal = document.getElementById('adm-settype')?.value || 'Mock Test';
+
+      const matching = (state.tests || []).filter(t => {
+        const sameBoard = !bName || String(t.board || '').trim().toLowerCase() === bName.toLowerCase();
+        const sameSub = !subName || String(t.subExam || '').trim().toLowerCase() === subName.toLowerCase();
+        const sameStage = normalizeStage(t.stage) === stageVal;
+        const tType = t.setType || 'Mock Test';
+        const sameType = setTypeVal === 'Previous Year' ? tType === 'Previous Year' : tType !== 'Previous Year';
+        return sameBoard && sameSub && sameStage && sameType;
+      });
+
+      let maxOrd = 0;
+      matching.forEach((t, idx) => {
+        const ord = (t && Number(t.orderNo) > 0) ? Number(t.orderNo) : (idx + 1);
+        if (ord > maxOrd) maxOrd = ord;
+      });
+      return Math.max(matching.length, maxOrd) + 1;
+    }
+
+    function syncCreateFormMemoryAndAutoSetNo(forceAutoNumber = false) {
+      const titleInp = document.getElementById('adm-title');
+      const dlEl = document.getElementById('adm-title-history-list');
+      const orderInp = document.getElementById('adm-order-no');
+
+      if (dlEl) {
+        const hist = Array.isArray(createPrefs.titleHistory) ? createPrefs.titleHistory : [];
+        dlEl.innerHTML = hist.map(t => `<option value="${esc(t)}"></option>`).join('');
+      }
+      if (titleInp && !titleInp.value && createPrefs.lastTitle) {
+        titleInp.value = createPrefs.lastTitle;
+      }
+
+      const nextNo = computeNextSetNumberForSelection();
+      if (orderInp) {
+        orderInp.placeholder = `Auto (${nextNo})`;
+        if (forceAutoNumber || !createPrefs.manualSetNo || !orderInp.value) {
+          orderInp.value = String(nextNo);
+          createPrefs.manualSetNo = false;
+        }
+      }
+    }
 
     function getCapturedRefMobile() {
       const fromUrl = (urlParams.get('ref') || '').replace(/\D/g, '').slice(-10);
@@ -2088,10 +2157,13 @@
 
       const optsHtml = state.boards.map(b => `<option value="${esc(b.id)}">${esc(b.icon)} ${esc(b.name)}</option>`).join('');
       if (admBoard) {
-        const prev = admBoard.value;
+        const currentVal = admBoard.value;
+        const preferredBoardId = (createPrefs.boardId && state.boards.some(b => b.id === createPrefs.boardId))
+          ? createPrefs.boardId
+          : ((currentVal && state.boards.some(b => b.id === currentVal)) ? currentVal : (state.boards[0] && state.boards[0].id));
         admBoard.innerHTML = optsHtml;
-        if (prev && state.boards.some(b => b.id === prev)) admBoard.value = prev;
-        updateSubExamDropdown('adm-board', 'adm-subexam');
+        if (preferredBoardId) admBoard.value = preferredBoardId;
+        updateSubExamDropdown('adm-board', 'adm-subexam', createPrefs.subExam);
       }
       if (newSubBoard) newSubBoard.innerHTML = optsHtml;
       if (mngBoard) {
@@ -2100,15 +2172,36 @@
         if (prev) mngBoard.value = prev;
       }
       if (etmBoard) etmBoard.innerHTML = optsHtml;
+
+      const stageSel = document.getElementById('adm-stage');
+      if (stageSel && createPrefs.stage) stageSel.value = normalizeStage(createPrefs.stage);
+      const typeSel = document.getElementById('adm-settype');
+      if (typeSel && createPrefs.setType) typeSel.value = createPrefs.setType;
+      const catSel = document.getElementById('adm-category');
+      if (catSel && createPrefs.category) catSel.value = createPrefs.category;
+
+      syncCreateFormMemoryAndAutoSetNo(false);
     }
 
-    function updateSubExamDropdown(boardSelId, subSelId) {
+    function updateSubExamDropdown(boardSelId, subSelId, preferredSub = '') {
       const bSel = document.getElementById(boardSelId);
       const sSel = document.getElementById(subSelId);
       if (!bSel || !sSel) return;
+      const prevSub = preferredSub || sSel.value;
       const board = state.boards.find(b => b.id === bSel.value) || state.boards[0];
       const subs = board ? board.subExams : [];
       sSel.innerHTML = subs.map(s => `<option value="${esc(s)}">${esc(s)}</option>`).join('');
+      if (prevSub && subs.includes(prevSub)) {
+        sSel.value = prevSub;
+      } else if (subs.length > 0) {
+        sSel.value = subs[0];
+      }
+      if (boardSelId === 'adm-board') {
+        createPrefs.boardId = board ? board.id : '';
+        createPrefs.subExam = sSel.value || '';
+        saveCreatePrefs();
+        syncCreateFormMemoryAndAutoSetNo(false);
+      }
     }
 
     function renderHome() {
@@ -3144,6 +3237,7 @@
             : 'px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 whitespace-nowrap transition';
         }
       });
+      if (tab === 'create') syncCreateFormMemoryAndAutoSetNo(false);
     }
 
     document.addEventListener('click', async (e) => {
@@ -3694,8 +3788,11 @@
         const board = state.boards.find(b => b.id === boardId) || state.boards[0];
         const subExam = (document.getElementById('adm-subexam').value || (board.subExams[0] || 'General')).trim();
         const stageVal = normalizeStage(document.getElementById('adm-stage')?.value || 'CBT 1');
+        const setTypeVal = document.getElementById('adm-settype')?.value || 'Mock Test';
+        const catVal = document.getElementById('adm-category')?.value || 'Full Set';
+        const autoOrderNo = computeNextSetNumberForSelection();
         const rawOrderNo = parseInt(document.getElementById('adm-order-no')?.value || '', 10);
-        const orderNoVal = (!isNaN(rawOrderNo) && rawOrderNo > 0) ? rawOrderNo : (state.tests.length + 1);
+        const orderNoVal = (!isNaN(rawOrderNo) && rawOrderNo > 0) ? rawOrderNo : autoOrderNo;
         const newTest = {
           id: 'test-' + Date.now(),
           title,
@@ -3703,8 +3800,8 @@
           board: board.name,
           subExam,
           stage: stageVal,
-          category: document.getElementById('adm-category').value,
-          setType: document.getElementById('adm-settype').value,
+          category: catVal,
+          setType: setTypeVal,
           access: document.getElementById('adm-access').value,
           mins: parseInt(document.getElementById('adm-mins').value, 10) || 90,
           pos: parseFloat(document.getElementById('adm-pos').value) || 1,
@@ -3713,13 +3810,26 @@
           createdAt: Date.now()
         };
         state.tests.push(newTest);
+
+        createPrefs.lastTitle = title;
+        const hist = Array.isArray(createPrefs.titleHistory) ? createPrefs.titleHistory : [];
+        createPrefs.titleHistory = [title, ...hist.filter(x => x.toLowerCase() !== title.toLowerCase())].slice(0, 25);
+        createPrefs.boardId = board.id;
+        createPrefs.subExam = subExam;
+        createPrefs.stage = stageVal;
+        createPrefs.setType = setTypeVal;
+        createPrefs.category = catVal;
+        createPrefs.manualSetNo = false;
+        saveCreatePrefs();
+
         saveState(true);
         stagedQuestions = [];
-        document.getElementById('adm-title').value = '';
+        document.getElementById('adm-title').value = title;
         document.getElementById('adm-paste-box').value = '';
         renderStagedPreview();
         renderAll();
-        showToast(`🎉 "${newTest.title}" (${newTest.questions.length} Qs) published & synced!`);
+        syncCreateFormMemoryAndAutoSetNo(true);
+        showToast(`🎉 "${newTest.title}" (Set #${orderNoVal}, ${newTest.questions.length} Qs) published & synced!`);
       }
 
       if (act === 'quick-new-board') {
@@ -4124,7 +4234,38 @@
     });
 
     // Input & Change Listeners
-    document.getElementById('adm-board')?.addEventListener('change', () => updateSubExamDropdown('adm-board', 'adm-subexam'));
+    document.getElementById('adm-title')?.addEventListener('input', (e) => {
+      createPrefs.lastTitle = e.target.value;
+      saveCreatePrefs();
+    });
+    document.getElementById('adm-order-no')?.addEventListener('input', (e) => {
+      createPrefs.manualSetNo = e.target.value.trim().length > 0;
+      saveCreatePrefs();
+    });
+    document.getElementById('adm-board')?.addEventListener('change', (e) => {
+      createPrefs.boardId = e.target.value;
+      saveCreatePrefs();
+      updateSubExamDropdown('adm-board', 'adm-subexam');
+    });
+    document.getElementById('adm-subexam')?.addEventListener('change', (e) => {
+      createPrefs.subExam = e.target.value;
+      saveCreatePrefs();
+      syncCreateFormMemoryAndAutoSetNo(false);
+    });
+    document.getElementById('adm-stage')?.addEventListener('change', (e) => {
+      createPrefs.stage = normalizeStage(e.target.value);
+      saveCreatePrefs();
+      syncCreateFormMemoryAndAutoSetNo(false);
+    });
+    document.getElementById('adm-settype')?.addEventListener('change', (e) => {
+      createPrefs.setType = e.target.value;
+      saveCreatePrefs();
+      syncCreateFormMemoryAndAutoSetNo(false);
+    });
+    document.getElementById('adm-category')?.addEventListener('change', (e) => {
+      createPrefs.category = e.target.value;
+      saveCreatePrefs();
+    });
     document.getElementById('etm-board')?.addEventListener('change', () => updateSubExamDropdown('etm-board', 'etm-subexam'));
     document.getElementById('manage-filter-board')?.addEventListener('change', () => {
       const sSel = document.getElementById('manage-filter-sub');
