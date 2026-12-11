@@ -96,7 +96,14 @@
         </button>
         <button type="button" data-action="open-student-auth" id="header-student-btn" class="px-2 sm:px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-[11px] sm:text-xs font-extrabold shadow-2xs whitespace-nowrap transition">
           👤 Login
-        </button>
+        </button><button type="button" data-action="open-help-modal" class="inline-flex items-center gap-1 px-2 sm:px-2.5 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-[11px] sm:text-xs font-extrabold whitespace-nowrap transition" title="Payment / Unlock Help">
+  <span>🆘</span>
+  <span class="hidden sm:inline">Help</span>
+</button>
+<button type="button" data-action="open-student-notif-modal" class="relative inline-flex items-center gap-1 px-2 sm:px-2.5 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-[11px] sm:text-xs font-extrabold whitespace-nowrap transition" title="New Sets Notification">
+  <span>🔔</span>
+  <span id="stu-notif-badge" class="hidden px-1.5 py-0.2 rounded-full bg-rose-600 text-white text-[10px] font-extrabold">0</span>
+</button>
         <button type="button" data-action="open-admin-gate-btn" id="header-admin-btn" class="hidden sm:inline-flex px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 text-xs font-extrabold whitespace-nowrap transition" title="Owner / Admin Login">
           🔐 Admin
         </button>
