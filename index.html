@@ -89,6 +89,11 @@
           <span class="sm:hidden">APK</span>
           <span class="hidden sm:inline">APK Download</span>
         </a>
+        <button type="button" data-action="open-refer-modal" class="inline-flex items-center gap-1 px-2 sm:px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] sm:text-xs font-extrabold shadow-2xs whitespace-nowrap transition" title="Dost ko refer karein — Pro Pass par 10% earn karein">
+          <span>🤝</span>
+          <span class="sm:hidden">Refer</span>
+          <span class="hidden sm:inline">Refer (10%)</span>
+        </button>
         <button type="button" data-action="open-student-auth" id="header-student-btn" class="px-2 sm:px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-[11px] sm:text-xs font-extrabold shadow-2xs whitespace-nowrap transition">
           👤 Login
         </button>
@@ -119,6 +124,9 @@
             </button>
             <button type="button" data-action="open-student-auth" id="hero-student-cta" class="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs sm:text-sm shadow-md transition">
               📝 Student Register / Login
+            </button>
+            <button type="button" data-action="open-refer-modal" class="px-5 py-2.5 rounded-xl bg-teal-400 hover:bg-teal-300 text-slate-950 font-extrabold text-xs sm:text-sm shadow-md transition">
+              🤝 Refer &amp; Earn 10%
             </button>
             <button type="button" data-action="nav" data-page="pass" class="px-5 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-white font-bold text-xs sm:text-sm border border-white/25 transition">
               👑 Unlock Pro Pass
@@ -174,10 +182,15 @@
       <div class="bg-gradient-to-r from-amber-500 via-orange-500 to-rose-500 text-white p-6 rounded-3xl shadow-md flex flex-wrap items-center justify-between gap-4">
         <div>
           <h2 class="text-2xl font-extrabold">👑 ParikshaBook Pro Pass</h2>
-          <p class="text-xs sm:text-sm text-amber-50 mt-1">UPI QR scan karke payment karein aur UTR number daalkar sabhi Pro Paid Tests turant unlock karein.</p>
+          <p class="text-xs sm:text-sm text-amber-50 mt-1">UPI QR scan karke payment karein aur UTR number daalkar sabhi Pro Paid Tests turant unlock karein. Dost ko refer karne par Pro Pass ka <strong>10%</strong> milega!</p>
         </div>
-        <div id="student-pass-status-banner" class="px-4 py-2.5 rounded-2xl bg-white/20 border border-white/30 text-xs font-extrabold">
-          🔒 Pass Status: Free User
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" data-action="open-refer-modal" class="px-4 py-2.5 rounded-2xl bg-white text-slate-950 hover:bg-amber-50 text-xs font-extrabold shadow-sm">
+            🤝 Dost Ko Refer Karein (10% Earn)
+          </button>
+          <div id="student-pass-status-banner" class="px-4 py-2.5 rounded-2xl bg-white/20 border border-white/30 text-xs font-extrabold">
+            🔒 Pass Status: Free User
+          </div>
         </div>
       </div>
       <div id="pass-plans-grid" class="grid grid-cols-1 md:grid-cols-3 gap-5"></div>
@@ -219,7 +232,7 @@
             🏛️ 3. Boards &amp; Sub-Exams
           </button>
           <button type="button" data-action="admin-tab" data-tab="pricing" id="admin-tab-btn-pricing" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 whitespace-nowrap transition">
-            💳 4. Pass Pricing &amp; UPI QR
+            💳 4. Pass Pricing, QR &amp; Refer 10%
           </button>
           <button type="button" data-action="admin-tab" data-tab="sync" id="admin-tab-btn-sync" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 whitespace-nowrap transition">
             🔐 5. Account, Students &amp; Sync
@@ -477,7 +490,7 @@
         <div id="admin-boards-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
       </div>
 
-      <!-- TAB 4: PASS PRICING & UPI QR CODE SETTINGS -->
+      <!-- TAB 4: PASS PRICING, UPI QR & REFER 10% SETTINGS -->
       <div id="admin-panel-pricing" class="hidden space-y-5">
         <div class="bg-white rounded-2xl border border-slate-200 p-5 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
@@ -526,11 +539,24 @@
           <div class="flex items-center justify-between">
             <div>
               <h3 class="text-base font-extrabold text-slate-900">🎟️ Pass Plans &amp; Validity</h3>
-              <p class="text-xs text-slate-500">Students ke liye Pass validity aur price set karein</p>
+              <p class="text-xs text-slate-500">Students ke liye Pass validity aur price set karein (Direct referrer ko is price ka 10% milega)</p>
             </div>
             <button type="button" data-action="save-pricing" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold">Save Pricing</button>
           </div>
           <div id="admin-pricing-form" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
+        </div>
+
+        <!-- REFER & EARN (10% 1-LEVEL COMMISSION) RECORDS -->
+        <div class="bg-white rounded-2xl border-2 border-teal-200 p-5 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="text-[10px] font-extrabold uppercase text-teal-700">1-LEVEL STUDENT REFERRAL PROGRAM (10% OF PRO PASS)</span>
+              <h3 class="text-base font-extrabold text-slate-900">🤝 Refer &amp; Earn Commission Records</h3>
+              <p class="text-xs text-slate-500">Jab kisi direct referred friend ne Pro Pass liya, to refer karne wale student ka 10% commission yahan aata hai.</p>
+            </div>
+            <span id="referrals-count-badge" class="px-3 py-1 rounded-full bg-teal-50 text-teal-800 border border-teal-200 text-xs font-extrabold">0 Referrals • ₹0</span>
+          </div>
+          <div id="admin-referrals-list" class="space-y-2"></div>
         </div>
 
         <div class="bg-white rounded-2xl border border-slate-200 p-5 space-y-3">
@@ -639,6 +665,51 @@
     <button type="button" data-action="nav" data-page="admin" id="mob-nav-admin" class="hidden flex-col items-center text-[11px] font-bold text-slate-600"><span>⚙️</span><span>Admin</span></button>
   </nav>
 
+  <!-- ==================== EDITABLE REFER & EARN SHARE MODAL ==================== -->
+  <div id="refer-share-modal" class="hidden fixed inset-0 z-50 bg-slate-900/75 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5">
+    <div class="bg-white rounded-3xl max-w-md w-full overflow-hidden shadow-2xl border border-slate-200 flex flex-col max-h-[92vh]">
+      <div class="bg-gradient-to-r from-emerald-700 via-teal-700 to-brand-800 text-white px-5 py-4 flex items-center justify-between">
+        <div>
+          <span class="text-[10px] font-extrabold uppercase tracking-wider text-amber-300">1-LEVEL REFER &amp; EARN (10%)</span>
+          <h3 class="text-base font-extrabold">🤝 Dost Ko Message Edit &amp; Share Karein</h3>
+        </div>
+        <button type="button" data-action="close-refer-modal" class="w-8 h-8 rounded-xl bg-white/15 hover:bg-white/25 text-xs font-extrabold">✕</button>
+      </div>
+
+      <div class="p-5 overflow-y-auto space-y-3.5">
+        <div class="p-3 rounded-xl bg-teal-50 border border-teal-200 text-[11px] text-teal-950 font-semibold">
+          💡 Jo message aap yahan likhenge/edit karenge, wahi Student B ko jayega. Jab dost is link se Pro Pass lega, to aapko pass ka <strong>10%</strong> milega.
+        </div>
+
+        <div>
+          <div class="flex items-center justify-between mb-1">
+            <label class="text-xs font-extrabold text-slate-700">Student B Ko Jane Wala Message (Editable):</label>
+            <button type="button" data-action="reset-refer-msg" class="text-[11px] font-extrabold text-brand-700 hover:underline">↻ Reset Default</button>
+          </div>
+          <textarea
+            id="refer-custom-msg"
+            rows="6"
+            class="w-full p-3 rounded-2xl border-2 border-teal-200 focus:border-teal-500 focus:outline-none font-hindi text-xs leading-relaxed text-slate-800 bg-white"
+          ></textarea>
+        </div>
+
+        <div class="space-y-1">
+          <label class="block text-[11px] font-bold text-slate-500">Aapka Referral Link:</label>
+          <input id="refer-link-preview" type="text" readonly class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-[11px] font-mono text-slate-700" />
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5 pt-1">
+          <button type="button" data-action="copy-edited-refer-msg" class="py-2.5 px-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-extrabold">
+            📋 Copy Message
+          </button>
+          <button type="button" data-action="send-edited-refer-msg" class="py-2.5 px-3 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white text-xs font-extrabold shadow-md">
+            📤 Share Now
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- ==================== STUDENT REGISTER / 4-DIGIT PIN LOGIN MODAL ==================== -->
   <div id="student-auth-modal" class="hidden fixed inset-0 z-50 bg-slate-900/75 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5">
     <div class="bg-white rounded-3xl max-w-md w-full overflow-hidden shadow-2xl border border-slate-200 flex flex-col max-h-[92vh]">
@@ -720,6 +791,10 @@
             <label class="block text-[11px] font-extrabold text-emerald-800 mb-1">Apna 4-Digit Password (PIN) Set Karein *</label>
             <input id="stu-reg-pin" type="password" inputmode="numeric" maxlength="4" placeholder="4 अंकों का PIN बनाएं (e.g. 1234)" class="w-full px-3 py-2.5 rounded-xl border-2 border-emerald-300 bg-emerald-50/30 text-xs font-mono font-extrabold tracking-widest" />
           </div>
+          <div>
+            <label class="block text-[11px] font-extrabold text-teal-800 mb-1">Referral Code / Dost Ka Mobile (Optional)</label>
+            <input id="stu-reg-ref" type="tel" maxlength="10" placeholder="Dost ka 10-digit mobile number (agar kisi ne refer kiya ho)" class="w-full px-3 py-2 rounded-xl border border-teal-300 bg-teal-50/30 text-xs font-bold" />
+          </div>
           <button type="button" data-action="submit-student-register" class="w-full py-3 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white text-xs sm:text-sm font-extrabold shadow-md">
             ✅ Complete Registration &amp; Login
           </button>
@@ -734,6 +809,18 @@
             </div>
             <h4 id="stu-prof-name" class="text-base font-extrabold text-slate-900">Student Name</h4>
             <p id="stu-prof-details" class="text-xs text-slate-600 font-semibold"></p>
+          </div>
+
+          <!-- STUDENT REFER & EARN BOX -->
+          <div class="p-3.5 rounded-2xl bg-teal-50 border border-teal-200 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-extrabold text-teal-950">🤝 Refer &amp; Earn (10% Commission)</span>
+              <span id="stu-prof-referral-stats" class="px-2.5 py-0.5 rounded-full bg-teal-600 text-white text-[10px] font-extrabold">0 Referrals • ₹0</span>
+            </div>
+            <p class="text-[11px] text-teal-900">Dost aapke link se Pro Pass le to aapko pass price ka <strong>10%</strong> milega. Aapka Referral Code: <strong id="stu-prof-ref-code" class="font-mono"></strong></p>
+            <button type="button" data-action="open-refer-modal" class="w-full py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-extrabold">
+              ✏️ Message Edit &amp; Share Karein
+            </button>
           </div>
 
           <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2.5">
@@ -820,8 +907,9 @@
             <input id="pay-stu-name" type="text" placeholder="Apna Naam *" class="px-3 py-2 rounded-xl border border-slate-300 text-xs font-semibold" />
             <input id="pay-stu-mobile" type="tel" placeholder="Mobile Number *" class="px-3 py-2 rounded-xl border border-slate-300 text-xs font-semibold" />
           </div>
-          <div>
-            <input id="pay-stu-utr" type="text" placeholder="12-Digit UPI Ref / UTR Number * (e.g. 434219876543)" class="w-full px-3 py-2.5 rounded-xl border-2 border-emerald-300 bg-emerald-50/30 text-xs font-mono font-extrabold focus:outline-none focus:border-emerald-600" />
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <input id="pay-stu-utr" type="text" placeholder="12-Digit UPI Ref / UTR Number *" class="w-full px-3 py-2.5 rounded-xl border-2 border-emerald-300 bg-emerald-50/30 text-xs font-mono font-extrabold focus:outline-none focus:border-emerald-600" />
+            <input id="pay-stu-ref-by" type="tel" maxlength="10" placeholder="Referrer Mobile (10%)" class="w-full px-3 py-2.5 rounded-xl border border-teal-300 bg-teal-50/30 text-xs font-bold focus:outline-none focus:border-teal-600" />
           </div>
           <button type="button" data-action="confirm-upi-payment" class="w-full py-3 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-extrabold text-xs sm:text-sm shadow-md">
             🔓 Payment Done — Unlock All Paid Tests
@@ -994,6 +1082,7 @@
       'SSC CHSL'
     ]);
     const STUDENT_SESSION_KEY = 'parikshabook_current_student_v1';
+    const REFERRAL_CAPTURE_KEY = 'parikshabook_captured_ref_v1';
     const DB_NAME = 'ParikshaBookDB';
     const STORE_NAME = 'catalog';
     const urlParams = new URLSearchParams(window.location.search);
@@ -1002,6 +1091,10 @@
     if (paramDb && /^https:\/\/.+\.firebaseio\.com\/?$/i.test(paramDb.trim())) {
       localStorage.setItem('parikshabook_fb_url', paramDb.trim().replace(/\/+$/, ''));
     }
+    const paramRef = (urlParams.get('ref') || '').replace(/\D/g, '').slice(-10);
+    if (paramRef.length === 10) {
+      localStorage.setItem(REFERRAL_CAPTURE_KEY, paramRef);
+    }
     let firebaseUrl = (localStorage.getItem('parikshabook_fb_url') || 'https://parikshabook-default-rtdb.firebaseio.com').replace(/\/+$/, '');
     let isAdminUnlocked = !isStudentLink && sessionStorage.getItem(ADMIN_AUTH_KEY) === '1';
     let currentStudent = null;
@@ -1009,6 +1102,37 @@
       const savedStu = localStorage.getItem(STUDENT_SESSION_KEY);
       if (savedStu) currentStudent = JSON.parse(savedStu);
     } catch (_) {}
+
+    function getCapturedRefMobile() {
+      const fromUrl = (urlParams.get('ref') || '').replace(/\D/g, '').slice(-10);
+      if (fromUrl.length === 10) return fromUrl;
+      const fromStorage = (localStorage.getItem(REFERRAL_CAPTURE_KEY) || '').replace(/\D/g, '').slice(-10);
+      if (fromStorage.length === 10) return fromStorage;
+      if (currentStudent && currentStudent.referredBy) {
+        return String(currentStudent.referredBy).replace(/\D/g, '').slice(-10);
+      }
+      return '';
+    }
+
+    function buildDefaultReferMessage() {
+      const shareUrl = getStudentShareUrl();
+      const refCode = currentStudent && currentStudent.mobile
+        ? String(currentStudent.mobile).replace(/\D/g, '').slice(-10)
+        : '';
+      const refLine = refCode
+        ? `Mera Referral Code: ${refCode} (Pro Pass lene par mujhe 10% referral bonus milega)\n`
+        : '';
+      return `📚 ParikshaBook par Railway, SSC, Banking aur State Exams ke Real CBT Mock Tests practice karein!\n${refLine}App / Test Link: ${shareUrl}\nAPK Download: https://github.com/avinashkumar85213682-debug/SAVITRITESTBOOK/releases/download/v1.0/ParikshaBook.apk`;
+    }
+
+    function openReferShareModal() {
+      const modal = document.getElementById('refer-share-modal');
+      const msgBox = document.getElementById('refer-custom-msg');
+      const linkPrev = document.getElementById('refer-link-preview');
+      if (linkPrev) linkPrev.value = getStudentShareUrl();
+      if (msgBox) msgBox.value = buildDefaultReferMessage();
+      if (modal) modal.classList.remove('hidden');
+    }
 
     function applyAdminVisibilityUI() {
       const navAdmin = document.getElementById('nav-btn-admin');
@@ -1069,6 +1193,7 @@
         whatsapp: '6206305120'
       },
       payments: [],
+      referrals: [],
       attempts: [],
       passExpiry: 0
     };
@@ -1252,6 +1377,7 @@
         state.upiConfig = { ...state.upiConfig, ...parsed.upiConfig };
       }
       if (Array.isArray(parsed.payments)) state.payments = parsed.payments;
+      if (Array.isArray(parsed.referrals)) state.referrals = parsed.referrals;
       if (Array.isArray(parsed.attempts)) state.attempts = parsed.attempts;
       if (typeof parsed.passExpiry === 'number') state.passExpiry = Math.max(state.passExpiry || 0, parsed.passExpiry);
       if (parsed.langMode) state.langMode = parsed.langMode;
@@ -1269,6 +1395,7 @@
         plans: state.plans,
         upiConfig: state.upiConfig,
         payments: state.payments,
+        referrals: state.referrals,
         attempts: state.attempts,
         passExpiry: state.passExpiry
       };
@@ -1338,6 +1465,7 @@
             plans: state.plans,
             upiConfig: state.upiConfig,
             payments: state.payments,
+            referrals: state.referrals,
             updatedAt: Date.now()
           })
         });
@@ -1401,6 +1529,10 @@
         }
         if (data && Array.isArray(data.payments) && data.payments.length > state.payments.length) {
           state.payments = data.payments;
+          changed = true;
+        }
+        if (data && Array.isArray(data.referrals) && data.referrals.length > state.referrals.length) {
+          state.referrals = data.referrals;
           changed = true;
         }
         if (changed) {
@@ -1687,6 +1819,15 @@
     }
 
     // ==================== STUDENT AUTH & PROFILE MODAL ====================
+    function getStudentReferralSummary(mobile) {
+      const m = String(mobile || '').replace(/\D/g, '').slice(-10);
+      if (!m) return { count: 0, totalCommission: 0, pendingCommission: 0 };
+      const recs = (state.referrals || []).filter(r => String(r.referrerMobile || '').replace(/\D/g, '').slice(-10) === m);
+      const totalCommission = Math.round(recs.reduce((sum, r) => sum + (Number(r.commission) || 0), 0) * 100) / 100;
+      const pendingCommission = Math.round(recs.filter(r => r.status !== 'paid').reduce((sum, r) => sum + (Number(r.commission) || 0), 0) * 100) / 100;
+      return { count: recs.length, totalCommission, pendingCommission };
+    }
+
     function openStudentAuthModal(defaultMode = 'login') {
       const modal = document.getElementById('student-auth-modal');
       const tabs = document.getElementById('stu-auth-tabs');
@@ -1704,6 +1845,12 @@
         document.getElementById('stu-prof-name').textContent = currentStudent.name;
         document.getElementById('stu-prof-details').textContent = `📱 ${currentStudent.mobile} • 📧 ${currentStudent.email} • 📍 ${currentStudent.state} • 🎂 ${currentStudent.dob}`;
         document.getElementById('stu-prof-pass-badge').textContent = hasActivePass() ? '👑 Pro Pass Active' : 'Free Account';
+        document.getElementById('stu-prof-ref-code').textContent = currentStudent.mobile;
+        const refSum = getStudentReferralSummary(currentStudent.mobile);
+        const refStatsEl = document.getElementById('stu-prof-referral-stats');
+        if (refStatsEl) {
+          refStatsEl.textContent = `${refSum.count} Referrals • ₹${refSum.totalCommission} (Pending ₹${refSum.pendingCommission})`;
+        }
         document.getElementById('stu-edit-mobile').value = currentStudent.mobile;
         document.getElementById('stu-edit-pin').value = currentStudent.pin;
         document.getElementById('stu-edit-email').value = currentStudent.email;
@@ -1711,6 +1858,9 @@
         tabs.classList.remove('hidden');
         profView.classList.add('hidden');
         heading.textContent = '🎓 Student Login & Registration';
+        const capRef = getCapturedRefMobile();
+        const regRefInp = document.getElementById('stu-reg-ref');
+        if (regRefInp && capRef && !regRefInp.value) regRefInp.value = capRef;
         switchStudentAuthMode(defaultMode);
       }
       modal.classList.remove('hidden');
@@ -1749,7 +1899,7 @@
             <span class="font-extrabold text-slate-900">${esc(st.name)}</span> •
             <span class="font-bold text-brand-700">📱 ${esc(st.mobile)}</span> •
             <span class="text-slate-600">${esc(st.email)}</span>
-            <div class="text-[11px] text-slate-500 mt-0.5">📍 State: ${esc(st.state)} • 🎂 DOB: ${esc(st.dob)} • Registered: ${esc(st.createdAt || '')}</div>
+            <div class="text-[11px] text-slate-500 mt-0.5">📍 State: ${esc(st.state)} • 🎂 DOB: ${esc(st.dob)}${st.referredBy ? ` • 🤝 Ref By: ${esc(st.referredBy)}` : ''} • Registered: ${esc(st.createdAt || '')}</div>
           </div>
           <div class="flex items-center gap-2">
             <span class="px-2.5 py-0.5 rounded bg-indigo-50 border border-indigo-200 font-mono font-extrabold text-indigo-800">PIN: ${esc(st.pin)}</span>
@@ -1762,6 +1912,10 @@
     function getStudentShareUrl() {
       const basePage = window.location.href.split('?')[0].split('#')[0];
       const params = ['role=student'];
+      if (currentStudent && currentStudent.mobile) {
+        const cleanRef = String(currentStudent.mobile).replace(/\D/g, '').slice(-10);
+        if (cleanRef.length === 10) params.push(`ref=${encodeURIComponent(cleanRef)}`);
+      }
       if (firebaseUrl && !firebaseUrl.includes('parikshabook-default-rtdb')) {
         params.push(`db=${encodeURIComponent(firebaseUrl)}`);
       }
@@ -2491,6 +2645,35 @@
         `).join('');
       }
 
+      const refBadge = document.getElementById('referrals-count-badge');
+      const refList = document.getElementById('admin-referrals-list');
+      const totalComm = Math.round((state.referrals || []).reduce((s, r) => s + (Number(r.commission) || 0), 0) * 100) / 100;
+      if (refBadge) refBadge.textContent = `${(state.referrals || []).length} Referrals • ₹${totalComm}`;
+      if (refList) {
+        if (!state.referrals || state.referrals.length === 0) {
+          refList.innerHTML = `<div class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold text-slate-500 text-center">Abhi tak kisi referral pass purchase par 10% commission record nahi bana hai.</div>`;
+        } else {
+          refList.innerHTML = state.referrals.slice().reverse().map(rf => {
+            const refStu = state.students.find(s => s.mobile === rf.referrerMobile);
+            const refName = refStu ? refStu.name : 'Referrer Student';
+            const isPaid = rf.status === 'paid';
+            return `
+              <div class="p-3 rounded-xl bg-teal-50/60 border border-teal-200 flex flex-wrap items-center justify-between gap-2 text-xs">
+                <div>
+                  <span class="font-extrabold text-slate-900">🤝 Referrer: ${esc(refName)} (${esc(rf.referrerMobile)})</span> •
+                  <span class="font-bold text-brand-700">Friend: ${esc(rf.buyerName)} (${esc(rf.buyerMobile)})</span>
+                  <div class="text-[11px] text-slate-600 mt-0.5">Plan: ${esc(rf.planName)} (₹${rf.amount}) • <strong>10% Commission: ₹${rf.commission}</strong> • UTR: ${esc(rf.utr)} • ${esc(rf.date)}</div>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold ${isPaid ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">${isPaid ? '✅ Paid' : '⏳ Pending'}</span>
+                  ${!isPaid ? `<button type="button" data-action="mark-ref-paid" data-id="${esc(rf.id)}" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-extrabold">Mark Paid</button>` : ''}
+                </div>
+              </div>
+            `;
+          }).join('');
+        }
+      }
+
       const payBadge = document.getElementById('payments-count-badge');
       const payList = document.getElementById('admin-payments-list');
       if (payBadge) payBadge.textContent = `${state.payments.length} Payments`;
@@ -2503,6 +2686,7 @@
               <div>
                 <span class="font-extrabold text-slate-900">${esc(pm.studentName)}</span> (${esc(pm.mobile)}) •
                 <span class="font-bold text-brand-700">${esc(pm.planName)} (₹${pm.amount})</span>
+                ${pm.referredBy ? `<span class="text-[11px] text-teal-800 font-bold"> • Ref: ${esc(pm.referredBy)}</span>` : ''}
               </div>
               <div class="flex items-center gap-2">
                 <span class="px-2.5 py-0.5 rounded bg-white border border-emerald-300 font-mono font-extrabold text-emerald-800">UTR: ${esc(pm.utr)}</span>
@@ -2517,7 +2701,9 @@
     function renderPassPlans() {
       const grid = document.getElementById('pass-plans-grid');
       if (!grid) return;
-      grid.innerHTML = state.plans.map(p => `
+      grid.innerHTML = state.plans.map(p => {
+        const comm = Math.round((Number(p.price || 0) * 0.10) * 100) / 100;
+        return `
         <div class="bg-white rounded-3xl border-2 ${p.tag === 'MOST POPULAR' ? 'border-amber-400 shadow-lg' : 'border-slate-200 shadow-2xs'} p-6 flex flex-col justify-between gap-5">
           <div class="space-y-2">
             <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-[10px] font-extrabold">${esc(p.tag)}</span>
@@ -2527,13 +2713,14 @@
               <li>✅ All Pro Paid Mock Tests &amp; PYQ Sets Unlocked</li>
               <li>✅ Bilingual (Hindi + English) Real CBT Interface</li>
               <li>✅ Instant UPI QR Scan &amp; Auto Activation</li>
+              <li class="text-teal-800 font-bold">🤝 Dost Refer Karne Par ₹${comm} (10%) Commission</li>
             </ul>
           </div>
           <button type="button" data-action="buy-pass" data-id="${esc(p.id)}" class="w-full py-3 rounded-2xl bg-gradient-to-r from-brand-600 to-indigo-600 hover:from-brand-700 hover:to-indigo-700 text-white text-xs font-extrabold shadow-md">
             📲 Pay ₹${p.price} via QR / UPI &amp; Unlock
           </button>
         </div>
-      `).join('');
+      `; }).join('');
     }
 
     function openUpiPayModal(planId) {
@@ -2547,6 +2734,11 @@
       if (currentStudent) {
         document.getElementById('pay-stu-name').value = currentStudent.name || '';
         document.getElementById('pay-stu-mobile').value = currentStudent.mobile || '';
+      }
+      const refInp = document.getElementById('pay-stu-ref-by');
+      if (refInp) {
+        const capRef = getCapturedRefMobile();
+        if (capRef) refInp.value = capRef;
       }
 
       const upiId = (state.upiConfig.upiId || '').trim();
@@ -2819,6 +3011,56 @@
       if (!target) return;
       const act = target.dataset.action;
 
+      if (act === 'open-refer-modal') {
+        openReferShareModal();
+      }
+
+      if (act === 'close-refer-modal') {
+        document.getElementById('refer-share-modal')?.classList.add('hidden');
+      }
+
+      if (act === 'reset-refer-msg') {
+        const msgBox = document.getElementById('refer-custom-msg');
+        if (msgBox) msgBox.value = buildDefaultReferMessage();
+        showToast('↻ Default message restore ho gaya.');
+      }
+
+      if (act === 'copy-edited-refer-msg') {
+        const msgBox = document.getElementById('refer-custom-msg');
+        const textToCopy = (msgBox && msgBox.value.trim()) ? msgBox.value.trim() : buildDefaultReferMessage();
+        try {
+          await navigator.clipboard.writeText(textToCopy);
+          showToast('📋 Edited message copy ho gaya! Dost ko bhejein.');
+        } catch (_) {
+          showToast('Message box se manually copy kar lein.');
+        }
+      }
+
+      if (act === 'send-edited-refer-msg') {
+        const msgBox = document.getElementById('refer-custom-msg');
+        const shareUrl = getStudentShareUrl();
+        const textToShare = (msgBox && msgBox.value.trim()) ? msgBox.value.trim() : buildDefaultReferMessage();
+
+        if (navigator.share) {
+          try {
+            await navigator.share({
+              title: 'ParikshaBook CBT App',
+              text: textToShare,
+              url: shareUrl
+            });
+            showToast('✅ Share menu open ho gaya!');
+            return;
+          } catch (_) {}
+        }
+
+        try {
+          await navigator.clipboard.writeText(textToShare);
+          showToast('📋 Message copy ho gaya — WhatsApp/Telegram me paste karke bhejein!');
+        } catch (_) {
+          showToast(shareUrl);
+        }
+      }
+
       if (act === 'nav') {
         switchPage(target.dataset.page);
       }
@@ -2901,6 +3143,9 @@
         const email = (document.getElementById('stu-reg-email')?.value || '').trim().toLowerCase();
         const stateName = (document.getElementById('stu-reg-state')?.value || '').trim();
         const pin = (document.getElementById('stu-reg-pin')?.value || '').replace(/\D/g, '');
+        const refInputMobile = (document.getElementById('stu-reg-ref')?.value || '').replace(/\D/g, '').slice(-10);
+        const capturedRef = refInputMobile.length === 10 ? refInputMobile : getCapturedRefMobile();
+        const validReferredBy = (capturedRef.length === 10 && capturedRef !== mobile) ? capturedRef : '';
 
         if (!name || mobile.length !== 10 || !dob || !email.includes('@') || !stateName) {
           showToast('⚠️ Naam, 10-digit Mobile, DOB, Gmail aur State sabhi bharna zaroori hai!');
@@ -2919,6 +3164,7 @@
           email,
           state: stateName,
           pin,
+          referredBy: existingIdx !== -1 ? (state.students[existingIdx].referredBy || validReferredBy) : validReferredBy,
           passExpiry: existingIdx !== -1 ? (state.students[existingIdx].passExpiry || 0) : 0,
           createdAt: existingIdx !== -1 ? state.students[existingIdx].createdAt : new Date().toLocaleDateString('en-IN')
         };
@@ -3095,34 +3341,73 @@
 
       if (act === 'confirm-upi-payment') {
         const stuName = (document.getElementById('pay-stu-name')?.value || '').trim();
-        const stuMobile = (document.getElementById('pay-stu-mobile')?.value || '').trim();
+        const stuMobile = (document.getElementById('pay-stu-mobile')?.value || '').replace(/\D/g, '').slice(-10);
         const stuUtr = (document.getElementById('pay-stu-utr')?.value || '').trim();
-        if (!stuName || !stuMobile || stuUtr.length < 6) {
-          showToast('⚠️ Apna Naam, Mobile Number aur sahi UTR / Ref No. dalein!');
+        const refInput = (document.getElementById('pay-stu-ref-by')?.value || '').replace(/\D/g, '').slice(-10);
+        const refFromStudent = (currentStudent && currentStudent.referredBy) ? String(currentStudent.referredBy).replace(/\D/g, '').slice(-10) : '';
+        const capturedRef = refInput.length === 10 ? refInput : (refFromStudent.length === 10 ? refFromStudent : getCapturedRefMobile());
+
+        if (!stuName || stuMobile.length !== 10 || stuUtr.length < 6) {
+          showToast('⚠️ Apna Naam, 10-digit Mobile Number aur sahi UTR / Ref No. dalein!');
           return;
         }
         const plan = activePayPlan || state.plans[0];
+        const planPrice = Number(plan.price) || 0;
         const newExpiry = Date.now() + (plan.days || 30) * 86400 * 1000;
         state.passExpiry = newExpiry;
         if (currentStudent) {
           currentStudent.passExpiry = newExpiry;
+          if (!currentStudent.referredBy && capturedRef.length === 10 && capturedRef !== stuMobile) {
+            currentStudent.referredBy = capturedRef;
+          }
           const sIdx = state.students.findIndex(s => s.mobile === currentStudent.mobile);
-          if (sIdx !== -1) state.students[sIdx].passExpiry = newExpiry;
+          if (sIdx !== -1) state.students[sIdx] = currentStudent;
           localStorage.setItem(STUDENT_SESSION_KEY, JSON.stringify(currentStudent));
         }
+
         state.payments.push({
           id: 'pay-' + Date.now(),
           studentName: stuName,
           mobile: stuMobile,
           utr: stuUtr,
           planName: plan.name,
-          amount: plan.price,
+          amount: planPrice,
+          referredBy: (capturedRef.length === 10 && capturedRef !== stuMobile) ? capturedRef : '',
           date: new Date().toLocaleString('en-IN')
         });
+
+        if (capturedRef.length === 10 && capturedRef !== stuMobile) {
+          const commission = Math.round((planPrice * 0.10) * 100) / 100;
+          if (!Array.isArray(state.referrals)) state.referrals = [];
+          state.referrals.push({
+            id: 'ref-' + Date.now(),
+            referrerMobile: capturedRef,
+            buyerName: stuName,
+            buyerMobile: stuMobile,
+            planName: plan.name,
+            amount: planPrice,
+            commission,
+            utr: stuUtr,
+            status: 'pending',
+            date: new Date().toLocaleString('en-IN')
+          });
+        }
+
         saveState(true);
         document.getElementById('upi-pay-modal').classList.add('hidden');
         renderAll();
         showToast('🎉 Payment Verified! Sabhi Pro Paid Tests unlock ho gaye hain!');
+      }
+
+      if (act === 'mark-ref-paid') {
+        const refId = target.dataset.id;
+        const rec = (state.referrals || []).find(r => r.id === refId);
+        if (rec) {
+          rec.status = 'paid';
+          saveState(true);
+          renderAdminPricing();
+          showToast(`✅ ₹${rec.commission} referral commission Paid mark ho gaya!`);
+        }
       }
 
       if (act === 'remove-qr-img') {
@@ -3553,7 +3838,8 @@
           tests: state.tests,
           plans: state.plans,
           upiConfig: state.upiConfig,
-          payments: state.payments
+          payments: state.payments,
+          referrals: state.referrals
         }, null, 2);
         const blob = new Blob([dataStr], { type: 'application/json' });
         const a = document.createElement('a');
@@ -3736,6 +4022,7 @@
             if (Array.isArray(parsed.plans) && parsed.plans.length) state.plans = parsed.plans;
             if (parsed.upiConfig) state.upiConfig = { ...state.upiConfig, ...parsed.upiConfig };
             if (Array.isArray(parsed.payments)) state.payments = parsed.payments;
+            if (Array.isArray(parsed.referrals)) state.referrals = parsed.referrals;
             saveState(true);
             renderAll();
             showToast(`✅ Backup restored (${state.tests.length} sets)!`);
