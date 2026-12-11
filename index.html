@@ -1120,9 +1120,9 @@
         ? String(currentStudent.mobile).replace(/\D/g, '').slice(-10)
         : '';
       const refLine = refCode
-        ? `Mera Referral Code: ${refCode} (Pro Pass lene par mujhe 10% referral bonus milega)\n`
+        ? `मेरा Referral Code: ${refCode} (Pro Pass लेने पर मुझे 10% referral bonus मिलेगा)\n`
         : '';
-      return `📚 ParikshaBook par Railway, SSC, Banking aur State Exams ke Real CBT Mock Tests practice karein!\n${refLine}App / Test Link: ${shareUrl}\nAPK Download: https://github.com/avinashkumar85213682-debug/SAVITRITESTBOOK/releases/download/v1.0/ParikshaBook.apk`;
+      return `📚 ParikshaBook पर Railway, SSC, Banking और State Exams के Real CBT Mock Tests की प्रैक्टिस करें!\n${refLine}App / Test Link: ${shareUrl}\nAPK Download: https://github.com/avinashkumar85213682-debug/SAVITRITESTBOOK/releases/download/v1.0/ParikshaBook.apk`;
     }
 
     function openReferShareModal() {
@@ -1168,6 +1168,32 @@
       { id: 'b-banking', name: 'Banking', icon: '🏦', subExams: ['IBPS PO', 'IBPS Clerk', 'SBI PO', 'SBI Clerk', 'RBI Assistant'] },
       { id: 'b-state', name: 'State Exams', icon: '🗺️', subExams: ['BSSC Inter Level', 'Bihar Police', 'UP Police Constable', 'UPSSSC PET'] }
     ];
+
+    function dedupeBoardsList(boardsArr) {
+      const list = Array.isArray(boardsArr) ? boardsArr : [];
+      const seenByName = new Map();
+      const result = [];
+      list.forEach((b, idx) => {
+        if (!b || !b.name) return;
+        const key = String(b.name).trim().toLowerCase();
+        const subs = Array.isArray(b.subExams) ? b.subExams.filter(Boolean) : [];
+        if (!seenByName.has(key)) {
+          const item = {
+            id: b.id || ('b-' + key.replace(/[^a-z0-9]+/g, '-') + '-' + idx),
+            name: String(b.name).trim(),
+            icon: b.icon || '🏛️',
+            subExams: Array.from(new Set(subs))
+          };
+          seenByName.set(key, item);
+          result.push(item);
+        } else {
+          const existing = seenByName.get(key);
+          existing.subExams = Array.from(new Set([...existing.subExams, ...subs]));
+          if ((!existing.icon || existing.icon === '🏛️') && b.icon) existing.icon = b.icon;
+        }
+      });
+      return result;
+    }
 
     const DEFAULT_PLANS = [
       { id: 'plan-1m', name: 'Monthly Pro Pass', days: 30, price: 99, tag: 'STARTER' },
@@ -1355,18 +1381,7 @@
       }
       if (Array.isArray(parsed.students)) state.students = parsed.students;
       if (Array.isArray(parsed.boards) && parsed.boards.length) {
-        const bMap = new Map();
-        DEFAULT_BOARDS.forEach(db => bMap.set(db.id, JSON.parse(JSON.stringify(db))));
-        parsed.boards.forEach(pb => {
-          if (bMap.has(pb.id)) {
-            const base = bMap.get(pb.id);
-            const mergedSubs = Array.from(new Set([...base.subExams, ...(pb.subExams || [])]));
-            bMap.set(pb.id, { ...base, ...pb, subExams: mergedSubs });
-          } else {
-            bMap.set(pb.id, pb);
-          }
-        });
-        state.boards = Array.from(bMap.values());
+        state.boards = dedupeBoardsList(parsed.boards);
       }
       if (Array.isArray(parsed.tests) && parsed.tests.length > 0) {
         state.tests = mergeTestsNonDestructive(state.tests, parsed.tests);
@@ -1384,6 +1399,7 @@
     }
 
     function saveState(syncCloud = true) {
+      state.boards = dedupeBoardsList(state.boards);
       state.tests = mergeTestsNonDestructive([], state.tests);
       saveSafeBackupSnapshot(state.tests);
       const payload = {
@@ -1427,6 +1443,7 @@
       if (snapParsed && Array.isArray(snapParsed.tests)) {
         state.tests = mergeTestsNonDestructive(state.tests, snapParsed.tests);
       }
+      state.boards = dedupeBoardsList(state.boards);
       if (currentStudent) {
         const freshStu = state.students.find(s => s.mobile === currentStudent.mobile);
         if (freshStu) {
@@ -1460,7 +1477,7 @@
           body: JSON.stringify({
             ownerConfig: state.ownerConfig,
             students: state.students,
-            boards: state.boards,
+            boards: dedupeBoardsList(state.boards),
             tests: state.tests,
             plans: state.plans,
             upiConfig: state.upiConfig,
@@ -1519,8 +1536,11 @@
           state.tests.forEach(t => map.set(t.id, t));
           data.tests.forEach(t => map.set(t.id, t));
           state.tests = Array.from(map.values());
-          if (Array.isArray(data.boards) && data.boards.length) state.boards = data.boards;
+          if (Array.isArray(data.boards) && data.boards.length) state.boards = dedupeBoardsList(data.boards);
           if (Array.isArray(data.plans) && data.plans.length) state.plans = data.plans;
+          changed = true;
+        } else if (data && Array.isArray(data.boards) && data.boards.length) {
+          state.boards = dedupeBoardsList(data.boards);
           changed = true;
         }
         if (data && data.upiConfig && (data.upiConfig.qrDataUrl || data.upiConfig.upiId)) {
@@ -2588,11 +2608,15 @@
     function renderAdminBoardsList() {
       const el = document.getElementById('admin-boards-list');
       if (!el) return;
-      el.innerHTML = state.boards.map(b => `
+      el.innerHTML = state.boards.map((b, bIdx) => `
         <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
-          <div class="flex items-center justify-between">
-            <span class="font-extrabold text-sm text-slate-900">${esc(b.icon)} ${esc(b.name)}</span>
-            <button type="button" data-action="del-board" data-id="${esc(b.id)}" class="text-rose-600 text-xs font-extrabold">Delete</button>
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-extrabold text-sm text-slate-900">#${bIdx + 1} ${esc(b.icon)} ${esc(b.name)}</span>
+            <div class="flex items-center gap-1">
+              <button type="button" data-action="move-board-up" data-id="${esc(b.id)}" ${bIdx === 0 ? 'disabled' : ''} class="px-2 py-0.5 rounded-lg bg-white hover:bg-indigo-50 disabled:opacity-35 border border-slate-200 text-xs font-extrabold text-slate-800" title="Upar karein">↑</button>
+              <button type="button" data-action="move-board-down" data-id="${esc(b.id)}" ${bIdx === state.boards.length - 1 ? 'disabled' : ''} class="px-2 py-0.5 rounded-lg bg-white hover:bg-indigo-50 disabled:opacity-35 border border-slate-200 text-xs font-extrabold text-slate-800" title="Neeche karein">↓</button>
+              <button type="button" data-action="del-board" data-id="${esc(b.id)}" class="text-rose-600 text-xs font-extrabold ml-1">Delete</button>
+            </div>
           </div>
           <div class="flex flex-wrap gap-1.5">
             ${b.subExams.map(s => `
@@ -3569,10 +3593,11 @@
         const name = prompt('New Board Name (e.g. Defence, Teaching):');
         if (name && name.trim()) {
           const nb = { id: 'b-' + Date.now(), name: name.trim(), icon: '🏛️', subExams: ['General Set'] };
-          state.boards.push(nb);
+          state.boards = dedupeBoardsList([...state.boards, nb]);
           saveState(true);
           renderAll();
-          document.getElementById('adm-board').value = nb.id;
+          const matched = state.boards.find(x => x.name.toLowerCase() === name.trim().toLowerCase()) || nb;
+          document.getElementById('adm-board').value = matched.id;
           updateSubExamDropdown('adm-board', 'adm-subexam');
         }
       }
@@ -3594,11 +3619,26 @@
         const name = document.getElementById('new-board-name').value.trim();
         const icon = document.getElementById('new-board-icon').value.trim() || '🏛️';
         if (!name) return showToast('Board name dalein');
-        state.boards.push({ id: 'b-' + Date.now(), name, icon, subExams: ['General'] });
+        state.boards = dedupeBoardsList([...state.boards, { id: 'b-' + Date.now(), name, icon, subExams: ['General'] }]);
         document.getElementById('new-board-name').value = '';
         saveState(true);
         renderAll();
-        showToast('✅ Board added!');
+        showToast('✅ Board saved!');
+      }
+
+      if (act === 'move-board-up' || act === 'move-board-down') {
+        const idx = state.boards.findIndex(b => b.id === target.dataset.id);
+        if (idx === -1) return;
+        const swapIdx = act === 'move-board-up' ? idx - 1 : idx + 1;
+        if (swapIdx < 0 || swapIdx >= state.boards.length) return;
+        const copy = state.boards.slice();
+        const tmp = copy[idx];
+        copy[idx] = copy[swapIdx];
+        copy[swapIdx] = tmp;
+        state.boards = copy;
+        saveState(true);
+        renderAll();
+        showToast(`✅ "${copy[swapIdx].name}" position update ho gayi!`);
       }
 
       if (act === 'add-subexam') {
@@ -4018,7 +4058,7 @@
             state.tests = mergeTestsNonDestructive(state.tests, parsed.tests);
             if (parsed.ownerConfig) state.ownerConfig = { ...state.ownerConfig, ...parsed.ownerConfig };
             if (Array.isArray(parsed.students)) state.students = parsed.students;
-            if (Array.isArray(parsed.boards) && parsed.boards.length) state.boards = parsed.boards;
+            if (Array.isArray(parsed.boards) && parsed.boards.length) state.boards = dedupeBoardsList(parsed.boards);
             if (Array.isArray(parsed.plans) && parsed.plans.length) state.plans = parsed.plans;
             if (parsed.upiConfig) state.upiConfig = { ...state.upiConfig, ...parsed.upiConfig };
             if (Array.isArray(parsed.payments)) state.payments = parsed.payments;
