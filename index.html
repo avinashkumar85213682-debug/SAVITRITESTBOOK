@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ParikshaBook â€” Sarkari Naukri Online CBT Platform</title><link rel="manifest" href="./manifest.json" />
+  <title>ParikshaBook — Sarkari Naukri Online CBT Platform</title><link rel="manifest" href="./manifest.json" />
 <meta name="theme-color" content="#1565c0" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
@@ -65,10 +65,10 @@
 
       <!-- Main Navigation -->
       <nav class="hidden md:flex items-center gap-1.5 bg-slate-100 p-1 rounded-xl border border-slate-200">
-        <button type="button" data-action="nav" data-page="home" id="nav-btn-home" class="px-3.5 py-1.5 rounded-lg text-xs font-extrabold bg-white text-brand-700 shadow-2xs whitespace-nowrap transition">ðŸ  Home &amp; Exams</button>
-        <button type="button" data-action="nav" data-page="attempts" id="nav-btn-attempts" class="px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-700 hover:bg-white/70 whitespace-nowrap transition">ðŸ“Š My Attempts</button>
-        <button type="button" data-action="nav" data-page="pass" id="nav-btn-pass" class="px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-700 hover:bg-white/70 whitespace-nowrap transition">ðŸŽŸï¸ Pass Plans</button>
-        <button type="button" data-action="nav" data-page="admin" id="nav-btn-admin" class="hidden px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-700 hover:bg-white/70 whitespace-nowrap transition">âš™ï¸ Admin Panel</button>
+        <button type="button" data-action="nav" data-page="home" id="nav-btn-home" class="px-3.5 py-1.5 rounded-lg text-xs font-extrabold bg-white text-brand-700 shadow-2xs whitespace-nowrap transition">🏠 Home &amp; Exams</button>
+        <button type="button" data-action="nav" data-page="attempts" id="nav-btn-attempts" class="px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-700 hover:bg-white/70 whitespace-nowrap transition">📊 My Attempts</button>
+        <button type="button" data-action="nav" data-page="pass" id="nav-btn-pass" class="px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-700 hover:bg-white/70 whitespace-nowrap transition">🎟️ Pass Plans</button>
+        <button type="button" data-action="nav" data-page="admin" id="nav-btn-admin" class="hidden px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-700 hover:bg-white/70 whitespace-nowrap transition">⚙️ Admin Panel</button>
       </nav>
 
       <!-- Right Status & Auth -->
@@ -78,37 +78,37 @@
           <span id="cloud-sync-text">Cloud Ready</span>
         </span>
         <button type="button" data-action="toggle-lang" id="global-lang-btn" class="px-2 sm:px-2.5 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 text-[11px] sm:text-xs font-extrabold whitespace-nowrap transition">
-          ðŸŒ HI + EN
+          🌐 HI + EN
         </button>
         <a
           href="https://github.com/avinashkumar85213682-debug/SAVITRITESTBOOK/releases/download/v1.0/ParikshaBook.apk"
           download="ParikshaBook.apk"
           class="inline-flex items-center gap-1 px-2 sm:px-3 py-1.5 rounded-xl bg-blue-700 hover:bg-blue-800 text-white font-semibold text-[11px] sm:text-xs whitespace-nowrap transition"
         >
-          <span>ðŸ“¥</span>
+          <span>📥</span>
           <span class="sm:hidden">APK</span>
           <span class="hidden sm:inline">APK Download</span>
         </a>
-        <button type="button" data-action="open-refer-modal" class="inline-flex items-center gap-1 px-2 sm:px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] sm:text-xs font-extrabold shadow-2xs whitespace-nowrap transition" title="Dost ko refer karein â€” Pro Pass par 10% earn karein">
-          <span>ðŸ¤</span>
+        <button type="button" data-action="open-refer-modal" class="inline-flex items-center gap-1 px-2 sm:px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] sm:text-xs font-extrabold shadow-2xs whitespace-nowrap transition" title="Dost ko refer karein — Pro Pass par 10% earn karein">
+          <span>🤝</span>
           <span class="sm:hidden">Refer</span>
           <span class="hidden sm:inline">Refer (10%)</span>
         </button>
         <button type="button" data-action="open-student-auth" id="header-student-btn" class="px-2 sm:px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-[11px] sm:text-xs font-extrabold shadow-2xs whitespace-nowrap transition">
-          ðŸ‘¤ Login
+          👤 Login
         </button><button type="button" data-action="open-help-modal" class="inline-flex items-center gap-1 px-2 sm:px-2.5 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-[11px] sm:text-xs font-extrabold whitespace-nowrap transition" title="Payment / Unlock Help">
-  <span>ðŸ†˜</span>
+  <span>🆘</span>
   <span class="hidden sm:inline">Help</span>
 </button>
 <button type="button" data-action="open-student-notif-modal" class="relative inline-flex items-center gap-1 px-2 sm:px-2.5 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-[11px] sm:text-xs font-extrabold whitespace-nowrap transition" title="New Sets Notification">
-  <span>ðŸ””</span>
+  <span>🔔</span>
   <span id="stu-notif-badge" class="hidden px-1.5 py-0.2 rounded-full bg-rose-600 text-white text-[10px] font-extrabold">0</span>
 </button>
         <button type="button" data-action="open-admin-gate-btn" id="header-admin-btn" class="hidden sm:inline-flex px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 text-xs font-extrabold whitespace-nowrap transition" title="Owner / Admin Login">
-          ðŸ” Admin
+          🔐 Admin
         </button>
         <button type="button" data-action="nav" data-page="pass" id="header-pass-btn" class="hidden sm:inline-flex px-3 py-1.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white text-xs font-extrabold shadow-xs whitespace-nowrap transition">
-          ðŸ‘‘ Pass
+          👑 Pass
         </button>
       </div>
     </div>
@@ -122,21 +122,21 @@
       <!-- Hero Banner -->
       <div class="rounded-3xl bg-gradient-to-r from-brand-950 via-brand-800 to-indigo-700 text-white p-6 sm:p-8 shadow-lg relative overflow-hidden">
         <div class="max-w-2xl space-y-3 relative z-10">
-          <span class="inline-block px-3 py-1 rounded-full bg-white/15 text-amber-300 text-xs font-extrabold tracking-wide">ðŸ‡®ðŸ‡³ INDIA'S REAL CBT EXAM SIMULATOR</span>
+          <span class="inline-block px-3 py-1 rounded-full bg-white/15 text-amber-300 text-xs font-extrabold tracking-wide">🇮🇳 INDIA'S REAL CBT EXAM SIMULATOR</span>
           <h1 class="text-2xl sm:text-4xl font-extrabold leading-tight">Practice Real TCS / RRB / SSC Pattern CBT Mock Tests</h1>
           <p class="text-xs sm:text-sm text-indigo-100">Bilingual (Hindi + English) interface, live timer, negative marking, section switcher, and instant All-India style scorecard.</p>
           <div class="flex flex-wrap gap-2.5 pt-2">
             <button type="button" data-action="scroll-boards" class="px-5 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs sm:text-sm shadow-md transition">
-              ðŸš€ Explore Exam Boards
+              🚀 Explore Exam Boards
             </button>
             <button type="button" data-action="open-student-auth" id="hero-student-cta" class="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs sm:text-sm shadow-md transition">
-              ðŸ“ Student Register / Login
+              📝 Student Register / Login
             </button>
             <button type="button" data-action="open-refer-modal" class="px-5 py-2.5 rounded-xl bg-teal-400 hover:bg-teal-300 text-slate-950 font-extrabold text-xs sm:text-sm shadow-md transition">
-              ðŸ¤ Refer &amp; Earn 10%
+              🤝 Refer &amp; Earn 10%
             </button>
             <button type="button" data-action="nav" data-page="pass" class="px-5 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-white font-bold text-xs sm:text-sm border border-white/25 transition">
-              ðŸ‘‘ Unlock Pro Pass
+              👑 Unlock Pro Pass
             </button>
           </div>
         </div>
@@ -158,7 +158,7 @@
       <div id="home-drilldown" class="hidden space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2 bg-white p-3.5 rounded-2xl border border-slate-200">
           <div class="flex items-center gap-2.5">
-            <button type="button" data-action="back-to-boards" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-extrabold">â† Back</button>
+            <button type="button" data-action="back-to-boards" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-extrabold">← Back</button>
             <div id="breadcrumb-text" class="text-xs sm:text-sm font-extrabold text-slate-800"></div>
           </div>
         </div>
@@ -176,7 +176,7 @@
     <section id="page-attempts" class="hidden space-y-4">
       <div class="bg-white p-5 rounded-2xl border border-slate-200 flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">ðŸ“Š My Attempted Tests &amp; Scorecards</h2>
+          <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">📊 My Attempted Tests &amp; Scorecards</h2>
           <p class="text-xs text-slate-500">Apne diye gaye sabhi CBT tests ka detailed result aur solutions dekhein</p>
         </div>
         <button type="button" data-action="clear-attempts" class="px-3.5 py-2 rounded-xl border border-rose-200 text-rose-600 hover:bg-rose-50 text-xs font-bold">Clear History</button>
@@ -188,15 +188,15 @@
     <section id="page-pass" class="hidden space-y-5">
       <div class="bg-gradient-to-r from-amber-500 via-orange-500 to-rose-500 text-white p-6 rounded-3xl shadow-md flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h2 class="text-2xl font-extrabold">ðŸ‘‘ ParikshaBook Pro Pass</h2>
+          <h2 class="text-2xl font-extrabold">👑 ParikshaBook Pro Pass</h2>
           <p class="text-xs sm:text-sm text-amber-50 mt-1">UPI QR scan karke payment karein aur UTR number daalkar sabhi Pro Paid Tests turant unlock karein. Dost ko refer karne par Pro Pass ka <strong>10%</strong> milega!</p>
         </div>
         <div class="flex flex-wrap items-center gap-2">
           <button type="button" data-action="open-refer-modal" class="px-4 py-2.5 rounded-2xl bg-white text-slate-950 hover:bg-amber-50 text-xs font-extrabold shadow-sm">
-            ðŸ¤ Dost Ko Refer Karein (10% Earn)
+            🤝 Dost Ko Refer Karein (10% Earn)
           </button>
           <div id="student-pass-status-banner" class="px-4 py-2.5 rounded-2xl bg-white/20 border border-white/30 text-xs font-extrabold">
-            ðŸ”’ Pass Status: Free User
+            🔒 Pass Status: Free User
           </div>
         </div>
       </div>
@@ -213,36 +213,36 @@
           </div>
           <div class="flex flex-wrap items-center gap-2">
             <button type="button" data-action="export-backup" class="px-3 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-xs font-extrabold">
-              â¬‡ Backup Sets
+              ⬇ Backup Sets
             </button>
             <label class="px-3 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 text-xs font-extrabold cursor-pointer">
-              â¬† Restore Sets
+              ⬆ Restore Sets
               <input id="admin-restore-file" type="file" accept=".json,application/json" class="hidden" />
             </label>
             <button type="button" data-action="copy-share-link" class="px-3.5 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold shadow-2xs">
-              ðŸ”— Copy Share Link for Students
+              🔗 Copy Share Link for Students
             </button>
             <button type="button" data-action="admin-lock" class="px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-extrabold">
-              ðŸ”’ Lock Admin
+              🔒 Lock Admin
             </button>
           </div>
         </div>
 
         <div class="flex items-center gap-1.5 overflow-x-auto pb-1 border-t border-slate-100 pt-2.5" id="admin-tabs-bar">
           <button type="button" data-action="admin-tab" data-tab="create" id="admin-tab-btn-create" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-extrabold bg-brand-600 text-white whitespace-nowrap transition">
-            <span>âž• 1. Create &amp; Bulk Upload Test</span>
+            <span>➕ 1. Create &amp; Bulk Upload Test</span>
           </button>
           <button type="button" data-action="admin-tab" data-tab="manage" id="admin-tab-btn-manage" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 whitespace-nowrap transition">
-            ðŸ“‹ 2. Manage &amp; Edit Published Tests
+            📋 2. Manage &amp; Edit Published Tests
           </button>
           <button type="button" data-action="admin-tab" data-tab="boards" id="admin-tab-btn-boards" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 whitespace-nowrap transition">
-            ðŸ›ï¸ 3. Boards &amp; Sub-Exams
+            🏛️ 3. Boards &amp; Sub-Exams
           </button>
           <button type="button" data-action="admin-tab" data-tab="pricing" id="admin-tab-btn-pricing" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 whitespace-nowrap transition">
-            ðŸ’³ 4. Pass Pricing, QR &amp; Refer 10%
+            💳 4. Pass Pricing, QR &amp; Refer 10%
           </button>
           <button type="button" data-action="admin-tab" data-tab="sync" id="admin-tab-btn-sync" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 whitespace-nowrap transition">
-            ðŸ” 5. Account, Students &amp; Sync
+            🔐 5. Account, Students &amp; Sync
           </button>
         </div>
       </div>
@@ -274,7 +274,7 @@
 
           <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2.5">
             <div>
-              <label class="block text-[11px] font-extrabold text-purple-800 mb-1">ðŸ”¢ Set No. (Auto)</label>
+              <label class="block text-[11px] font-extrabold text-purple-800 mb-1">🔢 Set No. (Auto)</label>
               <input id="adm-order-no" type="number" min="1" max="999" placeholder="Auto" class="w-full px-2.5 py-2 rounded-xl border border-purple-300 bg-purple-50/40 text-sm font-extrabold text-purple-950 text-center focus:ring-2 focus:ring-purple-500 focus:outline-none" />
             </div>
             <div>
@@ -311,15 +311,15 @@
               </select>
             </div>
             <div>
-              <label class="block text-[11px] font-extrabold text-brand-800 mb-1">â± Time (Mins)</label>
+              <label class="block text-[11px] font-extrabold text-brand-800 mb-1">⏱ Time (Mins)</label>
               <input id="adm-mins" type="number" min="1" max="300" value="90" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm font-extrabold text-slate-900 text-center focus:ring-2 focus:ring-brand-500 focus:outline-none" />
             </div>
             <div>
-              <label class="block text-[11px] font-extrabold text-emerald-700 mb-1">âœ“ +Marks / Q</label>
+              <label class="block text-[11px] font-extrabold text-emerald-700 mb-1">✓ +Marks / Q</label>
               <input id="adm-pos" type="number" step="0.25" min="0.25" value="1" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm font-extrabold text-emerald-800 text-center focus:ring-2 focus:ring-emerald-500 focus:outline-none" />
             </div>
             <div>
-              <label class="block text-[11px] font-extrabold text-rose-700 mb-1">âœ• -Negative</label>
+              <label class="block text-[11px] font-extrabold text-rose-700 mb-1">✕ -Negative</label>
               <input id="adm-neg" type="number" step="0.01" min="0" value="0.33" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm font-extrabold text-rose-700 text-center focus:ring-2 focus:ring-rose-500 focus:outline-none" />
             </div>
           </div>
@@ -329,19 +329,19 @@
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4 md:h-[540px]">
           <div class="bg-slate-50 border-2 border-dashed border-brand-300 rounded-2xl p-3.5 flex flex-col gap-2.5 h-full min-h-[420px]">
             <div class="flex flex-wrap items-center justify-between gap-2 shrink-0">
-              <span class="text-xs sm:text-sm font-extrabold text-slate-900">ðŸ“‹ Copy / Paste &amp; Upload (100+ Qs)</span>
+              <span class="text-xs sm:text-sm font-extrabold text-slate-900">📋 Copy / Paste &amp; Upload (100+ Qs)</span>
               <div class="flex flex-wrap gap-1 bg-white p-1 rounded-xl border border-slate-200">
-                <button type="button" data-action="input-mode" data-mode="paste" id="input-mode-btn-paste" class="px-2.5 py-1 rounded-lg text-xs font-extrabold bg-brand-600 text-white">ðŸ“‹ Paste</button>
-                <button type="button" data-action="input-mode" data-mode="csv" id="input-mode-btn-csv" class="px-2.5 py-1 rounded-lg text-xs font-bold text-slate-700 hover:bg-slate-100">ðŸ“‚ CSV</button>
-                <button type="button" data-action="input-mode" data-mode="single" id="input-mode-btn-single" class="px-2.5 py-1 rounded-lg text-xs font-bold text-slate-700 hover:bg-slate-100">âœï¸ Single Q</button>
+                <button type="button" data-action="input-mode" data-mode="paste" id="input-mode-btn-paste" class="px-2.5 py-1 rounded-lg text-xs font-extrabold bg-brand-600 text-white">📋 Paste</button>
+                <button type="button" data-action="input-mode" data-mode="csv" id="input-mode-btn-csv" class="px-2.5 py-1 rounded-lg text-xs font-bold text-slate-700 hover:bg-slate-100">📂 CSV</button>
+                <button type="button" data-action="input-mode" data-mode="single" id="input-mode-btn-single" class="px-2.5 py-1 rounded-lg text-xs font-bold text-slate-700 hover:bg-slate-100">✍️ Single Q</button>
               </div>
             </div>
 
             <div id="input-box-paste" class="bg-white p-3 rounded-xl border border-slate-200 shadow-2xs flex-1 min-h-0 flex flex-col gap-2">
               <div class="flex flex-wrap items-center justify-between gap-1.5 shrink-0">
-                <span class="text-[11px] font-bold text-slate-600">Yahan paste karein â€” right side me live preview dikhega:</span>
+                <span class="text-[11px] font-bold text-slate-600">Yahan paste karein — right side me live preview dikhega:</span>
                 <div class="flex flex-wrap gap-1.5">
-                  <button type="button" data-action="paste-from-clipboard" class="px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-[11px] shadow-2xs">ðŸ“‹ Paste &amp; Load All</button>
+                  <button type="button" data-action="paste-from-clipboard" class="px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-[11px] shadow-2xs">📋 Paste &amp; Load All</button>
                   <button type="button" data-action="clear-paste-area" class="px-2.5 py-1 rounded-lg border border-slate-200 hover:bg-slate-50 text-slate-600 font-bold text-[11px]">Clear</button>
                 </div>
               </div>
@@ -353,8 +353,8 @@
               <div class="flex items-center justify-between gap-2 shrink-0 pt-1">
                 <span id="paste-feedback-text" class="text-[11px] font-semibold text-slate-600 truncate">Hindi + English dono ek saath load honge.</span>
                 <div class="flex gap-1.5 shrink-0">
-                  <button type="button" data-action="parse-paste" data-op="replace" class="px-3 py-1.5 rounded-lg bg-brand-600 hover:bg-brand-700 text-white font-extrabold text-xs">â†» Sync Preview</button>
-                  <button type="button" data-action="parse-paste" data-op="add" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-900 text-white font-bold text-xs">âž• Append</button>
+                  <button type="button" data-action="parse-paste" data-op="replace" class="px-3 py-1.5 rounded-lg bg-brand-600 hover:bg-brand-700 text-white font-extrabold text-xs">↻ Sync Preview</button>
+                  <button type="button" data-action="parse-paste" data-op="add" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-900 text-white font-bold text-xs">➕ Append</button>
                 </div>
               </div>
             </div>
@@ -363,9 +363,9 @@
               <p class="text-xs font-extrabold text-slate-800">Upload .CSV File (Bilingual Supported)</p>
               <p class="text-[11px] text-slate-600">Supports <code>section,question_en,question_hi,opt_a,opt_b,opt_c,opt_d,answer,explanation</code> or 12-col bilingual CSV format.</p>
               <div class="flex flex-wrap gap-2 pt-1">
-                <button type="button" data-action="dl-blank-csv" class="px-3 py-2 rounded-xl border border-slate-300 text-slate-800 font-bold text-xs">ðŸ“„ Blank CSV Template</button>
+                <button type="button" data-action="dl-blank-csv" class="px-3 py-2 rounded-xl border border-slate-300 text-slate-800 font-bold text-xs">📄 Blank CSV Template</button>
                 <label class="px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-xs cursor-pointer">
-                  ðŸ“‚ Select .CSV File
+                  📂 Select .CSV File
                   <input id="adm-csv-file" type="file" accept=".csv,text/csv" class="hidden" />
                 </label>
               </div>
@@ -381,7 +381,7 @@
                   <option value="3">Correct: Option D</option>
                 </select>
               </div>
-              <input id="sng-hi" type="text" placeholder="à¤ªà¥à¤°à¤¶à¥à¤¨ à¤¹à¤¿à¤¨à¥à¤¦à¥€ à¤®à¥‡à¤‚ *" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-hindi" />
+              <input id="sng-hi" type="text" placeholder="प्रश्न हिन्दी में *" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-hindi" />
               <input id="sng-en" type="text" placeholder="Question in English *" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs" />
               <div class="grid grid-cols-2 gap-2">
                 <input id="sng-a" type="text" placeholder="Option A *" class="px-3 py-1.5 rounded-xl border border-slate-300 text-xs" />
@@ -397,14 +397,14 @@
           <div class="rounded-2xl border-2 border-indigo-200 bg-gradient-to-b from-indigo-50/60 via-white to-teal-50/40 shadow-sm overflow-hidden flex flex-col h-full min-h-[420px]">
             <div class="bg-gradient-to-r from-brand-900 via-indigo-800 to-brand-700 text-white px-4 py-3 flex flex-wrap items-center justify-between gap-2 shrink-0">
               <div class="flex items-center gap-2">
-                <span class="w-7 h-7 rounded-xl bg-white/15 flex items-center justify-center text-sm">âœ¨</span>
+                <span class="w-7 h-7 rounded-xl bg-white/15 flex items-center justify-center text-sm">✨</span>
                 <div class="flex items-center gap-2">
                   <h3 class="text-xs sm:text-sm font-extrabold">Live Preview (Hindi + English)</h3>
                   <span id="staged-count-badges" class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-amber-400 text-slate-950 shadow-2xs">0 Qs</span>
                 </div>
               </div>
               <div class="flex items-center gap-1.5">
-                <input id="staged-filter-input" type="text" placeholder="ðŸ” Search..." class="w-28 sm:w-36 px-2.5 py-1 rounded-xl border border-white/25 bg-white/15 text-white placeholder-indigo-200 text-xs focus:outline-none focus:bg-white/25" />
+                <input id="staged-filter-input" type="text" placeholder="🔍 Search..." class="w-28 sm:w-36 px-2.5 py-1 rounded-xl border border-white/25 bg-white/15 text-white placeholder-indigo-200 text-xs focus:outline-none focus:bg-white/25" />
                 <button type="button" data-action="clear-staged" class="px-2.5 py-1 rounded-xl bg-rose-500/90 hover:bg-rose-500 text-white text-[11px] font-extrabold">Clear</button>
               </div>
             </div>
@@ -414,7 +414,7 @@
             <div class="px-4 py-3 bg-white border-t border-indigo-100 flex items-center justify-between gap-2 shrink-0">
               <div id="publish-ready-label" class="text-xs font-extrabold text-indigo-950 bg-indigo-50 px-3 py-1.5 rounded-xl border border-indigo-100">0 question(s) ready</div>
               <button type="button" data-action="publish-new-test" class="inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-extrabold text-xs sm:text-sm shadow-md transition">
-                <span>âž• Publish Test Now</span>
+                <span>➕ Publish Test Now</span>
               </button>
             </div>
           </div>
@@ -426,11 +426,11 @@
         <div class="bg-white rounded-2xl border border-slate-200 p-4 space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <h3 class="text-base sm:text-lg font-extrabold text-slate-900">ðŸ“‹ Published Mock Tests &amp; Question Editor</h3>
-              <p id="manage-subtitle-text" class="text-xs text-slate-500">Board aur Exam Category chunein â€” sabhi test sets alag-alag folder me organized hain</p>
+              <h3 class="text-base sm:text-lg font-extrabold text-slate-900">📋 Published Mock Tests &amp; Question Editor</h3>
+              <p id="manage-subtitle-text" class="text-xs text-slate-500">Board aur Exam Category chunein — sabhi test sets alag-alag folder me organized hain</p>
             </div>
             <div class="flex flex-wrap items-center gap-2">
-              <input id="manage-search-input" type="text" placeholder="ðŸ” Search test name..." class="px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold bg-white focus:ring-2 focus:ring-brand-500 focus:outline-none" />
+              <input id="manage-search-input" type="text" placeholder="🔍 Search test name..." class="px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold bg-white focus:ring-2 focus:ring-brand-500 focus:outline-none" />
               <select id="manage-filter-board" class="px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold bg-white">
                 <option value="ALL">All Boards</option>
               </select>
@@ -452,18 +452,18 @@
 
           <!-- QUICK FILTER PILLS / TABS (CBT1, CBT2, PREVIOUS YEAR, MOCK TEST) -->
           <div id="manage-quick-filter-pills" class="flex flex-wrap items-center gap-1.5 pt-2.5 border-t border-slate-100">
-            <span class="text-[11px] font-extrabold text-slate-500 mr-1">âš¡ Quick Filter:</span>
+            <span class="text-[11px] font-extrabold text-slate-500 mr-1">⚡ Quick Filter:</span>
             <button type="button" data-action="manage-quick-pill" data-pill="ALL" id="mng-pill-ALL" class="px-3 py-1.5 rounded-xl text-xs font-extrabold bg-brand-600 text-white shadow-2xs transition">All Sets</button>
-            <button type="button" data-action="manage-quick-pill" data-pill="CBT 1" id="mng-pill-CBT 1" class="px-3 py-1.5 rounded-xl text-xs font-extrabold bg-slate-100 text-slate-700 hover:bg-indigo-50 hover:text-brand-700 border border-slate-200 transition">1ï¸âƒ£ CBT 1</button>
-            <button type="button" data-action="manage-quick-pill" data-pill="CBT 2" id="mng-pill-CBT 2" class="px-3 py-1.5 rounded-xl text-xs font-extrabold bg-slate-100 text-slate-700 hover:bg-indigo-50 hover:text-brand-700 border border-slate-200 transition">2ï¸âƒ£ CBT 2</button>
-            <button type="button" data-action="manage-quick-pill" data-pill="Previous Year" id="mng-pill-Previous Year" class="px-3 py-1.5 rounded-xl text-xs font-extrabold bg-slate-100 text-slate-700 hover:bg-amber-50 hover:text-amber-800 border border-slate-200 transition">ðŸ“„ Previous Year</button>
-            <button type="button" data-action="manage-quick-pill" data-pill="Mock Test" id="mng-pill-Mock Test" class="px-3 py-1.5 rounded-xl text-xs font-extrabold bg-slate-100 text-slate-700 hover:bg-emerald-50 hover:text-emerald-800 border border-slate-200 transition">ðŸ“ Mock Test</button>
+            <button type="button" data-action="manage-quick-pill" data-pill="CBT 1" id="mng-pill-CBT 1" class="px-3 py-1.5 rounded-xl text-xs font-extrabold bg-slate-100 text-slate-700 hover:bg-indigo-50 hover:text-brand-700 border border-slate-200 transition">1️⃣ CBT 1</button>
+            <button type="button" data-action="manage-quick-pill" data-pill="CBT 2" id="mng-pill-CBT 2" class="px-3 py-1.5 rounded-xl text-xs font-extrabold bg-slate-100 text-slate-700 hover:bg-indigo-50 hover:text-brand-700 border border-slate-200 transition">2️⃣ CBT 2</button>
+            <button type="button" data-action="manage-quick-pill" data-pill="Previous Year" id="mng-pill-Previous Year" class="px-3 py-1.5 rounded-xl text-xs font-extrabold bg-slate-100 text-slate-700 hover:bg-amber-50 hover:text-amber-800 border border-slate-200 transition">📄 Previous Year</button>
+            <button type="button" data-action="manage-quick-pill" data-pill="Mock Test" id="mng-pill-Mock Test" class="px-3 py-1.5 rounded-xl text-xs font-extrabold bg-slate-100 text-slate-700 hover:bg-emerald-50 hover:text-emerald-800 border border-slate-200 transition">📝 Mock Test</button>
           </div>
         </div>
 
         <div id="manage-drilldown-bar" class="hidden bg-indigo-50/80 border border-indigo-200 rounded-2xl p-3 flex flex-wrap items-center justify-between gap-2">
           <div class="flex items-center gap-2">
-            <button type="button" data-action="manage-back-folders" class="px-3 py-1.5 rounded-xl bg-white hover:bg-slate-100 text-slate-800 border border-slate-200 text-xs font-extrabold shadow-2xs">â† All Exam Folders</button>
+            <button type="button" data-action="manage-back-folders" class="px-3 py-1.5 rounded-xl bg-white hover:bg-slate-100 text-slate-800 border border-slate-200 text-xs font-extrabold shadow-2xs">← All Exam Folders</button>
             <span id="manage-breadcrumb" class="text-xs sm:text-sm font-extrabold text-brand-900"></span>
           </div>
           <div id="manage-cat-pills" class="flex flex-wrap gap-1.5"></div>
@@ -479,7 +479,7 @@
             </div>
             <div class="flex items-center gap-2">
               <button type="button" data-action="mqe-add-q" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold">+ Add New Q</button>
-              <button type="button" data-action="mqe-close" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-extrabold">âœ• Close</button>
+              <button type="button" data-action="mqe-close" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-extrabold">✕ Close</button>
             </div>
           </div>
           <div id="mqe-questions-list" class="space-y-3 max-h-[540px] overflow-y-auto pr-1"></div>
@@ -490,16 +490,16 @@
       <div id="admin-panel-boards" class="hidden bg-white rounded-2xl border border-slate-200 p-5 space-y-5">
         <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
           <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
-            <h3 class="text-sm font-extrabold text-slate-900">âž• Add New Exam Board</h3>
+            <h3 class="text-sm font-extrabold text-slate-900">➕ Add New Exam Board</h3>
             <div class="grid grid-cols-3 gap-2">
-              <input id="new-board-icon" type="text" value="ðŸ›ï¸" class="px-3 py-2 rounded-xl border border-slate-300 text-center text-sm bg-white" placeholder="Icon" />
+              <input id="new-board-icon" type="text" value="🏛️" class="px-3 py-2 rounded-xl border border-slate-300 text-center text-sm bg-white" placeholder="Icon" />
               <input id="new-board-name" type="text" class="col-span-2 px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold bg-white" placeholder="Board Name (e.g. Railway, SSC, State)" />
             </div>
             <button type="button" data-action="add-board" class="w-full py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-extrabold">Save Board</button>
           </div>
 
           <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
-            <h3 class="text-sm font-extrabold text-slate-900">âž• Add Sub-Exam Under Board</h3>
+            <h3 class="text-sm font-extrabold text-slate-900">➕ Add Sub-Exam Under Board</h3>
             <div class="grid grid-cols-2 gap-2">
               <select id="new-sub-board" class="px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold bg-white"></select>
               <input id="new-sub-name" type="text" class="px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold bg-white" placeholder="e.g. RRB NTPC Graduate" />
@@ -516,10 +516,10 @@
           <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
             <div>
               <span class="text-[10px] font-extrabold uppercase text-emerald-600">DIRECT UPI PAYMENT GATEWAY</span>
-              <h3 class="text-base font-extrabold text-slate-900">ðŸ“² Apna UPI QR Code &amp; UPI ID Upload Karein</h3>
+              <h3 class="text-base font-extrabold text-slate-900">📲 Apna UPI QR Code &amp; UPI ID Upload Karein</h3>
               <p class="text-xs text-slate-500">Jab student koi Pro Paid test unlock karne ke liye Pass kharidega, to yahi QR Code aur UPI ID student ko dikhegi.</p>
             </div>
-            <button type="button" data-action="save-pricing" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold shadow-sm">ðŸ’¾ Save QR, UPI &amp; Plans</button>
+            <button type="button" data-action="save-pricing" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold shadow-sm">💾 Save QR, UPI &amp; Plans</button>
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-center">
@@ -529,7 +529,7 @@
               </div>
               <div class="flex flex-wrap justify-center gap-2">
                 <label class="px-3.5 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-extrabold cursor-pointer shadow-2xs">
-                  ðŸ“· Upload QR Photo
+                  📷 Upload QR Photo
                   <input id="admin-qr-file" type="file" accept="image/*" class="hidden" />
                 </label>
                 <button type="button" data-action="remove-qr-img" class="px-3 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold">Remove</button>
@@ -558,7 +558,7 @@
         <div class="bg-white rounded-2xl border border-slate-200 p-5 space-y-4">
           <div class="flex items-center justify-between">
             <div>
-              <h3 class="text-base font-extrabold text-slate-900">ðŸŽŸï¸ Pass Plans &amp; Validity</h3>
+              <h3 class="text-base font-extrabold text-slate-900">🎟️ Pass Plans &amp; Validity</h3>
               <p class="text-xs text-slate-500">Students ke liye Pass validity aur price set karein (Direct referrer ko is price ka 10% milega)</p>
             </div>
             <button type="button" data-action="save-pricing" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold">Save Pricing</button>
@@ -571,10 +571,10 @@
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
               <span class="text-[10px] font-extrabold uppercase text-teal-700">1-LEVEL STUDENT REFERRAL PROGRAM (10% OF PRO PASS)</span>
-              <h3 class="text-base font-extrabold text-slate-900">ðŸ¤ Refer &amp; Earn Commission Records</h3>
+              <h3 class="text-base font-extrabold text-slate-900">🤝 Refer &amp; Earn Commission Records</h3>
               <p class="text-xs text-slate-500">Jab kisi direct referred friend ne Pro Pass liya, to refer karne wale student ka 10% commission yahan aata hai.</p>
             </div>
-            <span id="referrals-count-badge" class="px-3 py-1 rounded-full bg-teal-50 text-teal-800 border border-teal-200 text-xs font-extrabold">0 Referrals â€¢ â‚¹0</span>
+            <span id="referrals-count-badge" class="px-3 py-1 rounded-full bg-teal-50 text-teal-800 border border-teal-200 text-xs font-extrabold">0 Referrals • ₹0</span>
           </div>
           <div id="admin-referrals-list" class="space-y-2"></div>
         </div>
@@ -582,7 +582,7 @@
         <div class="bg-white rounded-2xl border border-slate-200 p-5 space-y-3">
           <div class="flex items-center justify-between">
             <div>
-              <h3 class="text-base font-extrabold text-slate-900">ðŸ§¾ Student Pass Payments &amp; UTR Records</h3>
+              <h3 class="text-base font-extrabold text-slate-900">🧾 Student Pass Payments &amp; UTR Records</h3>
               <p class="text-xs text-slate-500">Students ne jo payment aur UTR submit kiya hai uska record yahan dikhega</p>
             </div>
             <span id="payments-count-badge" class="px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-extrabold">0 Payments</span>
@@ -597,11 +597,11 @@
           <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
             <div>
               <span class="text-[10px] font-extrabold uppercase text-amber-700">OWNER / ADMIN LOGIN CREDENTIALS</span>
-              <h3 class="text-base font-extrabold text-slate-900">ðŸ” Apna Admin Gmail, Phone Number &amp; PIN Update Karein</h3>
+              <h3 class="text-base font-extrabold text-slate-900">🔐 Apna Admin Gmail, Phone Number &amp; PIN Update Karein</h3>
               <p class="text-xs text-slate-500">Aap apne Gmail <strong>ya</strong> Phone Number dono me se kisi se bhi Admin Login kar sakte hain, aur jab chahein yahan se badal sakte hain.</p>
             </div>
             <button type="button" data-action="save-owner-profile" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs font-extrabold shadow-sm">
-              ðŸ’¾ Save Owner Details
+              💾 Save Owner Details
             </button>
           </div>
 
@@ -625,7 +625,7 @@
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
               <span class="text-[10px] font-extrabold uppercase text-brand-600">REGISTERED STUDENTS DATABASE</span>
-              <h3 class="text-base font-extrabold text-slate-900">ðŸŽ“ Registered Students List (Name, Mobile, Gmail, State, DOB, PIN)</h3>
+              <h3 class="text-base font-extrabold text-slate-900">🎓 Registered Students List (Name, Mobile, Gmail, State, DOB, PIN)</h3>
             </div>
             <span id="students-count-badge" class="px-3 py-1 rounded-full bg-brand-50 text-brand-700 text-xs font-extrabold">0 Students</span>
           </div>
@@ -635,15 +635,15 @@
         <div class="bg-white rounded-2xl border border-slate-200 p-5 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <h3 class="text-base font-extrabold text-slate-900">â˜ï¸ Cloud Sync, Backup &amp; Share</h3>
+              <h3 class="text-base font-extrabold text-slate-900">☁️ Cloud Sync, Backup &amp; Share</h3>
               <p class="text-xs text-slate-500">Apne sabhi sets, students aur QR settings ka JSON backup download karein ya cloud par sync karein.</p>
-              <p id="storage-quota-info" class="text-[11px] font-extrabold text-emerald-700 mt-1">Storage Capacity: IndexedDB multi-GB enabled â€¢ Checking browser quota...</p>
+              <p id="storage-quota-info" class="text-[11px] font-extrabold text-emerald-700 mt-1">Storage Capacity: IndexedDB multi-GB enabled • Checking browser quota...</p>
             </div>
             <div class="flex flex-wrap gap-2">
-              <button type="button" data-action="push-cloud-now" class="px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-extrabold">â˜ï¸ Sync All Data Now</button>
-              <button type="button" data-action="export-backup" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold">â¬‡ Download Backup (.JSON)</button>
+              <button type="button" data-action="push-cloud-now" class="px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-extrabold">☁️ Sync All Data Now</button>
+              <button type="button" data-action="export-backup" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold">⬇ Download Backup (.JSON)</button>
               <label class="px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold cursor-pointer">
-                â¬† Restore Backup (.JSON)
+                ⬆ Restore Backup (.JSON)
                 <input id="sync-restore-file" type="file" accept=".json,application/json" class="hidden" />
               </label>
             </div>
@@ -653,7 +653,7 @@
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div>
                 <span class="text-[10px] font-extrabold uppercase text-brand-700">FIREBASE REALTIME DATABASE CONNECTION</span>
-                <h4 class="text-sm font-extrabold text-slate-900">ðŸ”¥ Firebase Realtime Database URL</h4>
+                <h4 class="text-sm font-extrabold text-slate-900">🔥 Firebase Realtime Database URL</h4>
               </div>
               <span id="fb-conn-status" class="px-3 py-1 rounded-full bg-white border border-slate-200 text-xs font-extrabold text-slate-700">Checking connection...</span>
             </div>
@@ -678,11 +678,11 @@
 
   <!-- MOBILE BOTTOM NAV -->
   <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white border-t border-slate-200 grid grid-cols-4 py-1.5 text-center" id="mobile-bottom-nav">
-    <button type="button" data-action="nav" data-page="home" class="flex flex-col items-center text-[11px] font-extrabold text-brand-600"><span>ðŸ </span><span>Exams</span></button>
-    <button type="button" data-action="nav" data-page="attempts" class="flex flex-col items-center text-[11px] font-bold text-slate-600"><span>ðŸ“Š</span><span>My Tests</span></button>
-    <button type="button" data-action="nav" data-page="pass" class="flex flex-col items-center text-[11px] font-bold text-slate-600"><span>ðŸŽŸï¸</span><span>Pass</span></button>
-    <button type="button" data-action="open-student-auth" id="mob-nav-student" class="flex flex-col items-center text-[11px] font-bold text-slate-600"><span>ðŸ‘¤</span><span>Account</span></button>
-    <button type="button" data-action="nav" data-page="admin" id="mob-nav-admin" class="hidden flex-col items-center text-[11px] font-bold text-slate-600"><span>âš™ï¸</span><span>Admin</span></button>
+    <button type="button" data-action="nav" data-page="home" class="flex flex-col items-center text-[11px] font-extrabold text-brand-600"><span>🏠</span><span>Exams</span></button>
+    <button type="button" data-action="nav" data-page="attempts" class="flex flex-col items-center text-[11px] font-bold text-slate-600"><span>📊</span><span>My Tests</span></button>
+    <button type="button" data-action="nav" data-page="pass" class="flex flex-col items-center text-[11px] font-bold text-slate-600"><span>🎟️</span><span>Pass</span></button>
+    <button type="button" data-action="open-student-auth" id="mob-nav-student" class="flex flex-col items-center text-[11px] font-bold text-slate-600"><span>👤</span><span>Account</span></button>
+    <button type="button" data-action="nav" data-page="admin" id="mob-nav-admin" class="hidden flex-col items-center text-[11px] font-bold text-slate-600"><span>⚙️</span><span>Admin</span></button>
   </nav>
 
   <!-- ==================== EDITABLE REFER & EARN SHARE MODAL ==================== -->
@@ -691,20 +691,20 @@
       <div class="bg-gradient-to-r from-emerald-700 via-teal-700 to-brand-800 text-white px-5 py-4 flex items-center justify-between">
         <div>
           <span class="text-[10px] font-extrabold uppercase tracking-wider text-amber-300">1-LEVEL REFER &amp; EARN (10%)</span>
-          <h3 class="text-base font-extrabold">ðŸ¤ Dost Ko Message Edit &amp; Share Karein</h3>
+          <h3 class="text-base font-extrabold">🤝 Dost Ko Message Edit &amp; Share Karein</h3>
         </div>
-        <button type="button" data-action="close-refer-modal" class="w-8 h-8 rounded-xl bg-white/15 hover:bg-white/25 text-xs font-extrabold">âœ•</button>
+        <button type="button" data-action="close-refer-modal" class="w-8 h-8 rounded-xl bg-white/15 hover:bg-white/25 text-xs font-extrabold">✕</button>
       </div>
 
       <div class="p-5 overflow-y-auto space-y-3.5">
         <div class="p-3 rounded-xl bg-teal-50 border border-teal-200 text-[11px] text-teal-950 font-semibold">
-          ðŸ’¡ Jo message aap yahan likhenge/edit karenge, wahi Student B ko jayega. Jab dost is link se Pro Pass lega, to aapko pass ka <strong>10%</strong> milega.
+          💡 Jo message aap yahan likhenge/edit karenge, wahi Student B ko jayega. Jab dost is link se Pro Pass lega, to aapko pass ka <strong>10%</strong> milega.
         </div>
 
         <div>
           <div class="flex items-center justify-between mb-1">
             <label class="text-xs font-extrabold text-slate-700">Student B Ko Jane Wala Message (Editable):</label>
-            <button type="button" data-action="reset-refer-msg" class="text-[11px] font-extrabold text-brand-700 hover:underline">â†» Reset Default</button>
+            <button type="button" data-action="reset-refer-msg" class="text-[11px] font-extrabold text-brand-700 hover:underline">↻ Reset Default</button>
           </div>
           <textarea
             id="refer-custom-msg"
@@ -720,10 +720,10 @@
 
         <div class="grid grid-cols-2 gap-2.5 pt-1">
           <button type="button" data-action="copy-edited-refer-msg" class="py-2.5 px-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-extrabold">
-            ðŸ“‹ Copy Message
+            📋 Copy Message
           </button>
           <button type="button" data-action="send-edited-refer-msg" class="py-2.5 px-3 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white text-xs font-extrabold shadow-md">
-            ðŸ“¤ Share Now
+            📤 Share Now
           </button>
         </div>
       </div>
@@ -736,22 +736,22 @@
       <div class="bg-gradient-to-r from-brand-900 via-indigo-800 to-brand-700 text-white px-5 py-4 flex items-center justify-between">
         <div>
           <span class="text-[10px] font-extrabold uppercase tracking-wider text-amber-300">STUDENT PORTAL</span>
-          <h3 id="stu-modal-heading" class="text-base font-extrabold">ðŸŽ“ Student Login &amp; Registration</h3>
+          <h3 id="stu-modal-heading" class="text-base font-extrabold">🎓 Student Login &amp; Registration</h3>
         </div>
-        <button type="button" data-action="close-student-auth" class="w-8 h-8 rounded-xl bg-white/15 hover:bg-white/25 text-xs font-extrabold">âœ•</button>
+        <button type="button" data-action="close-student-auth" class="w-8 h-8 rounded-xl bg-white/15 hover:bg-white/25 text-xs font-extrabold">✕</button>
       </div>
 
       <!-- Mode Switcher (when logged out) -->
       <div id="stu-auth-tabs" class="grid grid-cols-2 gap-1.5 bg-slate-100 p-1.5 m-4 mb-0 rounded-2xl border border-slate-200">
-        <button type="button" data-action="stu-auth-mode" data-mode="login" id="stu-tab-login" class="py-2 rounded-xl text-xs font-extrabold bg-white text-brand-700 shadow-2xs">ðŸ”‘ Login (Mobile + PIN)</button>
-        <button type="button" data-action="stu-auth-mode" data-mode="register" id="stu-tab-register" class="py-2 rounded-xl text-xs font-bold text-slate-600 hover:bg-white/60">ðŸ“ First Time Register</button>
+        <button type="button" data-action="stu-auth-mode" data-mode="login" id="stu-tab-login" class="py-2 rounded-xl text-xs font-extrabold bg-white text-brand-700 shadow-2xs">🔑 Login (Mobile + PIN)</button>
+        <button type="button" data-action="stu-auth-mode" data-mode="register" id="stu-tab-register" class="py-2 rounded-xl text-xs font-bold text-slate-600 hover:bg-white/60">📝 First Time Register</button>
       </div>
 
       <div class="p-5 overflow-y-auto space-y-3.5">
         <!-- SECOND TIME LOGIN FORM (Registered Mobile + 4-Digit PIN) -->
         <div id="stu-form-login" class="space-y-3">
           <div class="p-3 rounded-xl bg-indigo-50/70 border border-indigo-100 text-[11px] font-semibold text-indigo-900">
-            ðŸ’¡ Agar aap pehle register kar chuke hain, to apna <strong>Registered Mobile Number</strong> aur <strong>4-Digit PIN</strong> daal kar login karein.
+            💡 Agar aap pehle register kar chuke hain, to apna <strong>Registered Mobile Number</strong> aur <strong>4-Digit PIN</strong> daal kar login karein.
           </div>
           <div>
             <label class="block text-xs font-extrabold text-slate-700 mb-1">Registered Mobile Number *</label>
@@ -759,10 +759,10 @@
           </div>
           <div>
             <label class="block text-xs font-extrabold text-slate-700 mb-1">Apna 4-Digit Password (PIN) *</label>
-            <input id="stu-login-pin" type="password" inputmode="numeric" maxlength="4" placeholder="â€¢â€¢â€¢â€¢ (4-Digit PIN)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-mono font-extrabold tracking-widest focus:ring-2 focus:ring-brand-500 focus:outline-none" />
+            <input id="stu-login-pin" type="password" inputmode="numeric" maxlength="4" placeholder="•••• (4-Digit PIN)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-mono font-extrabold tracking-widest focus:ring-2 focus:ring-brand-500 focus:outline-none" />
           </div>
           <button type="button" data-action="submit-student-login" class="w-full py-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs sm:text-sm font-extrabold shadow-md">
-            ðŸ”“ Login to My Account â†’
+            🔓 Login to My Account →
           </button>
           <p class="text-center text-xs text-slate-500">
             Naye student hain? <button type="button" data-action="stu-auth-mode" data-mode="register" class="text-brand-700 font-extrabold underline">First Time Register Karein</button>
@@ -791,7 +791,7 @@
               <input id="stu-reg-email" type="email" placeholder="example@gmail.com" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold" />
             </div>
             <div>
-              <label class="block text-[11px] font-extrabold text-slate-700 mb-1">State (à¤°à¤¾à¤œà¥à¤¯) *</label>
+              <label class="block text-[11px] font-extrabold text-slate-700 mb-1">State (राज्य) *</label>
               <select id="stu-reg-state" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold bg-white">
                 <option value="Bihar">Bihar</option>
                 <option value="Uttar Pradesh">Uttar Pradesh</option>
@@ -809,14 +809,14 @@
           </div>
           <div>
             <label class="block text-[11px] font-extrabold text-emerald-800 mb-1">Apna 4-Digit Password (PIN) Set Karein *</label>
-            <input id="stu-reg-pin" type="password" inputmode="numeric" maxlength="4" placeholder="4 à¤…à¤‚à¤•à¥‹à¤‚ à¤•à¤¾ PIN à¤¬à¤¨à¤¾à¤à¤‚ (e.g. 1234)" class="w-full px-3 py-2.5 rounded-xl border-2 border-emerald-300 bg-emerald-50/30 text-xs font-mono font-extrabold tracking-widest" />
+            <input id="stu-reg-pin" type="password" inputmode="numeric" maxlength="4" placeholder="4 अंकों का PIN बनाएं (e.g. 1234)" class="w-full px-3 py-2.5 rounded-xl border-2 border-emerald-300 bg-emerald-50/30 text-xs font-mono font-extrabold tracking-widest" />
           </div>
           <div>
             <label class="block text-[11px] font-extrabold text-teal-800 mb-1">Referral Code / Dost Ka Mobile (Optional)</label>
             <input id="stu-reg-ref" type="tel" maxlength="10" placeholder="Dost ka 10-digit mobile number (agar kisi ne refer kiya ho)" class="w-full px-3 py-2 rounded-xl border border-teal-300 bg-teal-50/30 text-xs font-bold" />
           </div>
           <button type="button" data-action="submit-student-register" class="w-full py-3 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white text-xs sm:text-sm font-extrabold shadow-md">
-            âœ… Complete Registration &amp; Login
+            ✅ Complete Registration &amp; Login
           </button>
         </div>
 
@@ -834,29 +834,29 @@
           <!-- STUDENT REFER & EARN BOX -->
           <div class="p-3.5 rounded-2xl bg-teal-50 border border-teal-200 space-y-2">
             <div class="flex items-center justify-between gap-2">
-              <span class="text-xs font-extrabold text-teal-950">ðŸ¤ Refer &amp; Earn (10% Commission)</span>
-              <span id="stu-prof-referral-stats" class="px-2.5 py-0.5 rounded-full bg-teal-600 text-white text-[10px] font-extrabold">0 Referrals â€¢ â‚¹0</span>
+              <span class="text-xs font-extrabold text-teal-950">🤝 Refer &amp; Earn (10% Commission)</span>
+              <span id="stu-prof-referral-stats" class="px-2.5 py-0.5 rounded-full bg-teal-600 text-white text-[10px] font-extrabold">0 Referrals • ₹0</span>
             </div>
             <p class="text-[11px] text-teal-900">Dost aapke link se Pro Pass le to aapko pass price ka <strong>10%</strong> milega. Aapka Referral Code: <strong id="stu-prof-ref-code" class="font-mono"></strong></p>
             <button type="button" data-action="open-refer-modal" class="w-full py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-extrabold">
-              âœï¸ Message Edit &amp; Share Karein
+              ✏️ Message Edit &amp; Share Karein
             </button>
           </div>
 
           <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2.5">
-            <p class="text-xs font-extrabold text-slate-800">âœï¸ Profile / 4-Digit PIN Badlein (Update):</p>
+            <p class="text-xs font-extrabold text-slate-800">✏️ Profile / 4-Digit PIN Badlein (Update):</p>
             <div class="grid grid-cols-2 gap-2">
               <input id="stu-edit-mobile" type="tel" maxlength="10" placeholder="Mobile Number" class="px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-bold" />
               <input id="stu-edit-pin" type="text" inputmode="numeric" maxlength="4" placeholder="New 4-Digit PIN" class="px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-mono font-extrabold" />
             </div>
             <input id="stu-edit-email" type="email" placeholder="Gmail ID" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-bold" />
             <button type="button" data-action="update-student-profile" class="w-full py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-extrabold">
-              ðŸ’¾ Save Profile &amp; New PIN
+              💾 Save Profile &amp; New PIN
             </button>
           </div>
 
           <button type="button" data-action="logout-student" class="w-full py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-extrabold">
-            ðŸšª Logout Student Account
+            🚪 Logout Student Account
           </button>
         </div>
       </div>
@@ -869,9 +869,9 @@
       <div class="flex items-center justify-between border-b border-slate-100 pb-3">
         <div>
           <span class="text-[10px] font-extrabold uppercase text-brand-600">OWNER AUTHENTICATION</span>
-          <h3 class="text-base font-extrabold text-slate-900">ðŸ” Owner / Admin Login</h3>
+          <h3 class="text-base font-extrabold text-slate-900">🔐 Owner / Admin Login</h3>
         </div>
-        <button type="button" data-action="close-admin-login" class="w-8 h-8 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-extrabold">âœ•</button>
+        <button type="button" data-action="close-admin-login" class="w-8 h-8 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-extrabold">✕</button>
       </div>
       <p class="text-xs text-slate-500">Apne registered <strong>Gmail ID</strong> ya <strong>Phone Number</strong> aur <strong>Admin PIN</strong> se login karein.</p>
       <div class="space-y-2.5">
@@ -885,7 +885,7 @@
         </div>
       </div>
       <button type="button" data-action="verify-admin-login" class="w-full py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-extrabold shadow-sm">
-        Unlock Admin Panel â†’
+        Unlock Admin Panel →
       </button>
     </div>
   </div>
@@ -898,13 +898,13 @@
           <span class="text-[10px] font-extrabold uppercase tracking-wider text-amber-300">INSTANT PASS ACTIVATION</span>
           <h3 id="pay-modal-plan-title" class="text-base font-extrabold">Pay &amp; Unlock All Paid Tests</h3>
         </div>
-        <button type="button" data-action="close-pay-modal" class="w-8 h-8 rounded-xl bg-white/15 hover:bg-white/25 text-xs font-extrabold">âœ•</button>
+        <button type="button" data-action="close-pay-modal" class="w-8 h-8 rounded-xl bg-white/15 hover:bg-white/25 text-xs font-extrabold">✕</button>
       </div>
 
       <div class="p-5 overflow-y-auto space-y-4">
         <div class="bg-indigo-50/70 border border-indigo-200 rounded-2xl p-4 text-center space-y-2.5">
           <div class="inline-block px-3 py-1 rounded-full bg-amber-400 text-slate-950 text-xs font-extrabold">
-            Pay Amount: â‚¹<span id="pay-modal-amount">299</span>
+            Pay Amount: ₹<span id="pay-modal-amount">299</span>
           </div>
 
           <div id="pay-modal-qr-container" class="mx-auto w-48 h-48 rounded-2xl bg-white border-2 border-indigo-200 p-2 flex items-center justify-center shadow-sm"></div>
@@ -917,12 +917,12 @@
           </div>
 
           <a id="pay-modal-upi-intent" href="#" class="inline-flex items-center justify-center gap-1.5 w-full py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold shadow-2xs">
-            ðŸ“± Open UPI App (PhonePe / GPay / Paytm)
+            📱 Open UPI App (PhonePe / GPay / Paytm)
           </a>
         </div>
 
         <div class="space-y-2.5 border-t border-slate-100 pt-3">
-          <p class="text-xs font-extrabold text-slate-900">âœ… Step 2: Payment karne ke baad details bharein:</p>
+          <p class="text-xs font-extrabold text-slate-900">✅ Step 2: Payment karne ke baad details bharein:</p>
           <div class="grid grid-cols-2 gap-2">
             <input id="pay-stu-name" type="text" placeholder="Apna Naam *" class="px-3 py-2 rounded-xl border border-slate-300 text-xs font-semibold" />
             <input id="pay-stu-mobile" type="tel" placeholder="Mobile Number *" class="px-3 py-2 rounded-xl border border-slate-300 text-xs font-semibold" />
@@ -932,7 +932,7 @@
             <input id="pay-stu-ref-by" type="tel" maxlength="10" placeholder="Referrer Mobile (10%)" class="w-full px-3 py-2.5 rounded-xl border border-teal-300 bg-teal-50/30 text-xs font-bold focus:outline-none focus:border-teal-600" />
           </div>
           <button type="button" data-action="confirm-upi-payment" class="w-full py-3 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-extrabold text-xs sm:text-sm shadow-md">
-            ðŸ”“ Payment Done â€” Unlock All Paid Tests
+            🔓 Payment Done — Unlock All Paid Tests
           </button>
         </div>
       </div>
@@ -947,7 +947,7 @@
           <span class="text-[10px] font-extrabold uppercase tracking-wider text-amber-300">GENERAL INSTRUCTIONS &amp; TERMS</span>
           <h3 id="cbt-inst-title" class="text-sm sm:text-base font-extrabold truncate">CBT Mock Test Instructions</h3>
         </div>
-        <button type="button" data-action="close-cbt-instructions" class="w-8 h-8 rounded-xl bg-white/15 hover:bg-white/25 text-xs font-extrabold shrink-0">âœ•</button>
+        <button type="button" data-action="close-cbt-instructions" class="w-8 h-8 rounded-xl bg-white/15 hover:bg-white/25 text-xs font-extrabold shrink-0">✕</button>
       </div>
 
       <div class="p-4 sm:p-5 overflow-y-auto space-y-4 text-xs sm:text-sm">
@@ -971,7 +971,7 @@
         </div>
 
         <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3.5 space-y-2">
-          <p class="text-xs font-extrabold text-slate-900">ðŸŽ¨ Question Palette Status Guide:</p>
+          <p class="text-xs font-extrabold text-slate-900">🎨 Question Palette Status Guide:</p>
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs font-bold text-slate-700">
             <div class="flex items-center gap-1.5"><span class="w-4 h-4 rounded bg-emerald-500 inline-block shrink-0"></span> Answered</div>
             <div class="flex items-center gap-1.5"><span class="w-4 h-4 rounded bg-rose-500 inline-block shrink-0"></span> Not Answered</div>
@@ -981,18 +981,18 @@
         </div>
 
         <div class="bg-white border border-slate-200 rounded-2xl p-3.5 space-y-2 text-xs text-slate-700 leading-relaxed">
-          <p class="font-extrabold text-slate-900">ðŸ“œ Exam Rules &amp; Terms and Conditions:</p>
+          <p class="font-extrabold text-slate-900">📜 Exam Rules &amp; Terms and Conditions:</p>
           <ul class="list-disc pl-5 space-y-1 font-hindi">
-            <li>à¤ªà¤°à¥€à¤•à¥à¤·à¤¾ à¤¶à¥à¤°à¥‚ à¤¹à¥‹à¤¤à¥‡ à¤¹à¥€ <strong>Live Timer</strong> à¤šà¤²à¤¨à¤¾ à¤¶à¥à¤°à¥‚ à¤¹à¥‹ à¤œà¤¾à¤à¤—à¤¾ à¤”à¤° à¤¸à¤®à¤¯ à¤¸à¤®à¤¾à¤ªà¥à¤¤ à¤¹à¥‹à¤¨à¥‡ à¤ªà¤° à¤Ÿà¥‡à¤¸à¥à¤Ÿ à¤…à¤ªà¤¨à¥‡ à¤†à¤ª à¤¸à¤¬à¤®à¤¿à¤Ÿ à¤¹à¥‹ à¤œà¤¾à¤à¤—à¤¾à¥¤</li>
-            <li>à¤ªà¥à¤°à¤¤à¥à¤¯à¥‡à¤• à¤¸à¤¹à¥€ à¤‰à¤¤à¥à¤¤à¤° à¤•à¥‡ à¤²à¤¿à¤ à¤¨à¤¿à¤°à¥à¤§à¤¾à¤°à¤¿à¤¤ <strong>+Marks</strong> à¤®à¤¿à¤²à¥‡à¤‚à¤—à¥‡ à¤¤à¤¥à¤¾ à¤ªà¥à¤°à¤¤à¥à¤¯à¥‡à¤• à¤—à¤²à¤¤ à¤‰à¤¤à¥à¤¤à¤° à¤ªà¤° <strong>Negative Marking</strong> à¤²à¤¾à¤—à¥‚ à¤¹à¥‹à¤—à¥€à¥¤ à¤›à¥‹à¤¡à¤¼à¥‡ à¤—à¤ (Unanswered) à¤ªà¥à¤°à¤¶à¥à¤¨à¥‹à¤‚ à¤ªà¤° à¤•à¥‹à¤ˆ à¤…à¤‚à¤• à¤¨à¤¹à¥€à¤‚ à¤•à¤Ÿà¥‡à¤—à¤¾à¥¤</li>
-            <li>à¤†à¤ª <strong>Save &amp; Next</strong>, <strong>Clear Response</strong>, à¤¯à¤¾ <strong>Mark for Review</strong> à¤•à¤¾ à¤‰à¤ªà¤¯à¥‹à¤— à¤•à¤°à¤•à¥‡ à¤ªà¥à¤°à¤¶à¥à¤¨à¥‹à¤‚ à¤•à¥‡ à¤¬à¥€à¤š à¤†-à¤œà¤¾ à¤¸à¤•à¤¤à¥‡ à¤¹à¥ˆà¤‚à¥¤</li>
-            <li>à¤…à¤­à¥à¤¯à¤¾à¤¸ à¤•à¥‡ à¤¦à¥Œà¤°à¤¾à¤¨ à¤¨à¤¿à¤·à¥à¤ªà¤•à¥à¤·à¤¤à¤¾ à¤¬à¤¨à¤¾à¤ à¤°à¤–à¥‡à¤‚; à¤Ÿà¥‡à¤¸à¥à¤Ÿ à¤¸à¤¬à¤®à¤¿à¤Ÿ à¤¹à¥‹à¤¨à¥‡ à¤•à¥‡ à¤¬à¤¾à¤¦ à¤¤à¥à¤°à¤‚à¤¤ Scorecard à¤”à¤° Detailed Solutions à¤‰à¤ªà¤²à¤¬à¥à¤§ à¤¹à¥‹à¤‚à¤—à¥‡à¥¤</li>
+            <li>परीक्षा शुरू होते ही <strong>Live Timer</strong> चलना शुरू हो जाएगा और समय समाप्त होने पर टेस्ट अपने आप सबमिट हो जाएगा।</li>
+            <li>प्रत्येक सही उत्तर के लिए निर्धारित <strong>+Marks</strong> मिलेंगे तथा प्रत्येक गलत उत्तर पर <strong>Negative Marking</strong> लागू होगी। छोड़े गए (Unanswered) प्रश्नों पर कोई अंक नहीं कटेगा।</li>
+            <li>आप <strong>Save &amp; Next</strong>, <strong>Clear Response</strong>, या <strong>Mark for Review</strong> का उपयोग करके प्रश्नों के बीच आ-जा सकते हैं।</li>
+            <li>अभ्यास के दौरान निष्पक्षता बनाए रखें; टेस्ट सबमिट होने के बाद तुरंत Scorecard और Detailed Solutions उपलब्ध होंगे।</li>
           </ul>
         </div>
 
         <label class="flex items-start gap-2.5 p-3 rounded-2xl bg-indigo-50/70 border border-indigo-200 cursor-pointer select-none">
           <input id="cbt-terms-agree-chk" type="checkbox" class="mt-0.5 w-4 h-4 rounded border-slate-400 text-brand-600 focus:ring-brand-500" />
-          <span class="text-xs font-extrabold text-slate-900 font-hindi">à¤®à¥ˆà¤‚à¤¨à¥‡ à¤¸à¤­à¥€ à¤¨à¤¿à¤°à¥à¤¦à¥‡à¤¶, à¤¸à¤®à¤¯, à¤…à¤‚à¤•à¤¨ à¤¯à¥‹à¤œà¤¨à¤¾ (Marks) à¤”à¤° à¤¨à¤¿à¤¯à¤® à¤µ à¤¶à¤°à¥à¤¤à¥‡à¤‚ (Terms &amp; Conditions) à¤§à¥à¤¯à¤¾à¤¨à¤ªà¥‚à¤°à¥à¤µà¤• à¤ªà¤¢à¤¼ à¤µ à¤¸à¤®à¤ à¤²à¤¿à¤ à¤¹à¥ˆà¤‚à¥¤</span>
+          <span class="text-xs font-extrabold text-slate-900 font-hindi">मैंने सभी निर्देश, समय, अंकन योजना (Marks) और नियम व शर्तें (Terms &amp; Conditions) ध्यानपूर्वक पढ़ व समझ लिए हैं।</span>
         </label>
       </div>
 
@@ -1001,7 +1001,7 @@
           Cancel
         </button>
         <button type="button" data-action="confirm-start-cbt" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-brand-600 to-indigo-600 hover:from-brand-700 hover:to-indigo-700 text-white text-xs sm:text-sm font-extrabold shadow-md">
-          ðŸš€ Start Exam Now â†’
+          🚀 Start Exam Now →
         </button>
       </div>
     </div>
@@ -1018,7 +1018,7 @@
         <p id="cbt-meta" class="text-[11px] text-indigo-200 truncate">Marks: +1 | Neg: -0.33</p>
       </div>
       <div class="flex items-center gap-2 shrink-0">
-        <button type="button" data-action="cbt-toggle-lang" id="cbt-lang-btn" class="px-2.5 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 text-xs font-extrabold">ðŸŒ HI + EN</button>
+        <button type="button" data-action="cbt-toggle-lang" id="cbt-lang-btn" class="px-2.5 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 text-xs font-extrabold">🌐 HI + EN</button>
         <div class="px-3 py-1.5 rounded-lg bg-rose-600 font-mono font-extrabold text-xs sm:text-sm" id="cbt-timer">90:00</div>
         <button type="button" data-action="cbt-submit" class="px-3.5 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-extrabold text-xs">Submit Test</button>
       </div>
@@ -1032,11 +1032,11 @@
         <div class="pt-6 mt-6 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2">
           <div class="flex gap-2">
             <button type="button" data-action="cbt-clear-resp" class="px-3.5 py-2 rounded-xl border border-slate-300 text-slate-700 text-xs font-bold hover:bg-slate-50">Clear Response</button>
-            <button type="button" data-action="cbt-mark-review" class="px-3.5 py-2 rounded-xl bg-purple-100 text-purple-800 text-xs font-extrabold hover:bg-purple-200">ðŸŸ£ Mark for Review &amp; Next</button>
+            <button type="button" data-action="cbt-mark-review" class="px-3.5 py-2 rounded-xl bg-purple-100 text-purple-800 text-xs font-extrabold hover:bg-purple-200">🟣 Mark for Review &amp; Next</button>
           </div>
           <div class="flex gap-2">
-            <button type="button" data-action="cbt-prev" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-extrabold">â† Previous</button>
-            <button type="button" data-action="cbt-save-next" class="px-5 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-extrabold shadow-sm">Save &amp; Next â†’</button>
+            <button type="button" data-action="cbt-prev" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-extrabold">← Previous</button>
+            <button type="button" data-action="cbt-save-next" class="px-5 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-extrabold shadow-sm">Save &amp; Next →</button>
           </div>
         </div>
       </div>
@@ -1064,7 +1064,7 @@
           <span class="text-[10px] font-extrabold uppercase tracking-wider text-amber-300">CBT SCORECARD &amp; ANALYSIS</span>
           <h3 id="res-test-title" class="text-base sm:text-lg font-extrabold">Result</h3>
         </div>
-        <button type="button" data-action="close-result" class="px-3 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-xs font-extrabold">âœ• Close</button>
+        <button type="button" data-action="close-result" class="px-3 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-xs font-extrabold">✕ Close</button>
       </div>
       <div id="res-body" class="p-5 overflow-y-auto space-y-5"></div>
     </div>
@@ -1074,8 +1074,8 @@
   <div id="edit-test-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-lg w-full p-5 space-y-4 shadow-2xl border border-slate-200">
       <div class="flex items-center justify-between border-b border-slate-100 pb-3">
-        <h3 class="text-base font-extrabold text-slate-900">âš™ï¸ Edit Exam Name, Board, Sub-Exam &amp; Settings</h3>
-        <button type="button" data-action="close-edit-test-modal" class="text-slate-500 hover:text-slate-900 font-extrabold text-sm">âœ•</button>
+        <h3 class="text-base font-extrabold text-slate-900">⚙️ Edit Exam Name, Board, Sub-Exam &amp; Settings</h3>
+        <button type="button" data-action="close-edit-test-modal" class="text-slate-500 hover:text-slate-900 font-extrabold text-sm">✕</button>
       </div>
       <input type="hidden" id="etm-id" />
       <div class="space-y-3">
@@ -1130,19 +1130,19 @@
         </div>
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
           <div>
-            <label class="block text-xs font-extrabold text-purple-800 mb-1">ðŸ”¢ Set No. (Order)</label>
+            <label class="block text-xs font-extrabold text-purple-800 mb-1">🔢 Set No. (Order)</label>
             <input id="etm-order-no" type="number" min="1" max="999" placeholder="e.g. 1" class="w-full px-3 py-2 rounded-xl border-2 border-purple-300 bg-purple-50/40 text-sm font-extrabold text-purple-950 text-center" />
           </div>
           <div>
-            <label class="block text-xs font-extrabold text-brand-800 mb-1">â± Time (Mins)</label>
+            <label class="block text-xs font-extrabold text-brand-800 mb-1">⏱ Time (Mins)</label>
             <input id="etm-mins" type="number" min="1" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-extrabold text-center" />
           </div>
           <div>
-            <label class="block text-xs font-extrabold text-emerald-700 mb-1">âœ“ +Marks / Q</label>
+            <label class="block text-xs font-extrabold text-emerald-700 mb-1">✓ +Marks / Q</label>
             <input id="etm-pos" type="number" step="0.25" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-extrabold text-center" />
           </div>
           <div>
-            <label class="block text-xs font-extrabold text-rose-700 mb-1">âœ• -Negative</label>
+            <label class="block text-xs font-extrabold text-rose-700 mb-1">✕ -Negative</label>
             <input id="etm-neg" type="number" step="0.01" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-extrabold text-center" />
           </div>
         </div>
@@ -1280,9 +1280,9 @@
         ? String(currentStudent.mobile).replace(/\D/g, '').slice(-10)
         : '';
       const refLine = refCode
-        ? `à¤®à¥‡à¤°à¤¾ Referral Code: ${refCode} (Pro Pass à¤²à¥‡à¤¨à¥‡ à¤ªà¤° à¤®à¥à¤à¥‡ 10% referral bonus à¤®à¤¿à¤²à¥‡à¤—à¤¾)\n`
+        ? `मेरा Referral Code: ${refCode} (Pro Pass लेने पर मुझे 10% referral bonus मिलेगा)\n`
         : '';
-      return `ðŸ“š ParikshaBook à¤ªà¤° Railway, SSC, Banking à¤”à¤° State Exams à¤•à¥‡ Real CBT Mock Tests à¤•à¥€ à¤ªà¥à¤°à¥ˆà¤•à¥à¤Ÿà¤¿à¤¸ à¤•à¤°à¥‡à¤‚!\n${refLine}App / Test Link: ${shareUrl}\nAPK Download: https://github.com/avinashkumar85213682-debug/SAVITRITESTBOOK/releases/download/v1.0/ParikshaBook.apk`;
+      return `📚 ParikshaBook पर Railway, SSC, Banking और State Exams के Real CBT Mock Tests की प्रैक्टिस करें!\n${refLine}App / Test Link: ${shareUrl}\nAPK Download: https://github.com/avinashkumar85213682-debug/SAVITRITESTBOOK/releases/download/v1.0/ParikshaBook.apk`;
     }
 
     function openReferShareModal() {
@@ -1306,7 +1306,7 @@
       if (mobAdmin) mobAdmin.classList.toggle('hidden', !canShowAdmin);
       if (hdrAdminBtn) {
         hdrAdminBtn.classList.toggle('hidden', isStudentLink);
-        hdrAdminBtn.textContent = canShowAdmin ? 'âš™ï¸ Admin Open' : 'ðŸ” Admin';
+        hdrAdminBtn.textContent = canShowAdmin ? '⚙️ Admin Open' : '🔐 Admin';
       }
       if (mobNav) {
         mobNav.className = canShowAdmin
@@ -1323,10 +1323,10 @@
     }
 
     const DEFAULT_BOARDS = [
-      { id: 'b-railway', name: 'Railway', icon: 'ðŸš†', subExams: ['RRB NTPC (Graduate)', 'RRB NTPC (Under Graduate)', 'RRB Group D', 'RRB ALP & Tech', 'RRB JE', 'RPF SI & Constable'] },
-      { id: 'b-ssc', name: 'SSC', icon: 'ðŸ›ï¸', subExams: ['SSC CGL', 'SSC CHSL', 'SSC MTS', 'SSC GD Constable', 'SSC CPO'] },
-      { id: 'b-banking', name: 'Banking', icon: 'ðŸ¦', subExams: ['IBPS PO', 'IBPS Clerk', 'SBI PO', 'SBI Clerk', 'RBI Assistant'] },
-      { id: 'b-state', name: 'State Exams', icon: 'ðŸ—ºï¸', subExams: ['BSSC Inter Level', 'Bihar Police', 'UP Police Constable', 'UPSSSC PET'] }
+      { id: 'b-railway', name: 'Railway', icon: '🚆', subExams: ['RRB NTPC (Graduate)', 'RRB NTPC (Under Graduate)', 'RRB Group D', 'RRB ALP & Tech', 'RRB JE', 'RPF SI & Constable'] },
+      { id: 'b-ssc', name: 'SSC', icon: '🏛️', subExams: ['SSC CGL', 'SSC CHSL', 'SSC MTS', 'SSC GD Constable', 'SSC CPO'] },
+      { id: 'b-banking', name: 'Banking', icon: '🏦', subExams: ['IBPS PO', 'IBPS Clerk', 'SBI PO', 'SBI Clerk', 'RBI Assistant'] },
+      { id: 'b-state', name: 'State Exams', icon: '🗺️', subExams: ['BSSC Inter Level', 'Bihar Police', 'UP Police Constable', 'UPSSSC PET'] }
     ];
 
     function dedupeBoardsList(boardsArr) {
@@ -1344,7 +1344,7 @@
           const item = {
             id: b.id || ('b-' + key.replace(/[^a-z0-9]+/g, '-') + '-' + idx),
             name: cleanName,
-            icon: b.icon || 'ðŸ›ï¸',
+            icon: b.icon || '🏛️',
             subExams: Array.from(new Set(subs))
           };
           seenByName.set(key, item);
@@ -1352,7 +1352,7 @@
         } else {
           const existing = seenByName.get(key);
           existing.subExams = Array.from(new Set([...existing.subExams, ...subs]));
-          if ((!existing.icon || existing.icon === 'ðŸ›ï¸') && b.icon) existing.icon = b.icon;
+          if ((!existing.icon || existing.icon === '🏛️') && b.icon) existing.icon = b.icon;
         }
       });
       return result;
@@ -1499,7 +1499,7 @@
       const usedStr = formatBytesToSize(info.usageBytes);
       const quotaStr = info.quotaBytes ? formatBytesToSize(info.quotaBytes) : (MAX_STORAGE_TARGET_GB + ' GB+ (IndexedDB)');
       const persistBadge = info.persisted ? 'Persistent Storage: ON' : 'IndexedDB Ready (Up to multi-GB)';
-      el.textContent = `Used: ${usedStr} / Browser Quota: ${quotaStr} â€¢ ${persistBadge}`;
+      el.textContent = `Used: ${usedStr} / Browser Quota: ${quotaStr} • ${persistBadge}`;
     }
 
     let editingTestId = null;
@@ -1635,7 +1635,7 @@
       if (!base || base.includes('parikshabook-default-rtdb')) {
         if (pill) pill.textContent = 'Set Firebase URL';
         if (statusEl) {
-          statusEl.textContent = 'âš ï¸ Placeholder URL â€” Apna Firebase URL dalein';
+          statusEl.textContent = '⚠️ Placeholder URL — Apna Firebase URL dalein';
           statusEl.className = 'px-3 py-1 rounded-full bg-amber-100 border border-amber-300 text-xs font-extrabold text-amber-900';
         }
         return false;
@@ -1660,7 +1660,7 @@
         if (res.ok) {
           if (pill) pill.textContent = 'Live Synced';
           if (statusEl) {
-            statusEl.textContent = 'âœ… Connected & Synced Live!';
+            statusEl.textContent = '✅ Connected & Synced Live!';
             statusEl.className = 'px-3 py-1 rounded-full bg-emerald-100 border border-emerald-300 text-xs font-extrabold text-emerald-800';
           }
           return true;
@@ -1687,7 +1687,7 @@
         if (!res.ok) return;
         const data = await res.json();
         if (statusEl) {
-          statusEl.textContent = 'âœ… Firebase Connected!';
+          statusEl.textContent = '✅ Firebase Connected!';
           statusEl.className = 'px-3 py-1 rounded-full bg-emerald-100 border border-emerald-300 text-xs font-extrabold text-emerald-800';
         }
         let changed = false;
@@ -1738,15 +1738,15 @@
 
     // ==================== HELPERS ====================
     const SUPERSCRIPT_MAP = {
-      '0': 'â°', '1': 'Â¹', '2': 'Â²', '3': 'Â³', '4': 'â´',
-      '5': 'âµ', '6': 'â¶', '7': 'â·', '8': 'â¸', '9': 'â¹',
-      '+': 'âº', '-': 'â»', '=': 'â¼', '(': 'â½', ')': 'â¾', 'n': 'â¿', 'i': 'â±'
+      '0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴',
+      '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹',
+      '+': '⁺', '-': '⁻', '=': '⁼', '(': '⁽', ')': '⁾', 'n': 'ⁿ', 'i': 'ⁱ'
     };
 
     const SUBSCRIPT_MAP = {
-      '0': 'â‚€', '1': 'â‚', '2': 'â‚‚', '3': 'â‚ƒ', '4': 'â‚„',
-      '5': 'â‚…', '6': 'â‚†', '7': 'â‚‡', '8': 'â‚ˆ', '9': 'â‚‰',
-      '+': 'â‚Š', '-': 'â‚‹', '=': 'â‚Œ', '(': 'â‚', ')': 'â‚Ž', 'a': 'â‚', 'e': 'â‚‘', 'i': 'áµ¢', 'o': 'â‚’', 'u': 'áµ¤', 'x': 'â‚“', 'n': 'â‚™'
+      '0': '₀', '1': '₁', '2': '₂', '3': '₃', '4': '₄',
+      '5': '₅', '6': '₆', '7': '₇', '8': '₈', '9': '₉',
+      '+': '₊', '-': '₋', '=': '₌', '(': '₍', ')': '₎', 'a': 'ₐ', 'e': 'ₑ', 'i': 'ᵢ', 'o': 'ₒ', 'u': 'ᵤ', 'x': 'ₓ', 'n': 'ₙ'
     };
 
     function toSuperscript(expr) {
@@ -1766,56 +1766,56 @@
       s = s.replace(/\\mathbf\{([^}]*)\}/g, '$1');
       s = s.replace(/\\mathbb\{([^}]*)\}/g, '$1');
       s = s.replace(/\\mathcal\{([^}]*)\}/g, '$1');
-      s = s.replace(/\\times/g, 'Ã—');
-      s = s.replace(/\\cdot/g, 'Â·');
-      s = s.replace(/\\div/g, 'Ã·');
-      s = s.replace(/\\pm/g, 'Â±');
-      s = s.replace(/\\mp/g, 'âˆ“');
-      s = s.replace(/\\le/g, 'â‰¤');
-      s = s.replace(/\\ge/g, 'â‰¥');
-      s = s.replace(/\\ne/g, 'â‰ ');
-      s = s.replace(/\\approx/g, 'â‰ˆ');
-      s = s.replace(/\\infty/g, 'âˆž');
-      s = s.replace(/\\angle/g, 'âˆ ');
-      s = s.replace(/\\triangle/g, 'â–³');
-      s = s.replace(/\\perp/g, 'âŠ¥');
-      s = s.replace(/\\parallel/g, 'âˆ¥');
-      s = s.replace(/\\in/g, 'âˆˆ');
-      s = s.replace(/\\notin/g, 'âˆ‰');
-      s = s.replace(/\\subset/g, 'âŠ‚');
-      s = s.replace(/\\cup/g, 'âˆª');
-      s = s.replace(/\\cap/g, 'âˆ©');
-      s = s.replace(/\\sum/g, 'âˆ‘');
-      s = s.replace(/\\prod/g, 'âˆ');
-      s = s.replace(/\\rightarrow|\\to/g, 'â†’');
-      s = s.replace(/\\leftarrow/g, 'â†');
-      s = s.replace(/\\Rightarrow/g, 'â‡’');
-      s = s.replace(/\\Leftrightarrow/g, 'â‡”');
-      s = s.replace(/\\pi/g, 'Ï€');
-      s = s.replace(/\\theta/g, 'Î¸');
-      s = s.replace(/\\alpha/g, 'Î±');
-      s = s.replace(/\\beta/g, 'Î²');
-      s = s.replace(/\\gamma/g, 'Î³');
-      s = s.replace(/\\delta/g, 'Î´');
-      s = s.replace(/\\Delta/g, 'Î”');
-      s = s.replace(/\\Omega/g, 'Î©');
-      s = s.replace(/\\omega/g, 'Ï‰');
-      s = s.replace(/\\mu/g, 'Î¼');
-      s = s.replace(/\\lambda/g, 'Î»');
-      s = s.replace(/\\sigma/g, 'Ïƒ');
-      s = s.replace(/\\phi|\\varphi/g, 'Ï†');
-      s = s.replace(/\\sqrt\{([^}]*)\}/g, 'âˆš$1');
-      s = s.replace(/\\sqrt\s+([A-Za-z0-9]+)/g, 'âˆš$1');
-      s = s.replace(/\\cbrt\{([^}]*)\}/g, 'âˆ›$1');
+      s = s.replace(/\\times/g, '×');
+      s = s.replace(/\\cdot/g, '·');
+      s = s.replace(/\\div/g, '÷');
+      s = s.replace(/\\pm/g, '±');
+      s = s.replace(/\\mp/g, '∓');
+      s = s.replace(/\\le/g, '≤');
+      s = s.replace(/\\ge/g, '≥');
+      s = s.replace(/\\ne/g, '≠');
+      s = s.replace(/\\approx/g, '≈');
+      s = s.replace(/\\infty/g, '∞');
+      s = s.replace(/\\angle/g, '∠');
+      s = s.replace(/\\triangle/g, '△');
+      s = s.replace(/\\perp/g, '⊥');
+      s = s.replace(/\\parallel/g, '∥');
+      s = s.replace(/\\in/g, '∈');
+      s = s.replace(/\\notin/g, '∉');
+      s = s.replace(/\\subset/g, '⊂');
+      s = s.replace(/\\cup/g, '∪');
+      s = s.replace(/\\cap/g, '∩');
+      s = s.replace(/\\sum/g, '∑');
+      s = s.replace(/\\prod/g, '∏');
+      s = s.replace(/\\rightarrow|\\to/g, '→');
+      s = s.replace(/\\leftarrow/g, '←');
+      s = s.replace(/\\Rightarrow/g, '⇒');
+      s = s.replace(/\\Leftrightarrow/g, '⇔');
+      s = s.replace(/\\pi/g, 'π');
+      s = s.replace(/\\theta/g, 'θ');
+      s = s.replace(/\\alpha/g, 'α');
+      s = s.replace(/\\beta/g, 'β');
+      s = s.replace(/\\gamma/g, 'γ');
+      s = s.replace(/\\delta/g, 'δ');
+      s = s.replace(/\\Delta/g, 'Δ');
+      s = s.replace(/\\Omega/g, 'Ω');
+      s = s.replace(/\\omega/g, 'ω');
+      s = s.replace(/\\mu/g, 'μ');
+      s = s.replace(/\\lambda/g, 'λ');
+      s = s.replace(/\\sigma/g, 'σ');
+      s = s.replace(/\\phi|\\varphi/g, 'φ');
+      s = s.replace(/\\sqrt\{([^}]*)\}/g, '√$1');
+      s = s.replace(/\\sqrt\s+([A-Za-z0-9]+)/g, '√$1');
+      s = s.replace(/\\cbrt\{([^}]*)\}/g, '∛$1');
       s = s.replace(/\\frac\{([^}]*)\}\{([^}]*)\}/g, '($1/$2)');
 
-      s = s.replace(/\b(sq\.?\s*cm|cm\s*square|à¤µà¤°à¥à¤—\s*à¤¸à¥‡à¤®à¥€|à¤µà¤°à¥à¤—\s*à¤¸à¥‡\.?à¤®à¥€\.?|à¤¸à¥‡à¤®à¥€\s*à¤µà¤°à¥à¤—)\b/gi, 'cmÂ²');
-      s = s.replace(/\b(sq\.?\s*m|m\s*square|meter\s*square|à¤®à¥€à¤Ÿà¤°\s*à¤µà¤°à¥à¤—|à¤µà¤°à¥à¤—\s*à¤®à¥€à¤Ÿà¤°)\b/gi, 'mÂ²');
-      s = s.replace(/\b(sq\.?\s*km|km\s*square|à¤µà¤°à¥à¤—\s*à¤•à¤¿à¤®à¥€|à¤µà¤°à¥à¤—\s*à¤•à¤¿\.?à¤®à¥€\.?)\b/gi, 'kmÂ²');
-      s = s.replace(/\b(sq\.?\s*mm|mm\s*square|à¤µà¤°à¥à¤—\s*à¤®à¤¿à¤®à¥€)\b/gi, 'mmÂ²');
-      s = s.replace(/\b(cu\.?\s*cm|cm\s*cube|cubic\s*cm|à¤˜à¤¨\s*à¤¸à¥‡à¤®à¥€|à¤˜à¤¨\s*à¤¸à¥‡\.?à¤®à¥€\.?)\b/gi, 'cmÂ³');
-      s = s.replace(/\b(cu\.?\s*m|m\s*cube|cubic\s*meter|à¤˜à¤¨\s*à¤®à¥€à¤Ÿà¤°)\b/gi, 'mÂ³');
-      s = s.replace(/\b(cu\.?\s*km|km\s*cube|à¤˜à¤¨\s*à¤•à¤¿à¤®à¥€)\b/gi, 'kmÂ³');
+      s = s.replace(/\b(sq\.?\s*cm|cm\s*square|वर्ग\s*सेमी|वर्ग\s*से\.?मी\.?|सेमी\s*वर्ग)\b/gi, 'cm²');
+      s = s.replace(/\b(sq\.?\s*m|m\s*square|meter\s*square|मीटर\s*वर्ग|वर्ग\s*मीटर)\b/gi, 'm²');
+      s = s.replace(/\b(sq\.?\s*km|km\s*square|वर्ग\s*किमी|वर्ग\s*कि\.?मी\.?)\b/gi, 'km²');
+      s = s.replace(/\b(sq\.?\s*mm|mm\s*square|वर्ग\s*मिमी)\b/gi, 'mm²');
+      s = s.replace(/\b(cu\.?\s*cm|cm\s*cube|cubic\s*cm|घन\s*सेमी|घन\s*से\.?मी\.?)\b/gi, 'cm³');
+      s = s.replace(/\b(cu\.?\s*m|m\s*cube|cubic\s*meter|घन\s*मीटर)\b/gi, 'm³');
+      s = s.replace(/\b(cu\.?\s*km|km\s*cube|घन\s*किमी)\b/gi, 'km³');
 
       s = s.replace(/\^\{([^}]+)\}/g, (_, g1) => toSuperscript(g1));
       s = s.replace(/\^([0-9]+|[+\-][0-9]+)/g, (_, g1) => toSuperscript(g1));
@@ -1867,18 +1867,18 @@
 
     function detectSection(txt) {
       const t = txt.toLowerCase();
-      if (/à¤…à¤¨à¥à¤ªà¤¾à¤¤|à¤”à¤¸à¤¤|à¤ªà¥à¤°à¤¤à¤¿à¤¶à¤¤|à¤šà¤•à¥à¤°à¤µà¥ƒà¤¦à¥à¤§à¤¿|à¤¸à¤¾à¤§à¤¾à¤°à¤£ à¤¬à¥à¤¯à¤¾à¤œ|à¤²à¤¾à¤­|à¤¹à¤¾à¤¨à¤¿|à¤¤à¥à¤°à¤¿à¤­à¥à¤œ|à¤µà¥ƒà¤¤à¥à¤¤|à¤•à¥à¤·à¥‡à¤¤à¥à¤°à¤«à¤²|à¤†à¤¯à¤¤à¤¨|à¤¤à¥à¤°à¤¿à¤œà¥à¤¯à¤¾|à¤¸à¤®à¥€à¤•à¤°à¤£|à¤¬à¤¹à¥à¤ªà¤¦|à¤®à¤¾à¤§à¥à¤¯|à¤¬à¤¹à¥à¤²à¤•|à¤®à¤¾à¤§à¥à¤¯à¤¿à¤•à¤¾|à¤šà¤¾à¤²|à¤Ÿà¥à¤°à¥‡à¤¨|à¤¨à¤¾à¤µ|à¤¨à¤²|à¤Ÿà¤‚à¤•à¥€|ratio|average|percent|interest|profit|loss|triangle|circle|area|volume|radius|equation|mean|median|mode|speed|train|boat|pipe|simplify|à¤¸à¤°à¤²/.test(t)) return 'Math';
-      if (/à¤•à¥‚à¤Ÿ|à¤¶à¥à¤°à¥ƒà¤‚à¤–à¤²à¤¾|à¤•à¤¥à¤¨|à¤¨à¤¿à¤·à¥à¤•à¤°à¥à¤·|à¤—à¥‹à¤² à¤®à¥‡à¤œ|à¤…à¤­à¤¿à¤®à¥à¤–|à¤µà¤°à¥à¤£à¤¾à¤¨à¥à¤•à¥à¤°à¤®|à¤¸à¤‚à¤¬à¤‚à¤§|à¤¸à¤®à¥à¤šà¥à¤šà¤¯|à¤ªà¥à¤°à¤¤à¥€à¤•|à¤¯à¥à¤—à¥à¤®|à¤¤à¤°à¥à¤•|à¤ªà¥ˆà¤Ÿà¤°à¥à¤¨|à¤¬à¤¾à¤à¤‚|à¤¦à¤¾à¤à¤‚|à¤¦à¤¿à¤¶à¤¾|code|series|statement|conclusion|circular|alphabet|relation|set|symbol|pattern|left|right|direction|reasoning/.test(t)) return 'Reasoning';
-      if (/2025|2026|2024|à¤¬à¤œà¤Ÿ|à¤¨à¥‹à¤¬à¥‡à¤²|à¤ªà¥à¤°à¤¸à¥à¤•à¤¾à¤°|à¤¶à¤¿à¤–à¤° à¤¸à¤®à¥à¤®à¥‡à¤²à¤¨|à¤…à¤­à¥à¤¯à¤¾à¤¸|à¤¯à¥‹à¤œà¤¨à¤¾|à¤®à¤‚à¤¤à¥à¤°à¤¾à¤²à¤¯|budget|nobel|award|summit|exercise|scheme|ministry|launched|appointed|current/.test(t)) return 'Current Affairs';
+      if (/अनुपात|औसत|प्रतिशत|चक्रवृद्धि|साधारण ब्याज|लाभ|हानि|त्रिभुज|वृत्त|क्षेत्रफल|आयतन|त्रिज्या|समीकरण|बहुपद|माध्य|बहुलक|माध्यिका|चाल|ट्रेन|नाव|नल|टंकी|ratio|average|percent|interest|profit|loss|triangle|circle|area|volume|radius|equation|mean|median|mode|speed|train|boat|pipe|simplify|सरल/.test(t)) return 'Math';
+      if (/कूट|श्रृंखला|कथन|निष्कर्ष|गोल मेज|अभिमुख|वर्णानुक्रम|संबंध|समुच्चय|प्रतीक|युग्म|तर्क|पैटर्न|बाएं|दाएं|दिशा|code|series|statement|conclusion|circular|alphabet|relation|set|symbol|pattern|left|right|direction|reasoning/.test(t)) return 'Reasoning';
+      if (/2025|2026|2024|बजट|नोबेल|पुरस्कार|शिखर सम्मेलन|अभ्यास|योजना|मंत्रालय|budget|nobel|award|summit|exercise|scheme|ministry|launched|appointed|current/.test(t)) return 'Current Affairs';
       return 'GS / GK';
     }
 
     function ansToIndex(val) {
       const s = String(val ?? '').trim().toUpperCase();
-      if (s === 'A' || s === '0' || s === '1' || s === 'à¤•' || s === 'à¤…') return 0;
-      if (s === 'B' || s === '2' || s === 'à¤–' || s === 'à¤¬') return 1;
-      if (s === 'C' || s === '3' || s === 'à¤—' || s === 'à¤¸') return 2;
-      if (s === 'D' || s === '4' || s === 'à¤˜' || s === 'à¤¦') return 3;
+      if (s === 'A' || s === '0' || s === '1' || s === 'क' || s === 'अ') return 0;
+      if (s === 'B' || s === '2' || s === 'ख' || s === 'ब') return 1;
+      if (s === 'C' || s === '3' || s === 'ग' || s === 'स') return 2;
+      if (s === 'D' || s === '4' || s === 'घ' || s === 'द') return 3;
       const m = s.match(/\(?([A-D])\)?/);
       if (m) return m[1].charCodeAt(0) - 65;
       return 0;
@@ -1983,15 +1983,15 @@
         if (out.length > 0) return out;
       }
 
-      const normalized = text.replace(/([à¥¤?!\.\)])\s*(Q\.?\s*\d+[\.\):])/gi, '$1\n$2');
-      const blocks = normalized.split(/(?:^|\n)\s*(?:Q\.?\s*\d+|à¤ªà¥à¤°à¤¶à¥à¤¨\s*\d+|\d+)[\.\):]\s*/i).filter(b => b.trim().length > 5);
+      const normalized = text.replace(/([।?!\.\)])\s*(Q\.?\s*\d+[\.\):])/gi, '$1\n$2');
+      const blocks = normalized.split(/(?:^|\n)\s*(?:Q\.?\s*\d+|प्रश्न\s*\d+|\d+)[\.\):]\s*/i).filter(b => b.trim().length > 5);
 
       blocks.forEach((blk, idx) => {
-        const optMatch = blk.match(/(?:^|\n|\s)\(?[aAà¤•]\)?[\.\)]\s*([\s\S]*?)(?:\n|\s)\(?[bBà¤–]\)?[\.\)]\s*([\s\S]*?)(?:\n|\s)\(?[cCà¤—]\)?[\.\)]\s*([\s\S]*?)(?:\n|\s)\(?[dDà¤˜]\)?[\.\)]\s*([\s\S]*?)(?=(?:\n\s*(?:à¤‰à¤¤à¥à¤¤à¤°|Ans|Answer|à¤¸à¤¹à¥€ à¤‰à¤¤à¥à¤¤à¤°|à¤µà¥à¤¯à¤¾à¤–à¥à¤¯à¤¾|Explanation)\s*[:\-]|$))/i);
+        const optMatch = blk.match(/(?:^|\n|\s)\(?[aAक]\)?[\.\)]\s*([\s\S]*?)(?:\n|\s)\(?[bBख]\)?[\.\)]\s*([\s\S]*?)(?:\n|\s)\(?[cCग]\)?[\.\)]\s*([\s\S]*?)(?:\n|\s)\(?[dDघ]\)?[\.\)]\s*([\s\S]*?)(?=(?:\n\s*(?:उत्तर|Ans|Answer|सही उत्तर|व्याख्या|Explanation)\s*[:\-]|$))/i);
         if (!optMatch) return;
         const qPart = blk.slice(0, optMatch.index).trim();
-        const ansMatch = blk.match(/(?:à¤‰à¤¤à¥à¤¤à¤°|Ans|Answer|à¤¸à¤¹à¥€ à¤‰à¤¤à¥à¤¤à¤°)\s*[:\-]\s*\(?([A-Da-d1-4à¤•à¤–à¤—à¤˜])\)?/i);
-        const expMatch = blk.match(/(?:à¤µà¥à¤¯à¤¾à¤–à¥à¤¯à¤¾|Explanation|Solution)\s*[:\-]\s*([\s\S]*)$/i);
+        const ansMatch = blk.match(/(?:उत्तर|Ans|Answer|सही उत्तर)\s*[:\-]\s*\(?([A-Da-d1-4कखगघ])\)?/i);
+        const expMatch = blk.match(/(?:व्याख्या|Explanation|Solution)\s*[:\-]\s*([\s\S]*)$/i);
         if (qPart) {
           out.push({
             id: 'q-' + Date.now() + '-' + idx,
@@ -2032,15 +2032,15 @@
         loginForm.classList.add('hidden');
         regForm.classList.add('hidden');
         profView.classList.remove('hidden');
-        heading.textContent = 'ðŸŽ“ My Student Profile & PIN';
+        heading.textContent = '🎓 My Student Profile & PIN';
         document.getElementById('stu-prof-name').textContent = currentStudent.name;
-        document.getElementById('stu-prof-details').textContent = `ðŸ“± ${currentStudent.mobile} â€¢ ðŸ“§ ${currentStudent.email} â€¢ ðŸ“ ${currentStudent.state} â€¢ ðŸŽ‚ ${currentStudent.dob}`;
-        document.getElementById('stu-prof-pass-badge').textContent = hasActivePass() ? 'ðŸ‘‘ Pro Pass Active' : 'Free Account';
+        document.getElementById('stu-prof-details').textContent = `📱 ${currentStudent.mobile} • 📧 ${currentStudent.email} • 📍 ${currentStudent.state} • 🎂 ${currentStudent.dob}`;
+        document.getElementById('stu-prof-pass-badge').textContent = hasActivePass() ? '👑 Pro Pass Active' : 'Free Account';
         document.getElementById('stu-prof-ref-code').textContent = currentStudent.mobile;
         const refSum = getStudentReferralSummary(currentStudent.mobile);
         const refStatsEl = document.getElementById('stu-prof-referral-stats');
         if (refStatsEl) {
-          refStatsEl.textContent = `${refSum.count} Referrals â€¢ â‚¹${refSum.totalCommission} (Pending â‚¹${refSum.pendingCommission})`;
+          refStatsEl.textContent = `${refSum.count} Referrals • ₹${refSum.totalCommission} (Pending ₹${refSum.pendingCommission})`;
         }
         document.getElementById('stu-edit-mobile').value = currentStudent.mobile;
         document.getElementById('stu-edit-pin').value = currentStudent.pin;
@@ -2048,7 +2048,7 @@
       } else {
         tabs.classList.remove('hidden');
         profView.classList.add('hidden');
-        heading.textContent = 'ðŸŽ“ Student Login & Registration';
+        heading.textContent = '🎓 Student Login & Registration';
         const capRef = getCapturedRefMobile();
         const regRefInp = document.getElementById('stu-reg-ref');
         if (regRefInp && capRef && !regRefInp.value) regRefInp.value = capRef;
@@ -2087,10 +2087,10 @@
       list.innerHTML = state.students.slice().reverse().map(st => `
         <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex flex-wrap items-center justify-between gap-2 text-xs">
           <div>
-            <span class="font-extrabold text-slate-900">${esc(st.name)}</span> â€¢
-            <span class="font-bold text-brand-700">ðŸ“± ${esc(st.mobile)}</span> â€¢
+            <span class="font-extrabold text-slate-900">${esc(st.name)}</span> •
+            <span class="font-bold text-brand-700">📱 ${esc(st.mobile)}</span> •
             <span class="text-slate-600">${esc(st.email)}</span>
-            <div class="text-[11px] text-slate-500 mt-0.5">ðŸ“ State: ${esc(st.state)} â€¢ ðŸŽ‚ DOB: ${esc(st.dob)}${st.referredBy ? ` â€¢ ðŸ¤ Ref By: ${esc(st.referredBy)}` : ''} â€¢ Registered: ${esc(st.createdAt || '')}</div>
+            <div class="text-[11px] text-slate-500 mt-0.5">📍 State: ${esc(st.state)} • 🎂 DOB: ${esc(st.dob)}${st.referredBy ? ` • 🤝 Ref By: ${esc(st.referredBy)}` : ''} • Registered: ${esc(st.createdAt || '')}</div>
           </div>
           <div class="flex items-center gap-2">
             <span class="px-2.5 py-0.5 rounded bg-indigo-50 border border-indigo-200 font-mono font-extrabold text-indigo-800">PIN: ${esc(st.pin)}</span>
@@ -2146,23 +2146,23 @@
 
       if (currentStudent) {
         const firstName = currentStudent.name.split(' ')[0];
-        if (stuBtn) stuBtn.textContent = `ðŸŽ“ ${firstName}`;
-        if (heroStuBtn) heroStuBtn.textContent = `ðŸŽ“ Welcome, ${firstName}`;
+        if (stuBtn) stuBtn.textContent = `🎓 ${firstName}`;
+        if (heroStuBtn) heroStuBtn.textContent = `🎓 Welcome, ${firstName}`;
       } else {
-        if (stuBtn) stuBtn.textContent = 'ðŸ‘¤ Login';
-        if (heroStuBtn) heroStuBtn.textContent = 'ðŸ“ Student Register / Login';
+        if (stuBtn) stuBtn.textContent = '👤 Login';
+        if (heroStuBtn) heroStuBtn.textContent = '📝 Student Register / Login';
       }
 
       const maxExp = Math.max(state.passExpiry || 0, (currentStudent && currentStudent.passExpiry) || 0);
       if (active) {
         const d = new Date(maxExp).toLocaleDateString('en-IN');
-        if (hdrBtn) hdrBtn.textContent = 'ðŸ‘‘ Pro Active';
-        if (banner) banner.textContent = `âœ… Pro Pass Active (Valid till ${d})`;
+        if (hdrBtn) hdrBtn.textContent = '👑 Pro Active';
+        if (banner) banner.textContent = `✅ Pro Pass Active (Valid till ${d})`;
       } else {
-        if (hdrBtn) hdrBtn.textContent = 'ðŸ‘‘ Pass';
-        if (banner) banner.textContent = 'ðŸ”’ Pass Status: Free User';
+        if (hdrBtn) hdrBtn.textContent = '👑 Pass';
+        if (banner) banner.textContent = '🔒 Pass Status: Free User';
       }
-      const langLabel = state.langMode === 'BOTH' ? 'ðŸŒ HI + EN' : state.langMode === 'HI' ? 'ðŸ‡®ðŸ‡³ Hindi Only' : 'ðŸ‡¬ðŸ‡§ English Only';
+      const langLabel = state.langMode === 'BOTH' ? '🌐 HI + EN' : state.langMode === 'HI' ? '🇮🇳 Hindi Only' : '🇬🇧 English Only';
       const gBtn = document.getElementById('global-lang-btn');
       const cBtn = document.getElementById('cbt-lang-btn');
       if (gBtn) gBtn.textContent = langLabel;
@@ -2238,10 +2238,10 @@
                 <div class="w-12 h-12 rounded-2xl bg-indigo-50 text-2xl flex items-center justify-center">${esc(b.icon)}</div>
                 <div>
                   <h3 class="font-extrabold text-sm sm:text-base text-slate-900">${esc(b.name)}</h3>
-                  <p class="text-xs text-slate-500">${b.subExams.length} Sub-Exams â€¢ <span class="text-brand-700 font-bold">${cnt} Sets</span></p>
+                  <p class="text-xs text-slate-500">${b.subExams.length} Sub-Exams • <span class="text-brand-700 font-bold">${cnt} Sets</span></p>
                 </div>
               </div>
-              <span class="text-slate-400 font-extrabold">â†’</span>
+              <span class="text-slate-400 font-extrabold">→</span>
             </div>
           `;
         }).join('');
@@ -2273,7 +2273,7 @@
 
       const bc = document.getElementById('breadcrumb-text');
       if (bc) {
-        bc.innerHTML = `<span class="text-brand-600 cursor-pointer" data-action="back-to-boards">Home</span> â€º <span class="${selectedNtpcGroup || selectedSubExam ? 'text-brand-600 cursor-pointer' : ''}" data-action="back-to-subexams">${esc(board.name)}</span>${selectedNtpcGroup ? ` â€º <span class="${selectedSubExam ? 'text-brand-600 cursor-pointer' : 'text-indigo-700'}" data-action="select-ntpc-group">RRB NTPC</span>` : ''}${selectedSubExam ? ` â€º <span class="${selectedStage || selectedSetType ? 'text-brand-600 cursor-pointer' : 'text-indigo-700'}" data-action="back-to-subexams-keep-ntpc">${esc(selectedSubExam)}</span>` : ''}${selectedStage ? ` â€º <span class="${selectedSetType ? 'text-brand-600 cursor-pointer' : 'text-indigo-700'}" data-action="back-to-settype">${esc(selectedStage)}</span>` : ''}${selectedSetType ? ` â€º <span class="text-indigo-700">${esc(selectedSetType === 'Mock Test' ? 'New Mock Test' : 'Previous Year')}</span>` : ''}`;
+        bc.innerHTML = `<span class="text-brand-600 cursor-pointer" data-action="back-to-boards">Home</span> › <span class="${selectedNtpcGroup || selectedSubExam ? 'text-brand-600 cursor-pointer' : ''}" data-action="back-to-subexams">${esc(board.name)}</span>${selectedNtpcGroup ? ` › <span class="${selectedSubExam ? 'text-brand-600 cursor-pointer' : 'text-indigo-700'}" data-action="select-ntpc-group">RRB NTPC</span>` : ''}${selectedSubExam ? ` › <span class="${selectedStage || selectedSetType ? 'text-brand-600 cursor-pointer' : 'text-indigo-700'}" data-action="back-to-subexams-keep-ntpc">${esc(selectedSubExam)}</span>` : ''}${selectedStage ? ` › <span class="${selectedSetType ? 'text-brand-600 cursor-pointer' : 'text-indigo-700'}" data-action="back-to-settype">${esc(selectedStage)}</span>` : ''}${selectedSetType ? ` › <span class="text-indigo-700">${esc(selectedSetType === 'Mock Test' ? 'New Mock Test' : 'Previous Year')}</span>` : ''}`;
       }
 
       const subGrid = document.getElementById('home-subexams-grid');
@@ -2293,7 +2293,7 @@
               return `
                 <div class="bg-white hover:border-brand-500 p-5 rounded-2xl border-2 border-indigo-100 shadow-2xs hover:shadow-md transition flex flex-col justify-between gap-3.5">
                   <div class="flex items-center gap-3">
-                    <div class="w-11 h-11 rounded-2xl ${isUG ? 'bg-amber-50 text-amber-700' : 'bg-indigo-50 text-brand-700'} text-xl flex items-center justify-center font-extrabold">${isUG ? 'ðŸ“˜' : 'ðŸŽ“'}</div>
+                    <div class="w-11 h-11 rounded-2xl ${isUG ? 'bg-amber-50 text-amber-700' : 'bg-indigo-50 text-brand-700'} text-xl flex items-center justify-center font-extrabold">${isUG ? '📘' : '🎓'}</div>
                     <div>
                       <h4 class="font-extrabold text-sm sm:text-base text-slate-900">${esc(sub)}</h4>
                       <p class="text-xs text-slate-500 mt-0.5">${cnt} Total Sets Available</p>
@@ -2319,12 +2319,12 @@
                 <div data-action="select-ntpc-group" class="cursor-pointer bg-white hover:border-brand-500 p-5 rounded-2xl border-2 border-indigo-200 shadow-2xs hover:shadow-md transition flex items-center justify-between">
                   <div>
                     <div class="flex items-center gap-2">
-                      <h4 class="font-extrabold text-sm sm:text-base text-slate-900">ðŸš† RRB NTPC</h4>
+                      <h4 class="font-extrabold text-sm sm:text-base text-slate-900">🚆 RRB NTPC</h4>
                       <span class="px-2 py-0.5 rounded bg-indigo-50 text-brand-700 text-[10px] font-extrabold">Graduate &amp; Under Graduate</span>
                     </div>
                     <p class="text-xs text-slate-500 mt-1">${ntpcTotal} Total Sets (Graduate + UG)</p>
                   </div>
-                  <span class="px-3 py-1.5 rounded-xl bg-brand-600 text-white text-xs font-extrabold">Select Level â†’</span>
+                  <span class="px-3 py-1.5 rounded-xl bg-brand-600 text-white text-xs font-extrabold">Select Level →</span>
                 </div>
               `;
             }
@@ -2356,7 +2356,7 @@
                     <h4 class="font-extrabold text-sm sm:text-base text-slate-900">${esc(sub)}</h4>
                     <p class="text-xs text-slate-500 mt-1">${cnt} Total Sets Available</p>
                   </div>
-                  <span class="px-3 py-1.5 rounded-xl bg-brand-50 text-brand-700 text-xs font-extrabold">Open â†’</span>
+                  <span class="px-3 py-1.5 rounded-xl bg-brand-50 text-brand-700 text-xs font-extrabold">Open →</span>
                 </div>
               `;
             }).join('');
@@ -2372,23 +2372,23 @@
           subGrid.innerHTML = `
             <div data-action="select-stage" data-stage="CBT 1" class="cursor-pointer bg-white hover:border-brand-500 p-5 rounded-2xl border-2 border-indigo-200 shadow-2xs hover:shadow-md transition flex items-center justify-between">
               <div class="flex items-center gap-3">
-                <div class="w-11 h-11 rounded-2xl bg-indigo-50 text-brand-700 text-xl flex items-center justify-center font-extrabold">1ï¸âƒ£</div>
+                <div class="w-11 h-11 rounded-2xl bg-indigo-50 text-brand-700 text-xl flex items-center justify-center font-extrabold">1️⃣</div>
                 <div>
                   <h4 class="font-extrabold text-sm sm:text-base text-slate-900">CBT 1</h4>
                   <p class="text-xs text-slate-500 mt-0.5">${cbt1Cnt} Sets Available</p>
                 </div>
               </div>
-              <span class="px-3 py-1.5 rounded-xl bg-brand-600 text-white text-xs font-extrabold">Open CBT 1 â†’</span>
+              <span class="px-3 py-1.5 rounded-xl bg-brand-600 text-white text-xs font-extrabold">Open CBT 1 →</span>
             </div>
             <div data-action="select-stage" data-stage="CBT 2" class="cursor-pointer bg-white hover:border-emerald-500 p-5 rounded-2xl border-2 border-emerald-200 shadow-2xs hover:shadow-md transition flex items-center justify-between">
               <div class="flex items-center gap-3">
-                <div class="w-11 h-11 rounded-2xl bg-emerald-50 text-emerald-700 text-xl flex items-center justify-center font-extrabold">2ï¸âƒ£</div>
+                <div class="w-11 h-11 rounded-2xl bg-emerald-50 text-emerald-700 text-xl flex items-center justify-center font-extrabold">2️⃣</div>
                 <div>
                   <h4 class="font-extrabold text-sm sm:text-base text-slate-900">CBT 2</h4>
                   <p class="text-xs text-slate-500 mt-0.5">${cbt2Cnt} Sets Available</p>
                 </div>
               </div>
-              <span class="px-3 py-1.5 rounded-xl bg-emerald-600 text-white text-xs font-extrabold">Open CBT 2 â†’</span>
+              <span class="px-3 py-1.5 rounded-xl bg-emerald-600 text-white text-xs font-extrabold">Open CBT 2 →</span>
             </div>
           `;
         }
@@ -2407,23 +2407,23 @@
           subGrid.innerHTML = `
             <div data-action="select-settype" data-settype="Previous Year" class="cursor-pointer bg-white hover:border-brand-500 p-5 rounded-2xl border-2 border-indigo-200 shadow-2xs hover:shadow-md transition flex items-center justify-between">
               <div class="flex items-center gap-3">
-                <div class="w-11 h-11 rounded-2xl bg-indigo-50 text-brand-700 text-xl flex items-center justify-center font-extrabold">ðŸ“„</div>
+                <div class="w-11 h-11 rounded-2xl bg-indigo-50 text-brand-700 text-xl flex items-center justify-center font-extrabold">📄</div>
                 <div>
                   <h4 class="font-extrabold text-sm sm:text-base text-slate-900">Previous Year (PYQ)</h4>
                   <p class="text-xs text-slate-500 mt-0.5">${pyqCnt} Official Shift Sets Available</p>
                 </div>
               </div>
-              <span class="px-3 py-1.5 rounded-xl bg-brand-600 text-white text-xs font-extrabold">Open â†’</span>
+              <span class="px-3 py-1.5 rounded-xl bg-brand-600 text-white text-xs font-extrabold">Open →</span>
             </div>
             <div data-action="select-settype" data-settype="Mock Test" class="cursor-pointer bg-white hover:border-emerald-500 p-5 rounded-2xl border-2 border-emerald-200 shadow-2xs hover:shadow-md transition flex items-center justify-between">
               <div class="flex items-center gap-3">
-                <div class="w-11 h-11 rounded-2xl bg-emerald-50 text-emerald-700 text-xl flex items-center justify-center font-extrabold">ðŸ“</div>
+                <div class="w-11 h-11 rounded-2xl bg-emerald-50 text-emerald-700 text-xl flex items-center justify-center font-extrabold">📝</div>
                 <div>
                   <h4 class="font-extrabold text-sm sm:text-base text-slate-900">New Mock Test</h4>
                   <p class="text-xs text-slate-500 mt-0.5">${mockCnt} Practice Mock Sets Available</p>
                 </div>
               </div>
-              <span class="px-3 py-1.5 rounded-xl bg-emerald-600 text-white text-xs font-extrabold">Open â†’</span>
+              <span class="px-3 py-1.5 rounded-xl bg-emerald-600 text-white text-xs font-extrabold">Open →</span>
             </div>
           `;
         }
@@ -2463,9 +2463,9 @@
                 <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-2xs hover:shadow-md transition flex flex-col justify-between gap-4">
                   <div class="space-y-2">
                     <div class="flex items-center justify-between gap-2">
-                      <span class="px-2.5 py-0.5 rounded-lg bg-indigo-50 text-brand-700 text-[11px] font-extrabold">${esc(normalizeStage(t.stage))} â€¢ ${esc(t.setType || 'Mock Test')} â€¢ Set #${setNo}</span>
+                      <span class="px-2.5 py-0.5 rounded-lg bg-indigo-50 text-brand-700 text-[11px] font-extrabold">${esc(normalizeStage(t.stage))} • ${esc(t.setType || 'Mock Test')} • Set #${setNo}</span>
                       ${t.access === 'pass'
-                        ? `<span class="px-2.5 py-0.5 rounded-lg bg-amber-100 text-amber-800 text-[11px] font-extrabold">ðŸ‘‘ PRO PAID</span>`
+                        ? `<span class="px-2.5 py-0.5 rounded-lg bg-amber-100 text-amber-800 text-[11px] font-extrabold">👑 PRO PAID</span>`
                         : `<span class="px-2.5 py-0.5 rounded-lg bg-emerald-100 text-emerald-800 text-[11px] font-extrabold">FREE</span>`
                       }
                     </div>
@@ -2477,8 +2477,8 @@
                     </div>
                   </div>
                   ${locked
-                    ? `<button type="button" data-action="nav" data-page="pass" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white text-xs font-extrabold shadow-sm">ðŸ”’ Buy Pass to Unlock</button>`
-                    : `<button type="button" data-action="start-test" data-id="${esc(t.id)}" class="w-full py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-extrabold shadow-sm">Start CBT Test â†’</button>`
+                    ? `<button type="button" data-action="nav" data-page="pass" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white text-xs font-extrabold shadow-sm">🔒 Buy Pass to Unlock</button>`
+                    : `<button type="button" data-action="start-test" data-id="${esc(t.id)}" class="w-full py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-extrabold shadow-sm">Start CBT Test →</button>`
                   }
                 </div>
               `;
@@ -2505,9 +2505,9 @@
       if (filtered.length === 0) {
         listEl.innerHTML = `
           <div class="h-full flex flex-col items-center justify-center text-center p-6 text-slate-500">
-            <div class="w-12 h-12 rounded-2xl bg-indigo-100 text-brand-700 text-xl flex items-center justify-center mb-2">ðŸ‘€</div>
+            <div class="w-12 h-12 rounded-2xl bg-indigo-100 text-brand-700 text-xl flex items-center justify-center mb-2">👀</div>
             <p class="text-xs font-extrabold text-slate-800">Live Preview Ready Hai!</p>
-            <p class="text-[11px] mt-1">Left box me apne 100+ questions paste karein â€” sabhi questions turant yahan colorful cards me dikhenge.</p>
+            <p class="text-[11px] mt-1">Left box me apne 100+ questions paste karein — sabhi questions turant yahan colorful cards me dikhenge.</p>
           </div>
         `;
         return;
@@ -2522,7 +2522,7 @@
                 <span class="px-2 py-0.5 rounded-md bg-brand-600 text-white text-[10px] font-extrabold">Q${idx + 1}</span>
                 <span class="px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-extrabold">${esc(q.section || 'GS / GK')}</span>
               </div>
-              <button type="button" data-action="remove-staged-q" data-idx="${idx}" class="text-rose-500 hover:text-rose-700 text-xs font-extrabold">âœ•</button>
+              <button type="button" data-action="remove-staged-q" data-idx="${idx}" class="text-rose-500 hover:text-rose-700 text-xs font-extrabold">✕</button>
             </div>
             <div class="text-xs leading-relaxed">${formatQuestionText(q)}</div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
@@ -2531,7 +2531,7 @@
                 return `
                   <div class="px-2.5 py-1.5 rounded-lg border text-[11px] font-semibold flex items-center justify-between gap-1 ${isAns ? 'bg-emerald-50 border-emerald-400 text-emerald-900 font-extrabold' : 'bg-slate-50 border-slate-200 text-slate-700'}">
                     <span class="truncate"><strong>${letters[oi]}.</strong> ${formatOptionText(q, oi)}</span>
-                    ${isAns ? '<span class="text-emerald-600 font-extrabold">âœ“</span>' : ''}
+                    ${isAns ? '<span class="text-emerald-600 font-extrabold">✓</span>' : ''}
                   </div>
                 `;
               }).join('')}
@@ -2606,7 +2606,7 @@
         if (drillBar) {
           drillBar.classList.remove('hidden');
           const bc = document.getElementById('manage-breadcrumb');
-          if (bc) bc.textContent = 'Railway â€º RRB NTPC (Choose Level)';
+          if (bc) bc.textContent = 'Railway › RRB NTPC (Choose Level)';
           const pills = document.getElementById('manage-cat-pills');
           if (pills) pills.innerHTML = '';
         }
@@ -2619,17 +2619,17 @@
             <div data-action="manage-open-settype" data-board="Railway" data-sub="${esc(lvl)}" class="cursor-pointer bg-white hover:border-brand-500 rounded-2xl border-2 border-indigo-200 p-5 shadow-2xs hover:shadow-md transition flex flex-col justify-between gap-4">
               <div class="space-y-2">
                 <div class="flex items-center justify-between">
-                  <span class="px-2.5 py-1 rounded-lg bg-indigo-50 text-brand-700 text-xs font-extrabold">ðŸš† RRB NTPC</span>
+                  <span class="px-2.5 py-1 rounded-lg bg-indigo-50 text-brand-700 text-xs font-extrabold">🚆 RRB NTPC</span>
                   <span class="px-2.5 py-1 rounded-full bg-brand-600 text-white text-xs font-extrabold">${lvlTests.length} Sets</span>
                 </div>
-                <h4 class="font-extrabold text-base sm:text-lg text-slate-900">ðŸ“‚ ${esc(lvl)}</h4>
+                <h4 class="font-extrabold text-base sm:text-lg text-slate-900">📂 ${esc(lvl)}</h4>
               </div>
               <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-extrabold">
                 <div class="flex gap-2">
                   <span class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-700">${freeCnt} Free</span>
                   <span class="px-2 py-0.5 rounded bg-amber-50 text-amber-800">${paidCnt} Pro</span>
                 </div>
-                <span class="text-brand-600">Choose Type â†’</span>
+                <span class="text-brand-600">Choose Type →</span>
               </div>
             </div>
           `;
@@ -2641,7 +2641,7 @@
         if (drillBar) {
           drillBar.classList.remove('hidden');
           const bc = document.getElementById('manage-breadcrumb');
-          if (bc) bc.textContent = `${manageBoardCtx || 'Exam'} â€º ${manageSubExamCtx || 'Sub-Exam'} (Choose Type)`;
+          if (bc) bc.textContent = `${manageBoardCtx || 'Exam'} › ${manageSubExamCtx || 'Sub-Exam'} (Choose Type)`;
           const pills = document.getElementById('manage-cat-pills');
           if (pills) pills.innerHTML = '';
         }
@@ -2652,27 +2652,27 @@
           <div data-action="manage-open-folder" data-board="${esc(manageBoardCtx)}" data-sub="${esc(manageSubExamCtx)}" data-settype="Previous Year" class="cursor-pointer bg-white hover:border-brand-500 rounded-2xl border-2 border-indigo-200 p-5 shadow-2xs hover:shadow-md transition flex flex-col justify-between gap-4">
             <div class="space-y-2">
               <div class="flex items-center justify-between">
-                <span class="px-2.5 py-1 rounded-lg bg-indigo-50 text-brand-700 text-xs font-extrabold">ðŸ“„ PYQ</span>
+                <span class="px-2.5 py-1 rounded-lg bg-indigo-50 text-brand-700 text-xs font-extrabold">📄 PYQ</span>
                 <span class="px-2.5 py-1 rounded-full bg-brand-600 text-white text-xs font-extrabold">${pyqPool.length} Sets</span>
               </div>
-              <h4 class="font-extrabold text-base sm:text-lg text-slate-900">ðŸ“‚ Previous Year (PYQ)</h4>
+              <h4 class="font-extrabold text-base sm:text-lg text-slate-900">📂 Previous Year (PYQ)</h4>
             </div>
             <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-extrabold">
               <span class="text-slate-500">Official Exam Papers</span>
-              <span class="text-brand-600">Open Sets â†’</span>
+              <span class="text-brand-600">Open Sets →</span>
             </div>
           </div>
           <div data-action="manage-open-folder" data-board="${esc(manageBoardCtx)}" data-sub="${esc(manageSubExamCtx)}" data-settype="Mock Test" class="cursor-pointer bg-white hover:border-emerald-500 rounded-2xl border-2 border-emerald-200 p-5 shadow-2xs hover:shadow-md transition flex flex-col justify-between gap-4">
             <div class="space-y-2">
               <div class="flex items-center justify-between">
-                <span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 text-xs font-extrabold">ðŸ“ NEW</span>
+                <span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 text-xs font-extrabold">📝 NEW</span>
                 <span class="px-2.5 py-1 rounded-full bg-emerald-600 text-white text-xs font-extrabold">${mockPool.length} Sets</span>
               </div>
-              <h4 class="font-extrabold text-base sm:text-lg text-slate-900">ðŸ“‚ New Mock Test</h4>
+              <h4 class="font-extrabold text-base sm:text-lg text-slate-900">📂 New Mock Test</h4>
             </div>
             <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-extrabold">
               <span class="text-slate-500">Practice Mock Sets</span>
-              <span class="text-emerald-700">Open Sets â†’</span>
+              <span class="text-emerald-700">Open Sets →</span>
             </div>
           </div>
         `;
@@ -2692,7 +2692,7 @@
             const bObj = state.boards.find(b => b.name === bName);
             folderMap.set(key, {
               board: bName,
-              icon: bObj ? bObj.icon : 'ðŸ“',
+              icon: bObj ? bObj.icon : '📁',
               subExam: sName,
               isNtpcGroup: isNtpc,
               tests: []
@@ -2714,7 +2714,7 @@
                   <span class="px-2.5 py-1 rounded-lg bg-indigo-50 text-brand-700 text-xs font-extrabold">${esc(f.icon)} ${esc(f.board)}</span>
                   <span class="px-2.5 py-1 rounded-full bg-brand-600 text-white text-xs font-extrabold">${f.tests.length} Sets</span>
                 </div>
-                <h4 class="font-extrabold text-base sm:text-lg text-slate-900">ðŸ“‚ ${esc(f.subExam)}</h4>
+                <h4 class="font-extrabold text-base sm:text-lg text-slate-900">📂 ${esc(f.subExam)}</h4>
                 <p class="text-[11px] font-semibold text-slate-500 truncate">${esc(subNote)}</p>
               </div>
               <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-extrabold">
@@ -2722,7 +2722,7 @@
                   <span class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-700">${freeCnt} Free</span>
                   <span class="px-2 py-0.5 rounded bg-amber-50 text-amber-800">${paidCnt} Pro</span>
                 </div>
-                <span class="text-brand-600">${f.isNtpcGroup ? 'Choose Graduate / UG â†’' : 'Open Folder â†’'}</span>
+                <span class="text-brand-600">${f.isNtpcGroup ? 'Choose Graduate / UG →' : 'Open Folder →'}</span>
               </div>
             </div>
           `;
@@ -2742,9 +2742,9 @@
         drillBar.classList.remove('hidden');
         const bc = document.getElementById('manage-breadcrumb');
         if (bc) {
-          const pillLabel = manageQuickPill !== 'ALL' ? ` â€º ${manageQuickPill}` : '';
-          const typeLabel = manageSetTypeCtx ? ` â€º ${manageSetTypeCtx === 'Mock Test' ? 'New Mock Test' : 'Previous Year'}` : '';
-          bc.textContent = `${fBoard === 'ALL' ? 'All Boards' : fBoard}${fSub !== 'ALL' ? ' â€º ' + fSub : ''}${pillLabel}${typeLabel}`;
+          const pillLabel = manageQuickPill !== 'ALL' ? ` › ${manageQuickPill}` : '';
+          const typeLabel = manageSetTypeCtx ? ` › ${manageSetTypeCtx === 'Mock Test' ? 'New Mock Test' : 'Previous Year'}` : '';
+          bc.textContent = `${fBoard === 'ALL' ? 'All Boards' : fBoard}${fSub !== 'ALL' ? ' › ' + fSub : ''}${pillLabel}${typeLabel}`;
         }
         const pills = document.getElementById('manage-cat-pills');
         if (pills) {
@@ -2771,14 +2771,14 @@
           <div class="space-y-2.5">
             <div class="flex items-center justify-between gap-2">
               <div class="flex items-center gap-1.5">
-                <span class="px-2.5 py-1 rounded-lg bg-brand-600 text-white text-xs font-extrabold">${esc(normalizeStage(t.stage))} â€¢ ${esc(t.setType || 'Mock Test')} â€¢ Set #${setNo}</span>
-                <button type="button" data-action="quick-set-order" data-id="${esc(t.id)}" title="Set Number Badlein" class="px-2 py-1 rounded-lg bg-purple-100 hover:bg-purple-200 text-purple-900 text-[11px] font-extrabold">ðŸ”¢ No.</button>
+                <span class="px-2.5 py-1 rounded-lg bg-brand-600 text-white text-xs font-extrabold">${esc(normalizeStage(t.stage))} • ${esc(t.setType || 'Mock Test')} • Set #${setNo}</span>
+                <button type="button" data-action="quick-set-order" data-id="${esc(t.id)}" title="Set Number Badlein" class="px-2 py-1 rounded-lg bg-purple-100 hover:bg-purple-200 text-purple-900 text-[11px] font-extrabold">🔢 No.</button>
               </div>
               <span class="px-2.5 py-0.5 rounded-lg text-[11px] font-extrabold ${t.access === 'pass' ? 'bg-amber-100 text-amber-800' : 'bg-emerald-100 text-emerald-800'}">
-                ${t.access === 'pass' ? 'ðŸ‘‘ PRO PAID' : 'FREE'}
+                ${t.access === 'pass' ? '👑 PRO PAID' : 'FREE'}
               </span>
             </div>
-            <p class="text-[11px] font-bold text-indigo-700">${esc(t.board)} â€º ${esc(t.subExam)} â€¢ ${esc(t.category)}</p>
+            <p class="text-[11px] font-bold text-indigo-700">${esc(t.board)} › ${esc(t.subExam)} • ${esc(t.category)}</p>
             <h4 class="font-extrabold text-sm sm:text-base text-slate-900">${esc(t.title)}</h4>
             <div class="grid grid-cols-3 gap-2 pt-2 border-t border-slate-100 text-center">
               <div><div class="text-xs font-extrabold text-slate-900">${t.questions.length} Qs</div><div class="text-[10px] text-slate-500">Questions</div></div>
@@ -2788,12 +2788,12 @@
           </div>
 
           <div class="grid grid-cols-2 gap-1.5 pt-2 border-t border-slate-100">
-            <button type="button" data-action="open-edit-test-modal" data-id="${esc(t.id)}" class="px-2.5 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-800 text-[11px] font-extrabold">âš™ï¸ Edit Details</button>
-            <button type="button" data-action="edit-test-qs" data-id="${esc(t.id)}" class="px-2.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-[11px] font-extrabold">âœï¸ Edit Qs</button>
+            <button type="button" data-action="open-edit-test-modal" data-id="${esc(t.id)}" class="px-2.5 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-800 text-[11px] font-extrabold">⚙️ Edit Details</button>
+            <button type="button" data-action="edit-test-qs" data-id="${esc(t.id)}" class="px-2.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-[11px] font-extrabold">✏️ Edit Qs</button>
             <button type="button" data-action="toggle-test-access" data-id="${esc(t.id)}" class="px-2.5 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 text-[11px] font-extrabold">
               ${t.access === 'pass' ? 'Make Free' : 'Make Paid'}
             </button>
-            <button type="button" data-action="delete-test" data-id="${esc(t.id)}" class="px-2.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 text-[11px] font-extrabold">ðŸ—‘ Delete</button>
+            <button type="button" data-action="delete-test" data-id="${esc(t.id)}" class="px-2.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 text-[11px] font-extrabold">🗑 Delete</button>
           </div>
         </div>
       `; }).join('');
@@ -2844,8 +2844,8 @@
           <div class="flex items-center justify-between gap-2">
             <span class="font-extrabold text-sm text-slate-900">#${bIdx + 1} ${esc(b.icon)} ${esc(b.name)}</span>
             <div class="flex items-center gap-1">
-              <button type="button" data-action="move-board-up" data-id="${esc(b.id)}" ${bIdx === 0 ? 'disabled' : ''} class="px-2 py-0.5 rounded-lg bg-white hover:bg-indigo-50 disabled:opacity-35 border border-slate-200 text-xs font-extrabold text-slate-800" title="Upar karein">â†‘</button>
-              <button type="button" data-action="move-board-down" data-id="${esc(b.id)}" ${bIdx === state.boards.length - 1 ? 'disabled' : ''} class="px-2 py-0.5 rounded-lg bg-white hover:bg-indigo-50 disabled:opacity-35 border border-slate-200 text-xs font-extrabold text-slate-800" title="Neeche karein">â†“</button>
+              <button type="button" data-action="move-board-up" data-id="${esc(b.id)}" ${bIdx === 0 ? 'disabled' : ''} class="px-2 py-0.5 rounded-lg bg-white hover:bg-indigo-50 disabled:opacity-35 border border-slate-200 text-xs font-extrabold text-slate-800" title="Upar karein">↑</button>
+              <button type="button" data-action="move-board-down" data-id="${esc(b.id)}" ${bIdx === state.boards.length - 1 ? 'disabled' : ''} class="px-2 py-0.5 rounded-lg bg-white hover:bg-indigo-50 disabled:opacity-35 border border-slate-200 text-xs font-extrabold text-slate-800" title="Neeche karein">↓</button>
               <button type="button" data-action="del-board" data-id="${esc(b.id)}" class="text-rose-600 text-xs font-extrabold ml-1">Delete</button>
             </div>
           </div>
@@ -2853,7 +2853,7 @@
             ${b.subExams.map(s => `
               <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-xs font-bold">
                 ${esc(s)}
-                <button type="button" data-action="del-sub" data-id="${esc(b.id)}" data-sub="${esc(s)}" class="text-rose-500 font-extrabold ml-1">Ã—</button>
+                <button type="button" data-action="del-sub" data-id="${esc(b.id)}" data-sub="${esc(s)}" class="text-rose-500 font-extrabold ml-1">×</button>
               </span>
             `).join('')}
           </div>
@@ -2888,7 +2888,7 @@
             </div>
             <div class="grid grid-cols-2 gap-2">
               <div>
-                <label class="block text-[11px] font-bold text-slate-600">Price (â‚¹)</label>
+                <label class="block text-[11px] font-bold text-slate-600">Price (₹)</label>
                 <input type="number" data-plan-idx="${idx}" data-plan-key="price" value="${p.price}" class="w-full px-3 py-1.5 rounded-xl border border-slate-300 bg-white text-xs font-extrabold" />
               </div>
               <div>
@@ -2903,7 +2903,7 @@
       const refBadge = document.getElementById('referrals-count-badge');
       const refList = document.getElementById('admin-referrals-list');
       const totalComm = Math.round((state.referrals || []).reduce((s, r) => s + (Number(r.commission) || 0), 0) * 100) / 100;
-      if (refBadge) refBadge.textContent = `${(state.referrals || []).length} Referrals â€¢ â‚¹${totalComm}`;
+      if (refBadge) refBadge.textContent = `${(state.referrals || []).length} Referrals • ₹${totalComm}`;
       if (refList) {
         if (!state.referrals || state.referrals.length === 0) {
           refList.innerHTML = `<div class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold text-slate-500 text-center">Abhi tak kisi referral pass purchase par 10% commission record nahi bana hai.</div>`;
@@ -2915,12 +2915,12 @@
             return `
               <div class="p-3 rounded-xl bg-teal-50/60 border border-teal-200 flex flex-wrap items-center justify-between gap-2 text-xs">
                 <div>
-                  <span class="font-extrabold text-slate-900">ðŸ¤ Referrer: ${esc(refName)} (${esc(rf.referrerMobile)})</span> â€¢
+                  <span class="font-extrabold text-slate-900">🤝 Referrer: ${esc(refName)} (${esc(rf.referrerMobile)})</span> •
                   <span class="font-bold text-brand-700">Friend: ${esc(rf.buyerName)} (${esc(rf.buyerMobile)})</span>
-                  <div class="text-[11px] text-slate-600 mt-0.5">Plan: ${esc(rf.planName)} (â‚¹${rf.amount}) â€¢ <strong>10% Commission: â‚¹${rf.commission}</strong> â€¢ UTR: ${esc(rf.utr)} â€¢ ${esc(rf.date)}</div>
+                  <div class="text-[11px] text-slate-600 mt-0.5">Plan: ${esc(rf.planName)} (₹${rf.amount}) • <strong>10% Commission: ₹${rf.commission}</strong> • UTR: ${esc(rf.utr)} • ${esc(rf.date)}</div>
                 </div>
                 <div class="flex items-center gap-2">
-                  <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold ${isPaid ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">${isPaid ? 'âœ… Paid' : 'â³ Pending'}</span>
+                  <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold ${isPaid ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">${isPaid ? '✅ Paid' : '⏳ Pending'}</span>
                   ${!isPaid ? `<button type="button" data-action="mark-ref-paid" data-id="${esc(rf.id)}" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-extrabold">Mark Paid</button>` : ''}
                 </div>
               </div>
@@ -2939,9 +2939,9 @@
           payList.innerHTML = state.payments.slice().reverse().map(pm => `
             <div class="p-3 rounded-xl bg-emerald-50/60 border border-emerald-200 flex flex-wrap items-center justify-between gap-2 text-xs">
               <div>
-                <span class="font-extrabold text-slate-900">${esc(pm.studentName)}</span> (${esc(pm.mobile)}) â€¢
-                <span class="font-bold text-brand-700">${esc(pm.planName)} (â‚¹${pm.amount})</span>
-                ${pm.referredBy ? `<span class="text-[11px] text-teal-800 font-bold"> â€¢ Ref: ${esc(pm.referredBy)}</span>` : ''}
+                <span class="font-extrabold text-slate-900">${esc(pm.studentName)}</span> (${esc(pm.mobile)}) •
+                <span class="font-bold text-brand-700">${esc(pm.planName)} (₹${pm.amount})</span>
+                ${pm.referredBy ? `<span class="text-[11px] text-teal-800 font-bold"> • Ref: ${esc(pm.referredBy)}</span>` : ''}
               </div>
               <div class="flex items-center gap-2">
                 <span class="px-2.5 py-0.5 rounded bg-white border border-emerald-300 font-mono font-extrabold text-emerald-800">UTR: ${esc(pm.utr)}</span>
@@ -2963,16 +2963,16 @@
           <div class="space-y-2">
             <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-[10px] font-extrabold">${esc(p.tag)}</span>
             <h3 class="text-lg font-extrabold text-slate-900">${esc(p.name)}</h3>
-            <div class="text-3xl font-extrabold text-brand-700">â‚¹${p.price} <span class="text-xs font-bold text-slate-500">/ ${p.days} Days</span></div>
+            <div class="text-3xl font-extrabold text-brand-700">₹${p.price} <span class="text-xs font-bold text-slate-500">/ ${p.days} Days</span></div>
             <ul class="text-xs text-slate-600 space-y-1.5 pt-3 border-t border-slate-100">
-              <li>âœ… All Pro Paid Mock Tests &amp; PYQ Sets Unlocked</li>
-              <li>âœ… Bilingual (Hindi + English) Real CBT Interface</li>
-              <li>âœ… Instant UPI QR Scan &amp; Auto Activation</li>
-              <li class="text-teal-800 font-bold">ðŸ¤ Dost Refer Karne Par â‚¹${comm} (10%) Commission</li>
+              <li>✅ All Pro Paid Mock Tests &amp; PYQ Sets Unlocked</li>
+              <li>✅ Bilingual (Hindi + English) Real CBT Interface</li>
+              <li>✅ Instant UPI QR Scan &amp; Auto Activation</li>
+              <li class="text-teal-800 font-bold">🤝 Dost Refer Karne Par ₹${comm} (10%) Commission</li>
             </ul>
           </div>
           <button type="button" data-action="buy-pass" data-id="${esc(p.id)}" class="w-full py-3 rounded-2xl bg-gradient-to-r from-brand-600 to-indigo-600 hover:from-brand-700 hover:to-indigo-700 text-white text-xs font-extrabold shadow-md">
-            ðŸ“² Pay â‚¹${p.price} via QR / UPI &amp; Unlock
+            📲 Pay ₹${p.price} via QR / UPI &amp; Unlock
           </button>
         </div>
       `; }).join('');
@@ -3038,7 +3038,7 @@
           <div>
             <span class="text-[11px] font-bold text-slate-400">${esc(a.date)}</span>
             <h4 class="font-extrabold text-sm text-slate-900">${esc(a.testTitle)}</h4>
-            <p class="text-xs font-bold text-emerald-700 mt-1">Score: ${a.score} / ${a.maxMarks} â€¢ Accuracy: ${a.accuracy}%</p>
+            <p class="text-xs font-bold text-emerald-700 mt-1">Score: ${a.score} / ${a.maxMarks} • Accuracy: ${a.accuracy}%</p>
           </div>
           <button type="button" data-action="view-attempt" data-idx="${state.attempts.length - 1 - idx}" class="px-3.5 py-2 rounded-xl bg-brand-50 hover:bg-brand-100 text-brand-700 text-xs font-extrabold">View Solutions</button>
         </div>
@@ -3048,7 +3048,7 @@
     // ==================== CBT ENGINE ====================
     function startCbtTest(testId) {
       if (!currentStudent && !isAdminUnlocked) {
-        showToast('ðŸ“ Pehle apna Student Registration / Login karein!');
+        showToast('📝 Pehle apna Student Registration / Login karein!');
         openStudentAuthModal('login');
         return;
       }
@@ -3058,7 +3058,7 @@
         return;
       }
       if (test.access === 'pass' && !hasActivePass() && !isAdminUnlocked) {
-        showToast('ðŸ”’ Yeh Paid Set hai! Pehle Pro Pass unlock karein.');
+        showToast('🔒 Yeh Paid Set hai! Pehle Pro Pass unlock karein.');
         switchPage('pass');
         return;
       }
@@ -3096,7 +3096,7 @@
         remainingSec: (test.mins || 90) * 60
       };
       document.getElementById('cbt-title').textContent = test.title;
-      document.getElementById('cbt-meta').textContent = `${test.board} â€¢ ${test.subExam} | +${test.pos} / -${test.neg}`;
+      document.getElementById('cbt-meta').textContent = `${test.board} • ${test.subExam} | +${test.pos} / -${test.neg}`;
       document.getElementById('cbt-modal').classList.remove('hidden');
       renderCbtQuestion();
       clearInterval(cbtTimerInterval);
@@ -3222,7 +3222,7 @@
               <div class="p-4 rounded-2xl border border-slate-200 bg-slate-50/60 space-y-2">
                 <div class="flex items-center justify-between text-xs font-extrabold">
                   <span class="text-brand-700">Q${idx + 1}</span>
-                  <span>${userAns === null ? 'âšª Skipped' : userAns === q.ans ? 'âœ… Correct' : 'âŒ Wrong'}</span>
+                  <span>${userAns === null ? '⚪ Skipped' : userAns === q.ans ? '✅ Correct' : '❌ Wrong'}</span>
                 </div>
                 <div class="text-xs">${formatQuestionText(q)}</div>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
@@ -3233,7 +3233,7 @@
                     return `<div class="px-3 py-1.5 rounded-xl border text-xs ${cls}"><strong>${letters[oi]}.</strong> ${formatOptionText(q, oi)}</div>`;
                   }).join('')}
                 </div>
-                ${q.exp ? `<div class="text-[11px] text-slate-600 bg-white p-2.5 rounded-xl border border-slate-200">ðŸ’¡ ${esc(q.exp)}</div>` : ''}
+                ${q.exp ? `<div class="text-[11px] text-slate-600 bg-white p-2.5 rounded-xl border border-slate-200">💡 ${esc(q.exp)}</div>` : ''}
               </div>
             `;
           }).join('')}
@@ -3299,7 +3299,7 @@
       if (act === 'confirm-start-cbt') {
         const chk = document.getElementById('cbt-terms-agree-chk');
         if (!chk || !chk.checked) {
-          showToast('âš ï¸ Pehle Terms & Conditions box par tick karein!');
+          showToast('⚠️ Pehle Terms & Conditions box par tick karein!');
           return;
         }
         const testIdToLaunch = pendingCbtTestId;
@@ -3319,7 +3319,7 @@
       if (act === 'reset-refer-msg') {
         const msgBox = document.getElementById('refer-custom-msg');
         if (msgBox) msgBox.value = buildDefaultReferMessage();
-        showToast('â†» Default message restore ho gaya.');
+        showToast('↻ Default message restore ho gaya.');
       }
 
       if (act === 'copy-edited-refer-msg') {
@@ -3327,7 +3327,7 @@
         const textToCopy = (msgBox && msgBox.value.trim()) ? msgBox.value.trim() : buildDefaultReferMessage();
         try {
           await navigator.clipboard.writeText(textToCopy);
-          showToast('ðŸ“‹ Edited message copy ho gaya! Dost ko bhejein.');
+          showToast('📋 Edited message copy ho gaya! Dost ko bhejein.');
         } catch (_) {
           showToast('Message box se manually copy kar lein.');
         }
@@ -3345,14 +3345,14 @@
               text: textToShare,
               url: shareUrl
             });
-            showToast('âœ… Share menu open ho gaya!');
+            showToast('✅ Share menu open ho gaya!');
             return;
           } catch (_) {}
         }
 
         try {
           await navigator.clipboard.writeText(textToShare);
-          showToast('ðŸ“‹ Message copy ho gaya â€” WhatsApp/Telegram me paste karke bhejein!');
+          showToast('📋 Message copy ho gaya — WhatsApp/Telegram me paste karke bhejein!');
         } catch (_) {
           showToast(shareUrl);
         }
@@ -3384,11 +3384,11 @@
           document.getElementById('admin-login-modal')?.classList.add('hidden');
           applyAdminVisibilityUI();
           switchPage('admin');
-          showToast('ðŸ”“ Owner Admin Panel unlocked!');
+          showToast('🔓 Owner Admin Panel unlocked!');
         } else if (!validId) {
-          showToast('âŒ Galat Gmail ya Phone Number! Apna registered Gmail ya Mobile dalein.');
+          showToast('❌ Galat Gmail ya Phone Number! Apna registered Gmail ya Mobile dalein.');
         } else {
-          showToast('âŒ Galat Admin PIN! Sahi PIN dalein.');
+          showToast('❌ Galat Admin PIN! Sahi PIN dalein.');
         }
       }
 
@@ -3397,7 +3397,7 @@
         sessionStorage.removeItem(ADMIN_AUTH_KEY);
         applyAdminVisibilityUI();
         switchPage('home');
-        showToast('ðŸ”’ Admin Panel locked.');
+        showToast('🔒 Admin Panel locked.');
       }
 
       if (act === 'save-owner-profile') {
@@ -3405,20 +3405,20 @@
         const newPhone = (document.getElementById('adm-owner-phone')?.value || '').replace(/\D/g, '').slice(-10);
         const newPin = (document.getElementById('adm-pin-input')?.value || '').trim();
         if (!newEmail || !newEmail.includes('@')) {
-          showToast('âš ï¸ Valid Gmail ID dalein!');
+          showToast('⚠️ Valid Gmail ID dalein!');
           return;
         }
         if (newPhone.length !== 10) {
-          showToast('âš ï¸ 10-digit Mobile Number dalein!');
+          showToast('⚠️ 10-digit Mobile Number dalein!');
           return;
         }
         if (newPin.length < 4) {
-          showToast('âš ï¸ Admin PIN kam se kam 4 à¤…à¤‚à¤•à¥‹à¤‚/à¤…à¤•à¥à¤·à¤°à¥‹à¤‚ à¤•à¤¾ à¤¹à¥‹à¤¨à¤¾ à¤šà¤¾à¤¹à¤¿à¤!');
+          showToast('⚠️ Admin PIN kam se kam 4 अंकों/अक्षरों का होना चाहिए!');
           return;
         }
         state.ownerConfig = { email: newEmail, phone: newPhone, pin: newPin };
         saveState(true);
-        showToast('âœ… Owner Gmail, Phone Number aur Admin PIN update ho gaya!');
+        showToast('✅ Owner Gmail, Phone Number aur Admin PIN update ho gaya!');
       }
 
       if (act === 'open-student-auth') {
@@ -3445,11 +3445,11 @@
         const validReferredBy = (capturedRef.length === 10 && capturedRef !== mobile) ? capturedRef : '';
 
         if (!name || mobile.length !== 10 || !dob || !email.includes('@') || !stateName) {
-          showToast('âš ï¸ Naam, 10-digit Mobile, DOB, Gmail aur State sabhi bharna zaroori hai!');
+          showToast('⚠️ Naam, 10-digit Mobile, DOB, Gmail aur State sabhi bharna zaroori hai!');
           return;
         }
         if (pin.length !== 4) {
-          showToast('âš ï¸ Apna 4-digit PIN (4 à¤…à¤‚à¤•à¥‹à¤‚ à¤•à¤¾ à¤ªà¤¾à¤¸à¤µà¤°à¥à¤¡) à¤¸à¥‡à¤Ÿ à¤•à¤°à¥‡à¤‚!');
+          showToast('⚠️ Apna 4-digit PIN (4 अंकों का पासवर्ड) सेट करें!');
           return;
         }
         const existingIdx = state.students.findIndex(s => s.mobile === mobile);
@@ -3473,26 +3473,26 @@
         saveState(true);
         renderAll();
         document.getElementById('student-auth-modal')?.classList.add('hidden');
-        showToast(`ðŸŽ‰ Welcome ${name}! Registration safal raha.`);
+        showToast(`🎉 Welcome ${name}! Registration safal raha.`);
       }
 
       if (act === 'submit-student-login') {
         const mobile = (document.getElementById('stu-login-mobile')?.value || '').replace(/\D/g, '').slice(-10);
         const pin = (document.getElementById('stu-login-pin')?.value || '').replace(/\D/g, '');
         if (mobile.length !== 10 || pin.length !== 4) {
-          showToast('âš ï¸ 10-digit Registered Mobile Number aur 4-Digit PIN dalein!');
+          showToast('⚠️ 10-digit Registered Mobile Number aur 4-Digit PIN dalein!');
           return;
         }
         const found = state.students.find(s => s.mobile === mobile && s.pin === pin);
         if (!found) {
-          showToast('âŒ Mobile Number ya 4-Digit PIN galat hai! Pehle Register karein ya sahi PIN dalein.');
+          showToast('❌ Mobile Number ya 4-Digit PIN galat hai! Pehle Register karein ya sahi PIN dalein.');
           return;
         }
         currentStudent = found;
         localStorage.setItem(STUDENT_SESSION_KEY, JSON.stringify(currentStudent));
         renderAll();
         document.getElementById('student-auth-modal')?.classList.add('hidden');
-        showToast(`ðŸ”“ Swagat hai, ${found.name}!`);
+        showToast(`🔓 Swagat hai, ${found.name}!`);
       }
 
       if (act === 'update-student-profile') {
@@ -3501,7 +3501,7 @@
         const newPin = (document.getElementById('stu-edit-pin')?.value || '').replace(/\D/g, '');
         const newMail = (document.getElementById('stu-edit-email')?.value || '').trim().toLowerCase();
         if (newMob.length !== 10 || newPin.length !== 4 || !newMail.includes('@')) {
-          showToast('âš ï¸ Valid 10-digit Mobile, Gmail aur 4-Digit PIN dalein!');
+          showToast('⚠️ Valid 10-digit Mobile, Gmail aur 4-Digit PIN dalein!');
           return;
         }
         const idx = state.students.findIndex(s => s.mobile === currentStudent.mobile);
@@ -3513,7 +3513,7 @@
         saveState(true);
         renderAll();
         document.getElementById('student-auth-modal')?.classList.add('hidden');
-        showToast('âœ… Student Profile aur 4-Digit PIN update ho gaya!');
+        showToast('✅ Student Profile aur 4-Digit PIN update ho gaya!');
       }
 
       if (act === 'logout-student') {
@@ -3521,7 +3521,7 @@
         localStorage.removeItem(STUDENT_SESSION_KEY);
         renderAll();
         document.getElementById('student-auth-modal')?.classList.add('hidden');
-        showToast('ðŸšª Student account logout ho gaya.');
+        showToast('🚪 Student account logout ho gaya.');
       }
 
       if (act === 'scroll-boards') {
@@ -3632,7 +3632,7 @@
         const uid = document.getElementById('pay-modal-upi-id')?.textContent || '';
         if (uid) {
           try { await navigator.clipboard.writeText(uid); } catch (_) {}
-          showToast(`ðŸ“‹ UPI ID copied: ${uid}`);
+          showToast(`📋 UPI ID copied: ${uid}`);
         }
       }
 
@@ -3645,7 +3645,7 @@
         const capturedRef = refInput.length === 10 ? refInput : (refFromStudent.length === 10 ? refFromStudent : getCapturedRefMobile());
 
         if (!stuName || stuMobile.length !== 10 || stuUtr.length < 6) {
-          showToast('âš ï¸ Apna Naam, 10-digit Mobile Number aur sahi UTR / Ref No. dalein!');
+          showToast('⚠️ Apna Naam, 10-digit Mobile Number aur sahi UTR / Ref No. dalein!');
           return;
         }
         const plan = activePayPlan || state.plans[0];
@@ -3693,7 +3693,7 @@
         saveState(true);
         document.getElementById('upi-pay-modal').classList.add('hidden');
         renderAll();
-        showToast('ðŸŽ‰ Payment Verified! Sabhi Pro Paid Tests unlock ho gaye hain!');
+        showToast('🎉 Payment Verified! Sabhi Pro Paid Tests unlock ho gaye hain!');
       }
 
       if (act === 'mark-ref-paid') {
@@ -3703,7 +3703,7 @@
           rec.status = 'paid';
           saveState(true);
           renderAdminPricing();
-          showToast(`âœ… â‚¹${rec.commission} referral commission Paid mark ho gaya!`);
+          showToast(`✅ ₹${rec.commission} referral commission Paid mark ho gaya!`);
         }
       }
 
@@ -3740,10 +3740,10 @@
             if (parsed.length > 0) {
               stagedQuestions = parsed;
               renderStagedPreview();
-              document.getElementById('paste-feedback-text').textContent = `âœ… ${parsed.length} questions loaded into Live Preview!`;
-              showToast(`âœ… ${parsed.length} questions loaded!`);
+              document.getElementById('paste-feedback-text').textContent = `✅ ${parsed.length} questions loaded into Live Preview!`;
+              showToast(`✅ ${parsed.length} questions loaded!`);
             } else {
-              showToast('âš ï¸ Format match nahi hua â€” CSV ya Q1..Q100 check karein.');
+              showToast('⚠️ Format match nahi hua — CSV ya Q1..Q100 check karein.');
             }
           }
         } catch (_) {
@@ -3760,7 +3760,7 @@
         const raw = document.getElementById('adm-paste-box').value;
         const parsed = parseBulkQuestionsText(raw);
         if (parsed.length === 0) {
-          showToast('âš ï¸ Koi valid question nahi mila.');
+          showToast('⚠️ Koi valid question nahi mila.');
           return;
         }
         if (target.dataset.op === 'add') {
@@ -3769,12 +3769,12 @@
           stagedQuestions = parsed;
         }
         renderStagedPreview();
-        document.getElementById('paste-feedback-text').textContent = `âœ… Total ${stagedQuestions.length} questions in Live Preview.`;
-        showToast(`âœ… ${parsed.length} questions synced!`);
+        document.getElementById('paste-feedback-text').textContent = `✅ Total ${stagedQuestions.length} questions in Live Preview.`;
+        showToast(`✅ ${parsed.length} questions synced!`);
       }
 
       if (act === 'dl-blank-csv') {
-        const csv = 'section,question_en,question_hi,opt_a,opt_b,opt_c,opt_d,answer,explanation\nGS / GK,"Sample Question EN","à¤¨à¤®à¥‚à¤¨à¤¾ à¤ªà¥à¤°à¤¶à¥à¤¨ à¤¹à¤¿à¤¨à¥à¤¦à¥€","Option A","Option B","Option C","Option D","A","Explanation here"';
+        const csv = 'section,question_en,question_hi,opt_a,opt_b,opt_c,opt_d,answer,explanation\nGS / GK,"Sample Question EN","नमूना प्रश्न हिन्दी","Option A","Option B","Option C","Option D","A","Explanation here"';
         const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
         const a = document.createElement('a');
         a.href = URL.createObjectURL(blob);
@@ -3790,7 +3790,7 @@
         const c = document.getElementById('sng-c').value.trim();
         const d = document.getElementById('sng-d').value.trim();
         if ((!hi && !en) || !a || !b || !c || !d) {
-          showToast('âš ï¸ Question aur sabhi 4 options bharna zaroori hai.');
+          showToast('⚠️ Question aur sabhi 4 options bharna zaroori hai.');
           return;
         }
         stagedQuestions.push({
@@ -3805,7 +3805,7 @@
         });
         ['sng-hi', 'sng-en', 'sng-a', 'sng-b', 'sng-c', 'sng-d', 'sng-exp'].forEach(id => document.getElementById(id).value = '');
         renderStagedPreview();
-        showToast('âœ… Question added to Live Preview!');
+        showToast('✅ Question added to Live Preview!');
       }
 
       if (act === 'remove-staged-q') {
@@ -3822,12 +3822,12 @@
       if (act === 'publish-new-test') {
         const title = document.getElementById('adm-title').value.trim();
         if (!title) {
-          showToast('âš ï¸ Test Title zaroor bharein!');
+          showToast('⚠️ Test Title zaroor bharein!');
           document.getElementById('adm-title').focus();
           return;
         }
         if (stagedQuestions.length === 0) {
-          showToast('âš ï¸ Kam se kam 1 question paste/add karein!');
+          showToast('⚠️ Kam se kam 1 question paste/add karein!');
           return;
         }
         const boardId = document.getElementById('adm-board').value;
@@ -3875,13 +3875,13 @@
         renderStagedPreview();
         renderAll();
         syncCreateFormMemoryAndAutoSetNo(true);
-        showToast(`ðŸŽ‰ "${newTest.title}" (Set #${orderNoVal}, ${newTest.questions.length} Qs) published & synced!`);
+        showToast(`🎉 "${newTest.title}" (Set #${orderNoVal}, ${newTest.questions.length} Qs) published & synced!`);
       }
 
       if (act === 'quick-new-board') {
         const name = prompt('New Board Name (e.g. Defence, Teaching):');
         if (name && name.trim()) {
-          const nb = { id: 'b-' + Date.now(), name: name.trim(), icon: 'ðŸ›ï¸', subExams: ['General Set'] };
+          const nb = { id: 'b-' + Date.now(), name: name.trim(), icon: '🏛️', subExams: ['General Set'] };
           state.boards = dedupeBoardsList([...state.boards, nb]);
           saveState(true);
           renderAll();
@@ -3909,13 +3909,13 @@
 
       if (act === 'add-board') {
         const name = document.getElementById('new-board-name').value.trim();
-        const icon = document.getElementById('new-board-icon').value.trim() || 'ðŸ›ï¸';
+        const icon = document.getElementById('new-board-icon').value.trim() || '🏛️';
         if (!name) return showToast('Board name dalein');
         state.boards = dedupeBoardsList([...state.boards, { id: 'b-' + Date.now(), name, icon, subExams: ['General'] }]);
         document.getElementById('new-board-name').value = '';
         saveState(true);
         renderAll();
-        showToast('âœ… Board saved!');
+        showToast('✅ Board saved!');
       }
 
       if (act === 'move-board-up' || act === 'move-board-down') {
@@ -3930,7 +3930,7 @@
         state.boards = copy;
         saveState(true);
         renderAll();
-        showToast(`âœ… "${copy[swapIdx].name}" position update ho gayi!`);
+        showToast(`✅ "${copy[swapIdx].name}" position update ho gayi!`);
       }
 
       if (act === 'add-subexam') {
@@ -3944,7 +3944,7 @@
         document.getElementById('new-sub-name').value = '';
         saveState(true);
         renderAll();
-        showToast('âœ… Sub-Exam added!');
+        showToast('✅ Sub-Exam added!');
       }
 
       if (act === 'del-board') {
@@ -4031,10 +4031,10 @@
       if (act === 'delete-test') {
         const t = state.tests.find(x => x.id === target.dataset.id);
         const label = t ? `"${t.title}"` : 'is test set';
-        if (!confirm(`âš ï¸ Confirm Delete: Kya aap sach me ${label} ko permanently delete karna chahte hain?`)) return;
+        if (!confirm(`⚠️ Confirm Delete: Kya aap sach me ${label} ko permanently delete karna chahte hain?`)) return;
         const pinCheck = prompt('Suraksha ke liye apna Admin PIN dalein:');
         if (pinCheck !== (state.ownerConfig.pin || '2026')) {
-          showToast('âŒ Galat PIN! Set delete nahi kiya gaya.');
+          showToast('❌ Galat PIN! Set delete nahi kiya gaya.');
           return;
         }
         state.tests = state.tests.filter(x => x.id !== target.dataset.id);
@@ -4042,7 +4042,7 @@
         saveState(true);
         renderAll();
         renderManageQuestionEditor();
-        showToast('ðŸ—‘ Test deleted.');
+        showToast('🗑 Test deleted.');
       }
 
       if (act === 'open-edit-test-modal') {
@@ -4080,9 +4080,9 @@
             t.orderNo = num;
             saveState(true);
             renderAll();
-            showToast(`âœ… Set Number #${num} set ho gaya!`);
+            showToast(`✅ Set Number #${num} set ho gaya!`);
           } else {
-            showToast('âš ï¸ Valid number (1, 2, 3...) dalein!');
+            showToast('⚠️ Valid number (1, 2, 3...) dalein!');
           }
         }
       }
@@ -4113,7 +4113,7 @@
         saveState(true);
         document.getElementById('edit-test-modal').classList.add('hidden');
         renderAll();
-        showToast('âœ… Test details & Set Number updated!');
+        showToast('✅ Test details & Set Number updated!');
       }
 
       if (act === 'edit-test-qs') {
@@ -4133,7 +4133,7 @@
         t.questions.push({
           id: 'q-' + Date.now(),
           section: 'GS / GK',
-          hi: 'à¤¨à¤¯à¤¾ à¤ªà¥à¤°à¤¶à¥à¤¨ à¤¯à¤¹à¤¾à¤ à¤²à¤¿à¤–à¥‡à¤‚',
+          hi: 'नया प्रश्न यहाँ लिखें',
           en: 'Enter new question here',
           options: ['Option A', 'Option B', 'Option C', 'Option D'],
           optionsHi: ['Option A', 'Option B', 'Option C', 'Option D'],
@@ -4167,7 +4167,7 @@
         });
         saveState(true);
         renderAll();
-        showToast('âœ… QR Code, UPI ID & Pass Pricing saved & synced!');
+        showToast('✅ QR Code, UPI ID & Pass Pricing saved & synced!');
       }
 
       if (act === 'export-backup') {
@@ -4186,32 +4186,32 @@
         a.href = URL.createObjectURL(blob);
         a.download = `parikshabook_backup_${new Date().toISOString().slice(0, 10)}.json`;
         a.click();
-        showToast('â¬‡ Backup JSON file downloaded!');
+        showToast('⬇ Backup JSON file downloaded!');
       }
 
       if (act === 'save-fb-url') {
         const rawUrl = (document.getElementById('fb-url-input')?.value || '').trim().replace(/\/+$/, '');
         if (!rawUrl || !rawUrl.startsWith('https://')) {
-          showToast('âš ï¸ Valid https://...firebaseio.com URL dalein');
+          showToast('⚠️ Valid https://...firebaseio.com URL dalein');
           return;
         }
         firebaseUrl = rawUrl;
         localStorage.setItem('parikshabook_fb_url', firebaseUrl);
         renderAll();
         const ok = await pushToFirebase();
-        showToast(ok ? 'âœ… Firebase Connected & All Sets Synced!' : 'âš ï¸ Firebase Rules check karein (.read/.write: true)');
+        showToast(ok ? '✅ Firebase Connected & All Sets Synced!' : '⚠️ Firebase Rules check karein (.read/.write: true)');
       }
 
       if (act === 'push-cloud-now') {
         const ok = await pushToFirebase();
-        showToast(ok ? 'â˜ï¸ Sabhi sets, students aur QR settings sync ho gaye!' : 'âš ï¸ Pehle Tab 5 me apna Firebase URL save karein');
+        showToast(ok ? '☁️ Sabhi sets, students aur QR settings sync ho gaye!' : '⚠️ Pehle Tab 5 me apna Firebase URL save karein');
       }
 
       if (act === 'copy-share-link') {
         const url = getStudentShareUrl();
         try {
           await navigator.clipboard.writeText(url);
-          showToast('ðŸ”— Student Share Link copied!');
+          showToast('🔗 Student Share Link copied!');
         } catch (_) {
           showToast(url);
         }
@@ -4334,7 +4334,7 @@
       if (parsed.length > 0) {
         stagedQuestions = parsed;
         renderStagedPreview();
-        document.getElementById('paste-feedback-text').textContent = `âœ… Auto-synced ${parsed.length} questions!`;
+        document.getElementById('paste-feedback-text').textContent = `✅ Auto-synced ${parsed.length} questions!`;
       }
     });
 
@@ -4347,9 +4347,9 @@
         if (parsed.length > 0) {
           stagedQuestions = parsed;
           renderStagedPreview();
-          showToast(`âœ… CSV se ${parsed.length} questions load ho gaye!`);
+          showToast(`✅ CSV se ${parsed.length} questions load ho gaye!`);
         } else {
-          showToast('âš ï¸ CSV file me valid questions nahi mile.');
+          showToast('⚠️ CSV file me valid questions nahi mile.');
         }
       };
       reader.readAsText(file);
@@ -4372,7 +4372,7 @@
           state.upiConfig.qrDataUrl = canvas.toDataURL('image/png', 0.85);
           saveState(true);
           renderAdminPricing();
-          showToast('âœ… UPI QR Code uploaded & synced!');
+          showToast('✅ UPI QR Code uploaded & synced!');
         };
         img.src = String(reader.result || '');
       };
@@ -4396,12 +4396,12 @@
             if (Array.isArray(parsed.referrals)) state.referrals = parsed.referrals;
             saveState(true);
             renderAll();
-            showToast(`âœ… Backup restored (${state.tests.length} sets)!`);
+            showToast(`✅ Backup restored (${state.tests.length} sets)!`);
           } else {
-            showToast('âš ï¸ Invalid backup file.');
+            showToast('⚠️ Invalid backup file.');
           }
         } catch (_) {
-          showToast('âš ï¸ JSON file read error.');
+          showToast('⚠️ JSON file read error.');
         }
       };
       reader.readAsText(file);
