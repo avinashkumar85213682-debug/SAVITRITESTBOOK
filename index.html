@@ -4436,6 +4436,16 @@
     applyAdminVisibilityUI();
     renderStagedPreview();
     initStorage();
+    document.addEventListener('click', function (e) {
+  const dlEl = e.target.closest('[data-action="download-apk"], a[href$=".apk"]');
+  if (!dlEl) return;
+
+  window.dataLayer = window.dataLayer || [];
+  window.dataLayer.push({
+    event: 'apk_download',
+    apk_url: dlEl.getAttribute('href') || 'apk_button'
+  });
+});
   </script>
 </body>
 </html>
