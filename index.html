@@ -20,6 +20,8 @@
   OneSignalDeferred.push(async function(OneSignal) {
     await OneSignal.init({
       appId: "78ce2bbe-0d81-462d-804d-59b5789b19b7",
+            serviceWorkerParam: { scope: "/SAVITRITESTBOOK/" },
+      serviceWorkerPath: "/SAVITRITESTBOOK/OneSignalSDKWorker.js",
     });
   });
 </script>
