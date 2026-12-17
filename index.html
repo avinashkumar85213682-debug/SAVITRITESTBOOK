@@ -244,7 +244,10 @@
             </label>
             <button type="button" data-action="copy-share-link" class="px-3.5 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold shadow-2xs">
               🔗 Copy Share Link for Students
-            </button>
+            </button><span id="admin-apk-clicks-badge" class="px-3 py-1.5 rounded-xl bg-blue-50 text-blue-800 border border-blue-200 text-xs font-extrabold whitespace-nowrap">
+  📥 APK Clicks: 0
+</span>
+
             <button type="button" data-action="admin-lock" class="px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-extrabold">
               🔒 Lock Admin
             </button>
@@ -4464,6 +4467,36 @@
     });
   }
 });
+    const APK_CLICKS_KEY = 'parikshabook_apk_clicks_v1';
+
+function getApkClicksCount() {
+  return parseInt(localStorage.getItem(APK_CLICKS_KEY) || '0', 10) || 0;
+}
+
+function renderApkClicksBadge() {
+  const badge = document.getElementById('admin-apk-clicks-badge');
+  if (!badge) return;
+  badge.textContent = `📥 APK Clicks: ${getApkClicksCount()}`;
+}
+
+document.addEventListener('click', (e) => {
+  const apkLink = e.target.closest('a[href*="ParikshaBook.apk"]');
+  if (!apkLink) return;
+
+  const nextCount = getApkClicksCount() + 1;
+  localStorage.setItem(APK_CLICKS_KEY, String(nextCount));
+  renderApkClicksBadge();
+
+  if (typeof gtag === 'function') {
+    gtag('event', 'apk_download_click', {
+      event_category: 'APK',
+      event_label: 'ParikshaBook.apk',
+      value: 1
+    });
+  }
+});
+renderApkClicksBadge();
+
   </script>
 </body>
 </html>
