@@ -14,6 +14,15 @@
   gtag('js', new Date());
   gtag('config', 'G-VWE40V7MCC');
 </script>
+  <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
+<script>
+  window.OneSignalDeferred = window.OneSignalDeferred || [];
+  OneSignalDeferred.push(async function(OneSignal) {
+    await OneSignal.init({
+      appId: "78ce2bbe-0d81-462d-804d-59b5789b19b7",
+    });
+  });
+</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ParikshaBook — Sarkari Naukri Online CBT Platform</title><link rel="manifest" href="./manifest.json" />
 <meta name="theme-color" content="#1565c0" />
