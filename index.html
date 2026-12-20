@@ -4635,6 +4635,224 @@ renderApkClicksBadge();
   });
 })();
 </script>
+<!-- [PB-INBOX-WA-PATCH] App Inbox + WhatsApp Broadcast + Auto New-Set Alert -->
+<div id="student-notif-modal" class="hidden fixed inset-0 z-50 bg-slate-900/75 backdrop-blur-xs flex items-center justify-center p-4">
+  <div class="bg-white rounded-3xl max-w-md w-full overflow-hidden shadow-2xl border border-slate-200 flex flex-col max-h-[85vh]">
+    <div class="bg-gradient-to-r from-brand-900 to-indigo-700 text-white px-5 py-4 flex items-center justify-between">
+      <h3 class="text-base font-extrabold">🔔 App Inbox &amp; New Set Alerts</h3>
+      <div class="flex items-center gap-2">
+        <button type="button" id="pb-mark-read-btn" class="px-2.5 py-1 rounded-lg bg-white/15 hover:bg-white/25 text-[11px] font-extrabold">Mark Read</button>
+        <button type="button" id="pb-close-notif-btn" class="w-8 h-8 rounded-xl bg-white/15 text-xs font-extrabold">✕</button>
+      </div>
+    </div>
+    <div id="student-notif-list" class="p-4 overflow-y-auto space-y-2.5 text-xs"></div>
+  </div>
+</div>
+
+<script>
+(function () {
+  if (window.__PB_INBOX_WA_PATCH__) return;
+  window.__PB_INBOX_WA_PATCH__ = true;
+
+  var DEFAULT_DB = "https://parikshabook-86864-default-rtdb.firebaseio.com";
+  function getDbBase() {
+    var u = (typeof firebaseUrl === "string" && firebaseUrl) ? firebaseUrl : (localStorage.getItem("parikshabook_fb_url") || DEFAULT_DB);
+    u = String(u).replace(/\/+$/, "");
+    if (!u || u.indexOf("parikshabook-default-rtdb") !== -1) u = DEFAULT_DB;
+    return u;
+  }
+
+  function escPatch(s) {
+    return String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+  }
+
+  function getPhones() {
+    var set = new Set();
+    var list = (typeof state !== "undefined" && Array.isArray(state.students)) ? state.students : [];
+    list.forEach(function (s) {
+      var m = String((s && s.mobile) || "").replace(/\D/g, "").slice(-10);
+      if (m.length === 10) set.add("91" + m);
+    });
+    return Array.from(set);
+  }
+
+  function injectAdminBroadcastCard() {
+    var adminSec = document.getElementById("page-admin");
+    if (!adminSec || document.getElementById("admin-broadcast-card")) return;
+    var firstCard = adminSec.firstElementChild;
+    if (!firstCard) return;
+
+    var card = document.createElement("div");
+    card.id = "admin-broadcast-card";
+    card.className = "rounded-2xl border-2 border-emerald-200 bg-gradient-to-r from-emerald-50/70 via-white to-indigo-50/60 p-4 space-y-3";
+    var stuCnt = (typeof state !== "undefined" && Array.isArray(state.students)) ? state.students.length : 0;
+    card.innerHTML =
+      '<div class="flex flex-wrap items-center justify-between gap-2">' +
+        '<div><span class="text-[10px] font-extrabold uppercase text-emerald-700">INSTANT STUDENT REACH</span>' +
+        '<h3 class="text-sm sm:text-base font-extrabold text-slate-900">📣 One-Click Broadcast (App Inbox + WhatsApp)</h3></div>' +
+        '<span id="pb-broadcast-student-count" class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-900 text-xs font-extrabold">' + stuCnt + ' Registered Students</span>' +
+      '</div>' +
+      '<div class="grid grid-cols-1 md:grid-cols-3 gap-2.5">' +
+        '<input id="pb-bc-title" type="text" placeholder="Title (e.g. Naya Set / Pro Pass Offer)" class="px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-bold" />' +
+        '<input id="pb-bc-url" type="url" placeholder="Optional Link (Default: Student Share URL)" class="px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-mono" />' +
+        '<div class="flex gap-1.5">' +
+          '<button type="button" id="pb-btn-send-inbox" class="flex-1 px-3 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-extrabold">🔔 Send App Inbox</button>' +
+          '<button type="button" id="pb-btn-copy-nos" class="px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-extrabold">📋 Nos</button>' +
+        '</div>' +
+      '</div>' +
+      '<div class="flex flex-col sm:flex-row gap-2">' +
+        '<textarea id="pb-bc-body" rows="2" placeholder="Sabhi students ko bhejne wala message likhein..." class="flex-1 px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-hindi"></textarea>' +
+        '<button type="button" id="pb-btn-wa-broadcast" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold shrink-0">💬 WhatsApp Broadcast</button>' +
+      '</div>' +
+      '<p id="pb-bc-status" class="text-[11px] font-bold text-slate-600"></p>';
+
+    firstCard.insertAdjacentElement("afterend", card);
+
+    document.getElementById("pb-btn-send-inbox").addEventListener("click", async function () {
+      var title = (document.getElementById("pb-bc-title").value || "").trim();
+      var body = (document.getElementById("pb-bc-body").value || "").trim();
+      var url = (document.getElementById("pb-bc-url").value || "").trim() || (typeof getStudentShareUrl === "function" ? getStudentShareUrl() : location.href);
+      if (!title || !body) { if (typeof showToast === "function") showToast("⚠️ Title aur message dono likhein!"); return; }
+      var payload = await window.pbSendInboxBroadcast(title, body, url);
+      var st = document.getElementById("pb-bc-status");
+      if (st) st.textContent = "✅ App Inbox sent (" + payload.recipients + " students).";
+      if (typeof showToast === "function") showToast("🔔 App Inbox broadcast sent!");
+    });
+
+    document.getElementById("pb-btn-copy-nos").addEventListener("click", async function () {
+      var nos = getPhones();
+      try { await navigator.clipboard.writeText(nos.join(", ")); } catch (_) {}
+      if (typeof showToast === "function") showToast("📋 " + nos.length + " numbers copied!");
+    });
+
+    document.getElementById("pb-btn-wa-broadcast").addEventListener("click", function () {
+      var title = (document.getElementById("pb-bc-title").value || "ParikshaBook Update").trim();
+      var body = (document.getElementById("pb-bc-body").value || "").trim();
+      var url = (document.getElementById("pb-bc-url").value || "").trim() || (typeof getStudentShareUrl === "function" ? getStudentShareUrl() : location.href);
+      window.open("https://wa.me/?text=" + encodeURIComponent("*" + title + "*\n" + body + "\n" + url), "_blank");
+    });
+  }
+
+  window.pbSendInboxBroadcast = async function (title, body, url) {
+    var base = getDbBase();
+    var msgId = "msg_" + Date.now();
+    var payload = { id: msgId, title: title, body: body, url: url || location.href, createdAt: Date.now() };
+    await fetch(base + "/announcements/latest.json", {
+      method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload)
+    });
+    var list = (typeof state !== "undefined" && Array.isArray(state.students)) ? state.students : [];
+    var mobs = list.map(function (s) { return String((s && s.mobile) || "").replace(/\D/g, "").slice(-10); }).filter(function (m) { return m.length === 10; });
+    await Promise.all(mobs.map(function (mob) {
+      return fetch(base + "/studentInbox/" + mob + "/" + msgId + ".json", {
+        method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(Object.assign({}, payload, { read: false }))
+      });
+    }));
+    return { id: msgId, recipients: mobs.length };
+  };
+
+  async function refreshInboxBadge() {
+    var base = getDbBase();
+    var badge = document.getElementById("stu-notif-badge");
+    if (!badge) return;
+    try {
+      var stu = (typeof currentStudent !== "undefined" && currentStudent) ? currentStudent : null;
+      if (stu && stu.mobile) {
+        var mob = String(stu.mobile).replace(/\D/g, "").slice(-10);
+        var res = await fetch(base + "/studentInbox/" + mob + ".json");
+        var obj = (await res.json()) || {};
+        var unread = Object.values(obj).filter(function (m) { return m && m.read === false; }).length;
+        badge.textContent = String(unread);
+        badge.classList.toggle("hidden", unread === 0);
+      } else {
+        var r2 = await fetch(base + "/announcements/latest.json");
+        var latest = await r2.json();
+        var seen = localStorage.getItem("pb_seen_latest_guest");
+        var show = !!(latest && latest.id && latest.id !== seen);
+        badge.textContent = show ? "1" : "0";
+        badge.classList.toggle("hidden", !show);
+      }
+    } catch (_) {}
+  }
+
+  async function openInboxModal() {
+    var modal = document.getElementById("student-notif-modal");
+    var listEl = document.getElementById("student-notif-list");
+    if (!modal || !listEl) return;
+    modal.classList.remove("hidden");
+    listEl.innerHTML = '<div class="text-slate-500">Loading...</div>';
+    var base = getDbBase();
+    var items = [];
+    try {
+      var stu = (typeof currentStudent !== "undefined" && currentStudent) ? currentStudent : null;
+      if (stu && stu.mobile) {
+        var mob = String(stu.mobile).replace(/\D/g, "").slice(-10);
+        var res = await fetch(base + "/studentInbox/" + mob + ".json");
+        var obj = (await res.json()) || {};
+        items = Object.values(obj).sort(function (a, b) { return (b.createdAt || 0) - (a.createdAt || 0); });
+      } else {
+        var r2 = await fetch(base + "/announcements/latest.json");
+        var latest = await r2.json();
+        if (latest && latest.id) items = [latest];
+      }
+    } catch (_) {}
+    if (!items.length) {
+      listEl.innerHTML = '<div class="p-4 rounded-xl bg-slate-50 text-slate-500 text-center font-bold">Abhi koi naya message nahi hai.</div>';
+      return;
+    }
+    listEl.innerHTML = items.map(function (m) {
+      return '<div class="p-3 rounded-2xl border ' + (m.read === false ? "border-amber-300 bg-amber-50/70" : "border-slate-200 bg-white") + ' space-y-1">' +
+        '<div class="flex justify-between"><b>' + escPatch(m.title) + '</b><span class="text-[10px] text-slate-400">' + (m.createdAt ? new Date(m.createdAt).toLocaleString("en-IN") : "") + '</span></div>' +
+        '<p class="text-slate-700 font-hindi">' + escPatch(m.body) + '</p>' +
+        '<a href="' + escPatch(m.url || (typeof getStudentShareUrl === "function" ? getStudentShareUrl() : location.href)) + '" class="inline-block text-brand-700 font-extrabold underline">Open →</a></div>';
+    }).join("");
+  }
+
+  document.addEventListener("click", function (e) {
+    var actBtn = e.target.closest('[data-action="open-student-notif-modal"]');
+    if (actBtn) { e.preventDefault(); e.stopPropagation(); openInboxModal(); return; }
+    if (e.target && e.target.id === "pb-close-notif-btn") document.getElementById("student-notif-modal").classList.add("hidden");
+    if (e.target && e.target.id === "pb-mark-read-btn") {
+      (async function () {
+        var base = getDbBase();
+        var stu = (typeof currentStudent !== "undefined" && currentStudent) ? currentStudent : null;
+        if (stu && stu.mobile) {
+          var mob = String(stu.mobile).replace(/\D/g, "").slice(-10);
+          var res = await fetch(base + "/studentInbox/" + mob + ".json");
+          var obj = (await res.json()) || {};
+          await Promise.all(Object.keys(obj).map(function (k) {
+            return fetch(base + "/studentInbox/" + mob + "/" + k + "/read.json", { method: "PUT", body: "true" });
+          }));
+        } else {
+          var r2 = await fetch(base + "/announcements/latest.json");
+          var latest = await r2.json();
+          if (latest && latest.id) localStorage.setItem("pb_seen_latest_guest", latest.id);
+        }
+        refreshInboxBadge();
+        openInboxModal();
+      })();
+    }
+    var pubBtn = e.target.closest('[data-action="publish-new-test"]');
+    if (pubBtn) {
+      setTimeout(function () {
+        var title = (document.getElementById("adm-title") && document.getElementById("adm-title").value) || "New Mock Test Set";
+        var url = typeof getStudentShareUrl === "function" ? getStudentShareUrl() : location.href;
+        window.pbSendInboxBroadcast("Naya Set Live: " + title, "Naya mock test set add ho gaya hai. Abhi practice karein!", url);
+      }, 600);
+    }
+  });
+
+  injectAdminBroadcastCard();
+  refreshInboxBadge();
+  setInterval(function () {
+    injectAdminBroadcastCard();
+    var cnt = document.getElementById("pb-broadcast-student-count");
+    if (cnt && typeof state !== "undefined" && Array.isArray(state.students)) {
+      cnt.textContent = state.students.length + " Registered Students";
+    }
+    refreshInboxBadge();
+  }, 25000);
+})();
+</script>
 
 </body>
 </html>
